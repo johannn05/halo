@@ -23,23 +23,23 @@ schema: 1
 #   optimization    opt-<model>   make Halo train that model faster or with less memory
 #   post-training   ft-<model>    post-train that model with Halo so it gets better at something useful
 # The models: gpt-oss, gemma, mistral, inkling, nemotron, hf, meta.
-track: ""
+track: "ft-gemma"
 
 # Best-use tracks this project also enters, one per partner platform you used:
 #   modal, baseten, nebius (Token Factory), openrouter, firecrawl, lovable, white-circle
 # They aren't separate projects. Each is judged on its own.
-partner_tracks: []
+partner_tracks: ["modal", "baseten"]
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: ""
+title: "EdgeThink: Fixed-Affine W3/W4 Hybrid QAT with INT4 PLE for Gemma-4-E4B-it"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: ""
+description: "EdgeThink formally freezes H3-QAT-4 (model.safetensors SHA-256 83f8829e..., 5,914,469,108 B serialized, 5.97 GiB loaded), compressing google/gemma-4-E4B-it (15.99 GB BF16) to a 5.91 GB checkpoint served natively on unmodified Halo vLLM 0.32.0 via fixed-affine INT3 g=32 HummingLinearKernel on 84 gate/up decoder linears, live symmetric INT4 g=64 MarlinLinearKernel on 174 attention/down linears, and INT4 per-channel packed per-layer embeddings (PLE). Full inherited training lineage on unmodified Halo 1.3.0 SFT: Stock BF16 -> Stage 1 W4 SFT conv_w4_23 (350 steps, master acb4226f...) -> Wave C PTQ fixed-affine calibration H3-Affine-4 (172 cal rows, grid 3049efa3...) -> Stage 2 Wave D H3-QAT-4 (250 steps on shortest_natural_sft, B200-verified; 600 cumulative gradient steps). Compared against Google Official W4 QAT (11.51 GB), H3-QAT-4 cuts resident weights nearly in half, preserves native tool-calling syntax under real Linux BasetenSandbox execution, and runs cleanly under a strict 12 GiB allocation ceiling (11,887 MiB measured peak). Pre-publication frozen draft (final_review: false); Thursday owner-operated 3-seed sealed MATH-500 + AIME 2024-2026 metrics, public HF links, sanitized trajectories, writeup, and X post will be populated before final_review: true."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
 # and the submitted commit is your submission.
-base_commit: ""
+base_commit: "e4048dd7cbbfbc71dacf58281fa0f9063675af9f"
 
 # ------------------------------------------------------------------------------------------------------------
 # 2. How we run it                                                                              (every track)
@@ -55,9 +55,9 @@ base_commit: ""
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
   command: ""       # ONE command that reproduces your result
-  config: ""        # path of the configuration it uses, if any
+  config: "configs/edgethink/controls/sft_h3_qat_23_shortest_natural.yaml"        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
+  hardware: "RTX 6000 PRO"      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
   minutes: null     # how long the command takes on that hardware
 
 # ------------------------------------------------------------------------------------------------------------
@@ -104,11 +104,11 @@ optimization:
 finetune:
   checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
-  recipe: ""            # path of the Halo config you trained with
+  recipe: "configs/edgethink/controls/sft_h3_qat_23_shortest_natural.yaml"            # path of the Halo config you trained with
   command: ""           # the training command you ran. Its seed goes in result.seed.
   dataset: ""           # where your FULL training dataset is, on HuggingFace
-  dataset_code: ""      # path of the code that generated it
-  generated_with: []    # models that generated the data, each as "<service>: <model>"
+  dataset_code: "scripts/edgethink/sft_efficiency_data.py"      # path of the code that generated it
+  generated_with: ["local vLLM (Halo 1.3.0): google/gemma-4-E4B-it (3,193 non-math train + 137 test)", "local vLLM (Halo 1.3.0): Pilot B1 step 600 student rollouts (1,419 math train)"]    # models that generated the data, each as "<service>: <model>"
   eval_command: ""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
   eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
   post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
@@ -120,7 +120,7 @@ finetune:
 # Every platform you list must also be in the "Platforms used" section of your writeup: what ran where, how
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
-  used: ""          # which partner platforms you used, and for what
+  used: "Modal: Halo 1.3.0 H200 QAD/QAT training, B200 native packed deployment parity verification (8/8 greedy match, 99.01% top-1 agreement), and durable continuous decoder-master archival on Modal Volume edgethink-runs. Baseten: native Linux BasetenSandbox microVMs running a fixed allowlisted deterministic mathematical dispatcher for real multi-turn Verified Solver evaluation (pilot_20, 6-condition eval_80, and post-freeze selective verification) plus strictly offline blinded behavioral error auditing via Baseten Model APIs (zero test-time cloud LLM calls; zero Baseten outputs in training targets)."          # which partner platforms you used, and for what
   url: ""           # where to look at what you built, for example a demo
   video: ""
 
@@ -156,10 +156,12 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
 artifacts: []       # paths with logs, traces or profiles
-agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: ""           # free form: anything else the judges should know
-limitations: ""     # free form: where it does not help, what it costs, what you did not test
+agents:
+  - {name: "Claude Code", model: "claude-opus-4-6"}
+  - {name: "Antigravity", model: "gemini-4-neon-xhigh"}
+notes: "Formal standalone flagship freeze recorded 2026-12-09: H3-QAT-4 (johannn05/edgethink-h3-qat-4-fallback, model.safetensors SHA-256 83f8829ee1717ec91813cb78ab9bf2711674aaf1e0fb0cae8e340af487f1d0a3, 5,914,469,108 B, 5.97 GiB loaded, B200-verified; full inherited lineage Stock BF16 -> Stage 1 W4 SFT conv_w4_23 [350 steps] -> Wave C PTQ H3-Affine-4 [172 cal rows] -> Stage 2 Wave D H3-QAT-4 [250 steps] on Halo 1.3.0). All model-weight training and checkpoint selection permanently closed (G1 v4 and G0 v5 archived as experimental controls; fresh H3 SMPO and offline privileged self-distillation retained as untested future work). Pending before final_review: true: Thursday owner-operated 3-seed sealed MATH-500 + AIME 2024-2026 scores, public HF model/dataset URLs, credential-free clean-clone reproduction, pinned-Docker-trufflehog-sanitized owner-reviewed trajectories, writeup URL, builds_on confirmation, and X post."
+limitations: "Frozen 710 development suites experienced adaptive selection across development iterations; Thursday sealed public benchmarks (MATH-500, AIME 2024-2026) reduce dev selection bias but do not prove zero overfitting or zero upstream pretraining overlap. Inference-seed replication (seeds 0, 1, 2) reduces decoding variance and is not independent training-seed replication. Constrained-memory benchmarks use vLLM allocation caps on a 96 GB RTX PRO 6000 proxy (strict 12 GiB peak 11,887 MiB; 8 GiB init transient 8,747 MiB) and do not prove physical 8 GB or 12 GB consumer GPU fit. Unconditional raw-prose bpb shows an alignment tax relative to conditional worked-solution compression. BasetenSandbox has verified outbound HTTP egress (network_isolated: false), so all sandbox calls use a fixed allowlisted dispatcher with zero arbitrary model code. Standalone single-shot checkpoint metrics are kept strictly separate from post-freeze EdgeThink Core/Verified test-time systems."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
-extra: {}           # for example {model: "openai/gpt-oss-20b", reference_row: "gpt-oss-20b-sft-ep8"}
+extra: {model: "google/gemma-4-E4B-it"}           # for example {model: "openai/gpt-oss-20b", reference_row: "gpt-oss-20b-sft-ep8"}

@@ -1,0 +1,20 @@
+{
+  "name": "pilot_a_w3_g32_act",
+  "status": "exploratory_diagnostic_not_a_candidate",
+  "stock_model": "google/gemma-4-E4B-it",
+  "stock_revision": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c",
+  "group_size": 32,
+  "default_bits": 3,
+  "bits_by_kind": {},
+  "fixed_clip_kinds": [
+    "attention",
+    "mlp"
+  ],
+  "clip_factors": {
+    "file": "/mnt/halo/calibration/act_full/stock_w3_act_g32.clip_factors.safetensors",
+    "sha256": "3dba1512d9fb384421ee4b317ae0149607f6f7ad0d86e34eacebd1bde8346bfd",
+    "bytes": 121604560,
+    "calibration": "act"
+  },
+  "reference_snapped_decoder_linear_sha256": "846965edb35a2fc2f82e966bf1992a17f1588d3220ce704abac3ba371c348834"
+}

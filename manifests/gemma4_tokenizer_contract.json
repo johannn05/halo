@@ -1,0 +1,232 @@
+{
+  "format_version": 1,
+  "model": {
+    "model_id": "google/gemma-4-E4B-it",
+    "revision": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c",
+    "files_sha256": {
+      "config.json": "33b10c02df3c2e8536cf323d29d53262aaa2f4d11dbe19bc729373fbe90295d4",
+      "generation_config.json": "d4226bbe3117d2d253ba4609720ba82c6c4ce4627a9a6ae05387c78983ac03de",
+      "tokenizer_config.json": "9f4fec4b1dc6ecddf8f4a92e9caea5971c0e67d81309f3f9066a2bee8c362633",
+      "tokenizer.json": "91d9cf86906f78e197021fda88214d448e5c120665d0243a8e776e046986c6bc"
+    }
+  },
+  "tokenizer_class": "GemmaTokenizer",
+  "encoding": "tokenizer.json pipeline, add_special_tokens=False",
+  "vocab_size": 262144,
+  "special_tokens": {
+    "pad_token": {
+      "token": "<pad>",
+      "id": 0
+    },
+    "eos_token": {
+      "token": "<eos>",
+      "id": 1
+    },
+    "bos_token": {
+      "token": "<bos>",
+      "id": 2
+    },
+    "unk_token": {
+      "token": "<unk>",
+      "id": 3
+    },
+    "mask_token": {
+      "token": "<mask>",
+      "id": 4
+    },
+    "sot_token": {
+      "token": "<|turn>",
+      "id": 105
+    },
+    "eot_token": {
+      "token": "<turn|>",
+      "id": 106
+    },
+    "soc_token": {
+      "token": "<|channel>",
+      "id": 100
+    },
+    "eoc_token": {
+      "token": "<channel|>",
+      "id": 101
+    },
+    "think_token": {
+      "token": "<|think|>",
+      "id": 98
+    },
+    "str_token": {
+      "token": "<|tool_response>",
+      "id": 50
+    },
+    "etr_token": {
+      "token": "<tool_response|>",
+      "id": 51
+    },
+    "stc_token": {
+      "token": "<|tool_call>",
+      "id": 48
+    },
+    "etc_token": {
+      "token": "<tool_call|>",
+      "id": 49
+    }
+  },
+  "bos_token_id": 2,
+  "pad_token_id": 0,
+  "eos_token_ids": {
+    "config.json": [
+      1,
+      106
+    ],
+    "generation_config.json": [
+      1,
+      106,
+      50
+    ]
+  },
+  "stop_tokens": [
+    {
+      "id": 1,
+      "token": "<eos>"
+    },
+    {
+      "id": 106,
+      "token": "<turn|>"
+    },
+    {
+      "id": 50,
+      "token": "<|tool_response>"
+    }
+  ],
+  "thinking": {
+    "trigger_token": {
+      "token": "<|think|>",
+      "id": 98
+    },
+    "thought_start": {
+      "text": "<|channel>thought\n",
+      "token_ids": [
+        100,
+        45518,
+        107
+      ]
+    },
+    "thought_end": {
+      "text": "<channel|>",
+      "token_ids": [
+        101
+      ]
+    }
+  },
+  "response_content_close": [
+    "<turn|>",
+    "<|tool_response>",
+    "<eos>"
+  ],
+  "trailing_special_tokens": [
+    {
+      "token": "<turn|>",
+      "id": 106
+    },
+    {
+      "token": "<|tool_response>",
+      "id": 50
+    },
+    {
+      "token": "<eos>",
+      "id": 1
+    },
+    {
+      "token": "<pad>",
+      "id": 0
+    }
+  ],
+  "absent_tokens": [
+    "<start_of_turn>",
+    "<end_of_turn>"
+  ],
+  "generation_defaults": {
+    "do_sample": true,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 64
+  },
+  "verification": {
+    "vocab_size": {
+      "observed": 262144,
+      "expected": 262144,
+      "passed": true
+    },
+    "thought_start_matches_code": {
+      "observed": "<|channel>thought\n",
+      "expected": "<|channel>thought\n",
+      "passed": true
+    },
+    "thought_end_matches_code": {
+      "observed": "<channel|>",
+      "expected": "<channel|>",
+      "passed": true
+    },
+    "thought_end_is_eoc_token": {
+      "observed": "<channel|>",
+      "expected": "<channel|>",
+      "passed": true
+    },
+    "thought_start_begins_with_soc_token": {
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    "config_eos_subset_of_generation_eos": {
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    "pad_not_a_stop_token": {
+      "observed": false,
+      "expected": false,
+      "passed": true
+    },
+    "trailing_tokens_match_code": {
+      "observed": [
+        "<eos>",
+        "<pad>",
+        "<turn|>",
+        "<|tool_response>"
+      ],
+      "expected": [
+        "<eos>",
+        "<pad>",
+        "<turn|>",
+        "<|tool_response>"
+      ],
+      "passed": true
+    },
+    "trailing_tokens_are_single_tokens": {
+      "observed": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "expected": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "passed": true
+    },
+    "legacy_turn_tokens_absent": {
+      "observed": [
+        null,
+        null
+      ],
+      "expected": [
+        null,
+        null
+      ],
+      "passed": true
+    }
+  }
+}

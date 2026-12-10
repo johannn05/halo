@@ -1,0 +1,162 @@
+{
+  "schema": "edgethink.post_freeze_recovery_spec.v1",
+  "generated_utc": "2026-12-09T17:30:00Z",
+  "status": "B1_FAILED_DIAGNOSED_B1R_SCREENING_PREPARED_CPU_ONLY_ZERO_SPEND",
+  "frozen_flagship": {
+    "name": "H3-QAT-4",
+    "private_repo": "johannn05/edgethink-h3-qat-4-fallback",
+    "model_safetensors_sha256": "83f8829ee1717ec91813cb78ab9bf2711674aaf1e0fb0cae8e340af487f1d0a3",
+    "model_safetensors_bytes": 5914469108,
+    "loaded_gpu_gib": 5.97,
+    "b200_verified": true
+  },
+  "architecture_invariants": {
+    "test_time_cloud_llm_calls": 0,
+    "arbitrary_sandbox_python": false,
+    "baseten_sandbox_network_isolated": false,
+    "trusted_dispatcher_tools": [
+      "arithmetic",
+      "unit_conversion",
+      "solve_equation",
+      "matrix_ops",
+      "statistics",
+      "verify_substitution",
+      "number_theory",
+      "combinatorics",
+      "poly_calculus"
+    ],
+    "verifier_blindness": "Inference-time verification receives ONLY user problem and model candidates; gold answers, seeds, and evaluator metadata strictly isolated.",
+    "standalone_metrics_separated_from_systems": true,
+    "fair_matched_baselines": ["stock_bf16", "google_w4_qat", "h3_qat_4", "trained_w4_4"]
+  },
+  "levels_and_modes": {
+    "level_1_edgethink_core": {
+      "Fast": "K=1 single-shot + 1-retry structural repair on prompt-visible IFEval/BFCL violations",
+      "Balanced": "Single-shot completed first answer (c0; P3072 two-stage retired to legacy negative-result control) + adaptive K=1->3 escalation + winning CPU selector",
+      "Deep": "Nested K=5 own-model candidates + no-critique default selector (optional concise candidate-ID critique experiment tracked separately)"
+    },
+    "level_2_edgethink_verified": {
+      "Fast": "Fast Core + blind deterministic BasetenSandbox check + 1 targeted retry on falsified candidate",
+      "Balanced": "Balanced Core shared nested pool + verify_c0_and_active blind BasetenSandbox check (early-stop ONLY on final_answer_sufficient; NEVER on partial_check_only)",
+      "Deep": "Deep Core shared nested K=5 pool + BasetenSandbox pre-filter + no-critique default selector (optional concise candidate-ID critique experiment tracked separately)"
+    }
+  },
+  "evaluation_sets": {
+    "fresh_calibration": {
+      "total_items": 72,
+      "composition": {"math": 24, "quantitative_stem": 20, "deterministic_ifeval": 14, "deterministic_bfcl": 14},
+      "nested_k": [1, 2, 3, 5],
+      "llm_correctness_judge": false,
+      "sealed_seeding": false
+    },
+    "untouched_final_generalization": {
+      "primary_roots": 240,
+      "primary_composition": {"math": 100, "quantitative_stem": 80, "deterministic_ifeval": 30, "deterministic_bfcl": 30},
+      "paired_perturbations": 60,
+      "paired_perturbation_composition": {"math": 30, "quantitative_stem": 30},
+      "total_final_items": 300,
+      "llm_correctness_judge": false,
+      "sealed_seeding": false,
+      "uncertainty": "paired problem-level and generator-family-clustered bootstrap 95% CIs (10,000 resamples)"
+    }
+  },
+  "measured_rtx_pro_6000_rates": {
+    "usd_per_hour": 2.75,
+    "source": "artifacts/verified_solver_23f/eval80_run1/report.json",
+    "cold_startup_minutes": {"stock_bf16": 3.02, "google_w4_qat": 2.96, "h3_qat_4": 3.23, "trained_w4_4": 3.10},
+    "straggler_inclusive_tok_per_s": {"stock_bf16": 1236, "google_w4_qat": 1665, "h3_qat_4": 1912, "trained_w4_4": 1850}
+  },
+  "budget_plans": {
+    "plan_a_free_credits_only": {
+      "available_hf_dev_usd": 3.31,
+      "available_modal_dev_usd": 8.78,
+      "personal_usd": 0.0,
+      "expected_hf_usd": 3.13,
+      "expected_baseten_sbx_usd": 0.02,
+      "stages": ["A0_clean_clone_repro ($0.45/$0.69)", "A1_cal72_k3_3models ($1.31/$1.75)", "A2_standalone_240_3models ($1.37/$1.75)"]
+    },
+    "plan_b_staged_optional_personal": {
+      "selected_by_owner": true,
+      "available_hf_dev_usd": 3.31,
+      "owner_conditional_personal_hf_topup_usd": 18.0,
+      "total_plan_b_hf_available_usd": 21.31,
+      "restricted_remaining_personal_usd": 12.0,
+      "restricted_modal_dev_usd": 8.78,
+      "restricted_reserves_usd": 75.0,
+      "b0_plus_b1_combined_cap_usd": 2.84,
+      "b0_plus_b1_fits_existing_free_credits": true,
+      "expected_total_hf_usd": 13.75,
+      "hard_cap_sum_hf_usd": 18.94,
+      "expected_net_personal_usd": 10.44,
+      "hard_cap_net_personal_usd": 15.63,
+      "expected_baseten_sbx_usd": 0.35,
+      "stages": {
+        "B0_clean_clone_repro": {"expected_hf_usd": 0.45, "cap_hf_usd": 0.69},
+        "B1_cal72_nested_k5_3models": {"expected_hf_usd": 1.60, "cap_hf_usd": 2.15, "baseten_sbx_usd": 0.05},
+        "B1b_conditional_alt_prompt_diversity": {"expected_hf_usd": 1.08, "cap_hf_usd": 1.50, "trigger": "multi_signal_diversity_saturation_44_cal_reasoning_max_1_experiment"},
+        "B2_final300_standalone_4models": {"expected_hf_usd": 2.19, "cap_hf_usd": 2.90, "preserved_if_b1_fails": true, "cost_minimum_personal_funding_if_b1_fails": true},
+        "B3_final300_3modes_core_verified_3models": {"expected_hf_usd": 5.90, "cap_hf_usd": 8.10, "baseten_sbx_usd": 0.25},
+        "B4_w4_adaptive_and_12gib_pareto": {"expected_hf_usd": 2.53, "cap_hf_usd": 3.60, "baseten_sbx_usd": 0.05}
+      }
+    },
+    "b1r_tightened_screening_and_conditional_release": {
+      "role": "engineering_policy_screening_pilot_not_definitive_statistical_validation",
+      "primary_confirmation": "independent_untouched_final_300",
+      "b1r_scope_items_bounds": [24, 36],
+      "b1r_default_subset_items": 36,
+      "b1r_cal36_fresh_seed": 2026121136,
+      "b1r_cal36_fresh_dev_sha256": "1a69e286d1b01b24960e30e9ede78fd26226bbe343cea9fc60a993a8173334a9",
+      "b1r_cal36_fresh_blind_sha256": "103aad9a6fc1c7bfd8621afabaec223fe76397d976ab66afca372c33d981e432",
+      "b1r_cal36_fresh_audit": {
+        "distinct_families_from_cal72": 25,
+        "cal72_instance_overlap": 0,
+        "final300_template_family_overlap": 0,
+        "five_level_non_sealed_contamination_hits": 0,
+        "strict_inference_blindness_verified": true
+      },
+      "b1r_cal36_debug_only_subset_dev_sha256": "856adcf2819c0e7879ad79098fba4f0d8b6d389a8a0596f036c6943eca1b38e2",
+      "b1r_cal36_debug_only_subset_blind_sha256": "b1dc74d91df34b5464dc8b184298cfc68e2e1d135a5688b26f066804f9586769",
+      "p3072_retired_from_primary_balanced": true,
+      "no_critique_default_deep": true,
+      "partial_vs_final_verifier_safeguard": true,
+      "b1r_expected_hf_usd": 0.93,
+      "b1r_hard_cap_hf_usd": 1.50,
+      "b1r_timeout_minutes": 32,
+      "b1r_baseten_sandbox_cap_usd": 0.10,
+      "b1r_namespace": "plan_b_20261210/b1r",
+      "revised_b3_without_p3072": {
+        "expected_hf_usd": 3.56,
+        "cap_hf_usd": 5.50,
+        "timeout_minutes": 120,
+        "per_model_caps_usd": {"h3_qat_4": 1.56, "google_w4_qat": 1.74, "stock_bf16": 2.20},
+        "savings_vs_legacy_b3_expected_usd": 2.34,
+        "savings_vs_legacy_b3_cap_usd": 2.60
+      },
+      "preserved_original_b1_gate_failed": true,
+      "preserved_original_b1_job_id": "6b1a0cb327757469b97134f4",
+      "preserved_original_b1_policy_sha256": {
+        "h3_qat_4": "f293cd5f8aa0dee392370e3c582087f636812c7cb5252fe70498ab191e5eaaf0",
+        "google_w4_qat": "fcb7b2bf211caada6f30f77e26f3905572ea007eb228066ce6022825b242379d",
+        "stock_bf16": "7458701c3d965f227bd3fa18963284d4474b489428f24d5d68cfb33ddf700ea3"
+      },
+      "conditional_hf_final_val_release": {
+        "allocation_type": "internal_budget_allocation",
+        "unused_balance_usd": 12.43,
+        "status": "HELD_PENDING_B0_MANDATORY_VALIDATION_AND_OWNER_BILLING_RECONCILIATION",
+        "release_prerequisites": [
+          "sealed_4arm_eval_verified (CLEARED: 7,080/7,080, $3.57 settled)",
+          "b0_anonymous_repro_passed (PENDING)",
+          "all_mandatory_validation_obligations_cleared (PENDING)",
+          "actual_hf_billing_reconciled_by_owner (PENDING)",
+          "owner_explicit_release_authorized (PENDING)"
+        ],
+        "personal_funds_auto_spend_allowed": false
+      }
+    }
+  },
+  "schedule_guard": {
+    "mandatory_prereq_thursday_am": "Owner-operated 3-seed sealed MATH-500 + AIME 2024-2026 ($16 HF final-val reserve) + credential-free clean-clone reproduction",
+    "post_freeze_gpu_hard_cutoff": "2026-12-11T23:59:00-05:00",
+    "weekend_protected_for": "Lovable writeup, walkthrough video, official trufflehog verification, final_review: true, Sunday noon submission"
+  }
+}

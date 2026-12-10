@@ -1,0 +1,57 @@
+# Prompt 20a: two-step SFT smoke from Pilot B1's pinned checkpoint-600, through Halo's own SFT script.
+#
+# Launch: python scripts/edgethink/sft_smpo_smoke.py run --data <smoke_data.jsonl> --report <report.json>
+#         (the driver sets `dataset`; by hand: train_sft.py <this recipe> --set 'dataset=[rows.jsonl]'
+#         --stop-at-step 2)
+#
+# The student is wrapped and moved to B1's quantizer as grpo_path_b_b1_step600.yaml does, with the same three
+# start keys. Halo masks every token outside the assistant turns (completion-only after "<|turn>model\n") and drops a
+# row longer than max_length. Scratch output only: nothing here is a candidate.
+
+edgethink:
+  stage: sft
+  quantizer:                        # the wrap the exploratory quantizer then moves to its own grid
+    bits: 3
+    group_size: 64
+    allowed_target_prefixes: [model.language_model]
+    expected_wrapped_linears: 258
+  exploratory_quantizer: configs/edgethink/exploratory/pilot_b1_w4_attn_down_act.json
+  start_checkpoint: /mnt/halo/runs/pilot_b1_w4_attn_down_act/pinned/checkpoint-600
+  start_snap_sha256: 33ed86c4f08f85c9de1c6db06a94ca064e2a798bc849fb37476048e99c9bd96f
+
+# --- Model ---
+model_name_or_path: /mnt/halo/runs/pilot_b1_w4_attn_down_act/pinned/checkpoint-600
+attn_implementation: sdpa
+use_liger_kernel: false             # the model's own head computes the loss, with final_logit_softcapping
+
+# --- Dataset: set by the smoke driver ---
+dataset:
+  - set-by-the-driver.jsonl
+conversation_field: messages
+tools_field: tools
+train_on_completions_only: true
+assistant_message_template: "<|turn>model\n"
+chat_template: configs/edgethink/gemma4_edgethink_train.jinja
+force_chat_template: true
+
+# --- Training ---
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 1
+max_steps: 2
+learning_rate: 1.0e-06
+lr_scheduler_type: constant
+gradient_checkpointing: true
+remove_unused_columns: false
+bf16_optimizer: true                # locked: halo.optimizers.adamw_bf16.AdamWBF16 (BF16 moments)
+packing: false
+padding_free: false
+max_length: 8192
+
+# --- Output (scratch) ---
+output_dir: /tmp/edgethink_20a_smoke/sft
+save_strategy: steps
+save_steps: 2
+save_only_model: false
+logging_steps: 1
+logging_first_step: true
+report_to: none

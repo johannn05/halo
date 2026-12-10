@@ -1,0 +1,90 @@
+# Quantization-aware distillation of the W3 g=128 student from the BF16 teacher (Gate 4; Path C safety net).
+#
+# Launch: python scripts/edgethink/train_qad.py configs/edgethink/recipes/qad_w3_g128.yaml
+# Check:  python scripts/edgethink/train_qad.py configs/edgethink/recipes/qad_w3_g128.yaml --dry-run-config
+#
+# The keys outside `edgethink:` are handed to Halo's scripts/training/distillation/teacher_distill.py. The learning
+# rate, the length cap and the step counts are to be fixed at Gate 4 (configs/edgethink/pilot.yaml).
+
+edgethink:
+  stage: qad
+  mode: halo_trainer            # or cached_teacher (see below)
+  quantizer:
+    bits: 3
+    group_size: 128
+    allowed_target_prefixes: [model.language_model]
+    expected_wrapped_linears: 258
+  cached_teacher:               # read only in cached_teacher mode
+    cache_dir: artifacts/teacher_cache/train_math
+    steps: 2000
+    learning_rate: 1.0e-05
+    save_every: 100
+    seed: 0
+
+# --- Models ---
+# The student starts from the master weights of the v3 epoch-1 run (learning rate 5e-6, held-out loss 0.196),
+# loaded as a model and wrapped afresh: a new optimizer and a new schedule, not a resume of that run.
+model_name_or_path: /mnt/halo/runs/qad_w3_g128_v3_5.0e-06_b2-0.999/checkpoint-838
+teacher_model: google/gemma-4-E4B-it   # the same checkpoint, loaded by Halo frozen and unwrapped, in BF16
+teacher_model_revision: 4ecc2ba63bcac23ba4a767fc87025b1450f84c9c
+attn_implementation: sdpa              # global_head_dim=512; Halo forces the mem-efficient SDPA kernel
+
+# --- Distillation ---
+distill_loss: kl_divergence            # forward KL(teacher || student)
+distill_topk: 64
+use_chunked_distillation_loss: true    # the 262k vocabulary does not fit as full logits
+
+# --- Dataset: the token-balanced mix of scripts/edgethink/token_balanced_mix.py ---
+# The directory holds a train and a test split (datasets.save_to_disk). The test split is the 137 rows the v3 run
+# held out, so the held-out loss is the same quantity as that run's; none of them is in the train split.
+dataset:
+  - artifacts/training_mix/mix_75_25_v4/dataset     # on Modal: /mnt/halo/datasets/mix_75_25_v4/dataset
+conversation_field: messages
+tools_field: tools                     # tool-calling rows declare their tools in this column
+assistant_message_template: "<|turn>model\n"
+# test_size is unset: the dataset's own test split is used.
+
+# --- Chat template: Halo's Gemma 4 RL template with two changes, pinned ---
+# Halo's loader passes no enable_thinking. The hub template then renders thinking off; Halo's RL template renders
+# thinking on, and with thinking on the two write the same prompt tokens. The pinned file is that template with
+# (1) the newline it adds before <channel|> removed, so that a completion renders back to exactly the tokens that
+# were sampled, and (2) a per-row switch: a row whose first message is the system message __EDGETHINK_NO_THINK__
+# is written as the hub template writes a thinking-off row (tests/edgethink/test_gemma4_templates.py). Half of
+# the instruction-following and general-QA tokens of mix_75_25_v3 are such rows. Every row of that mix is a
+# completion the BF16 teacher sampled in the row's thinking mode. Evaluation renders prompts with the hub
+# template and enable_thinking passed explicitly.
+chat_template: configs/edgethink/gemma4_edgethink_train.jinja
+force_chat_template: true
+
+# --- Training: one epoch (Gate 4 warm-start; research-lead settings of Prompt #8) ---
+# Halo's distillation loss is one mean over the supervised tokens of a micro-batch, and micro-batches weigh the
+# same. With one row per micro-batch a 300-token tool row weighs as much as a 3,000-token math row; rows batched
+# together weigh by their tokens (scripts/edgethink/gradient_share.py). 8 rows per optimizer step either way.
+per_device_train_batch_size: 8         # 83.5 GB reserved at 8,192 tokens (Modal run check_bs8_from838); math then
+gradient_accumulation_steps: 1         # gets about 69% of the gradient by simulation, against 61% at 4 rows
+learning_rate: 1.5e-05                 # research-lead setting for the scaled run from checkpoint-838
+lr_scheduler_type: cosine
+warmup_steps: 50
+adam_beta2: 0.999                      # 0.95 at 1.5e-5 ended within 0.003 of 0.999: no measurable difference
+max_grad_norm: 1.0
+weight_decay: 0.0
+num_train_epochs: 1.0
+max_length: 8192
+gradient_checkpointing: true
+remove_unused_columns: false
+bf16_optimizer: true                   # locked: halo.optimizers.adamw_bf16.AdamWBF16 (BF16 moments)
+
+# --- Held-out loss on the test split ---
+eval_strategy: steps
+eval_steps: 250
+per_device_eval_batch_size: 4          # as in training, so the held-out loss is the same token mean
+
+# --- Output: resumable checkpoints (master weights, optimizer, schedule, RNG) ---
+output_dir: /mnt/halo/runs/qad_w3_g128_v4_from838   # the Modal Volume edgethink-runs
+save_strategy: steps
+save_steps: 500
+save_total_limit: 2
+save_only_model: false
+logging_steps: 1
+logging_first_step: true
+report_to: none

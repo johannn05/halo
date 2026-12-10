@@ -1,0 +1,59 @@
+{
+  "title": "EdgeThink Verified Solver: the packed model with one bounded computational tool, measured against comparators on the identical tool interface",
+  "status": "specification only; nothing run; BASETEN_API_KEY is unset on this workstation (Wave F record), so no sandbox was opened",
+  "system": {
+    "model": "the current packed model (H3-QAT-4, 83f8829ee1717ec91813cb78ab9bf2711674aaf1e0fb0cae8e340af487f1d0a3, or a Wave G successor after freeze) served by vLLM 0.32.0 on halo:vllm-0.32.0-1.3.0",
+    "tool": "one tool, python, taking one string argument code; it runs in a fresh-per-task sandbox with SymPy available, returns stdout, stderr (truncated to 2,000 characters each) and the exit code",
+    "bounds": {"tool_calls_per_task": 4, "seconds_per_call": 10, "memory_mb_per_call": 1024, "total_generated_tokens_per_task": 8192, "tool_output_characters": 2000}
+  },
+  "sandbox": {
+    "backend": "halo/environments/sandbox/baseten.py BasetenSandbox(SandboxExecutor), selected by build_sandbox(backend='baseten') or HALO_SANDBOX_BACKEND=baseten (halo/environments/sandbox/factory.py)",
+    "constructor": "keyword-only: api_key_env='BASETEN_API_KEY', api_url='https://api.baseten.co/v1', image='baseten/base-image:latest' (Python 3.12, no compiler; a registry image such as docker.io/... is refused), cpu=2, idle_ttl='10m', interpreter='python3', request_timeout=60, create_timeout=600, max_retries=4, max_concurrency<=10 (the per-organization cap), slot_timeout=600, memory_limit_mb, compile_timeout, compile_memory_limit_mb",
+    "session": "open_session() returns a BasetenSession: one microVM per session, created on first use (about 4 s), later calls about 0.3 s; each call writes the request JSON and runs the uploaded program runner with 'python3 -I'; the reply is decoded from stdout; POST /process is never retried once connected, so a program never runs twice",
+    "errors": "404 -> SandboxGone; other failures -> SandboxInfraError and the sandbox is deleted; atexit deletes live sandboxes",
+    "halo_tool": "halo/environments/tools/toolsets.py build_python_tools: tool python(code: string). REPL tools run in-process on the host unless HALO_SANDBOX_REPL=1, which must be set so the code really runs on Baseten",
+    "open_items": [
+      "SymPy is not known to be in baseten/base-image:latest: install a pinned sympy wheel into each session at preparation (uploaded with write_file, not fetched) and record its version; a session without it is an infrastructure failure, not a model error",
+      "the sandbox is not network-isolated (isolated = False): code that opens a socket or imports urllib/requests/http is refused by a pre-run static check and counted as an invalid call, so no external service can answer",
+      "Baseten sandbox pricing is not in Halo's docs: obtain it before the smoke and record it in the cost line"
+    ]
+  },
+  "native_tool_call_format": {
+    "source": "configs/edgethink/gemma4_edgethink_train.jinja (tool blocks unchanged from the hub template of google/gemma-4-E4B-it rev 4ecc2ba6...)",
+    "declaration": "in the system turn: <|tool>declaration:python{description:<|\"|>...<|\"|>,parameters:{properties:{code:{description:<|\"|>...<|\"|>,type:<|\"|>STRING<|\"|>}},required:[<|\"|>code<|\"|>],type:<|\"|>OBJECT<|\"|>}}<tool|>",
+    "call": "<|tool_call>call:python{code:<|\"|>...<|\"|>}<tool_call|>",
+    "response": "<|tool_response>response:python{exit_code:0,stderr:<|\"|><|\"|>,stdout:<|\"|>...<|\"|>}<tool_response|>, inside the same model turn right after the call; generation then resumes (with thinking on the template re-opens '<|channel>thought\\n')",
+    "special_token_ids": {"<|tool>": 46, "<tool|>": 47, "<|tool_call>": 48, "<tool_call|>": 49, "<|tool_response>": 50, "<tool_response|>": 51, "<|\"|>": 52, "<|channel>": 100, "<channel|>": 101, "<|turn>": 105, "<turn|>": 106},
+    "rendering": "as BFCL in this project: tokenizer.apply_chat_template(messages, tools=[python], add_generation_prompt=True, enable_thinking=True) locally, raw prompt to /v1/completions with skip_special_tokens false; no server-side tool parser",
+    "parsing": "evaluation/general_retention.parse_gemma4_tool_calls (native syntax); a call recovered only by its JSON fallback counts as invalid"
+  },
+  "comparators": {
+    "models": ["H3-QAT-4", "stock BF16 Gemma-4-E4B-it", "W4-4", "Arm B hybrid INT4", "Google QAT W4 (compressed-tensors, rev 6cd26aaa...)"],
+    "identical": "the same tool declaration text, renderer, bounds, sampling (temperature 1.0, top_p 0.95, top_k 64), seeds, sandbox image and SymPy version, and the same no-tool baseline run"
+  },
+  "tasks": {
+    "source": "post-freeze held-out problems with machine-checkable answers (MATH test level 4-5 and numeric word problems from train splits not used anywhere), decontaminated like Wave G and disjoint from every training, screen and validation set",
+    "reference_tests": "deterministic hidden checks per task, run outside the model's sandbox and never shown: the locked sympy grader for closed-form answers, plus for computational tasks a hidden function that recomputes the answer from the task's parameters",
+    "no_external_teacher": "references come from the dataset's ground truth or from the hidden function; no external model solves any evaluation question, and no evaluation question is ever sent to an API"
+  },
+  "metrics": {
+    "verified_correctness": "final boxed answer passes the hidden check",
+    "task_completion": "a final answer is produced within the token and call bounds",
+    "invalid_tool_call_rate": "calls that fail the native parse, use the JSON fallback, name another tool, break the static check or exceed a bound, per call",
+    "unnecessary_tool_call_rate": "calls on tasks the same model solves correctly without the tool at that seed, and calls whose output is never referenced",
+    "use_of_returned_results": "fraction of successful calls whose stdout value (normalized numerically) appears in the later reasoning or final answer",
+    "generated_tokens": "model tokens per task, tool responses excluded",
+    "gpu_seconds": "serving GPU-seconds per task at the run's concurrency",
+    "sandbox_compute": "sandbox CPU-seconds and session count per task",
+    "end_to_end_latency": "wall time per task including tool round trips, median and p90",
+    "total_cost_per_correct": "(GPU dollars + sandbox dollars) / verified-correct tasks"
+  },
+  "smoke": {
+    "design": "16 tasks, H3-QAT-4 and stock BF16, seed 0, max_concurrency 4: checks the native call parses, SymPy imports in the sandbox, results return into the same turn, bounds and the static network check fire, and every metric is computed",
+    "cost": {"gpu_dollars": 0.53, "gpu_basis": "HF RTX PRO 6000 at $2.75/h, about 700 s including pack and startup", "sandbox": "about 16 x 2 sessions, at most 128 calls (about 3 sandbox-minutes); price to be read from Baseten before launch"}
+  },
+  "full_eval": {
+    "design": "150 tasks x 5 comparators x seeds 0-2, with and without the tool (the no-tool run defines unnecessary calls), after the model freeze; paired prompt-level bootstrap against H3-QAT-4 with Holm over comparators on verified correctness",
+    "cost": {"gpu_dollars": 4.97, "gpu_basis": "per comparator about 1,300 s (3 seeds x ~300 s at reduced batching for multi-turn + 400 s startup) at $2.75/h; the no-tool runs reuse frozen-style serving at about $0.3 per comparator more if not already measured", "sandbox": "about 5 x 3 x 150 x 2.5 calls x 1.5 s = about 2.3 sandbox CPU-hours at 2 vCPU, max_concurrency 10; price to be read from Baseten"}
+  }
+}

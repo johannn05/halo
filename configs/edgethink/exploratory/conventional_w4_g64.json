@@ -1,0 +1,12 @@
+{
+  "name": "conventional_w4_g64",
+  "status": "control_not_a_candidate",
+  "stock_model": "google/gemma-4-E4B-it",
+  "stock_revision": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c",
+  "group_size": 64,
+  "default_bits": 4,
+  "bits_by_kind": {},
+  "fixed_clip_kinds": [],
+  "clip_factors": null,
+  "reference_snapped_decoder_linear_sha256": "d4e935b2096b90a676990262f49f1616a8b71e2e6621fed0ce6d04d4f6997086"
+}

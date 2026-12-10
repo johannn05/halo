@@ -1,0 +1,52 @@
+{
+  "schema": "edgethink.constrained_memory_spec.v1",
+  "status": "CPU_PREPARED_AND_TESTED_NOTHING_LAUNCHED",
+  "implementation": "scripts/edgethink/constrained_memory_eval.py",
+  "tests": "tests/edgethink/test_constrained_memory_eval.py",
+  "hardware_disclosure": {
+    "existing_demo": "artifacts/memory_demo_23f/h3qat4_run1/report.json ran ONLY H3-QAT-4 under allocation-constrained gpu_memory_utilization on a 96 GB RTX PRO 6000. At the 8 GiB target (max_model_len=4096), actual nvidia-smi peak VRAM was 8,703 MiB (8.50 GiB) during load and 8,581 MiB (8.38 GiB) at c=32 — EXCEEDING 8,192 MiB. At the 12 GiB target (max_model_len=16384), load peak was 12,777 MiB (12.48 GiB) and c=32 peak was 12,477 MiB (12.18 GiB).",
+    "strict_rule": "Never claim physical 8 GB or 12 GB consumer GPU fit without an actual run on physical 8 GB / 12 GB hardware whose peak VRAM fits within the physical card."
+  },
+  "matched_workload": {
+    "models": [
+      {"id": "h3_qat_4", "serialized_bytes": 5914469108},
+      {"id": "w4_4", "serialized_bytes": 6095091300},
+      {"id": "google_w4_qat", "serialized_bytes": 11513861828},
+      {"id": "stock_bf16", "serialized_bytes": 15882477500},
+      {"id": "arm_b_hybrid_int4", "serialized_bytes": 5709721828}
+    ],
+    "budgets": [
+      {"target_budget_gib": 16.0, "max_model_len": 16384, "max_num_batched_tokens": 4096, "concurrencies": [1, 4, 16, 32]},
+      {"target_budget_gib": 12.0, "max_model_len": 16384, "max_num_batched_tokens": 4096, "concurrencies": [1, 4, 16, 32]},
+      {"target_budget_gib": 8.0, "max_model_len": 4096, "max_num_batched_tokens": 4096, "concurrencies": [1, 4, 16, 32]}
+    ],
+    "expected_behavior": "Stock BF16 (14.79 GiB serialized) and Google W4 QAT (11.32 GiB loaded) are expected to fail with OOM_STARTUP at 8 GiB and 12 GiB targets; H3-QAT-4, W4-4, and Arm B hybrid INT4 are expected to load at 12 GiB and 16 GiB with dramatically larger KV-cache capacity and concurrency. Actual OOMs and actual peak MiB must be measured, never assumed.",
+    "separated_metrics": [
+      "serialized_checkpoint_bytes",
+      "vllm_model_loading_gib",
+      "vllm_available_kv_cache_gib",
+      "vllm_kv_cache_tokens",
+      "nvidia_smi_loaded_used_mib",
+      "nvidia_smi_load_peak_used_mib",
+      "nvidia_smi_serving_peak_used_mib",
+      "offered_concurrency",
+      "admitted_concurrency",
+      "theoretical_max_concurrency_at_len",
+      "completed_requests",
+      "failed_requests",
+      "rejected_requests",
+      "outcome_status"
+    ]
+  },
+  "prospective_costs_not_run": {
+    "allocation_constrained_5_models_hf_rtx_pro_6000": {
+      "hardware": "HF RTX PRO 6000 ($2.75/h)",
+      "estimated_seconds": 1900,
+      "estimated_usd": 1.45,
+      "note": "Reuses memory_demo_23f probe pattern (~380s per model across 16/12/8 GiB targets; early OOM failures exit in <30s)."
+    },
+    "physical_16gb_or_12gb_optional": {
+      "note": "Requires a physical 16 GB (e.g., L4 24 GB / T4 16 GB) or consumer 12 GB GPU to make physical-GPU claims; Hopper/Blackwell kernels (Humming/Marlin sm_80+) must be verified on target compute capability."
+    }
+  }
+}

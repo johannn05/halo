@@ -1,0 +1,174 @@
+protocol_version: "3.2"
+supersedes: ["3.0", "3.1"]
+project_name: "where-the-bits-go"
+primary_model: "google/gemma-4-E4B-it"
+primary_model_revision: "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c"
+model_launch_date: "2026-04-02"
+
+quantization:
+  primary_regime: "W3A16"
+  diagnostic_regime: "W4A16"
+  bits: 3
+  q_min: -3
+  q_max: 3
+  group_size: 128            # locked on dev_math PTQ before warm-start (fallback: 64)
+  group_dim: 1               # in_features axis for FSDP2 Shard(0) safety
+  rounding: "round_to_nearest_even"
+  scale_accumulation_dtype: "float32"
+  scale_dtype: "bfloat16"
+  scale_clamp_min: 1.0e-8
+  detach_scale: true
+  master_weight_init: "original_bf16"
+  parameterization: "full_weight_ste"
+  target_modules: ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
+  frozen_components: ["vision_tower", "audio_tower", "embed_tokens", "per_layer_embeddings", "norms", "lm_head"]
+  native_final_logit_softcapping: 30.0
+
+# Measured on the meta device from the model's config.json;
+# source of record: manifests/gemma4_module_manifest.json.
+architecture:
+  text_decoder_prefix: "model.language_model"
+  num_decoder_layers: 42
+  hidden_size: 2560
+  vocab_size: 262144
+  attention_k_eq_v: false
+  num_kv_shared_layers: 18
+  kv_shared_layer_range: [24, 41]      # no k_proj / v_proj in these layers
+  wrapped_decoder_linears: 258
+  wrapped_decoder_linear_params: 3890216960
+  fused_projections: 0
+  manifest_violations: 0
+  total_params: 7941100832
+  decoder_linear_bpw: 3.125
+  text_only_checkpoint_bpw: 9.29
+  multimodal_checkpoint_bpw: 9.69
+  multimodal_checkpoint_gb: 9.62
+
+sampling:
+  training_opd:
+    temperature: 1.0
+    top_p: 1.0
+    top_k: -1                # disabled
+    repetition_penalty: 1.0
+    frequency_penalty: 0.0
+    presence_penalty: 0.0
+    min_p: 0.0
+    logit_bias: null
+    structured_outputs: false
+  evaluation:
+    temperature: 1.0
+    top_p: 0.95
+    top_k: 64
+    thinking_enabled: true
+  stop_tokens_generation_config: [1, 106, 50]   # <eos>, <turn|>, <|tool_response>; rollout stop list and loss mask
+
+objectives:
+  entropy_units: "nats"
+  loss_reduction: "mean_over_active_completion_tokens"
+  supervise_sampled_stop_token: true
+  ppo_advantage_source: "frozen_behavior_policy_q_old"
+  eopd:
+    formulation: "additive_jin_2026_eq9_eq10"
+    fkl_top_k: 16
+    renormalize_teacher_only: true
+    student_full_vocab_softmax: true
+    tau_rule: "dev_math_85th_percentile"
+    tau_published_reference_nats: 0.8
+    alpha_schedule: [1.0, 0.5, 0.25]
+    alpha_stepdown_triggers:
+      non_finite_loss_or_grad: true
+      grad_clip_rate_20step_gt: 0.50
+      dev_accuracy_drop_pp_gt: 10.0
+      negative_cosine_sim_alone: false
+
+qad_cache:
+  default_top_k: 64
+  fallback_top_k: 128
+  storage_format: "fp16_logprobs_int32_indices"
+  coverage_gate_slice: "dev_math_top_15pct_entropy_tokens"
+  coverage_gate_p10_min_mass: 0.95
+  qad_trace_retention: "all_teacher_traces"   # no filtering on correctness; correctness logged as metadata
+
+lotfi_penalty:
+  source: "arXiv:2606.00206v1, Eq. 1, Appendix C Table 8"
+  marker_count: 50
+  token_map: "data/gemma4_hesitation_tokens.json"
+  primary_token_set: "verbatim_leading_space"
+  primary_token_set_size: 49
+  optional_token_set: "all_variants"
+  optional_token_set_size: 141
+  excluded_multi_token_markers: ["_recheck"]
+  logit_bias_grid: [-1.0, -2.0, -3.0, -5.0]
+  select_on: "dev_math_tokens_per_correct"
+  apply_before: "temperature_top_k_top_p"
+  apply_over: "full_generation"
+  applied_to: "w3_ptq"
+  comparator: "w3_ptq_same_decode_config_no_bias"
+
+warm_start:
+  dev_check_milestones_pct_budget: [2.5, 5.0, 7.5, 10.0]
+  max_budget_pct: 10.0
+  min_thinking_compliance: 0.90
+  min_answer_extraction: 0.85
+  max_8gram_repetition: 0.40
+  repetition_8gram_rate_definition: "fraction_of_completions_with_repeated_8gram"
+  min_dev_acc_rule: "max(w3_ptq + 0.05, 0.50 * bf16)"
+  fork_reset_optimizer_and_lr: true
+
+splits:
+  train_math_size: 2500
+  dev_math_size: 150
+  sealed_primary: "MATH-500"
+  sealed_secondary: "AIME-2024-2026"
+  passive_bpb_cutoff_after: "2026-04-02"
+  split_manifest: "manifests/dataset_splits_sha256.json"
+  dedup_report: "manifests/dedup_report.json"
+
+evaluation:
+  tiered_math500_samples:
+    n8_arms: ["bf16_teacher", "w3_lotfi_penalty", "continued_qad", "vanilla_opd", "published_eopd"]
+    n4_arms: ["w3_ptq", "shared_qad_warmstart"]
+    n2_arms: ["official_gemma_w4_qat", "w4_ptq"]
+  bootstrap_resamples: 10000
+  ci_level: 0.95
+  efficiency_non_inferiority_ratio_ub: 1.10
+  efficiency_equivalence_ratio_lb: 0.90
+  practical_equivalence_delta_pp: 2.0
+  joint_outcomes:
+    - "positive_joint_effect"
+    - "negative_accuracy_effect"
+    - "mixed_trade_off"
+    - "practical_equivalence"
+    - "inconclusive"
+    - "training_engineering_failure"
+  positive_joint_effect_subtypes: ["accuracy_gain_non_inferior_cost", "equivalent_accuracy_efficiency_gain"]
+  checkpoint_selection: "latest_at_matched_compute_cap"
+
+behavioral_h1a:
+  h1a_concentration_top_pct: 15.0
+  entropy_bins: 10
+  rank_correlation: "spearman_average_ranks"
+  prefix_populations: ["teacher_generated", "student_generated"]
+
+behavioral_h1b:
+  pre_onset_lookahead_tokens: 64
+  negative_sampling_rule: "matched_prefix_position_no_failure_within_64_tokens"
+  condition_prediction_on_final_length: false
+  auto_label_source: "auto_abandonment_v1"
+  nested_models: ["position_difficulty", "plus_entropy", "plus_kl", "plus_marker_signals"]
+  predictive_metric: "pr_auc_problem_level_bootstrap"
+  manual_audit_blinded_size: [50, 100]
+  diagnostic_telemetry_problems: 100
+
+schedule:
+  checkpoint_freeze_date: "2026-12-06"
+  sealed_evaluation_window: ["2026-12-07", "2026-12-09"]
+  submission_deadline_pst: "2026-12-10T09:00:00-08:00"   # confirm against the Track Rules on Day 1
+  competition_path: "halo_minimal_patch"
+  halo_commit: "99d71e5"
+  non_competition_fallback: "standalone_synchronous_loop"
+
+reserve_priority:
+  - "matched_random_position_additive_fkl"
+  - "second_matched_opd_eopd_seed_pair"
+  - "decode_only_penalty_complementarity_checks"

@@ -1,0 +1,83 @@
+# Online GRPO, Path A, efficiency-aware flagship arm.
+#
+# Launch: python scripts/edgethink/train_grpo.py configs/edgethink/recipes/grpo_path_a_flagship.yaml \
+#             --arm flagship --path a --gate2-report <probe_sync.json> \
+#             --check-parity configs/edgethink/recipes/grpo_path_a_control.yaml
+#
+# Identical to grpo_path_a_control.yaml except for `edgethink.arm`, `output_dir` and `run_name`; the launcher
+# refuses any other difference. A template: the keys outside `edgethink:` are handed to Halo's
+# scripts/training/grpo/online.py and have not been parsed by Halo from this file yet. The dataset, the
+# learning rate, the step count and the length limits are to be fixed at Gate 4.
+
+edgethink:
+  stage: grpo
+  arm: flagship
+  path: a
+  quantizer:
+    bits: 3
+    group_size: 64
+    allowed_target_prefixes: [model.language_model]
+    expected_wrapped_linears: 258
+
+# --- Model: the recovered distillation checkpoint (BF16 master weights) ---
+model_name_or_path: checkpoints/edgethink-qad-w3-g64
+attn_implementation: sdpa
+
+# --- Dataset ---
+dataset:
+  - reference/datasets/splits/train_math.jsonl
+# Path A is not the locked path. If it is run, the prompt column must already end with the sentence
+# "Put your final answer in \\boxed{}." (evaluation.prompting.math_messages): the instruction belongs to
+# the user message everywhere, and a system prompt would add a turn that evaluation does not have.
+prompt_field: prompt
+answer_field: answer
+test_size: 0.01
+
+# --- Reward: replaced at runtime by the arm's reward; this entry only satisfies Halo's parser ---
+rewards:
+  - source: accuracy
+
+# --- GRPO, identical for both arms ---
+scale_rewards: batch
+scale_rewards_std_floor: 0.05
+drop_degenerate_groups: true
+beta: 0.02                          # non-zero KL to the reference model
+use_chunked_grpo_logprobs: true
+entropy_coef: 0.0                   # refused with the chunked sweep at any other value
+use_maxrl: false
+use_rlrr: false
+remove_unused_columns: false
+num_generations: 8
+num_iterations: 1
+epsilon: 0.2
+temperature: 1.0
+loss_type: grpo
+
+# --- Training ---
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 8
+learning_rate: 1.0e-06
+lr_scheduler_type: cosine
+warmup_steps: 20
+num_train_epochs: 1.0
+
+# --- Sequence lengths ---
+max_prompt_length: 1024
+max_completion_length: 8192
+
+# --- Rollouts: live vLLM with NCCL weight sync ---
+use_vllm: true
+vllm_mode: server
+vllm_server_host: 127.0.0.1
+vllm_server_port: 8000
+
+# --- Output ---
+output_dir: checkpoints/edgethink-grpo-a-flagship
+run_name: edgethink-grpo-a-flagship
+save_strategy: steps
+save_steps: 50
+save_total_limit: 3
+save_only_model: false
+logging_steps: 1
+logging_first_step: true
+report_to: none

@@ -1,0 +1,135 @@
+{
+  "schema": "edgethink.eval_suite_freeze.v1",
+  "generated_utc": "2026-12-09T23:52:41.682768+00:00",
+  "template_family_separation": {
+    "cal72_distinct_families": 25,
+    "final300_distinct_families": 38,
+    "shared_families": [],
+    "strictly_disjoint": true
+  },
+  "frozen_code_and_grader_hashes": {
+    "generator_and_suite": {
+      "path": "scripts/edgethink/edgethink_eval_suite.py",
+      "sha256": "162f16f4178f4dc27d2b6a2ebe7d58c492ea7c80898a77ef74e64846b480b982"
+    },
+    "math_parser_and_grader": {
+      "path": "evaluation/parsing.py",
+      "sha256": "a24d9d1d1d78de71ac4421cc2f4de3cbdf080953b8bff793e673eeb18e88dc25"
+    },
+    "ifeval_and_bfcl_grader": {
+      "path": "evaluation/general_retention.py",
+      "sha256": "e7a82cd0cea40501741e4cbb4ca9819d8c7b1d3d1e3d753ccbeb680dbc75e12b"
+    },
+    "stem_numeric_unit_grader": {
+      "path": "scripts/edgethink/wave_g_verify.py",
+      "sha256": "c0394e75b633dc67359312ead2ea2e9e14eb54d7aa1a1f48393a4598ad3655c4"
+    },
+    "relaxed_math_reader": {
+      "path": "scripts/edgethink/unboxed_answer_audit.py",
+      "sha256": "153876d6cc801f715a523d8ab34582758926c059112e58b50b8e8f5c09e0d771"
+    },
+    "trusted_sandbox_dispatcher": {
+      "path": "scripts/edgethink/verified_solver.py",
+      "sha256": "9e1c8e92d2d0ad6bbf2fb3a2a8fd77bf811dbd2b7ba511675721cd0d245efdd2"
+    }
+  },
+  "cal72_development_suite": {
+    "seed": 2026120901,
+    "full_sha256": "76d7a26300c1f28a46b3adb1fa22ef2c0ade1c05d6abdf148c95cf863564464c",
+    "blind_sha256": "b7dfaa3e0bd10146ac9b15166e3d88cf81acb9d8dfd3e08f80d4f167a8e1f6f4",
+    "local_full_path_untracked": "artifacts/edgethink_eval/cal72_dev.jsonl",
+    "local_blind_path_untracked": "artifacts/edgethink_eval/cal72_inference_blind.jsonl",
+    "structure": {
+      "total_items": 72,
+      "primary_independent_roots": 72,
+      "linked_robustness_variants": 0,
+      "distinct_family_count": 25,
+      "distinct_families_by_domain": {
+        "ifeval": 7,
+        "math": 6,
+        "stem": 5,
+        "tool": 7
+      },
+      "roots_by_domain": {
+        "ifeval": 14,
+        "math": 24,
+        "stem": 20,
+        "tool": 14
+      },
+      "variants_by_domain": {},
+      "epistemic_disclosure": "100% deterministic programmatic grading eliminates LLM-judge variance, but does NOT eliminate programmatic template/dataset-design bias and does NOT independently establish broad conceptual or factual knowledge retention. Linked robustness variants (60/300) are paired perturbations of primary roots and are NEVER counted as independent roots."
+    },
+    "five_level_non_sealed_contamination": {
+      "passed": true,
+      "candidate_count": 72,
+      "corpora_checked": {
+        "dev_math_150": 150,
+        "ifeval_160": 160,
+        "mmlu_pro_240": 240,
+        "bfcl_160": 160,
+        "validation_160_v2": 160,
+        "eval_80_tasks": 80,
+        "style_controlled_math_60": 60
+      },
+      "hit_counts": {
+        "exact": 0,
+        "normalized": 0,
+        "fuzzy_13gram": 0,
+        "near_duplicate": 0,
+        "structural": 0
+      },
+      "hits_sample": {}
+    }
+  },
+  "final300_disposable_validation": {
+    "disposable_seed_used_in_memory_only": 9990012026,
+    "actual_final300_committed_to_repo": false,
+    "structure": {
+      "total_items": 300,
+      "primary_independent_roots": 240,
+      "linked_robustness_variants": 60,
+      "distinct_family_count": 38,
+      "distinct_families_by_domain": {
+        "ifeval": 10,
+        "math": 10,
+        "stem": 8,
+        "tool": 10
+      },
+      "roots_by_domain": {
+        "ifeval": 30,
+        "math": 100,
+        "stem": 80,
+        "tool": 30
+      },
+      "variants_by_domain": {
+        "math": 30,
+        "stem": 30
+      },
+      "epistemic_disclosure": "100% deterministic programmatic grading eliminates LLM-judge variance, but does NOT eliminate programmatic template/dataset-design bias and does NOT independently establish broad conceptual or factual knowledge retention. Linked robustness variants (60/300) are paired perturbations of primary roots and are NEVER counted as independent roots."
+    },
+    "five_level_non_sealed_and_cal72_contamination": {
+      "passed": true,
+      "candidate_count": 300,
+      "corpora_checked": {
+        "dev_math_150": 150,
+        "ifeval_160": 160,
+        "mmlu_pro_240": 240,
+        "bfcl_160": 160,
+        "validation_160_v2": 160,
+        "eval_80_tasks": 80,
+        "style_controlled_math_60": 60,
+        "cal72_dev": 72
+      },
+      "hit_counts": {
+        "exact": 0,
+        "normalized": 0,
+        "fuzzy_13gram": 0,
+        "near_duplicate": 0,
+        "structural": 0
+      },
+      "hits_sample": {}
+    },
+    "owner_sealing_procedure": "After B1 calibration policy SHA-256 is frozen, owner selects a private integer seed and runs outside-repo generation: `python scripts/edgethink/edgethink_eval_suite.py generate-final --final-seed <OWNER_SEED> --out-dir ../edgethink_final300_private`. Inference jobs receive ONLY final300_inference_blind.jsonl; final300_owner_gold.jsonl stays strictly owner-isolated for post-hoc deterministic grading."
+  },
+  "epistemic_disclosure": "100% deterministic programmatic grading eliminates LLM-judge variance, but does NOT eliminate programmatic template/dataset-design bias and does NOT independently establish broad conceptual or factual knowledge retention. Linked robustness variants (60/300) are paired perturbations of primary roots and are NEVER counted as independent roots."
+}

@@ -1,0 +1,121 @@
+{
+  "description": "Wave G-Curated: a supervised G1 dataset of existing, verified worked solutions (OpenR1-Math DeepSeek-R1 traces; Nemotron-Science-v1 GPT-OSS-120B solutions whose single-model gold an independent Baseten solve confirmed) plus the shortest_natural_sft retention replay. Read by scripts/edgethink/wave_g_curated.py. No student trajectory, no Baseten text in any target.",
+  "seed_salts": {
+    "order": "wave_g_curated|order|",
+    "audit": "wave_g_curated|audit|v1|"
+  },
+  "partition_use": {
+    "rule": "the registered Wave G partition rule (configs/edgethink/wave_g2_pool.json 'partition'), unchanged",
+    "training_ranges": ["pilot_180", "future_scaled"],
+    "excluded_ranges": ["validation_160"],
+    "why": "validation_160 / validation_160_v2 are drawn from buckets [34, 67); no training question may come from that range"
+  },
+  "caps": {
+    "math_supervised_tokens": 3500,
+    "stem_supervised_tokens": 2500,
+    "max_rendered_tokens": 9216,
+    "conclusion_max_chars": 60,
+    "prefilter_chars_per_token_bound": 6
+  },
+  "math": {
+    "worked_solution_source": "DeepSeek-R1 generations of open-r1/OpenR1-Math-220k (default config, pinned revision), only indices with correctness_math_verify true, is_reasoning_complete true and finish_reason stop; the shortest valid trace of a problem is used",
+    "tiers": [
+      {"name": "medium_hard_priority", "cells": ["openr1/cn_contest", "openr1/inequalities_number_theory"], "max_share_of_math_rows": 1.0},
+      {"name": "medium", "cells": ["openr1/olympiads_r1_all"], "max_share_of_math_rows": 1.0},
+      {"name": "hard_tail_downweighted", "cells": ["openr1/olympiads_r1_split"], "max_share_of_math_rows": 0.15}
+    ],
+    "pilot2_difficulty_evidence": "Pilot 2 first-attempt accuracy: cn_contest 5/12 (~42%), olympiads R1-all-correct 8/12 (~67%), inequalities/number theory 2/6 (~33%), olympiads R1-split 5/30 (~17%, hard tail)",
+    "proof_pattern": "\\b(?:prove|show that|demonstrate that|justify that)\\b",
+    "human_solutions": "NuminaMath-1.5 'solution' texts are built and verified the same way but written to a quarantine file, never to the mix, until the owner clears their third-party rights"
+  },
+  "stem": {
+    "domains_in_mix": ["chemistry", "physics"],
+    "chemistry_order": "RQA (open numeric answer) before MCQ, each in salted-hash order",
+    "physics_order": "longest worked solution first within the 2,500-token cap (a deterministic proxy that downweights one-line textbook items; not a classifier); Pilot 2 items whose two round-1 student attempts were both correct are excluded as easy",
+    "pilot2_screen": "logs/wave_g2/gold_screen_grades.json: agreements are reused for those uuids (no new spend), disagreements stay quarantined",
+    "baseten": {
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "max_tokens": 3000,
+      "temperature": 0.6,
+      "cap_usd": 0.34,
+      "hard_cap_usd": 0.35,
+      "max_new_items": 225,
+      "batches": [
+        {"items": "artifacts/wave_g_curated/work/verify_items.jsonl (225: chemistry 155 = RQA 93 + MCQ 62, physics 70; interleaved)", "out": "logs/wave_g_curated/verify", "cap_usd": 0.34},
+        {"items": "artifacts/wave_g_curated/work/verify_items_batch2.jsonl (the next 120 pending: chemistry MCQ 105, physics 15; interleaved)", "out": "logs/wave_g_curated/verify_batch2", "cap_usd": 0.105, "why": "batch 1 settled at $0.2387; the rest of the $0.35 hard cap (less a margin) buys more verified STEM, the binding component"}
+      ],
+      "chemistry_items": 155,
+      "physics_items": 70,
+      "sent": "only id and question (MCQ: stem with lettered options) through wave_g_teacher.request_messages; gold is never in the item file",
+      "agreement": "wave_g_verify.verify_answer_v2 of the independent completion against the dataset gold (unit and precision aware); for MCQ, when v2 finds no option letter, wave_g_curated.solver_mcq_letter reads a boxed letter prefix (rejected if its value names another option) or a boxed value equal to exactly one option; truncated or errored responses count as unverified"
+    }
+  },
+  "g1_components": {
+    "note": "supervised-token shares of the curated G1; build-g1 semantics (salted order, cut at share x T, replay fills, nothing padded). Realized shares are in artifacts/wave_g_curated/manifest.json",
+    "components": [
+      {"name": "math", "kind": "new", "path": "artifacts/wave_g_curated/components/math.jsonl", "target_share": 0.40, "g0_stratum": "math"},
+      {"name": "chemistry", "kind": "new", "path": "artifacts/wave_g_curated/components/chemistry.jsonl", "target_share": 0.22, "g0_stratum": "math"},
+      {"name": "physics", "kind": "new", "path": "artifacts/wave_g_curated/components/physics.jsonl", "target_share": 0.08, "g0_stratum": "math"},
+      {"name": "replay", "kind": "replay", "path": "artifacts/wave_g_curated/components/replay.jsonl", "target_share": 0.30, "categories": ["instruction_following", "general_qa", "tool_calling"]}
+    ],
+    "replay_source": "artifacts/sft_efficiency_20a/shortest_natural_sft/dataset (train split), the replay build-g1 uses in configs/edgethink/wave_g_training_plan.json, same categories; rows matching any public benchmark or frozen/dev evaluation text are removed",
+    "steps_allowed": [150, 160, 170, 180, 190, 200],
+    "steps_default": 150,
+    "share_adjustment": "when verified chemistry/physics fall short of 0.22/0.08, every verified STEM row is taken and the remainder is split math:replay 0.40:0.30 so one epoch is 8 x steps rows (wave_g_curated.plan_shares)"
+  },
+  "eligibility": [
+    {
+      "source": "open-r1/OpenR1-Math-220k (default), DeepSeek-R1 generations",
+      "revision": "e4e141ec9dea9f8326f4d347be56105859b2bd68",
+      "row_identity": "uuid + data file + row in shard + generation index",
+      "licence": "Apache-2.0 (dataset card); DeepSeek-R1 outputs MIT (DeepSeek-R1 licence)",
+      "obligations": "Apache-2.0: keep the licence and a NOTICE crediting open-r1/OpenR1-Math-220k, state that rows were modified (trace split into the Gemma-4 thought channel and answer, prompt instruction added, a boxed line appended where the answer had none); MIT: keep DeepSeek's copyright and permission notice",
+      "upstream": "problems from AI-MO/NuminaMath-1.5 (olympiads: scraped olympiad sites; cn_contest: Chinese contest papers, translated; inequalities/number_theory: problem books)",
+      "status": "OWNER APPROVAL REQUIRED before training or publication: NuminaMath-1.5 problem statements carry unresolved third-party rights (every math row's question). The worked solution itself is model output (MIT)",
+      "in_mix": true
+    },
+    {
+      "source": "open-r1/OpenR1-Math-220k 'solution' field (NuminaMath-1.5 human solutions)",
+      "revision": "e4e141ec9dea9f8326f4d347be56105859b2bd68",
+      "licence": "dataset card Apache-2.0; the texts are scraped / machine-translated third-party solutions",
+      "obligations": "as above, plus whatever the original publishers require (unknown)",
+      "status": "QUARANTINED: built and verified into artifacts/wave_g_curated/quarantine/math_human_solutions.jsonl, not in the mix; needs the owner's decision on third-party rights",
+      "in_mix": false
+    },
+    {
+      "source": "nvidia/Nemotron-Science-v1 (RQA and MCQ), GPT-OSS-120B solutions",
+      "revision": "8c656d058a5646c5a9af8c1902e645d0fc087eef",
+      "row_identity": "uuid + data file + byte offset + SHA-256 of the line (registered byte-range sample)",
+      "licence": "CC BY 4.0 (dataset card); GPT-OSS-120B is Apache-2.0",
+      "obligations": "CC BY 4.0: attribution 'Nemotron-Science-v1, NVIDIA, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/' and an indication of changes (instruction line replaced by the project's boxed-answer instruction, MCQ options relettered as 'A. ...', reasoning placed in the Gemma-4 thought channel, a boxed line appended where the answer had none)",
+      "gold": "single GPT-OSS-120B sample; used only when an independent DeepSeek-V4.1-Flash solve (Baseten, gold not sent) agrees under verifier v2 and the worked solution itself reaches the value",
+      "status": "licence permits training and redistribution with attribution; owner to confirm the CC BY notice in the dataset card. Generated items may resemble GPQA-style public items (checked against GPQA extended, SuperGPQA, MMLU-Pro; paraphrases not detectable)",
+      "in_mix": true
+    },
+    {
+      "source": "Baseten Model APIs (DeepSeek-V4.1-Flash) responses",
+      "status": "verification only: grades the gold; no response text enters any row (checked by 20-word shingle overlap in the build)",
+      "in_mix": false
+    },
+    {
+      "source": "artifacts/sft_efficiency_20a/shortest_natural_sft (retention replay)",
+      "status": "existing eligibility of the prior training mix (manifests/training_mix_sha256.json lineage: Gemma-4-E4B-it teacher outputs on Hermes function calling, Tulu-3 personas IF, UltraChat prompts); unchanged",
+      "in_mix": true
+    }
+  ],
+  "competition_terms": {
+    "read": ["README.md (Competition Terms link, License section)", "AGENTS.md (Post-training tracks)", "https://whitecircle.com/halo/competition/terms.md (fetched 2026-12-07)"],
+    "relevant": [
+      "Terms 4.2: existing open-source datasets may be used where their licences permit; attribute all third-party materials and list datasets with versions",
+      "Terms 6.1: the entrant warrants it holds all rights needed and the submission infringes no third-party right",
+      "Terms 6.2(c): third-party materials stay under their own licences",
+      "AGENTS.md: datasets must be public on Hugging Face by the final submission; training data must not overlap the eval (exact and near duplicates are checked)"
+    ],
+    "pointer_reconstruction": "the Terms neither permit nor forbid publishing pointers instead of text; AGENTS.md asks for public datasets, so a pointer/hash release is not relied on. Rows carry pointers (revision, uuid, file, offset, line hash) so a pointer-only release stays possible if the owner prefers it",
+    "unresolved_for_owner": [
+      "NuminaMath-1.5 third-party rights in every math question (and in the quarantined human solutions)",
+      "sealed reference check of the final rows (wave_g_sealed_check.py, owner only)",
+      "human audit of artifacts/wave_g_curated/audit_20.jsonl"
+    ]
+  }
+}

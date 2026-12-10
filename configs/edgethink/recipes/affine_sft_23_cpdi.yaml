@@ -1,0 +1,78 @@
+# Prompt 23, fixed-affine SFT arm C (cpdi): the packed codes with a code-preserving uniform within-bin dither,
+# read from the packed checkpoint alone. The three affine_sft_23_* recipes differ ONLY in the edgethink.affine_sft
+# block and `output_dir`.
+#
+# Launch: python scripts/edgethink/train_sft.py configs/edgethink/recipes/affine_sft_23_cpdi.yaml \
+#             --abort-if-eval-loss-jump-above 0.25
+
+edgethink:
+  stage: sft
+  quantizer:
+    grid: 5c_nosmooth
+    bits: 3
+    group_size: 32
+    allowed_target_prefixes: [model.language_model]
+    expected_wrapped_linears: 258
+  mask_assistant_header: true
+  affine_sft:
+    arm: cpdi
+    # Every arm loads the stock snapshot, so the tensors outside the decoder linears are the same bytes in all three.
+    non_decoder_source: /mnt/halo/hf/hub/models--google--gemma-4-E4B-it/snapshots/4ecc2ba63bcac23ba4a767fc87025b1450f84c9c
+    start_snap_sha256: 785d7c7eb72aea6afc5a8b56edde71062e504c94dc282f8aaa4ceeb9b881bbf6
+    intermediate_checkpoint_step: 125
+    # The served #22F checkpoint of Arm B-350 (affine W3 decoder, INT8 PLE); the arm reads its decoder tensors only.
+    packed_checkpoint: /mnt/halo/checkpoints/packed_22f_arm_b_affine_w3_ple_int8
+    packed_sha256: 58372df6d7079e6615b09bac7f1b7c3f1bf38bbdee85f6aecf106f31405a52ef
+    dither_seed: 20261206
+    # Where the continuous decoder is kept. The arm refuses to start in a container that can see one of them.
+    isolated_from:
+      - /mnt/halo/runs/sft_21a_b1_shortest_natural
+      - /mnt/halo/calibration/pregate_21b2
+      - /mnt/halo/checkpoints/pregate_21b2_arm_b_350_5c_nosmooth
+
+# --- Model ---
+model_name_or_path: /mnt/halo/hf/hub/models--google--gemma-4-E4B-it/snapshots/4ecc2ba63bcac23ba4a767fc87025b1450f84c9c
+attn_implementation: sdpa
+use_liger_kernel: false
+
+# --- Dataset (shortest natural verified-correct math + matched general replay) ---
+dataset:
+  - /mnt/halo/datasets/sft_efficiency_20a/shortest_natural_sft/dataset
+conversation_field: messages
+tools_field: tools
+train_on_completions_only: true
+assistant_message_template: "<|turn>model\n"
+chat_template: configs/edgethink/gemma4_edgethink_train.jinja
+force_chat_template: true
+
+# --- Training (one 350-step cosine horizon, effective batch = 8) ---
+per_device_train_batch_size: 2
+gradient_accumulation_steps: 4
+max_steps: 350
+learning_rate: 2.5e-06
+lr_scheduler_type: cosine
+warmup_steps: 18
+adam_beta2: 0.999
+max_grad_norm: 1.0
+weight_decay: 0.0
+seed: 42
+max_length: 9216
+packing: false
+padding_free: false
+gradient_checkpointing: true
+remove_unused_columns: false
+bf16_optimizer: true
+
+# --- Evaluation & Checkpoints (step 125 is saved by the arm's own callback, step 350 by save_steps) ---
+eval_strategy: steps
+eval_steps: 50
+eval_on_start: true
+per_device_eval_batch_size: 2
+output_dir: /mnt/halo/runs/affine_sft_23_cpdi
+save_strategy: steps
+save_steps: 350
+save_total_limit: 2
+save_only_model: false
+logging_steps: 1
+logging_first_step: true
+report_to: none

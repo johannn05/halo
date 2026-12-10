@@ -1,0 +1,207 @@
+{
+  "schema": "edgethink.cpdi_feasibility.v1",
+  "status": "feasibility spec only; nothing launched, nothing pre-registered. Every number below is a proposal to be frozen in a pre-registration before any GPU job.",
+  "parity_evidence": {
+    "command": "python scripts/edgethink/cpdi_feasibility.py parity --out logs/cpdi_feasibility/parity.json --affine-params artifacts/conv_w4_23/wave_c/calibration/affine_params_conv_w4_h3_affine.safetensors",
+    "report": "logs/cpdi_feasibility/parity.json",
+    "tests": "python -m pytest tests/edgethink/test_cpdi_feasibility.py -q -p no:cacheprovider"
+  },
+  "definitions": {
+    "bins": "W3 gate/up: fixed affine INT3 g=32, codes c in 0..7 = clamp(round(w/s)+z, 0, 7), snapped = bf16(bf16(c-z)*s), scales s and zero points z frozen buffers (affine_ste). W4 attention/down: live symmetric INT4 g=64, s = bf16(fp32(absmax)/7) recomputed from the master at every forward, codes in [-7, 7] (q_max 7; -8 never produced; Marlin's uint4b8 container stores c+8 and unpacks back exactly), snapped = bf16(c*s) (ste.snap_weight).",
+    "within_bin_residual": "r = w/s - (c - z) in bins (W3) or w/s - c (W4); |r| <= 0.5 inside the grid, beyond 0.5 only where an outermost W3 code clips. Codes, scales, zero points and the snapped decoder depend only on which bin each element is in; r is what the fake-quant forward cannot see and what decides how far the next update must move an element before it crosses a bin edge.",
+    "original": "the continuous master as trained (conv_w4_23, acb4226f...9b55): codes plus its real residuals, including clipped W3 elements with |r| > 0.5.",
+    "centered": "qep_21q.build_centered_weight: the master set to the snapped value bf16((c-z)*s) of its own codes, byte for byte; the residual is zero against the bf16 grid point (|r| about 5e-4 bins against the real center, from the product's bf16 rounding). Codes, scales, zero points and the snapped decoder are preserved; every residual, clipped excess included, is discarded.",
+    "cpdi": "qep_21q.code_preserving_uniform_dither (code-preserving dither initialization): centered plus u*s with u ~ U(-0.5, 0.5) from a local CPU generator seeded base_seed + layer index (sorted affine-layer order, base 20261206), bf16-rounded; elements whose rounding crossed a bin edge step back toward the center with torch.nextafter until the codes are bit-identical. Preserves codes, scales, zero points and the snapped decoder; replaces the real residuals by synthetic uniform ones (mean |r| 0.25 bins, no clipped excess). It carries no information about the original residuals: with a packed-only start it is a prior on where in the bin each element sits, nothing more.",
+    "w4_cpdi_scale_preserving": "cpdi_feasibility.w4_scale_preserving_dither, only for Protocol B: the same dither on W4 elements except the first |c| = 7 anchor of each group, every other element capped one bf16 ulp below the anchor, so the live absmax scale and every code are unchanged (re-snap checked byte for byte) and the anchor is the group's only absmax element."
+  },
+  "inputs": {
+    "w4_master": {
+      "what": "conv_w4_23 continuous decoder master (258 BF16 decoder linears; 350 steps from stock at symmetric W4 g=64 live absmax)",
+      "sha256": "acb4226fb2416cbc4b5748367d495876765b3a37fb28c3cda50af6d7b18c9b55",
+      "bytes": 7780467752,
+      "locations": ["bucket johannn05/edgethink-runs conv_w4_23/train/decoder_master.safetensors", "Modal Volume edgethink-runs:/masters/conv_w4_23/decoder_master.safetensors"],
+      "local_copy": false,
+      "used_by": ["protocol_a (all arms)", "protocol_b positive control only (never visible to a packed-only arm)"]
+    },
+    "affine_params": {
+      "what": "fixed affine W3 grid for gate/up, 84 layers, INT3 asymmetric g=32 scales and zero points, calibrated on the W4 master (Wave C)",
+      "sha256": "3049efa31c09ab22df4f730dbdecd90fe020cbcb9cd14d419d2aab4e4f7784bc",
+      "bytes": 206461424,
+      "groups": 68812800,
+      "local_copy": "artifacts/conv_w4_23/wave_c/calibration/affine_params_conv_w4_h3_affine.safetensors",
+      "binding": "metadata reference_snapped_decoder_linear_sha256 = 1aa88e95...8adb"
+    },
+    "reference_decoder_sha256": "1aa88e9575c47ebdd778115b381e4c9f38a57161d37adb0ee8a28359cd108adb",
+    "packed_pre_wave_d": {
+      "h3_affine_8": {"model_safetensors_sha256": "4ef3e61766be4f70adbcf2771797c2d2b602c979f571e908c135f73733eb2f7a", "bytes": 7323755252, "decoder_sha256": "1aa88e9575c47ebdd778115b381e4c9f38a57161d37adb0ee8a28359cd108adb", "repacked_identically_in": ["Wave C smoke job 6b168be8dccc34da945cdb6f", "Wave C eval job 6b168ddb4c44166858b4b147"]},
+      "h3_affine_4": {"model_safetensors_sha256": "4828e06b2b1c875f7ae53c74af78df5ab04a77b5f061f3d044cea166fdebb9da", "bytes": 5914469108, "decoder_sha256": "1aa88e9575c47ebdd778115b381e4c9f38a57161d37adb0ee8a28359cd108adb"},
+      "durably_stored": false,
+      "evidence": "h3_affine_23.py docstring and RUN_LOG Wave C: 'No packed checkpoint is staged'; only the reports (artifacts/conv_w4_23/wave_c/{smoke,eval_h3}/) and the affine parameters were kept. Both files are deterministic re-packs of the W4 master on the published grid, so Protocol B step B0 re-creates one and must match its recorded SHA-256 before it is called the pre-Wave-D packed checkpoint.",
+      "protocol_b_uses": "h3_affine_4 (smaller; its decoder tensors are byte-identical to h3_affine_8's, only the PLE differs and the arms read decoder tensors only)"
+    },
+    "stock_snapshot": "google/gemma-4-E4B-it 4ecc2ba63bcac23ba4a767fc87025b1450f84c9c (every tensor outside the 258 decoder linears)",
+    "w4_live_grid": {"layers": 174, "groups": 26378240},
+    "wave_d_reference": {
+      "master_sha256": "c109dac12f1c4f587287b9bad03594c80b38696b317ac5ca134e9e79e139bc34",
+      "final_fake_quant_sha256": "441ddfb22139c50df4ba68a8edb5a35d91888688cd81ac4c1d8848a4cbe27dfe",
+      "step125_fake_quant_sha256_prefix": "c30d2ada",
+      "held_out_loss": {"0": 0.3956, "50": 0.3994, "100": 0.3947, "125": 0.3934, "150": 0.3902, "200": 0.3869, "250": 0.3859},
+      "w4_scale_groups_changed_step0_to_250": {"groups_changed": 4585774, "groups": 26378240, "fraction": 0.174, "layers_with_a_changed_group": 174},
+      "h3_qat_4_seed0_strict": {"dev_math": 56.7, "ifeval": 81.9, "mmlu_pro": 62.5, "bfcl": 88.8},
+      "h3_qat_4_three_seed_mean": {"dev_math": 56.4, "ifeval": 83.1, "mmlu_pro": 64.6, "bfcl": 88.8},
+      "h3_affine_4_post_hoc_seed0": {"dev_math": 50.0, "ifeval": 78.8, "mmlu_pro": 58.8, "bfcl": 88.1},
+      "known_effect_qat_minus_post_hoc_int4": {"dev_math": "+6.7 [0.0, +13.3]", "mmlu_pro": "+3.8 [-1.7, +9.6]"}
+    }
+  },
+  "recipe_shared_by_every_arm": {
+    "driver": "scripts/edgethink/h3_qat_23.py (train stage) extended with an arm loader and the mobility observer; Halo's own SFT script; halo/ untouched",
+    "data": "shortest_natural_sft, completion-only loss, masked assistant header",
+    "optimizer": "lr 2.5e-6, 18 warmup steps, one 250-step cosine, weight decay 0, seed 42, bs 2 x ga 4",
+    "grids": "gate/up fixed affine W3 (3049efa3 buffers, must stay byte-identical); attention/down live symmetric W4 g=64",
+    "pause": "real stop at step 125 with full checkpoint; screen and gate; resume to 250",
+    "deploy": "INT4 PLE (H3-QAT-4 analogue) via h3_affine_23.py eval stage on the arm's staged master; verify-packed 258/258"
+  },
+  "protocol_a": {
+    "name": "mechanistic isolation of the W3 within-bin residual",
+    "question": "With the W4 masters byte-identical and only the W3 (gate/up) residuals differing, how do W3 bin crossings, W4 re-gridding and the final behavior differ between Original, Centered and CPDI?",
+    "arms": {
+      "A_orig": {"w3_master": "original (conv_w4_23 gate/up)", "w4_master": "original", "note": "a replicate of Wave D with full mobility logging; also the shared positive control of Protocol B"},
+      "A_centered": {"w3_master": "centered", "w4_master": "original"},
+      "A_cpdi": {"w3_master": "cpdi, seed 20261206 + layer index", "w4_master": "original"}
+    },
+    "construction": "load the W4 master (sha-checked), overlay, apply_fixed_affine with the published buffers, then qep_21q.apply_qep_arm_init_to_model(model, arm) (it touches AffineSTEQuantizedLinear layers only, i.e. gate/up), then hybrid_snap_sha256.",
+    "step0_parity_checks": [
+      {"id": "A0.1", "check": "hybrid_snap_sha256 of every arm == 1aa88e95...8adb", "threshold": "exact"},
+      {"id": "A0.2", "check": "W3 codes of every arm equal A_orig's on 84/84 layers", "threshold": "0 mismatches"},
+      {"id": "A0.3", "check": "SHA-256 over the 174 W4 master tensors identical across arms and equal to the master file's", "threshold": "exact"},
+      {"id": "A0.4", "check": "affine buffers equal the published file (affine_buffers_equal)", "threshold": "84/84"},
+      {"id": "A0.5", "check": "A_centered: max |master - snapped| on W3", "threshold": "0.0"},
+      {"id": "A0.6", "check": "A_cpdi: dither final_mismatches and mean |r| on W3", "threshold": "0 and within [0.24, 0.26] bins"},
+      {"id": "A0.7", "check": "step-1 training loss of the three arms (identical forward and identical gradients at step 1 under the identity STE)", "threshold": "equal within 1e-4 absolute; a larger gap is logged as GPU nondeterminism, not a stop"}
+    ],
+    "parity_verdict": "Holds by construction and is verified on synthetic tensors with the published W3 grid (logs/cpdi_feasibility/parity.json: one hybrid digest for orig/centered/cpdi, W4 masters byte-identical). The real-model check is A0.1-A0.6 inside the smoke and each training job, before step 1.",
+    "w4_interaction": "At step 0 the three arms have the same forward, so the same loss and the same gradients for every master (identity STE), so the same step-1 update. W3 masters differ, so the same update crosses W3 bin edges in different places (synthetic, 0.02-bin update: 1.54% flips orig, 0.00% centered, 1.53% cpdi). W4 masters receive the same update and stay byte-identical until the first step whose forward differs, i.e. the step after the first W3 code that differs between arms. Every later W4 difference (scale groups re-gridded, W4 code flips) is downstream of W3 bin crossings. Live W4 recomputation therefore cannot confound the step-0 comparison, but it amplifies W3 differences over training: the log must date the first divergence.",
+    "extra_fields": ["first_step_w3_codes_differ_from_A_orig", "first_step_w4_masters_differ_from_A_orig"]
+  },
+  "protocol_b": {
+    "name": "fully packed-only adaptation",
+    "question": "Starting from the distributed pre-Wave-D packed checkpoint and nothing else (codes, scales, zero points), does the Wave-D recipe reach what Wave D reached from the continuous master?",
+    "arms": {
+      "B_centered": {"w3_master": "centered from packed codes", "w4_master": "dequantize(codes, scales) from packed (zero residual)"},
+      "B_cpdi": {"w3_master": "cpdi from packed codes (same seeds as A_cpdi: bit-identical W3 masters)", "w4_master": "w4_cpdi_scale_preserving from packed (seed 20261206 + 1000 + layer index)"},
+      "B_cpdi_w3_only": {"gated": true, "w3_master": "cpdi", "w4_master": "dequantized (zero residual)", "note": "decomposes B_cpdi's W3 and W4 parts; run only if B_cpdi and B_centered differ at seed 0 by >= 3 pp on dev math or MMLU-Pro"}
+    },
+    "factorial_note": "A_centered and B_centered have byte-identical W3 masters and differ only in W4 (original vs zero residual); A_cpdi and B_cpdi_w3_only likewise. These pairs isolate the cost of losing the W4 residuals.",
+    "steps": [
+      {"id": "B0", "what": "re-create the pre-Wave-D packed checkpoint: h3_affine_23 pack + verify-reference of conv_w4_h3_affine_ple_int4 from the W4 master on the published grid, then stage model.safetensors (5.91 GB) to an isolated location", "gate": "model.safetensors sha256 == 4828e06b...b9da and reference decoder == 1aa88e95...8adb; otherwise stop: it is not the distributed file"},
+      {"id": "B1", "what": "CPU job: unpack all 258 layers (deploy_bench_22f.unpack_grid), rebuild each arm's start masters, run the step-0 parity checks below, record the residual and tie statistics", "gate": "B0.* all pass"},
+      {"id": "B2", "what": "packed-only loader smoke (5 steps, pause, exact resume) in a container that cannot see the W4 master"},
+      {"id": "B3", "what": "train the arms (250 steps, pause gate at 125), deploy INT4 PLE, seed 0"},
+      {"id": "B4", "what": "confirmation seeds 1-2 if gated in"}
+    ],
+    "step0_parity_checks": [
+      {"id": "B0.1", "check": "packed file sha256 and per-layer unpack equal to dequantize(codes, scales) (verify-packed)", "threshold": "4828e06b...b9da; 258/258 exact"},
+      {"id": "B0.2", "check": "naive W4 re-snap: snap_weight(dequantize(codes, scales)) reproduces scales, codes and snapped weight", "threshold": "0 of 26,378,240 groups changed and every packed scale emittable (w4_scales_emittable); if not, stop: those scales are not ones the live quantizer can produce, so no packed-only master of any kind gives exact step-0 parity under live W4 recomputation"},
+      {"id": "B0.3", "check": "W3 centered and cpdi re-snap to the packed codes (fixed grid)", "threshold": "0 mismatches on 84/84"},
+      {"id": "B0.4", "check": "hybrid_snap_sha256 of every B arm == 1aa88e95...8adb", "threshold": "exact"},
+      {"id": "B0.5", "check": "W4 scale-preserving dither re-snaps to the packed W4 grid", "threshold": "exact on 174/174; groups with a tied absmax after the dither == 0"},
+      {"id": "B0.6", "check": "isolation: no path to conv_w4_23/train, masters/conv_w4_23 or the affine-params calibration master reachable from the arm's container (affine_sft.reject_reachable_paths)", "threshold": "none reachable"}
+    ],
+    "parity_verdict": {
+      "w3": "Exact. The fixed grid does not move and the dequantized weight re-quantizes to its own codes (|bf16((c-z)s)/s - (c-z)| <= 7*2^-9 < 0.5). The packed W3 residual is zero by definition; 'CPDI' on a packed start is synthetic residual injection with a seeded prior, not recovery of information.",
+      "w4": "Exact for every scale the repo's quantizer can emit. Exhaustive over all 32,639 finite positive bf16 group absmax values (subnormals and the 1e-8 clamp included): re-absmaxing dequantize(codes, scales) reproduces the scale, the codes and the snapped bytes in 32,638 of 32,638; the one excluded value is bf16 max (3.39e38), where 7*s overflows to inf. The scale depends on the absmax alone, max|code| is 7 in every unclamped group (bf16(a/7) is within 2^-9 relative of a/7), and the other codes re-round to themselves under an unchanged scale (|bf16(cs)/s - c| <= 7*2^-9). By contrast, for an arbitrary bf16 scale (one not produced by compute_group_scales) re-absmax moves it by +-1 ulp in 14 of 128 mantissas (10.9%: mantissas 20, 28, ..., 124, = 4 mod 8): bf16(7s) lands on a rounding tie. The quantizer emits only 115 of the 128 mantissas, and the only one of the 14 it reaches (44) is the 1e-8 clamp value, which re-clamps to itself. Codes never change in those cases; only the scale and the snapped bytes do. Those 14 x 26 swept scales are exactly the ones no bf16 master group can have as its live scale (w4_scales_emittable: 0 of 364 emittable), so for them no packed-only reconstruction of any kind is exact (the anchor search finds nothing within 64 ulps), while for every emittable scale the naive dequantized master already is: the dichotomy is complete and no repair is ever needed for a file packed by this repo. Synthetic real-shape layers: 0 of 8,192 groups changed, naive digest equal to the reference.",
+      "what_parity_does_not_establish": "Exact step-0 parity says the first forward is the same. It does not say the live-W4 learning behaviour is preserved: the packed-only W4 master has zero residual, so (a) no element crosses a W4 bin edge until its accumulated update exceeds 0.5 bin (synthetic 0.02-bin update: 0 W4 code flips against 8,813 for the original), and (b) every |c| = 7 element is an exact tie for the absmax (2,346 of 8,192 synthetic groups against 91), so a scale moves up if any one of them grows and down only if all shrink (1,588 up / 918 down against 1,228 / 1,267). The scale-preserving W4 dither removes both artifacts in the synthetic test (8,657 flips; 1,246 up / 1,188 down; 0 ties), but a uniform prior is not the real residual distribution. Whether the packed start learns like Wave D is an empirical question for the positive control below."
+    },
+    "positive_control": {
+      "design": "A_orig (shared with Protocol A): the Wave-D recipe from the continuous W4 master, run in the same driver, image, data order and logging as the B arms. It must reproduce the known outcome before any B arm is read: (1) step-0 digest 1aa88e95; (2) held-out loss at 250 within 0.005 of Wave D's 0.3859; (3) W4 scale groups changed at 250 within [0.087, 0.348] of 26,378,240 (0.5x to 2x Wave D's 17.4%); (4) seed-0 INT4-PLE behavior shows the known recovery over post-hoc H3-Affine-4: dev math >= 53.0 (50.0 + 3.0) or MMLU-Pro >= 61.8 (58.8 + 3.0). If (4) fails, the assay cannot see the recovery the B arms are asked to reproduce and every B result is reported 'inconclusive'.",
+      "historical_reference": "Wave D's own H3-QAT-4 (one run, seed 0: math 56.7, IFEval 81.9, MMLU-Pro 62.5, BFCL 88.8; three-seed means 56.4 / 83.1 / 64.6 / 88.8). A_orig against Wave D gives the run-to-run spread of the recipe; B arms are compared against A_orig (same pipeline) and reported against Wave D for context only.",
+      "read_out": "recovery fraction R = (B - H3-Affine-4) / (A_orig - H3-Affine-4) on dev math and MMLU-Pro, seed 0, with the paired 95% intervals of B - A_orig; descriptive only at one seed. A 'matches' claim needs the three-seed interval of B - A_orig inside +-5 pp (the Prompt 23 margin).",
+      "cost_dollars": 4.02
+    }
+  },
+  "mobility_logging": {
+    "cadence_steps": [0, 1, 2, 3, 5, 10, 25, 50, 75, 100, 125, 150, 175, 200, 225, 250],
+    "resume_check": "fields at 125 are logged before the pause and again after the resume; they must be identical",
+    "every_step_fingerprints": "per layer, int64 weighted sums of W3 codes and W4 codes and BF16 bit patterns of W4 scales (GPU, negligible cost), to date first divergences between arms without a full snapshot",
+    "step0_reference_storage": "W3 codes (2.20 B int8) and W4 codes (1.69 B int8) plus W4 scales (26.4 M bf16) of step 0 held in host RAM (about 4 GB)",
+    "w3_fields": [
+      "w3_codes", "w3_code_flips_vs_step0", "w3_code_flip_rate_vs_step0", "w3_flips_two_or_more_bins",
+      "w3_layers_with_flips", "w3_master_residual_abs_mean_bins", "w3_master_beyond_half_bin",
+      "w3_snapped_sha256"
+    ],
+    "w4_fields": [
+      "w4_groups", "w4_scale_groups_changed_vs_step0", "w4_scale_groups_changed_vs_prev", "w4_scale_up_vs_step0",
+      "w4_scale_down_vs_step0", "w4_code_flips_vs_step0", "w4_code_flips_in_unchanged_scale_groups",
+      "w4_code_flips_in_changed_scale_groups", "w4_groups_with_tied_absmax", "w4_rel_dequant_frobenius_change_vs_prev",
+      "w4_snapped_sha256"
+    ],
+    "cross_arm_fields": ["first_step_w3_codes_differ_from_A_orig", "first_step_w4_masters_differ_from_A_orig", "first_step_w4_scales_differ_from_A_orig"],
+    "implementation": "cpdi_feasibility.w3_mobility and w4_mobility compute exactly these fields (the test pins the lists); the training observer calls them at the cadence steps",
+    "separation": "W3 flips are pure bin crossings (fixed grid). W4 code flips are split into those in groups whose live scale held (bin crossings) and those in groups whose scale moved (re-gridding), with scale direction counts; W4 scale changes are never folded into W3 counts."
+  },
+  "stopping_gates": [
+    {"id": "G0", "when": "before step 1 of every job", "rule": "all step-0 parity checks of the protocol pass (A0.1-A0.6 or B0.1-B0.6)", "on_fail": "stop, no training"},
+    {"id": "G1", "when": "smoke (5 steps, pause, resume)", "rule": "finite losses; finite non-zero gradients on 258/258 at steps 1-4; affine buffers 84/84 unchanged; resumed digest equal to the checkpoint's; peak reserved <= 125 GB (Wave D 115.8); W3 flips by two or more bins == 0", "on_fail": "stop the protocol"},
+    {"id": "G2", "when": "step 125 pause, per arm", "rule": "Wave D's gate unchanged: stop on math down >= 8 points, questions down >= 5, boxed-valid down >= 10, truncation up >= 10, held-out loss above step 0, or none of math, questions and loss improved", "on_fail": "stop that arm; report its step-125 numbers"},
+    {"id": "G3", "when": "step 250, A_orig", "rule": "held-out loss within 0.005 of 0.3859 and W4 scale groups changed in [0.087, 0.348]", "on_fail": "flag the pipeline as not reproducing Wave D; arms are still deployed but all contrasts are reported as 'pipeline differs from Wave D'"},
+    {"id": "G4", "when": "every deploy", "rule": "verify-packed 258/258 exact, served decoder digest == the arm's final fake-quant digest, 84/84 gate/up on the published buffers, 710/710 answered", "on_fail": "no behavior number for that arm"},
+    {"id": "G5", "when": "after seed 0 of all arms", "rule": "run seeds 1-2 for an arm and A_orig only if |arm - A_orig| >= 3.0 pp on dev math strict or MMLU-Pro (point estimate), or if a 'matches' claim (three-seed 95% interval inside +-5 pp) is to be made", "on_fail": "report 'no difference detected' with the seed-0 interval"},
+    {"id": "G6", "when": "positive control read-out (Protocol B)", "rule": "A_orig math >= 53.0 or MMLU-Pro >= 61.8 at seed 0", "on_fail": "B results 'inconclusive'"},
+    {"id": "G7", "when": "before each launch", "rule": "spent + this job's worst case <= protocol cap (A $16.00, B $20.00, combined $31.00) and <= remaining Hugging Face funds", "on_fail": "do not launch"}
+  ],
+  "costs": {
+    "basis": "measured runs: Wave D full training (h200 on HF, 250 steps with pause, screen and resume) 1,952 s $2.71; Wave D smokes $0.91 / $0.99; H3-QAT-4 deploy (pack, verify, 710 prompts seed 0, serving, RTX PRO 6000) $0.89; Wave E seeds 1-2 for one file $0.77-$0.81; Wave C pack + reference smoke $0.31; master Volume copy about $0.15-$0.25. Mobility logging overhead estimated at about 120 s of h200 per run ($0.17).",
+    "protocol_a": {
+      "items": [
+        {"name": "smoke: three-arm step-0 parity + 5 cpdi steps, pause, resume", "provider": "Hugging Face Jobs h200 (h3_qat_23 train stage)", "count": 1, "unit_dollars": 0.99, "dollars": 0.99},
+        {"name": "train A_orig (shared positive control)", "provider": "Hugging Face Jobs h200", "count": 1, "unit_dollars": 2.71, "dollars": 2.71, "shared_with_b": true},
+        {"name": "train A_centered, A_cpdi", "provider": "Hugging Face Jobs h200", "count": 2, "unit_dollars": 2.71, "dollars": 5.42},
+        {"name": "mobility logging overhead, A_orig", "provider": "Hugging Face Jobs h200", "count": 1, "unit_dollars": 0.17, "dollars": 0.17, "shared_with_b": true},
+        {"name": "mobility logging overhead, A_centered, A_cpdi", "provider": "Hugging Face Jobs h200", "count": 2, "unit_dollars": 0.17, "dollars": 0.34},
+        {"name": "deploy A_orig: pack INT4 PLE, verify, 710 prompts seed 0, serving", "provider": "Hugging Face Jobs rtx-pro-6000 (h3_affine_23 eval)", "count": 1, "unit_dollars": 0.89, "dollars": 0.89, "shared_with_b": true},
+        {"name": "deploy A_centered, A_cpdi", "provider": "Hugging Face Jobs rtx-pro-6000", "count": 2, "unit_dollars": 0.89, "dollars": 1.78},
+        {"name": "Volume copy of A_orig's master (bucket holds about one more 7.78 GB master)", "provider": "Modal CPU (modal_stage_bucket.py)", "count": 1, "unit_dollars": 0.25, "dollars": 0.25, "shared_with_b": true},
+        {"name": "Volume copies of A_centered, A_cpdi masters", "provider": "Modal CPU", "count": 2, "unit_dollars": 0.25, "dollars": 0.50},
+        {"name": "gated (G5): seeds 1-2 for A_orig", "provider": "Hugging Face Jobs rtx-pro-6000", "count": 1, "unit_dollars": 0.81, "dollars": 0.81, "gated": true, "shared_with_b": true},
+        {"name": "gated (G5): seeds 1-2 for A_centered, A_cpdi", "provider": "Hugging Face Jobs rtx-pro-6000", "count": 2, "unit_dollars": 0.81, "dollars": 1.62, "gated": true}
+      ],
+      "base_dollars": 13.05,
+      "with_gated_dollars": 15.48
+    },
+    "protocol_b": {
+      "items": [
+        {"name": "B0: re-create and stage the pre-Wave-D packed H3-Affine-4 (5.91 GB) with sha gate", "provider": "Hugging Face Jobs rtx-pro-6000 (h3_affine_23 pack + reference, plus a staging part)", "count": 1, "unit_dollars": 0.31, "dollars": 0.31},
+        {"name": "B1: CPU unpack and step-0 parity of all 258 layers", "provider": "Hugging Face Jobs cpu-upgrade", "count": 1, "unit_dollars": 0.05, "dollars": 0.05},
+        {"name": "B2: packed-only loader smoke, 5 steps, pause, resume", "provider": "Hugging Face Jobs h200 (isolated bucket) or Modal H200 (isolated Volume, Prompt 23 pattern)", "count": 1, "unit_dollars": 0.99, "dollars": 0.99},
+        {"name": "train B_centered, B_cpdi", "provider": "Hugging Face Jobs h200", "count": 2, "unit_dollars": 2.71, "dollars": 5.42},
+        {"name": "mobility logging overhead, B_centered, B_cpdi", "provider": "Hugging Face Jobs h200", "count": 2, "unit_dollars": 0.17, "dollars": 0.34},
+        {"name": "deploy B_centered, B_cpdi", "provider": "Hugging Face Jobs rtx-pro-6000", "count": 2, "unit_dollars": 0.89, "dollars": 1.78},
+        {"name": "Volume copies of B masters", "provider": "Modal CPU", "count": 2, "unit_dollars": 0.25, "dollars": 0.50},
+        {"name": "positive control: train A_orig", "provider": "Hugging Face Jobs h200", "count": 1, "unit_dollars": 2.71, "dollars": 2.71, "shared_with_a": true},
+        {"name": "positive control: mobility logging overhead", "provider": "Hugging Face Jobs h200", "count": 1, "unit_dollars": 0.17, "dollars": 0.17, "shared_with_a": true},
+        {"name": "positive control: deploy seed 0 + serving", "provider": "Hugging Face Jobs rtx-pro-6000", "count": 1, "unit_dollars": 0.89, "dollars": 0.89, "shared_with_a": true},
+        {"name": "positive control: Volume copy of master", "provider": "Modal CPU", "count": 1, "unit_dollars": 0.25, "dollars": 0.25, "shared_with_a": true},
+        {"name": "gated: B_cpdi_w3_only arm, train + logging + deploy", "provider": "Hugging Face Jobs h200 + rtx-pro-6000", "count": 1, "unit_dollars": 3.77, "dollars": 3.77, "gated": true},
+        {"name": "gated (G5): seeds 1-2 for B_centered, B_cpdi", "provider": "Hugging Face Jobs rtx-pro-6000", "count": 2, "unit_dollars": 0.81, "dollars": 1.62, "gated": true},
+        {"name": "gated (G5): seeds 1-2 for the positive control", "provider": "Hugging Face Jobs rtx-pro-6000", "count": 1, "unit_dollars": 0.81, "dollars": 0.81, "gated": true, "shared_with_a": true}
+      ],
+      "base_dollars": 13.41,
+      "with_gated_dollars": 19.61
+    },
+    "shared_items_dollars": {"base": 4.02, "with_gated": 4.83},
+    "combined": {"base_dollars": 22.44, "with_gated_dollars": 30.26},
+    "options": {
+      "reuse_wave_d_as_original": "-$4.02 base (-$4.83 with gates): Wave D itself stands in for A_orig. Loses per-step mobility logs for Original (Protocol A then has no Original mobility curve, only Wave D's endpoint 17.4%) and the run-to-run replicate; not recommended for Protocol A, acceptable for Protocol B alone.",
+      "modal_instead_of_hf_for_training": "Prompt 23 ran 350-step fixed-affine SFT arms on Modal H200 at $3.44-$3.54 each; scaled to 250 steps plus pause and resume about $2.6-$2.9 per arm, a wash with HF, and its separate-Volume isolation pattern is ready for packed-only arms."
+    }
+  },
+  "open_risks": [
+    "Bucket space: about 68 GB used against the 82.5 GB guard; each arm master is 7.78 GB and the packed file 5.91 GB. Arms must run one at a time with masters moved to the Modal Volume (costed) or deleted after deployment.",
+    "Isolation on Hugging Face: a job that mounts the shared bucket can see the W4 master; Protocol B arms need a separate bucket or Modal's separate-Volume pattern (affine_sft.reject_reachable_paths).",
+    "Packed-only loader: unpacking 4-bit words needs compressed-tensors' unpack_from_int32; it is in the vLLM image, not guaranteed in Halo's trainer image. Mitigation: B1 unpacks on CPU in the vLLM image and hands codes and scales (not a continuous master) to the trainer, or a stdlib unpack with a byte-equality test.",
+    "GPU nondeterminism across jobs: A arms are identical at step 1 only up to kernel nondeterminism; first-divergence dates are logged, not assumed.",
+    "One training run per arm: the A_orig replicate is the only estimate of run-to-run spread; seed-0 contrasts of a few points are within it.",
+    "Budget: combined base $22.44 against about $35 left on Hugging Face after Wave E; running both protocols with all gates would leave little contingency.",
+    "Synthetic evidence: the W3/W4 mobility contrasts come from Gaussian / Student-t stand-ins and a random-normal update, not gradients; real tie and residual statistics are measured in B1 before training."
+  ]
+}

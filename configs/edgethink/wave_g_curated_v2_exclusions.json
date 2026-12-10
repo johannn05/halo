@@ -1,0 +1,159 @@
+{
+ "version": "v2",
+ "exclusions": [
+  {
+   "id": "wave_g_curated/nemotron_science_mcq/88bd3e01-4460-4cb4-b38a-3029761a1a10",
+   "reason": "owner_audit_flag:88bd3e01"
+  },
+  {
+   "id": "wave_g_curated/nemotron_science_rqa/53414038-aec6-4aeb-8bbd-0ac71b6f8899",
+   "reason": "owner_audit_flag:53414038"
+  },
+  {
+   "id": "wave_g_curated/openr1_math/0eacb158-5ab6-5a47-90aa-53d83b514890",
+   "reason": "answer_or_solution_in_question"
+  },
+  {
+   "id": "wave_g_curated/openr1_math/18c4b882-613f-5a81-b2bf-44a31f4733b6",
+   "reason": "answer_or_solution_in_question"
+  },
+  {
+   "id": "wave_g_curated/openr1_math/1d3debf1-9cd4-5394-97db-22d49709ac13",
+   "reason": "answer_or_solution_in_question"
+  },
+  {
+   "id": "wave_g_curated/openr1_math/2313e484-b567-5b32-94f4-029394685a6e",
+   "reason": "answer_or_solution_in_question"
+  },
+  {
+   "id": "wave_g_curated/openr1_math/28b7defe-7e14-5e74-b73f-fe8639de617a",
+   "reason": "answer_or_solution_in_question"
+  },
+  {
+   "id": "wave_g_curated/openr1_math/29946818-8ed6-5e64-824b-66c1c415ca97",
+   "reason": "answer_or_solution_in_question"
+  },
+  {
+   "id": "wave_g_curated/openr1_math/31bd6e42-d81f-5908-a151-e3ad768d822f",
+   "reason": "sealed_check:overlap:fuzzy_13gram"
+  },
+  {
+   "id": "wave_g_curated/openr1_math/4968e174-39ee-59f5-998b-fe22d98af648",
+   "reason": "answer_or_solution_in_question"
+  },
+  {
+   "id": "wave_g_curated/openr1_math/4cebb7d0-b5af-5179-b38c-96fe949ce75e",
+   "reason": "answer_or_solution_in_question"
+  },
+  {
+   "id": "wave_g_curated/openr1_math/4ed8bc0f-a1c5-56c0-b1bd-14da882923bb",
+   "reason": "answer_or_solution_in_question"
+  },
+  {
+   "id": "wave_g_curated/openr1_math/5a7dc2cd-721b-5afd-80a2-e2d734995a6c",
+   "reason": "answer_or_solution_in_question"
+  },
+  {
+   "id": "wave_g_curated/openr1_math/6431bfd5-5981-53d1-bd68-c578e828c9f7",
+   "reason": "answer_or_solution_in_question"
+  },
+  {
+   "id": "wave_g_curated/openr1_math/85f88178-961e-551f-81a3-f88eb7158ca5",
+   "reason": "owner_audit_flag:85f88178"
+  },
+  {
+   "id": "wave_g_curated/openr1_math/8a36e016-cf28-5e10-9420-b4243efcf6af",
+   "reason": "answer_or_solution_in_question"
+  },
+  {
+   "id": "wave_g_curated/openr1_math/a2504a12-3c77-5530-8bbe-b49891cc3bdf",
+   "reason": "sealed_check:overlap:fuzzy_13gram"
+  },
+  {
+   "id": "wave_g_curated/openr1_math/a6e1184d-fb72-5b88-8a95-b62707ff895e",
+   "reason": "answer_or_solution_in_question"
+  },
+  {
+   "id": "wave_g_curated/openr1_math/ae606aef-a607-5384-b788-e1474bdb2fb8",
+   "reason": "sealed_check:overlap:fuzzy_13gram"
+  },
+  {
+   "id": "wave_g_curated/openr1_math/af0a1136-9480-5bdd-bb12-dd7c954e89f3",
+   "reason": "sealed_check:overlap:fuzzy_13gram"
+  },
+  {
+   "id": "wave_g_curated/openr1_math/b34126e2-2ff9-5245-8041-54560f61d0a0",
+   "reason": "answer_or_solution_in_question"
+  },
+  {
+   "id": "wave_g_curated/openr1_math/bb3fd20f-36dd-5178-8077-ae89ccdd968a",
+   "reason": "sealed_check:overlap:fuzzy_13gram"
+  },
+  {
+   "id": "wave_g_curated/openr1_math/c21668e4-20ed-502c-ba4d-711dcca64bcd",
+   "reason": "answer_or_solution_in_question"
+  },
+  {
+   "id": "wave_g_curated/openr1_math/c3da3fab-c104-5f9a-abf3-969e8813f030",
+   "reason": "answer_or_solution_in_question"
+  },
+  {
+   "id": "wave_g_curated/openr1_math/c9c9e5ed-1e97-542c-b6b1-b8c805f03088",
+   "reason": "sealed_check:overlap:fuzzy_13gram"
+  },
+  {
+   "id": "wave_g_curated/openr1_math/ca40d92d-2a65-5cff-991e-4deb4c5b192b",
+   "reason": "answer_or_solution_in_question"
+  },
+  {
+   "id": "wave_g_curated/openr1_math/cdc560cc-c036-5fd1-a109-e1abe39cce82",
+   "reason": "owner_audit_flag:cdc560cc"
+  },
+  {
+   "id": "wave_g_curated/openr1_math/d07b5d0d-173d-5a71-9a4c-382214ef3226",
+   "reason": "answer_or_solution_in_question"
+  },
+  {
+   "id": "wave_g_curated/openr1_math/da6c3bd9-a070-5343-a77d-5dd1857b9bec",
+   "reason": "answer_or_solution_in_question"
+  },
+  {
+   "id": "wave_g_curated/openr1_math/e01e4718-9c43-5b33-8691-02cf4d6c0829",
+   "reason": "answer_or_solution_in_question"
+  },
+  {
+   "id": "wave_g_curated/openr1_math/e8ebce9f-574f-59c6-a76a-26ff894b90c0",
+   "reason": "answer_or_solution_in_question"
+  },
+  {
+   "id": "wave_g_curated/openr1_math/ee9ab210-2552-54fd-bce9-9f604f228f43",
+   "reason": "answer_or_solution_in_question"
+  },
+  {
+   "id": "wave_g_curated/openr1_math/f0c51c92-cb98-52dc-aee2-22b1a412417d",
+   "reason": "answer_or_solution_in_question"
+  },
+  {
+   "id": "wave_g_curated/openr1_math/f81f3702-3aa6-5b4f-8767-e5680c55698d",
+   "reason": "answer_or_solution_in_question"
+  },
+  {
+   "id": "wave_g_curated/openr1_math/fcb8d19e-50db-5de9-8d2d-35f79d12de10",
+   "reason": "answer_or_solution_in_question"
+  },
+  {
+   "id": "wave_g_curated/openr1_math/febad61c-f067-57f0-bec5-6ce8abbfdc53",
+   "reason": "owner_audit_flag:febad61c"
+  },
+  {
+   "id": "wave_g_curated/openr1_math/ff3bac87-19ed-57fc-a3ae-ff07778d2027",
+   "reason": "answer_or_solution_in_question"
+  }
+ ],
+ "kept_false_positives": [
+  "wave_g_curated/openr1_math/3b4e4088-389c-579f-b41f-51ff24cdb29e",
+  "wave_g_curated/openr1_math/ba0100ef-6844-579c-beca-66774abe5eea",
+  "wave_g_curated/nemotron_science_rqa/51fbce00-1113-4373-aae4-efdee8e7afbf",
+  "wave_g_curated/nemotron_science_mcq/1458b7e3-f7f5-4a3b-979b-8c173e14f59c"
+ ]
+}

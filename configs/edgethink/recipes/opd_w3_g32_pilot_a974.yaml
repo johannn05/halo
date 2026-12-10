@@ -1,0 +1,59 @@
+# Prompt 19, the OPD arm: Pilot A step 974's own math traces (audited, half passed and half failed, the teacher-failed share kept) plus a block of the teacher's general rows.
+# The two recipes of this comparison differ only in `dataset` and `output_dir`. Both start fresh (new optimizer and
+# schedule) from Pilot A's pinned checkpoint-974 under its quantizer (uniform W3 g=32, fixed `act` clip factors),
+# with the live BF16 teacher and the top-64 forward KL of every other QAD run.
+#
+# Launch: python scripts/edgethink/train_qad.py configs/edgethink/recipes/opd_w3_g32_pilot_a974.yaml #             --abort-if-eval-loss-above 0.20
+
+edgethink:
+  stage: qad
+  mode: halo_trainer
+  quantizer:                        # the wrap the exploratory quantizer then moves to its own grid
+    bits: 3
+    group_size: 64
+    allowed_target_prefixes: [model.language_model]
+    expected_wrapped_linears: 258
+  exploratory_quantizer: configs/edgethink/exploratory/pilot_a_w3_g32_act.json
+  start_checkpoint: /mnt/halo/runs/pilot_a_w3_g32_act/pinned/checkpoint-974
+  start_snap_sha256: 81a245f076726e850b294b30e5730a95f6caf397933a8e3f84e58694c2b1d162
+
+model_name_or_path: /mnt/halo/runs/pilot_a_w3_g32_act/pinned/checkpoint-974
+teacher_model: google/gemma-4-E4B-it   # the same checkpoint, loaded by Halo frozen and unwrapped, in BF16
+teacher_model_revision: 4ecc2ba63bcac23ba4a767fc87025b1450f84c9c
+attn_implementation: sdpa
+distill_loss: kl_divergence            # forward KL(teacher || student)
+distill_topk: 64
+use_chunked_distillation_loss: true
+
+dataset:
+  - /mnt/halo/datasets/opd_w3_g32/opd_w3_g32_mix/dataset
+conversation_field: messages
+tools_field: tools
+assistant_message_template: "<|turn>model\n"
+chat_template: configs/edgethink/gemma4_edgethink_train.jinja
+force_chat_template: true
+
+per_device_train_batch_size: 4
+gradient_accumulation_steps: 2
+max_steps: 500
+learning_rate: 4.0e-06
+lr_scheduler_type: cosine
+warmup_steps: 25
+adam_beta2: 0.999
+max_grad_norm: 1.0
+weight_decay: 0.0
+max_length: 8192
+gradient_checkpointing: true
+remove_unused_columns: false
+bf16_optimizer: true                   # locked: halo.optimizers.adamw_bf16.AdamWBF16 (BF16 moments)
+eval_strategy: steps
+eval_steps: 100
+per_device_eval_batch_size: 4
+output_dir: /mnt/halo/runs/opd_w3_g32_pilot_a974
+save_strategy: steps
+save_steps: 250
+save_total_limit: 2
+save_only_model: false
+logging_steps: 1
+logging_first_step: true
+report_to: none

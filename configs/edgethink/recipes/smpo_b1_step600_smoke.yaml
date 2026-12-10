@@ -1,0 +1,59 @@
+# Prompt 20a: two-step SMPO smoke from Pilot B1's pinned checkpoint-600, through Halo's own SMPO script.
+#
+# Launch: python scripts/edgethink/sft_smpo_smoke.py run --data <smoke_data.jsonl> --report <report.json>
+#         (the driver sets `dataset`; by hand: train_smpo.py <this recipe> --set 'dataset=[pairs.jsonl]'
+#         --stop-at-step 2)
+#
+# Pairs are {prompt, chosen, rejected}: chosen the shorter correct completion, rejected a longer correct one of the
+# same group. chosen_sft_ratio 1.0 puts the whole SFT term on the chosen side; the rejected side moves only through
+# the margin term. The other SMPO settings are Halo's defaults. Scratch output only: nothing here is a candidate.
+
+edgethink:
+  stage: smpo
+  quantizer:
+    bits: 3
+    group_size: 64
+    allowed_target_prefixes: [model.language_model]
+    expected_wrapped_linears: 258
+  exploratory_quantizer: configs/edgethink/exploratory/pilot_b1_w4_attn_down_act.json
+  start_checkpoint: /mnt/halo/runs/pilot_b1_w4_attn_down_act/pinned/checkpoint-600
+  start_snap_sha256: 33ed86c4f08f85c9de1c6db06a94ca064e2a798bc849fb37476048e99c9bd96f
+
+# --- Model ---
+model_name_or_path: /mnt/halo/runs/pilot_b1_w4_attn_down_act/pinned/checkpoint-600
+attn_implementation: sdpa
+
+# --- Dataset: set by the smoke driver ---
+dataset:
+  - set-by-the-driver.jsonl
+chat_template: configs/edgethink/gemma4_edgethink_train.jinja
+force_chat_template: true
+generate_eval_examples: false
+
+# --- SMPO ---
+chosen_sft_ratio: 1.0
+loss_type: smooth_lower_bound
+
+# --- Training ---
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 1
+max_steps: 2
+learning_rate: 1.0e-06
+lr_scheduler_type: constant
+gradient_checkpointing: true
+bf16_optimizer: true                # locked: halo.optimizers.adamw_bf16.AdamWBF16 (BF16 moments)
+padding_free: false
+
+# --- Sequence lengths ---
+max_length: 9216
+max_prompt_length: 1024
+max_completion_length: 8192
+
+# --- Output (scratch) ---
+output_dir: /tmp/edgethink_20a_smoke/smpo
+save_strategy: steps
+save_steps: 2
+save_only_model: false
+logging_steps: 1
+logging_first_step: true
+report_to: none

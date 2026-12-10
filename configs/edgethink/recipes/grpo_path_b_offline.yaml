@@ -1,0 +1,74 @@
+# Offline GRPO, Path B: both arms from one recipe, on stored rollouts of the recovered distillation checkpoint.
+#
+# Launch: python scripts/edgethink/train_grpo.py configs/edgethink/recipes/grpo_path_b_offline.yaml \
+#             --arm flagship --path b --rollouts <rollouts.jsonl>
+#         (and the same command with --arm control; the launcher appends the arm to `output_dir`)
+#
+# The launcher scores the rollouts with the arm's reward, writes the offline dataset beside the checkpoints, sets
+# `dataset` to it, and replaces Halo's per-group advantage function with the batch-scaled, floored one.
+# `advantage_method` below is parsed by Halo and then not used. The keys outside `edgethink:` are handed to
+# Halo's scripts/training/grpo/offline.py.
+
+edgethink:
+  stage: grpo
+  path: b
+  offline_advantage:
+    scale: batch
+    std_floor: 0.05
+  quantizer:
+    bits: 3
+    group_size: 64
+    allowed_target_prefixes: [model.language_model]
+    expected_wrapped_linears: 258
+
+# --- Model: the recovered distillation checkpoint (BF16 master weights) ---
+model_name_or_path: checkpoints/edgethink-qad-w3-g64
+attn_implementation: sdpa
+
+# --- Dataset: written by the launcher from --rollouts ---
+dataset:
+  - set-by-the-launcher.jsonl
+test_size: 0.02
+
+# --- Chat template: Halo's Gemma 4 RL template with one line changed, pinned ---
+# Halo's loader passes no enable_thinking. The hub template then renders thinking off; Halo's RL template renders
+# thinking on, and with thinking on the two write the same prompt tokens. The pinned file is that template with
+# the newline it adds before <channel|> removed, so that a completion renders back to exactly the tokens that were
+# sampled (tests/edgethink/test_gemma4_templates.py). Evaluation renders prompts with the hub template and
+# enable_thinking passed explicitly.
+chat_template: configs/edgethink/gemma4_edgethink_train.jinja
+force_chat_template: true
+
+# --- Offline GRPO, identical for both arms ---
+kl_beta: 0.02                       # non-zero KL to the run-start reference
+drop_degenerate_groups: true
+use_chunked_grpo_logprobs: true
+best_completion_emphasis: 0.0
+remove_unused_columns: false
+dataset_num_proc: 1                 # Halo computes advantages in its tokenization map: keep that map in this process
+advantage_method: z_norm            # replaced at runtime; never applied
+loss_type: dapo
+policy_gradient_formulation: prob_weighted
+
+# --- Training ---
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 8
+learning_rate: 1.0e-06
+lr_scheduler_type: cosine
+warmup_steps: 10
+num_train_epochs: 1.0
+bf16_optimizer: true                # locked: halo.optimizers.adamw_bf16.AdamWBF16 (BF16 moments)
+
+# --- Sequence lengths ---
+max_prompt_length: 1024
+max_completion_length: 8192
+
+# --- Output ---
+output_dir: checkpoints/edgethink-grpo-b
+save_strategy: steps
+save_steps: 50
+save_total_limit: 3
+save_only_model: false
+logging_steps: 1
+logging_first_step: true
+report_to: none

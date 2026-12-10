@@ -1,0 +1,62 @@
+{
+  "schema": "edgethink.predictive_compression_spec.v1",
+  "status": "CPU_PREPARED_AND_TESTED_NOTHING_LAUNCHED",
+  "implementation": "scripts/edgethink/predictive_compression.py",
+  "tests": "tests/edgethink/test_predictive_compression.py",
+  "vllm_contract": {
+    "image": "public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0",
+    "api": "vllm.LLM.generate([{'prompt_token_ids': ids}], SamplingParams(temperature=0.0, max_tokens=1, prompt_logprobs=1))",
+    "verified_in_repo": "scripts/edgethink/packed_probe.py:336-347 (production-validated on RTX PRO 6000 and B200)",
+    "bos_policy": "Prepend Gemma-4 BOS token at index 0 of every chunk; position 0 yields prompt_logprobs[0] == None (unscored); every document token at positions 1..L-1 is scored.",
+    "long_context_chunking": "max_chunk_tokens=4096, stride_tokens=2048; chunk 0 scores all tokens after BOS; chunk k>0 scores only the fresh non-overlapping tail so every document token is scored exactly once with >=2047 tokens of left context.",
+    "fail_loud_guards": [
+      "len(prompt_token_ids) == len(prompt_logprobs)",
+      "prompt_logprobs[0] is None",
+      "every scored prompt token ID present in prompt_logprobs[pos]",
+      "every logprob finite and <= 0.0"
+    ]
+  },
+  "model_lineup": [
+    {"id": "stock_bf16", "serialized_bytes": 15882477500},
+    {"id": "google_w4_qat", "serialized_bytes": 11513861828},
+    {"id": "w4_4", "serialized_bytes": 6095091300},
+    {"id": "h3_affine_4", "serialized_bytes": 5914469108},
+    {"id": "h3_qat_4", "serialized_bytes": 5914469108},
+    {"id": "g1_curated_v3_conditional", "serialized_bytes": 5914469108, "conditional": true}
+  ],
+  "tracks": {
+    "track_a_raw_text": {
+      "objective": "Unconditional token-weighted NLL (nats/token), bits/token (bpt), and bits/UTF-8 byte (bpb).",
+      "corpus_plan": "Independently held-out, decontaminated public texts (~2-4 MB UTF-8 total, ~500k-1M tokens) stratified across 4 domains: scientific (recent arXiv physics/chem abstracts/intros post-cutoff), technical (permissive Python/systems documentation), mathematical (held-out math expositions), and general prose (public-domain/CC-BY prose). Strictly disjoint from all training and benchmark sets."
+    },
+    "track_b_worked_solutions": {
+      "objective": "Conditional bits per supervised target token on held-out worked reasoning solutions (strictly masking prompt and the 3-token Gemma-4 assistant header <|turn>model\\n).",
+      "priority_chain": ["h3_affine_4", "h3_qat_4", "g1_curated_v3_conditional"],
+      "caveat": "Conditional worked-solution compression reflects both reasoning knowledge and SFT style alignment; always interpreted alongside Track A unconditional raw-text bpb."
+    },
+    "track_c_two_part_mdl": {
+      "formula": "L_total(M, D) = 8 * serialized_bytes(M) + corpus_bytes(D) * bpb(M)",
+      "outputs": ["Pairwise break-even corpus byte/GiB table", "Log-scale corpus_gib vs total_gib_equivalent curve JSON for local plotting"],
+      "separation_note": "Strictly separates information-theoretic coding length from runtime memory footprint, KV-cache capacity, throughput, and compute cost."
+    }
+  },
+  "future_methodology_record": {
+    "existing_learning_curves": "Existing Wave D / Wave G held-out eval loss curves are warm-start prequential-inspired diagnostics only — NOT full prequential MDL coding from random initialization.",
+    "rho_loss_rho_1": {
+      "status": "DOCUMENTED_FUTURE_WORK_NOT_IMPLEMENTED",
+      "references": [
+        "Mindermann et al. (ICML 2022), RHO-LOSS: Prioritized Training on Points that are Learnable, Worth Learning, and Not Yet Learnt",
+        "Lin et al. (2024), Rho-1: Not All Tokens Are What You Need (arXiv:2404.07965)"
+      ],
+      "mechanism": "Score candidate tokens/rows by excess loss L(student_quantized) - L(reference) to target learnable quantization-sensitive tokens in future post-freeze QAT research; zero excess-loss training selection is implemented in Wave G."
+    }
+  },
+  "prospective_costs_not_run": {
+    "hardware": "HF RTX PRO 6000 ($2.75/h)",
+    "per_model_seconds_estimate": 360,
+    "per_model_usd_estimate": 0.28,
+    "five_models_track_a_and_b_usd": 1.40,
+    "six_models_with_g1_usd": 1.68,
+    "smoke_2_models_usd": 0.55
+  }
+}
