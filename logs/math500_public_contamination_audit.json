@@ -1,0 +1,167 @@
+{
+  "schema": "edgethink.public_math500_contamination_audit.v1",
+  "generated_utc": "2026-12-12T21:08:39.491433+00:00",
+  "public_reference": {
+    "repo_id": "HuggingFaceH4/MATH-500",
+    "revision": "6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be",
+    "filename": "test.jsonl",
+    "sha256": "35dc41080a3680858b27fa7e0533d2d547825316fc5dafe5d316f4ccc5a06132",
+    "sha256_verified": true,
+    "reference_prompt_count": 500,
+    "gold_answers_accessed": false,
+    "private_sealed_files_accessed": false
+  },
+  "matching_methods_and_thresholds": {
+    "levels_in_priority_order": [
+      "exact",
+      "normalized",
+      "fuzzy_13gram",
+      "near_duplicate",
+      "structural"
+    ],
+    "exact": "Exact raw string equality on prompt text.",
+    "normalized": "Lowercase, drop math delimiters ($ \\( \\) \\[ \\] \\left \\right), collapse whitespace, strip outer punctuation.",
+    "fuzzy_13gram": "At least 1 shared normalized 13-word n-gram (short prompts < 13 words emit a single full-word gram).",
+    "near_duplicate": {
+      "shingle_words": 5,
+      "min_jaccard": 0.5,
+      "min_containment": 0.7,
+      "min_shingles_for_containment": 4
+    },
+    "structural": {
+      "min_numbers": 4,
+      "min_tokens": 8
+    },
+    "prompt_variants_checked": [
+      "wrapped_training_prompt (exact user message including appended boxed-answer instruction)",
+      "raw_source_prompt (stripped of appended answer-format wrapper so short prompts cannot evade matching)"
+    ]
+  },
+  "splits": {
+    "train_4612": {
+      "split": "shortest_natural_sft_train",
+      "audited_rows": 4612,
+      "category_counts": {
+        "general_qa": 810,
+        "instruction_following": 951,
+        "math": 1419,
+        "tool_calling": 1432
+      },
+      "overlap_counts_combined": {
+        "exact": 0,
+        "normalized": 0,
+        "fuzzy_13gram": 0,
+        "near_duplicate": 0,
+        "structural": 0
+      },
+      "overlap_counts_raw_prompt": {
+        "exact": 0,
+        "normalized": 0,
+        "fuzzy_13gram": 0,
+        "near_duplicate": 0,
+        "structural": 0
+      },
+      "overlap_counts_wrapped_prompt": {
+        "exact": 0,
+        "normalized": 0,
+        "fuzzy_13gram": 0,
+        "near_duplicate": 0,
+        "structural": 0
+      },
+      "total_flagged_rows_combined": 0,
+      "total_flagged_rows_raw_only_rescued": 0,
+      "flagged_cases_sanitized": []
+    },
+    "calibration_172": {
+      "split": "activation_calibration_172",
+      "audited_rows": 172,
+      "category_counts": {
+        "general_qa": 37,
+        "instruction_following": 51,
+        "math": 40,
+        "tool_calling": 44
+      },
+      "overlap_counts_combined": {
+        "exact": 0,
+        "normalized": 0,
+        "fuzzy_13gram": 0,
+        "near_duplicate": 0,
+        "structural": 0
+      },
+      "overlap_counts_raw_prompt": {
+        "exact": 0,
+        "normalized": 0,
+        "fuzzy_13gram": 0,
+        "near_duplicate": 0,
+        "structural": 0
+      },
+      "overlap_counts_wrapped_prompt": {
+        "exact": 0,
+        "normalized": 0,
+        "fuzzy_13gram": 0,
+        "near_duplicate": 0,
+        "structural": 0
+      },
+      "total_flagged_rows_combined": 0,
+      "total_flagged_rows_raw_only_rescued": 0,
+      "flagged_cases_sanitized": []
+    },
+    "heldout_test_137": {
+      "split": "shortest_natural_sft_test_heldout",
+      "audited_rows": 137,
+      "category_counts": {
+        "general_qa": 10,
+        "instruction_following": 35,
+        "math": 53,
+        "tool_calling": 39
+      },
+      "overlap_counts_combined": {
+        "exact": 0,
+        "normalized": 0,
+        "fuzzy_13gram": 0,
+        "near_duplicate": 1,
+        "structural": 0
+      },
+      "overlap_counts_raw_prompt": {
+        "exact": 0,
+        "normalized": 0,
+        "fuzzy_13gram": 0,
+        "near_duplicate": 1,
+        "structural": 0
+      },
+      "overlap_counts_wrapped_prompt": {
+        "exact": 0,
+        "normalized": 0,
+        "fuzzy_13gram": 0,
+        "near_duplicate": 1,
+        "structural": 0
+      },
+      "total_flagged_rows_combined": 1,
+      "total_flagged_rows_raw_only_rescued": 0,
+      "flagged_cases_sanitized": [
+        {
+          "candidate_id": "train_math/35022/s0",
+          "category": "math",
+          "matched_variants": [
+            "raw",
+            "wrapped"
+          ],
+          "strongest_level": "near_duplicate",
+          "max_jaccard_raw": 0.8,
+          "max_containment_raw": 0.8889,
+          "max_jaccard_wrapped": 0.5,
+          "max_containment_wrapped": 0.8889,
+          "matched_ref_count": 1
+        }
+      ]
+    }
+  },
+  "historical_owner_adjudication_cross_reference": {
+    "artifact": "logs/historical_audit/owner_adjudication_sanitized.json",
+    "math500_flag_origin": "137-row held-out validation/test split (sft_test::train_math/35022/s0) \u2014 NOT the 172-row activation calibration set and NOT gradient training.",
+    "calibration_172_historical_flags": 0,
+    "dev_math_historical_flag": "sft20a/train_math_v4/38597/g1 in shortest_natural_sft/train (traced through earlier W4 training stage conv_w4_23); owner-adjudicated as template_similarity (same_answer_or_isomorphic: no, 0 genuine duplicates).",
+    "genuine_duplicates_found": 0
+  },
+  "scope_limitation": "This audit establishes overlap counts strictly against public HuggingFaceH4/MATH-500@6e4ed1a2 prompts under the five specified matching procedures and thresholds. It does not prove universal absence of contamination, deep semantic paraphrases, or upstream base-model pretraining overlap."
+}

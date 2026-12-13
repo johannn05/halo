@@ -1,0 +1,133 @@
+{
+  "schema": "edgethink.training_chain_verification.v1",
+  "verified_utc": "2026-12-12T21:19:22.880451+00:00",
+  "verification_mode": "cpu_only_static_and_reference_audit_no_retraining_launched",
+  "distinction": "Verified CPU reconstruction recipe and dependency chain; NOT a newly executed end-to-end retraining reproduction (new training permanently closed).",
+  "pinned_base_model": {
+    "repo_id": "google/gemma-4-E4B-it",
+    "revision": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c",
+    "anonymous_accessible": true
+  },
+  "pinned_containers_halo_1_3_0": {
+    "training": "public.ecr.aws/whitecircle/halo:hopper-1.3.0",
+    "calibration_packing_serving": "public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0"
+  },
+  "static_hygiene_checks": {
+    "python_syntax_errors": 0,
+    "hardcoded_windows_paths": 0,
+    "unauthorized_pip_installs": 0,
+    "hardcoded_private_owner_bucket_names": 0,
+    "protected_halo_files_modified": 0
+  },
+  "stages": [
+    {
+      "stage": 1,
+      "name": "conv_w4_23",
+      "script": "scripts/edgethink/conventional_w4_23.py",
+      "config": "configs/edgethink/controls/sft_stock_w4_23_shortest_natural.yaml",
+      "quantizer_spec": "configs/edgethink/exploratory/conventional_w4_g64.json",
+      "chat_template": "configs/edgethink/gemma4_edgethink_train.jinja",
+      "module_manifest": "manifests/gemma4_module_manifest.json",
+      "container": "public.ecr.aws/whitecircle/halo:hopper-1.3.0",
+      "hardware": "1x NVIDIA H200 (80-141 GB)",
+      "hyperparameters": {
+        "max_steps": 350,
+        "effective_batch_size": 8,
+        "per_device_train_batch_size": 2,
+        "gradient_accumulation_steps": 4,
+        "learning_rate": 2.5e-06,
+        "lr_scheduler_type": "cosine",
+        "warmup_steps": 18,
+        "adam_beta2": 0.999,
+        "weight_decay": 0.0,
+        "seed": 42,
+        "max_length": 9216,
+        "train_on_completions_only": true,
+        "mask_assistant_header": true,
+        "bf16_optimizer": true,
+        "quantized_decoder_linears": 258
+      },
+      "command": "python scripts/edgethink/conventional_w4_23.py submit --stage train --bucket <user>/<bucket> --submit --wait",
+      "output_artifact": "conv_w4_23/train/decoder_master.safetensors (historical SHA-256 acb4226fb2416cbc4b5748367d495876765b3a37fb28c3cda50af6d7b18c9b55)"
+    },
+    {
+      "stage": 2,
+      "name": "h3_affine_calibration_wave_c",
+      "script": "scripts/edgethink/h3_affine_23.py",
+      "supporting_modules": [
+        "scripts/edgethink/activation_moments.py",
+        "quantization/affine_ste.py",
+        "quantization/hybrid_affine.py"
+      ],
+      "container": "public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0",
+      "hardware": "1x NVIDIA RTX PRO 6000 (96 GB)",
+      "calibration_data": "172 activation calibration rows (219,878 tokens; staged in calibration/calibration_rows_172.jsonl)",
+      "command": "python scripts/edgethink/h3_affine_23.py submit --stage smoke --bucket <user>/<bucket> --target conv_w4_h3_affine_ple_int8 --submit --wait",
+      "output_artifact": "conv_w4_23/wave_c/calibration/affine_params_conv_w4_h3_affine.safetensors (historical SHA-256 3049efa31c09ab22df4f730dbdecd90fe020cbcb9cd14d419d2aab4e4f7784bc; step-0 snap 1aa88e9575c47ebdd778115b381e4c9f38a57161d37adb0ee8a28359cd108adb)"
+    },
+    {
+      "stage": 3,
+      "name": "h3_qat_23",
+      "script": "scripts/edgethink/h3_qat_23.py",
+      "config": "configs/edgethink/controls/sft_h3_qat_23_shortest_natural.yaml",
+      "screen_script": "scripts/edgethink/h3_qat_screen.py",
+      "container": "public.ecr.aws/whitecircle/halo:hopper-1.3.0",
+      "hardware": "1x NVIDIA H200 (80-141 GB)",
+      "hyperparameters": {
+        "max_steps": 250,
+        "pause_step": 125,
+        "effective_batch_size": 8,
+        "learning_rate": 2.5e-06,
+        "lr_scheduler_type": "cosine",
+        "warmup_steps": 18,
+        "seed": 42,
+        "max_length": 9216,
+        "fixed_affine_gate_up_bits": 3,
+        "fixed_affine_group_size": 32,
+        "live_sym_attn_down_bits": 4,
+        "live_sym_group_size": 64
+      },
+      "command": "python scripts/edgethink/h3_qat_23.py submit --stage train --bucket <user>/<bucket> --submit --wait",
+      "output_artifact": "h3_qat_23/train/decoder_master.safetensors (258 trained master weights)"
+    },
+    {
+      "stage": 4,
+      "name": "final_packing_h3_qat_ple_int4",
+      "script": "scripts/edgethink/h3_affine_23.py",
+      "packing_engine": "scripts/edgethink/deploy_bench_22f.py",
+      "target": "h3_qat_ple_int4",
+      "container": "public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0",
+      "hardware": "1x NVIDIA RTX PRO 6000 (96 GB)",
+      "kernel_layout": "42 Humming affine INT3 g=32 (gate_up_proj) + 126 Marlin symmetric W4 g=64 (qkv/o/down_proj) + INT4 g=32 PLE",
+      "command": "python scripts/edgethink/h3_affine_23.py submit --stage smoke --bucket <user>/<bucket> --target h3_qat_ple_int4 --submit --wait",
+      "published_flagship_artifact": {
+        "repo_id": "johannn05/edgethink-gemma4-e4b-h3-qat-4",
+        "revision": "eaad65b60fe31dfd12a1c01374808e6a6cc85571",
+        "model_safetensors_bytes": 5914469108,
+        "model_safetensors_sha256": "83f8829ee1717ec91813cb78ab9bf2711674aaf1e0fb0cae8e340af487f1d0a3"
+      }
+    }
+  ],
+  "explicit_disclosures_and_retraining_blockers": [
+    {
+      "id": "TC-1",
+      "severity": "disclosure",
+      "summary": "Orchestration uses a user-supplied HF Bucket (--bucket <user>/<bucket>) for staging intermediate decoder masters (~7.9 GB) between H200 training and RTX PRO 6000 calibration/packing jobs; zero private owner bucket names are hardcoded."
+    },
+    {
+      "id": "TC-2",
+      "severity": "owner_action_required",
+      "summary": "Stage-1/3 dataset (artifacts/sft_efficiency_20a/shortest_natural_sft/dataset) and Stage-2 calibration rows (artifacts/act_calibration/rows/calibration_rows.jsonl) are gitignored locally and rely on reconstructing from johannn05/edgethink-gemma4-e4b-datasets (updated calibration_rows_172.jsonl is staged locally in ../edgethink_public_dataset_stage pending owner HF upload)."
+    },
+    {
+      "id": "TC-3",
+      "severity": "retraining_blocker_disclosed",
+      "summary": "Stage-3 step-125 behavioral screen builder (scripts/edgethink/h3_qat_screen.py) references gitignored local files (artifacts/training_sources/fresh_math_v4.jsonl, artifacts/retention_sources/MMLU-Pro/..., logs/22f/frozen_requests_710_manifest.json), and h3_affine_23.py optional stock-parity check references gitignored logs/22f/bench/stock_controls/stock_bf16.json. External full retraining requires either reconstructing those screening inputs from upstream HF pools or bypassing/re-pinning the intermediate SHA-256 assertions."
+    },
+    {
+      "id": "TC-4",
+      "severity": "disclosure",
+      "summary": "Historical math rollout generator checkpoint (Pilot B1 step 600, used offline to generate the 1,419 shortest-natural math assistant traces) is an unpublished internal intermediate checkpoint; however, its generated traces are directly distributed in full text in johannn05/edgethink-gemma4-e4b-datasets so retraining H3 from shortest_natural_sft does not require Pilot B1 step 600."
+    }
+  ]
+}

@@ -1,0 +1,272 @@
+{
+  "schema": "edgethink.rtx5070_physical_deployment_report.v1",
+  "generated_utc": "2026-12-11T20:10:00Z",
+  "physical_hardware_verified": true,
+  "scope_lock": {
+    "physical_deployment_campaign": "COMPLETE",
+    "rtx_5060_stretch": "CLOSED",
+    "gguf_benchmarking_campaign": "CLOSED",
+    "additional_weight_training": "CLOSED",
+    "final_review": false
+  },
+  "provenance_and_teardown": {
+    "provider": "Vast.ai (self-funded auxiliary hardware verification; not in partner_tracks)",
+    "offer_id": 64429065,
+    "instance_id": 65331205,
+    "location": "Nevada, US",
+    "created_utc": "2026-12-11T19:17:24Z",
+    "destroyed_utc": "2026-12-11T19:42:08Z",
+    "elapsed_rental_minutes": 24.74,
+    "rental_cap_minutes": 60,
+    "actual_spend_usd": 0.1557,
+    "credit_before_usd": 5.0,
+    "credit_after_usd": 4.8443,
+    "budget_cap_usd": 2.0,
+    "auto_billing_disabled": true,
+    "billing_creditonly": true,
+    "independent_post_destroy_verification": {
+      "active_instances": 0,
+      "active_volumes": 0,
+      "verified_via": [
+        "vastai show instances --raw",
+        "vastai show volumes --raw",
+        "vastai show user --raw"
+      ]
+    },
+    "exported_bundles": {
+      "primary_deployment_bundle": {
+        "filename": "rtx5070_export_bundle.tar.gz",
+        "bytes": 85338,
+        "sha256": "5868272df68bceb4917df3505d5fa381cbf6fc03382927077805788f3ae094e0"
+      },
+      "original_cli_smoke_bundle": {
+        "filename": "adaptive_cli_smoke_bundle.tar.gz",
+        "bytes": 10408,
+        "sha256": "19bc326ab8519c858f23836d9695d45251eaf8e4b956480469e34b888ce137ec"
+      }
+    }
+  },
+  "environment": {
+    "gpu_name": "NVIDIA GeForce RTX 5070",
+    "total_vram_mib": 12227,
+    "total_vram_gib": 11.94,
+    "compute_capability": "sm_120",
+    "host_driver": "620.70.06",
+    "container_image": "public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0",
+    "container_cuda": "13.0.2",
+    "vllm_version": "0.32.0",
+    "torch_version": "2.13.0+cu130",
+    "compressed_tensors_version": "0.17.0",
+    "humming_version": "0.1.17",
+    "flashinfer_version": "0.7.0.post1",
+    "vllm_enable_cuda_compatibility": "0",
+    "pytorch_cuda_alloc_conf": "expandable_segments:True",
+    "limit_mm_per_prompt": {
+      "image": 0,
+      "video": 0,
+      "audio": 0
+    },
+    "cpu_offload_gb": 0,
+    "clean_environment": true,
+    "anonymous_hf_downloads_verified": true
+  },
+  "weight_memory_reconciliation": {
+    "hypothesis_verified": true,
+    "summary": "The ~1.00-1.05 GiB reduction between RTX PRO 6000 P0.3 (5.73 GiB H3 / 11.08 GiB Google W4) and physical RTX 5070 text-only runs (4.73 GiB H3 / 10.03-10.04 GiB Google W4) is empirically explained by limit_mm_per_prompt={image:0,video:0,audio:0}: vLLM logs 'All limits of multimodal modalities supported by the model are set to 0, running in text-only mode' and skips exactly 0.8905 GiB (956,176,768 B, 1,411 tensors) of BF16 vision (0.3154 GiB, 659 tensors) and audio (0.5751 GiB, 752 tensors) encoder weights, plus ~0.11-0.16 GiB of model-runner buffer/encoder-cache overhead when max_num_batched_tokens drops from 4096 to 1024/512. The additional +0.24 GiB between RTX PRO 6000 P0.3 (5.73 / 11.08 GiB) and B2 (5.97 / 11.32 GiB) tracks max_num_batched_tokens=16384 (encoder cache 16,384 tokens / 6 video items) vs 4096 (4,096 tokens / 1 video item).",
+    "exact_safetensors_byte_inventory": {
+      "multimodal_vision_plus_audio_shared_all_models": {
+        "vision_tensors": 659,
+        "vision_bytes": 338662272,
+        "vision_gib": 0.3154,
+        "audio_tensors": 752,
+        "audio_bytes": 617514496,
+        "audio_gib": 0.5751,
+        "total_mm_tensors": 1411,
+        "total_mm_bytes": 956176768,
+        "total_mm_gib": 0.8905
+      },
+      "h3_qat_4": {
+        "serialized_file_bytes": 5914469108,
+        "serialized_tensor_payload_gib": 5.5079,
+        "text_only_serialized_excl_mm_gib": 4.6174,
+        "ple_bytes": 1453326352,
+        "ple_gib": 1.3535,
+        "vocab_embed_gib": 1.25,
+        "decoder_layers_gib": 1.9626,
+        "rtx5070_gpu_inspect_total_param_gib": 4.5229,
+        "rtx5070_vllm_loaded_text_only_gib": 4.73,
+        "rtxpro6000_p03_vllm_loaded_multimodal_gib": 5.73,
+        "rtxpro6000_b2_vllm_loaded_multimodal_16k_batch_gib": 5.97,
+        "rtx5070_steady_vram_mib": {
+          "ctx2048_c1_kv2p5gib": 8688,
+          "ctx4096_c1_kv3p0gib": 9186,
+          "ctx8192_c4_kv3p0gib": 9200
+        },
+        "rtx5070_peak_runtime_vram_mib": {
+          "ctx2048_c1_kv2p5gib": 8942,
+          "ctx4096_c1_kv3p0gib": 9460,
+          "ctx8192_c4_kv3p0gib": 9458
+        }
+      },
+      "google_w4_qat": {
+        "serialized_file_bytes": 11513861828,
+        "serialized_tensor_payload_gib": 10.7228,
+        "text_only_serialized_excl_mm_gib": 9.8323,
+        "ple_bytes": 5637144576,
+        "ple_gib": 5.25,
+        "vocab_embed_untied_gib": 2.5,
+        "decoder_layers_gib": 2.0678,
+        "rtx5070_gpu_inspect_total_param_gib": 9.8323,
+        "rtx5070_vllm_loaded_text_only_gib": 10.03,
+        "rtxpro6000_p03_vllm_loaded_multimodal_gib": 11.08,
+        "rtxpro6000_b2_vllm_loaded_multimodal_16k_batch_gib": 11.32,
+        "rtx5070_steady_vram_mib": {
+          "mvc_ctx1024_eager_c1_kv0p5gib": 11386
+        },
+        "rtx5070_peak_runtime_vram_mib": {
+          "ctx2048_c1_oom": 11526,
+          "mvc_ctx1024_eager_c1_kv0p5gib": 11526
+        }
+      },
+      "stock_bf16": {
+        "serialized_file_bytes": 15992595884,
+        "serialized_tensor_payload_gib": 14.894,
+        "text_only_serialized_excl_mm_gib": 14.0035,
+        "ple_gib": 5.25,
+        "vocab_embed_gib": 1.25,
+        "decoder_layers_gib": 7.4522,
+        "rtx5070_peak_runtime_vram_mib": {
+          "ctx2048_c1_oom": 11760,
+          "mvc_ctx1024_eager_c1_oom": 11760
+        }
+      }
+    },
+    "ple_reduction": {
+      "google_w4_ple_gib": 5.25,
+      "h3_qat_4_ple_gib": 1.3535,
+      "saved_gib": 3.8965,
+      "saved_pct": 74.22,
+      "rounded_headline": "5.25 GiB to 1.35 GiB, saving 3.90 GiB (74.3%)"
+    }
+  },
+  "measured_arm_results": {
+    "h3_qat_4": {
+      "safetensors_sha256": "83f8829ee1717ec91813cb78ab9bf2711674aaf1e0fb0cae8e340af487f1d0a3",
+      "kernels_verified": {
+        "humming_layers": 42,
+        "marlin_layers": 126,
+        "ple_quant_method": "CompressedTensorsEmbeddingWNA16Int",
+        "cuda_param_count": 997,
+        "cpu_param_count": 0,
+        "meta_param_count": 0
+      },
+      "archived_reference_parity": {
+        "prompts_exact_match": "8/8",
+        "greedy_tokens_exact_match": "128/128",
+        "prompt_token_mismatches": 0,
+        "vs_rtx_pro_6000_mean_abs_lp_diff": 0.002161,
+        "vs_rtx_pro_6000_max_abs_lp_diff": 0.038528,
+        "vs_modal_b200_mean_abs_lp_diff": 0.00249,
+        "vs_modal_b200_max_abs_lp_diff": 0.045654,
+        "has_non_finite_logprob": false
+      },
+      "ctx2048_c1_rel32": {
+        "status": "COMPLETED",
+        "cold_peak_mib": 8942,
+        "steady_mib": 8688,
+        "kv_cache_tokens": 46294,
+        "c1_tok_s": 131.64,
+        "c1_median_ms_per_tok": 7.599,
+        "c1_p50_s": 0.96,
+        "near_context_passed": true,
+        "reliability_32_completed": 32,
+        "reliability_32_failed": 0,
+        "reliability_32_tok_s": 138.04
+      },
+      "ctx4096_c1": {
+        "status": "COMPLETED",
+        "cold_peak_mib": 9460,
+        "steady_mib": 9186,
+        "kv_cache_tokens": 76144,
+        "c1_tok_s": 132.99,
+        "c1_p50_s": 0.9522,
+        "near_context_passed": true
+      },
+      "ctx8192_c4": {
+        "status": "COMPLETED",
+        "cold_peak_mib": 9458,
+        "steady_mib": 9200,
+        "kv_cache_tokens": 109774,
+        "near_context_passed": true,
+        "c4_aggregate_tok_s": 436.54,
+        "c4_wall_seconds": 1.894
+      }
+    },
+    "google_w4_qat": {
+      "safetensors_sha256": "19d89d2a4b3e401a3eae75ec08ab112810421a036c91d8c8226b686be7fe0c5d",
+      "ctx2048_c1": {
+        "status": "OOM_STARTUP",
+        "cold_peak_mib": 11526,
+        "vllm_loaded_gib": 10.04,
+        "root_cause": "torch._inductor CUDA OOM trying to allocate 5.25 GiB (1.10 GiB free of 11.56 GiB) with unquantized 5.25 GiB BF16 PLE resident"
+      },
+      "mvc_ctx1024_eager_c1": {
+        "status": "COMPLETED",
+        "cold_peak_mib": 11526,
+        "steady_mib": 11386,
+        "vllm_loaded_gib": 10.03,
+        "kv_cache_tokens": 9157,
+        "c1_tok_s": 24.8,
+        "c1_median_ms_per_tok": 39.374,
+        "c1_p50_s": 4.0211,
+        "marlin_layers": 253,
+        "ple_quant_method": "UnquantizedEmbeddingMethod",
+        "cpu_param_count": 0
+      },
+      "throughput_comparison_caveat": "H3-QAT-4 ctx2048_c1 (131.64 tok/s, compiled + CUDA graph [1]) vs Google W4 MVC (24.80 tok/s, enforce_eager=True required to avoid OOM) is a 5.31x practical cross-configuration comparison, NOT an isolated quantization or kernel speedup."
+    },
+    "stock_bf16": {
+      "safetensors_sha256": "cfbd3d2f1cd71bd471c37fe2bf8546d5028d41e5736f64e1ca6c6b8893125503",
+      "ctx2048_c1": {
+        "status": "OOM_STARTUP",
+        "cold_peak_mib": 11760,
+        "root_cause": "torch.OutOfMemoryError during weight allocation (Tried to allocate 100.00 MiB; 75.12 MiB free of 11.56 GiB)"
+      },
+      "mvc_ctx1024_eager_c1": {
+        "status": "OOM_STARTUP",
+        "cold_peak_mib": 11760,
+        "root_cause": "torch.OutOfMemoryError during weight allocation under zero-offload MVC"
+      }
+    }
+  },
+  "original_live_adaptive_cli_smoke_preserved": {
+    "status": "PROCESS_OK_SEMANTIC_FAILED_TEMPLATE_DEFECT",
+    "server_boot_seconds": 82.03,
+    "server_vram_mib": 8720,
+    "cleanup_gpu_procs_after": [],
+    "modes_executed": 6,
+    "exit_codes_zero": 6,
+    "semantic_validation_passed": false,
+    "root_cause": "adaptive_infer_cli.py invoked run_adaptive_item with default tokenizer=None under --backend vllm, sending raw untemplated user prompts with add_special_tokens=False to /v1/completions (missing <bos>, <|turn>system/<|think|>, <|turn>user, <|turn>model), causing immediate EOS or prompt repetition (chosen_key=None, verifier_calls=0, V3-A safe abstention).",
+    "cases": [
+      {"id": "fast_v2_math", "rc": 0, "wall_s": 6.0, "cands": 1, "tokens": 3, "chosen_key": null, "verifier_calls": 0},
+      {"id": "fast_v3a_stem", "rc": 0, "wall_s": 8.76, "cands": 1, "tokens": 1024, "chosen_key": null, "verifier_calls": 0, "verifier_inconclusive": 1},
+      {"id": "balanced_v2_math", "rc": 0, "wall_s": 8.79, "cands": 3, "tokens": 1026, "chosen_key": null, "verifier_calls": 0},
+      {"id": "balanced_v3a_stem", "rc": 0, "wall_s": 24.03, "cands": 3, "tokens": 3072, "chosen_key": null, "verifier_calls": 0, "verifier_inconclusive": 3},
+      {"id": "deep_v2_math", "rc": 0, "wall_s": 8.86, "cands": 5, "tokens": 1028, "chosen_key": null, "verifier_calls": 0},
+      {"id": "deep_v3a_stem", "rc": 0, "wall_s": 16.51, "cands": 5, "tokens": 2052, "chosen_key": null, "verifier_calls": 0, "verifier_inconclusive": 5}
+    ],
+    "cpu_fix_applied": true,
+    "corrected_live_regression_status": "COMPLETED_ON_HF_JOBS_RTX_PRO_6000_18_OF_18_PASS",
+    "corrected_live_regression_hardware_note": "Corrected 18-case (3 prompts x 6 modes) live adaptive CLI regression ran on HF Jobs NVIDIA RTX PRO 6000 (job 6b1c62c2cc12545d6562c87b, $0.3460 run / $0.3506 tot, logs/live_cli_regression_report_rtxpro6000.json), NOT on physical RTX 5070."
+  },
+  "competitive_positioning": {
+    "ecosystem_acknowledged": "Google official GGUF QAT, Google mobile QAT, and the third-party quantization/inference ecosystem (llama.cpp, GGUF, MLX, etc.) are explicitly acknowledged.",
+    "non_overclaiming_guardrails": [
+      "Do not claim smallest Gemma checkpoint.",
+      "Do not claim first consumer GPU deployment.",
+      "Do not claim universal superiority over GGUF or untested inference engines.",
+      "Frame physical RTX 5070 evidence strictly as a native Halo/vLLM comparison."
+    ]
+  }
+}

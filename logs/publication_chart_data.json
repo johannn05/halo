@@ -1,0 +1,464 @@
+{
+  "schema": "edgethink.publication_chart_data.v1",
+  "generated_from_canonical_reports": [
+    "logs/sealed_5arm_summary_sanitized.json",
+    "logs/s2_paired_k1_trained_w4_8_vs_h3_qat_4_sanitized.json",
+    "logs/rtx5070_physical_deployment_report.json",
+    "logs/partner_platform_ledgers.json"
+  ],
+  "chart_1_sealed_math500_aime_5arm": {
+    "title": "Five-Arm Sealed Mathematics Evaluation (MATH-500 + AIME 2024-2026, 3 Decoding Seeds, 8,850 Completions)",
+    "rows": [
+      {
+        "arm_id": "stock_bf16",
+        "label": "Stock BF16",
+        "serialized_gb": 15.993,
+        "overall_590_strict_pct": 61.13,
+        "overall_590_relaxed_pct": 68.31,
+        "overall_590_strict_correct": 1082,
+        "overall_590_relaxed_correct": 1209,
+        "n_completions": 1770,
+        "math500_strict_pct": 66.53,
+        "math500_relaxed_pct": 73.6,
+        "aime_combined_strict_pct": 31.11,
+        "aime_combined_relaxed_pct": 38.89,
+        "aime_2024_strict_pct": 38.89,
+        "aime_2025_strict_pct": 21.11,
+        "aime_2026_strict_pct": 33.33,
+        "valid_format_rate_pct": 71.07,
+        "overall_truncation_rate_pct": 9.32,
+        "aime_truncation_rate_pct": 30.74,
+        "mean_completion_tokens": 2391.2,
+        "tokens_per_strict_correct": 3911.6,
+        "gpu_s_per_strict_correct": 1.1183
+      },
+      {
+        "arm_id": "google_w4_qat",
+        "label": "Google W4 QAT",
+        "serialized_gb": 11.514,
+        "overall_590_strict_pct": 46.67,
+        "overall_590_relaxed_pct": 69.83,
+        "overall_590_strict_correct": 826,
+        "overall_590_relaxed_correct": 1236,
+        "n_completions": 1770,
+        "math500_strict_pct": 52.6,
+        "math500_relaxed_pct": 76.07,
+        "aime_combined_strict_pct": 13.7,
+        "aime_combined_relaxed_pct": 35.19,
+        "aime_2024_strict_pct": 15.56,
+        "aime_2025_strict_pct": 11.11,
+        "aime_2026_strict_pct": 14.44,
+        "valid_format_rate_pct": 54.8,
+        "overall_truncation_rate_pct": 12.26,
+        "aime_truncation_rate_pct": 34.82,
+        "mean_completion_tokens": 2604.0,
+        "tokens_per_strict_correct": 5579.9,
+        "gpu_s_per_strict_correct": 1.4576
+      },
+      {
+        "arm_id": "stock_w4_4",
+        "label": "Untrained Stock W4-4",
+        "serialized_gb": 6.095,
+        "overall_590_strict_pct": 52.15,
+        "overall_590_relaxed_pct": 67.74,
+        "overall_590_strict_correct": 923,
+        "overall_590_relaxed_correct": 1199,
+        "n_completions": 1770,
+        "math500_strict_pct": 57.27,
+        "math500_relaxed_pct": 74.73,
+        "aime_combined_strict_pct": 23.7,
+        "aime_combined_relaxed_pct": 28.89,
+        "aime_2024_strict_pct": 25.56,
+        "aime_2025_strict_pct": 18.89,
+        "aime_2026_strict_pct": 26.67,
+        "valid_format_rate_pct": 62.49,
+        "overall_truncation_rate_pct": 11.47,
+        "aime_truncation_rate_pct": 31.48,
+        "mean_completion_tokens": 2554.1,
+        "tokens_per_strict_correct": 4897.9,
+        "gpu_s_per_strict_correct": 1.2293
+      },
+      {
+        "arm_id": "trained_w4_4",
+        "label": "Trained W4-4",
+        "serialized_gb": 6.095,
+        "overall_590_strict_pct": 71.13,
+        "overall_590_relaxed_pct": 73.45,
+        "overall_590_strict_correct": 1259,
+        "overall_590_relaxed_correct": 1300,
+        "n_completions": 1770,
+        "math500_strict_pct": 79.0,
+        "math500_relaxed_pct": 81.4,
+        "aime_combined_strict_pct": 27.41,
+        "aime_combined_relaxed_pct": 29.26,
+        "aime_2024_strict_pct": 32.22,
+        "aime_2025_strict_pct": 21.11,
+        "aime_2026_strict_pct": 28.89,
+        "valid_format_rate_pct": 85.82,
+        "overall_truncation_rate_pct": 12.65,
+        "aime_truncation_rate_pct": 41.11,
+        "mean_completion_tokens": 2549.9,
+        "tokens_per_strict_correct": 3584.8,
+        "gpu_s_per_strict_correct": 0.9237
+      },
+      {
+        "arm_id": "h3_qat_4",
+        "label": "H3-QAT-4 (Flagship)",
+        "serialized_gb": 5.914,
+        "overall_590_strict_pct": 70.45,
+        "overall_590_relaxed_pct": 72.15,
+        "overall_590_strict_correct": 1247,
+        "overall_590_relaxed_correct": 1277,
+        "n_completions": 1770,
+        "math500_strict_pct": 78.27,
+        "math500_relaxed_pct": 80.27,
+        "aime_combined_strict_pct": 27.04,
+        "aime_combined_relaxed_pct": 27.04,
+        "aime_2024_strict_pct": 31.11,
+        "aime_2025_strict_pct": 23.33,
+        "aime_2026_strict_pct": 26.67,
+        "valid_format_rate_pct": 86.44,
+        "overall_truncation_rate_pct": 12.54,
+        "aime_truncation_rate_pct": 40.0,
+        "mean_completion_tokens": 2572.6,
+        "tokens_per_strict_correct": 3651.6,
+        "gpu_s_per_strict_correct": 0.8589
+      }
+    ]
+  },
+  "chart_2_matched_attribution_and_compression_tradeoffs": {
+    "title": "Matched Post-Training Attribution (Fixed Nominal W4-4 Precision) & Compression Trade-Offs",
+    "matched_w4_4_post_training_contrasts": [
+      {
+        "suite": "Overall-590",
+        "metric": "Strict",
+        "untrained_3seed_pct": 52.15,
+        "trained_3seed_pct": 71.13,
+        "delta_3seed_pp": 18.983,
+        "ci95_3seed_pp": [
+          16.441,
+          21.638
+        ],
+        "p_holm_plus_one_3seed_m12": 0.0024,
+        "delta_seed0_pp": 19.322,
+        "ci95_seed0_pp": [
+          15.593,
+          23.22
+        ],
+        "p_holm_plus_one_seed0_m12": 0.0024
+      },
+      {
+        "suite": "Overall-590",
+        "metric": "Relaxed",
+        "untrained_3seed_pct": 67.74,
+        "trained_3seed_pct": 73.45,
+        "delta_3seed_pp": 5.706,
+        "ci95_3seed_pp": [
+          3.785,
+          7.684
+        ],
+        "p_holm_plus_one_3seed_m12": 0.0024,
+        "delta_seed0_pp": 6.78,
+        "ci95_seed0_pp": [
+          3.729,
+          10.0
+        ],
+        "p_holm_plus_one_seed0_m12": 0.0024
+      },
+      {
+        "suite": "MATH-500",
+        "metric": "Strict",
+        "untrained_3seed_pct": 57.27,
+        "trained_3seed_pct": 79.0,
+        "delta_3seed_pp": 21.733,
+        "ci95_3seed_pp": [
+          18.867,
+          24.667
+        ],
+        "p_holm_plus_one_3seed_m12": 0.0024,
+        "delta_seed0_pp": 20.8,
+        "ci95_seed0_pp": [
+          16.6,
+          25.0
+        ],
+        "p_holm_plus_one_seed0_m12": 0.0024
+      },
+      {
+        "suite": "MATH-500",
+        "metric": "Relaxed",
+        "untrained_3seed_pct": 74.73,
+        "trained_3seed_pct": 81.4,
+        "delta_3seed_pp": 6.667,
+        "ci95_3seed_pp": [
+          4.6,
+          8.733
+        ],
+        "p_holm_plus_one_3seed_m12": 0.0024,
+        "delta_seed0_pp": 7.2,
+        "ci95_seed0_pp": [
+          3.8,
+          10.6
+        ],
+        "p_holm_plus_one_seed0_m12": 0.0024
+      }
+    ],
+    "aime_relaxed_progression_3seed": [
+      {
+        "arm": "Stock BF16",
+        "serialized_gb": 15.993,
+        "aime_relaxed_pct": 38.89,
+        "aime_truncation_pct": 30.74
+      },
+      {
+        "arm": "Google W4 QAT",
+        "serialized_gb": 11.514,
+        "aime_relaxed_pct": 35.19,
+        "aime_truncation_pct": 34.82
+      },
+      {
+        "arm": "Untrained Stock W4-4",
+        "serialized_gb": 6.095,
+        "aime_relaxed_pct": 28.89,
+        "aime_truncation_pct": 31.48
+      },
+      {
+        "arm": "Trained W4-4",
+        "serialized_gb": 6.095,
+        "aime_relaxed_pct": 29.26,
+        "aime_truncation_pct": 41.11
+      },
+      {
+        "arm": "H3-QAT-4",
+        "serialized_gb": 5.914,
+        "aime_relaxed_pct": 27.04,
+        "aime_truncation_pct": 40.0
+      }
+    ],
+    "mmlu_pro_700_k1_compression_tradeoff": [
+      {
+        "arm": "Stock BF16",
+        "serialized_gb": 15.993,
+        "accuracy_pct": 68.29,
+        "correct": 478,
+        "n": 700
+      },
+      {
+        "arm": "Google W4 QAT",
+        "serialized_gb": 11.514,
+        "accuracy_pct": 65.43,
+        "correct": 458,
+        "n": 700
+      },
+      {
+        "arm": "Trained W4-8",
+        "serialized_gb": 7.504,
+        "accuracy_pct": 61.14,
+        "correct": 428,
+        "n": 700
+      },
+      {
+        "arm": "H3-QAT-4 (Flagship)",
+        "serialized_gb": 5.914,
+        "accuracy_pct": 61.71,
+        "correct": 432,
+        "n": 700
+      }
+    ],
+    "w4_8_vs_h3_paired_k1_stats": {
+      "delta_w4_8_minus_h3_pp": -0.57,
+      "paired_bootstrap_ci95_pp": [
+        -3.86,
+        2.71
+      ],
+      "exact_mcnemar_p": 0.797102,
+      "n_bootstrap": 10000,
+      "contingency": {
+        "both_correct": 362,
+        "cand_only_correct": 66,
+        "ref_only_correct": 70,
+        "both_wrong": 202,
+        "net_cand_minus_ref_items": -4
+      }
+    }
+  },
+  "chart_3_physical_rtx5070_memory_ple_throughput": {
+    "title": "Physical RTX 5070 12 GB Memory Accounting, PLE Compression & Throughput (Native Halo/vLLM 0.32.0)",
+    "gpu": "NVIDIA GeForce RTX 5070 12 GB (12,227 MiB, sm_120, driver 620.70.06, cpu_offload_gb=0)",
+    "memory_breakdown_gib": [
+      {
+        "arm": "Stock BF16",
+        "serialized_total_gb": 15.993,
+        "serialized_total_gib": 14.894,
+        "skipped_mm_gib": 0.8905,
+        "text_only_serialized_gib": 14.0035,
+        "ple_gib": 5.25,
+        "vocab_embed_gib": 1.25,
+        "decoder_layers_gib": 7.4522,
+        "rtx5070_vllm_loaded_text_only_gib": null,
+        "rtx5070_status": "OOM on both ctx2048_c1 and mvc_ctx1024_eager_c1 (11,760 MiB peak)"
+      },
+      {
+        "arm": "Google W4 QAT",
+        "serialized_total_gb": 11.514,
+        "serialized_total_gib": 10.7228,
+        "skipped_mm_gib": 0.8905,
+        "text_only_serialized_gib": 9.8323,
+        "ple_gib": 5.25,
+        "vocab_embed_gib": 2.5,
+        "decoder_layers_gib": 2.0678,
+        "rtx5070_vllm_loaded_text_only_gib": 10.03,
+        "rtx5070_status": "OOM on matched ctx2048_c1 (11,526 MiB); completed mvc_ctx1024_eager_c1 (11,386 MiB steady)"
+      },
+      {
+        "arm": "H3-QAT-4 (Flagship)",
+        "serialized_total_gb": 5.914,
+        "serialized_total_gib": 5.5079,
+        "skipped_mm_gib": 0.8905,
+        "text_only_serialized_gib": 4.6174,
+        "ple_gib": 1.3535,
+        "vocab_embed_gib": 1.25,
+        "decoder_layers_gib": 1.9626,
+        "rtx5070_gpu_param_gib": 4.5229,
+        "rtx5070_vllm_loaded_text_only_gib": 4.73,
+        "rtx5070_status": "COMPLETED ctx2048_c1_rel32, ctx4096_c1, ctx8192_c4 (0 CPU offload, 128/128 parity)"
+      }
+    ],
+    "ple_compression": {
+      "google_w4_ple_gib": 5.25,
+      "h3_qat_4_ple_gib": 1.3535,
+      "saved_gib": 3.8965,
+      "saved_pct": 74.22,
+      "rounded_headline": "5.25 GiB to 1.35 GiB, saving 3.90 GiB (74.3%)"
+    },
+    "rtx5070_throughput_and_vram": [
+      {
+        "arm": "H3-QAT-4",
+        "config": "ctx2048_c1_rel32 (compiled CUDA graph)",
+        "status": "COMPLETED",
+        "loaded_gib": 4.73,
+        "steady_vram_mib": 8688,
+        "peak_vram_mib": 8942,
+        "kv_cache_tokens": 46294,
+        "decode_tok_s": 131.64,
+        "reliability_tok_s": 138.04,
+        "reliability_completed": "32/32",
+        "cpu_offload_params": 0
+      },
+      {
+        "arm": "H3-QAT-4",
+        "config": "ctx4096_c1 (compiled CUDA graph)",
+        "status": "COMPLETED",
+        "loaded_gib": 4.73,
+        "steady_vram_mib": 9186,
+        "peak_vram_mib": 9460,
+        "kv_cache_tokens": 76144,
+        "decode_tok_s": 132.99,
+        "cpu_offload_params": 0
+      },
+      {
+        "arm": "H3-QAT-4",
+        "config": "ctx8192_c4 (compiled CUDA graph, concurrency=4)",
+        "status": "COMPLETED",
+        "loaded_gib": 4.73,
+        "steady_vram_mib": 9200,
+        "peak_vram_mib": 9458,
+        "kv_cache_tokens": 109774,
+        "decode_tok_s": 436.54,
+        "cpu_offload_params": 0
+      },
+      {
+        "arm": "Google W4 QAT",
+        "config": "ctx2048_c1 (matched)",
+        "status": "OOM_STARTUP",
+        "loaded_gib": 10.04,
+        "steady_vram_mib": null,
+        "peak_vram_mib": 11526,
+        "kv_cache_tokens": 0,
+        "decode_tok_s": null,
+        "cpu_offload_params": 0
+      },
+      {
+        "arm": "Google W4 QAT",
+        "config": "mvc_ctx1024_eager_c1 (enforce_eager fallback)",
+        "status": "COMPLETED",
+        "loaded_gib": 10.03,
+        "steady_vram_mib": 11386,
+        "peak_vram_mib": 11526,
+        "kv_cache_tokens": 9157,
+        "decode_tok_s": 24.8,
+        "cpu_offload_params": 0
+      },
+      {
+        "arm": "Stock BF16",
+        "config": "ctx2048_c1 & mvc_ctx1024_eager_c1",
+        "status": "OOM_STARTUP",
+        "loaded_gib": null,
+        "steady_vram_mib": null,
+        "peak_vram_mib": 11760,
+        "kv_cache_tokens": 0,
+        "decode_tok_s": null,
+        "cpu_offload_params": 0
+      }
+    ],
+    "cross_configuration_caveat": "H3-QAT-4 ctx2048_c1 (131.64 tok/s) vs Google W4 QAT mvc_ctx1024_eager_c1 (24.80 tok/s) is a 5.31x cross-configuration ratio (compiled CUDA graphs vs eager fallback), NOT a matched kernel speedup. No physical RTX 5070 throughput ratio vs Stock BF16 exists because BF16 OOM'd on both tested configurations."
+  },
+  "partner_platform_summary": {
+    "modal": {
+      "total_unique_modal_apps_logged": 206,
+      "gpu_job_runs": 89,
+      "cpu_only_apps": 117,
+      "total_gpu_hours": 29.21,
+      "h100_gpu_hours": 0.09,
+      "h200_gpu_hours": 29.0,
+      "b200_gpu_hours": 0.12,
+      "modal_volumes_active": 2,
+      "gross_workspace_billed_dec2_dec7_usd": 166.2,
+      "gross_reconstructed_from_exports_dec2_dec7_usd": 166.21,
+      "post_dec7_cpu_archival_usd": 0.028,
+      "gross_workspace_billed_total_usd": 166.23,
+      "owner_grant_starting_usd": 200.0,
+      "owner_confirmed_balance_post_dec7_usd": 47.81,
+      "free_tier_credit_offset_usd": 14.01,
+      "net_competition_grant_spend_dec2_dec7_usd": 152.19,
+      "net_competition_grant_spend_total_usd": 152.22,
+      "estimated_remaining_grant_usd": 47.78,
+      "protected_reserves_untouched_usd": 39.0
+    },
+    "baseten_sandboxes": {
+      "n_campaigns": 10,
+      "total_sessions_created": 29,
+      "total_verifier_tool_calls": 8108,
+      "total_canary_probe_calls": 10,
+      "total_live_calls_combined": 8118,
+      "authoritative_spend_usd": 0.1961,
+      "spend_using_s1_active_logged_only_usd": 0.1682,
+      "total_security_violations": 0,
+      "local_only_runs_excluded_from_baseten": [
+        {
+          "run_id": "cli_v3a_6mode_20261211",
+          "sandbox_mode": "local",
+          "baseten_calls": 0,
+          "baseten_usd": 0.0,
+          "source": "logs/live_cli_regression_report_rtxpro6000.json"
+        }
+      ]
+    },
+    "baseten_model_apis": {
+      "n_runs": 6,
+      "total_requests": 722,
+      "total_http_200": 722,
+      "wave_g_screening_requests": 472,
+      "wave_g_screening_usd": 0.556895,
+      "s6_pilot_requests": 250,
+      "s6_pilot_usd": 0.922147,
+      "total_prompt_tokens": 1111741,
+      "total_completion_tokens": 692797,
+      "total_cost_usd": 1.479042,
+      "training_targets_from_baseten_apis": 0
+    },
+    "baseten_combined": {
+      "total_live_sandbox_plus_api_calls": 8840,
+      "total_estimated_usd": 1.6751
+    }
+  }
+}

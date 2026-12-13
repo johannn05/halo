@@ -1,0 +1,62 @@
+# Conventional W4 control: shortest-natural SFT from stock Gemma 4 E4B on the plain symmetric W4 g=64 grid
+# (configs/edgethink/exploratory/conventional_w4_g64.json). Launched only by scripts/edgethink/conventional_w4_23.py,
+# which applies that grid after the load and replaces the three paths below with the job's own.
+#
+# Supervision, schedule and header masking are those of the Prompt 21A shortest-natural arm
+# (sft_b1_21a_shortest_natural.yaml). What differs is the start (stock weights, not Pilot B1 step 600) and the grid.
+
+edgethink:
+  stage: sft
+  mask_assistant_header: true
+  quantizer:
+    bits: 3
+    group_size: 64
+    allowed_target_prefixes: [model.language_model]
+    expected_wrapped_linears: 258
+
+# --- Model ---
+model_name_or_path: /tmp/conv_w4/stock
+attn_implementation: sdpa
+use_liger_kernel: false
+
+# --- Dataset ---
+dataset:
+  - /tmp/bundle_io/dataset
+conversation_field: messages
+tools_field: tools
+train_on_completions_only: true
+assistant_message_template: "<|turn>model\n"
+chat_template: configs/edgethink/gemma4_edgethink_train.jinja
+force_chat_template: true
+
+# --- Training (fixed 350-step cosine horizon, effective batch = 8) ---
+per_device_train_batch_size: 2
+gradient_accumulation_steps: 4
+max_steps: 350
+learning_rate: 2.5e-06
+lr_scheduler_type: cosine
+warmup_steps: 18
+adam_beta2: 0.999
+max_grad_norm: 1.0
+weight_decay: 0.0
+seed: 42
+max_length: 9216
+packing: false
+padding_free: false
+gradient_checkpointing: true
+remove_unused_columns: false
+bf16_optimizer: true
+
+# --- Evaluation & Checkpoints ---
+eval_strategy: steps
+eval_steps: 50
+eval_on_start: true
+per_device_eval_batch_size: 2
+output_dir: /tmp/conv_w4/run
+save_strategy: steps
+save_steps: 175
+save_total_limit: 2
+save_only_model: false
+logging_steps: 1
+logging_first_step: true
+report_to: none

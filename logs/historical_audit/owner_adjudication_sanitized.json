@@ -1,0 +1,152 @@
+{
+  "adjudicated_at_utc": "2026-12-09T05:52:24Z",
+  "aggregate": {
+    "any_genuine_or_equivalent_in_calibration": false,
+    "any_genuine_or_equivalent_in_heldout_test": false,
+    "any_genuine_or_equivalent_in_sealed_math500": false,
+    "any_genuine_or_equivalent_in_train": false,
+    "any_unresolved": false,
+    "counts_by_classification": {
+      "false_positive": 0,
+      "genuine_duplication": 0,
+      "materially_equivalent": 0,
+      "template_similarity": 3,
+      "unresolved": 0
+    },
+    "counts_by_corpus": {
+      "dev_math": {
+        "false_positive": 0,
+        "genuine_duplication": 0,
+        "materially_equivalent": 0,
+        "template_similarity": 2,
+        "unresolved": 0
+      },
+      "math500": {
+        "false_positive": 0,
+        "genuine_duplication": 0,
+        "materially_equivalent": 0,
+        "template_similarity": 1,
+        "unresolved": 0
+      }
+    },
+    "counts_by_origin": {
+      "calibration_172": {
+        "flagged": 0
+      },
+      "heldout_test": {
+        "false_positive": 0,
+        "flagged": 1,
+        "genuine_duplication": 0,
+        "materially_equivalent": 0,
+        "template_similarity": 1,
+        "unresolved": 0
+      },
+      "train": {
+        "false_positive": 0,
+        "flagged": 2,
+        "genuine_duplication": 0,
+        "materially_equivalent": 0,
+        "template_similarity": 2,
+        "unresolved": 0
+      }
+    },
+    "total_flagged_cases": 3,
+    "unique_flagged_candidate_corpus_pairs": 2
+  },
+  "all_pinned_hashes_verified": true,
+  "cases": {
+    "g0_v4_dev_math": {
+      "bundle_tag": "g0_v4",
+      "candidate_assistant_sha256": "9c71dc889dbd5d2864b195b3d4536f7a60421c555d5aaee41bb53dd9c3e8e059",
+      "candidate_id": "sft20a/train_math_v4/38597/g1",
+      "candidate_user_sha256": "9e14381bb36240ed1b0d1366ac375a8fbf8d2795bd43c65ccba277871f07246f",
+      "candidates_sha256": "ed685ff5fc03734549237c6a065e4bf0cea984e2ce21955dfe145db4045f1023",
+      "case_id": "g0_v4_dev_math",
+      "classification": "template_similarity",
+      "corpus": "dev_math",
+      "matched_candidate_variant": "raw",
+      "matched_reference_count": 1,
+      "max_containment": 0.6667,
+      "max_jaccard": 0.5,
+      "origin_role": "train",
+      "origin_split": "g0_training_rows_v4.jsonl",
+      "report_path": "logs/wave_g_curated/sealed_g0_v4_dev_math.json",
+      "report_sha256": "7b8da6678c48d4b9d3e8b321db53e6f9e7eafaaeed3618783edbd74dab833d2f",
+      "same_answer_or_isomorphic": "no",
+      "source_texts_sha256": "8e558ae6a6e81d4d7ed74e0e8d57b8b0f9b9a70e65b95a779d8b66efc61088f2",
+      "strongest_level": "near_duplicate",
+      "triggered_by": [
+        "jaccard"
+      ]
+    },
+    "h3_cal_test_math500": {
+      "bundle_tag": "h3_cal_test",
+      "candidate_assistant_sha256": "6a036809feec9506fd167644d01213cacbc98970549ed37091373aedda5f4511",
+      "candidate_id": "sft_test::train_math/35022/s0",
+      "candidate_user_sha256": "8b7fe717f14e4a08bcb275dc1f0e6493777e1074c2e1e630308bd8d9d41476f1",
+      "candidates_sha256": "5e95361457a353a73991103fcbd5f8a927f09230b7ce090f9891a96ff34f8688",
+      "case_id": "h3_cal_test_math500",
+      "classification": "template_similarity",
+      "corpus": "math500",
+      "matched_candidate_variant": "both",
+      "matched_reference_count": 1,
+      "max_containment": 0.8889,
+      "max_jaccard": 0.8,
+      "origin_role": "heldout_test",
+      "origin_split": "shortest_natural_sft/dataset[test]",
+      "report_path": "logs/historical_audit/sealed_h3_cal_test_math500.json",
+      "report_sha256": "1dfd37336ab3b7134b74e15ad8ebe4922ded654291fee035e7df74e4169f4818",
+      "same_answer_or_isomorphic": "no",
+      "source_texts_sha256": "b234cb37933a04b533621eb48d21bba3899b993df48415d507db6ac6f819a971",
+      "strongest_level": "near_duplicate",
+      "triggered_by": [
+        "containment",
+        "jaccard"
+      ]
+    },
+    "h3_sft_train_dev_math": {
+      "bundle_tag": "h3_sft_train",
+      "candidate_assistant_sha256": "9c71dc889dbd5d2864b195b3d4536f7a60421c555d5aaee41bb53dd9c3e8e059",
+      "candidate_id": "sft20a/train_math_v4/38597/g1",
+      "candidate_user_sha256": "9e14381bb36240ed1b0d1366ac375a8fbf8d2795bd43c65ccba277871f07246f",
+      "candidates_sha256": "9f0e1f9813fd93abba5e21f10bf85ea7d85c64e2f170639526e8c49970a83c58",
+      "case_id": "h3_sft_train_dev_math",
+      "classification": "template_similarity",
+      "corpus": "dev_math",
+      "matched_candidate_variant": "raw",
+      "matched_reference_count": 1,
+      "max_containment": 0.6667,
+      "max_jaccard": 0.5,
+      "origin_role": "train",
+      "origin_split": "shortest_natural_sft/dataset[train]",
+      "report_path": "logs/historical_audit/sealed_h3_sft_train_dev_math.json",
+      "report_sha256": "3b9a8bb51ed394bbbf31464980af35dda2814f057ae15d25021129a892d1afda",
+      "same_answer_or_isomorphic": "no",
+      "source_texts_sha256": "f71c111b17e7beaabd8dae7369228676e0469bbb81e3aea1b0b66eef9eac0dea",
+      "strongest_level": "near_duplicate",
+      "triggered_by": [
+        "jaccard"
+      ]
+    }
+  },
+  "cross_case_equivalence": {
+    "h3_sft_train_and_g0_v4_same_candidate_assistant_sha256": true,
+    "h3_sft_train_and_g0_v4_same_candidate_id": true,
+    "h3_sft_train_and_g0_v4_same_candidate_user_sha256": true,
+    "h3_sft_train_and_g0_v4_same_matched_references": true
+  },
+  "matching_config": {
+    "near_duplicate": {
+      "min_containment": 0.7,
+      "min_jaccard": 0.5,
+      "min_shingles_for_containment": 4,
+      "shingle_words": 5
+    },
+    "structural": {
+      "min_numbers": 4,
+      "min_tokens": 8
+    }
+  },
+  "sanitization_guarantee": "Closed-vocabulary owner classifications and aggregate scores only; contains zero reference text, answers, IDs, line numbers, filenames, n-grams, shingles, or reference hashes.",
+  "schema": "edgethink.historical_contamination_adjudication.v1"
+}

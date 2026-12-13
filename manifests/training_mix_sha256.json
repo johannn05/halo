@@ -1,0 +1,797 @@
+{
+  "format_version": 1,
+  "name": "mix_75_25_v4",
+  "builder": [
+    "scripts/edgethink/offline_generation.py math-rows",
+    "scripts/edgethink/build_training_pools.py",
+    "scripts/edgethink/token_balanced_mix.py",
+    "scripts/edgethink/finalize_training_mix.py"
+  ],
+  "tokenizer": "google/gemma-4-E4B-it@4ecc2ba63bcac23ba4a767fc87025b1450f84c9c",
+  "rows": 16424,
+  "supervised_tokens": 22478645,
+  "categories": {
+    "math": {
+      "rows": 5395,
+      "supervised_tokens": 17052724,
+      "share_of_supervised_tokens": 0.75862,
+      "target_share": 0.75
+    },
+    "instruction_following": {
+      "rows": 3973,
+      "supervised_tokens": 2166466,
+      "share_of_supervised_tokens": 0.09638,
+      "target_share": 0.1
+    },
+    "general_qa": {
+      "rows": 1604,
+      "supervised_tokens": 1722765,
+      "share_of_supervised_tokens": 0.07664,
+      "target_share": 0.08
+    },
+    "tool_calling": {
+      "rows": 5452,
+      "supervised_tokens": 1536690,
+      "share_of_supervised_tokens": 0.06836,
+      "target_share": 0.07
+    }
+  },
+  "math_share_of_supervised_tokens": 0.75862,
+  "non_math_share_of_supervised_tokens": 0.24138,
+  "share_tolerance": 0.01,
+  "thinking": {
+    "switch": "a thinking-off row starts with the system message __EDGETHINK_NO_THINK__, which the pinned training template removes; every other row renders thinking on",
+    "split_categories": [
+      "instruction_following",
+      "general_qa"
+    ],
+    "assignment": {},
+    "rows": {
+      "math": {
+        "on": 5395,
+        "off": 0
+      },
+      "instruction_following": {
+        "on": 1256,
+        "off": 2717
+      },
+      "general_qa": {
+        "on": 611,
+        "off": 993
+      },
+      "tool_calling": {
+        "on": 5452,
+        "off": 0
+      }
+    },
+    "supervised_tokens": {
+      "math": {
+        "on": 17052724,
+        "off": 0
+      },
+      "instruction_following": {
+        "on": 1081860,
+        "off": 1084606
+      },
+      "general_qa": {
+        "on": 860863,
+        "off": 861902
+      },
+      "tool_calling": {
+        "on": 1536690,
+        "off": 0
+      }
+    },
+    "rows_thinking_off": 3710,
+    "rows_thinking_on": 12714,
+    "token_id_parity_with_the_hub_template": {
+      "rows_with_reasoning_identical_up_to_the_first_thought": 12714,
+      "thinking_off_rows_identical_to_the_hub_rendering": 3710
+    },
+    "thinking_on_rows_without_a_thought": 0,
+    "thoughts_required": true
+  },
+  "rows_rendering_back_to_the_teachers_sampled_tokens": {
+    "math": 5120,
+    "instruction_following": 3973,
+    "general_qa": 1604,
+    "tool_calling": 5452
+  },
+  "tool_rows": {
+    "with_a_call": 3833,
+    "without_a_call": 1619,
+    "single_turn": true
+  },
+  "rendered_tokens_per_row": {
+    "median": 723,
+    "p95": 5213,
+    "max": 8559,
+    "rows_over_4096": 1577,
+    "rows_over_8192": 17
+  },
+  "vram_probe_rows": {
+    "file": "vram8192_qad.jsonl",
+    "rendered_tokens": [
+      8187,
+      8176,
+      8161,
+      8160,
+      8149,
+      8147,
+      8147,
+      8146,
+      8136,
+      8136,
+      8129,
+      8128,
+      8115,
+      8115,
+      8104,
+      8093
+    ],
+    "categories": {
+      "math": 16
+    }
+  },
+  "halo_schema": {
+    "conversation_field": "messages (JSON text, parsed by Halo per row)",
+    "tools_field": "tools (JSON text or null)",
+    "rows_rendering_identically_to_their_selected_form": 16424
+  },
+  "held_out": {
+    "file": "heldout.jsonl",
+    "rows": 137,
+    "selected_rows_left_out_of_training": 137,
+    "repeated_rows": 2752
+  },
+  "dedup": {
+    "ngram_size": 13,
+    "eval_sets": {
+      "MATH-500": 500,
+      "AIME-2024-2026": 90,
+      "dev_math": 150,
+      "ifeval_frozen_160": 160,
+      "mmlu_pro_non_math_frozen_240": 240,
+      "bfcl_frozen_160": 160
+    },
+    "categories": {
+      "math": {
+        "candidates": 5993,
+        "kept": 5993,
+        "removed": 0,
+        "similar_training_rows_kept": 178,
+        "detail": {
+          "disclosure": "deduplicated under specified matching procedures",
+          "procedure": {
+            "order": [
+              "exact",
+              "normalized",
+              "fuzzy_13gram"
+            ],
+            "ngram_size": 13,
+            "min_ngram_overlap": 1,
+            "normalization": "lowercase; drop $ \\( \\) \\[ \\] \\left \\right; collapse whitespace; strip outer punctuation",
+            "max_keep": null
+          },
+          "num_candidates": 5993,
+          "num_kept": 5815,
+          "num_removed": 178,
+          "num_not_considered_after_max_keep": 0,
+          "benchmarks": {
+            "MATH-500": {
+              "num_prompts": 500,
+              "exact": 0,
+              "normalized": 0,
+              "fuzzy_13gram": 0,
+              "total": 0
+            },
+            "AIME-2024-2026": {
+              "num_prompts": 90,
+              "exact": 0,
+              "normalized": 0,
+              "fuzzy_13gram": 0,
+              "total": 0
+            },
+            "dev_math": {
+              "num_prompts": 150,
+              "exact": 0,
+              "normalized": 0,
+              "fuzzy_13gram": 0,
+              "total": 0
+            },
+            "ifeval_frozen_160": {
+              "num_prompts": 160,
+              "exact": 0,
+              "normalized": 0,
+              "fuzzy_13gram": 0,
+              "total": 0
+            },
+            "mmlu_pro_non_math_frozen_240": {
+              "num_prompts": 240,
+              "exact": 0,
+              "normalized": 0,
+              "fuzzy_13gram": 0,
+              "total": 0
+            },
+            "bfcl_frozen_160": {
+              "num_prompts": 160,
+              "exact": 0,
+              "normalized": 0,
+              "fuzzy_13gram": 0,
+              "total": 0
+            }
+          }
+        }
+      },
+      "instruction_following": {
+        "candidates": 5436,
+        "kept": 5436,
+        "removed": 0,
+        "similar_training_rows_kept": 337,
+        "detail": {
+          "disclosure": "deduplicated under specified matching procedures",
+          "procedure": {
+            "order": [
+              "exact",
+              "normalized",
+              "fuzzy_13gram"
+            ],
+            "ngram_size": 13,
+            "min_ngram_overlap": 1,
+            "normalization": "lowercase; drop $ \\( \\) \\[ \\] \\left \\right; collapse whitespace; strip outer punctuation",
+            "max_keep": null
+          },
+          "num_candidates": 5436,
+          "num_kept": 5099,
+          "num_removed": 337,
+          "num_not_considered_after_max_keep": 0,
+          "benchmarks": {
+            "MATH-500": {
+              "num_prompts": 500,
+              "exact": 0,
+              "normalized": 0,
+              "fuzzy_13gram": 0,
+              "total": 0
+            },
+            "AIME-2024-2026": {
+              "num_prompts": 90,
+              "exact": 0,
+              "normalized": 0,
+              "fuzzy_13gram": 0,
+              "total": 0
+            },
+            "dev_math": {
+              "num_prompts": 150,
+              "exact": 0,
+              "normalized": 0,
+              "fuzzy_13gram": 0,
+              "total": 0
+            },
+            "ifeval_frozen_160": {
+              "num_prompts": 160,
+              "exact": 0,
+              "normalized": 0,
+              "fuzzy_13gram": 0,
+              "total": 0
+            },
+            "mmlu_pro_non_math_frozen_240": {
+              "num_prompts": 240,
+              "exact": 0,
+              "normalized": 0,
+              "fuzzy_13gram": 0,
+              "total": 0
+            },
+            "bfcl_frozen_160": {
+              "num_prompts": 160,
+              "exact": 0,
+              "normalized": 0,
+              "fuzzy_13gram": 0,
+              "total": 0
+            }
+          }
+        }
+      },
+      "general_qa": {
+        "candidates": 3571,
+        "kept": 3571,
+        "removed": 0,
+        "similar_training_rows_kept": 189,
+        "detail": {
+          "disclosure": "deduplicated under specified matching procedures",
+          "procedure": {
+            "order": [
+              "exact",
+              "normalized",
+              "fuzzy_13gram"
+            ],
+            "ngram_size": 13,
+            "min_ngram_overlap": 1,
+            "normalization": "lowercase; drop $ \\( \\) \\[ \\] \\left \\right; collapse whitespace; strip outer punctuation",
+            "max_keep": null
+          },
+          "num_candidates": 3571,
+          "num_kept": 3382,
+          "num_removed": 189,
+          "num_not_considered_after_max_keep": 0,
+          "benchmarks": {
+            "MATH-500": {
+              "num_prompts": 500,
+              "exact": 0,
+              "normalized": 0,
+              "fuzzy_13gram": 0,
+              "total": 0
+            },
+            "AIME-2024-2026": {
+              "num_prompts": 90,
+              "exact": 0,
+              "normalized": 0,
+              "fuzzy_13gram": 0,
+              "total": 0
+            },
+            "dev_math": {
+              "num_prompts": 150,
+              "exact": 0,
+              "normalized": 0,
+              "fuzzy_13gram": 0,
+              "total": 0
+            },
+            "ifeval_frozen_160": {
+              "num_prompts": 160,
+              "exact": 0,
+              "normalized": 0,
+              "fuzzy_13gram": 0,
+              "total": 0
+            },
+            "mmlu_pro_non_math_frozen_240": {
+              "num_prompts": 240,
+              "exact": 0,
+              "normalized": 0,
+              "fuzzy_13gram": 0,
+              "total": 0
+            },
+            "bfcl_frozen_160": {
+              "num_prompts": 160,
+              "exact": 0,
+              "normalized": 0,
+              "fuzzy_13gram": 0,
+              "total": 0
+            }
+          }
+        }
+      },
+      "tool_calling": {
+        "candidates": 7536,
+        "kept": 7536,
+        "removed": 0,
+        "similar_training_rows_kept": 6352,
+        "detail": {
+          "disclosure": "deduplicated under specified matching procedures",
+          "procedure": {
+            "order": [
+              "exact",
+              "normalized",
+              "fuzzy_13gram"
+            ],
+            "ngram_size": 13,
+            "min_ngram_overlap": 1,
+            "normalization": "lowercase; drop $ \\( \\) \\[ \\] \\left \\right; collapse whitespace; strip outer punctuation",
+            "max_keep": null
+          },
+          "num_candidates": 7536,
+          "num_kept": 1184,
+          "num_removed": 6352,
+          "num_not_considered_after_max_keep": 0,
+          "benchmarks": {
+            "MATH-500": {
+              "num_prompts": 500,
+              "exact": 0,
+              "normalized": 0,
+              "fuzzy_13gram": 0,
+              "total": 0
+            },
+            "AIME-2024-2026": {
+              "num_prompts": 90,
+              "exact": 0,
+              "normalized": 0,
+              "fuzzy_13gram": 0,
+              "total": 0
+            },
+            "dev_math": {
+              "num_prompts": 150,
+              "exact": 0,
+              "normalized": 0,
+              "fuzzy_13gram": 0,
+              "total": 0
+            },
+            "ifeval_frozen_160": {
+              "num_prompts": 160,
+              "exact": 0,
+              "normalized": 0,
+              "fuzzy_13gram": 0,
+              "total": 0
+            },
+            "mmlu_pro_non_math_frozen_240": {
+              "num_prompts": 240,
+              "exact": 0,
+              "normalized": 0,
+              "fuzzy_13gram": 0,
+              "total": 0
+            },
+            "bfcl_frozen_160": {
+              "num_prompts": 160,
+              "exact": 0,
+              "normalized": 0,
+              "fuzzy_13gram": 0,
+              "total": 0
+            }
+          }
+        }
+      }
+    },
+    "selected_rows_rechecked": 16561,
+    "surviving_overlaps": 0
+  },
+  "tool_rows_validated": "rendered tokens",
+  "files": [
+    {
+      "file": "mix.jsonl",
+      "rows": 16424,
+      "bytes": 84871382,
+      "sha256": "bd184fc4916596444ca230f7e1475eab7a13b12d0601c12a5e274029dc205382"
+    },
+    {
+      "file": "row_stats.jsonl",
+      "rows": 16424,
+      "bytes": 2953811,
+      "sha256": "56b1a4c134b835f2b32a9caa933c5767506b79056034caa4653a9e7485c86199"
+    },
+    {
+      "file": "heldout.jsonl",
+      "rows": 137,
+      "bytes": 705468,
+      "sha256": "9b6e1299c94b90bc6501363553eb7a4a7454c17cd9b07903f0d2227cc936ef5c"
+    },
+    {
+      "file": "smoke8.jsonl",
+      "rows": 8,
+      "bytes": 41438,
+      "sha256": "7fe39a7d095ad167f40a4618431c452e3fea063d36c8b3c6e28f2892d282eec4"
+    },
+    {
+      "file": "vram8192_qad.jsonl",
+      "rows": 16,
+      "bytes": 323851,
+      "sha256": "f3c67c7cc8b17192281265b270c24e3db541565021e9ae0b590b11dca818ac5a"
+    },
+    {
+      "file": "mix_rows.jsonl",
+      "rows": 16561,
+      "bytes": 84183744,
+      "sha256": "a16a8f740b83c97ea77b229e3898361b1b122032b6622cd17f252cfd8833d011"
+    },
+    {
+      "file": "grpo_fixture.jsonl",
+      "rows": 4,
+      "bytes": 129392,
+      "sha256": "85073979e3b0b96fcb63aa445fa01e74a5bf1a54be0c4bbf848722ecec2612a0"
+    },
+    {
+      "file": "grpo_fixture_smoke.jsonl",
+      "rows": 3,
+      "bytes": 88489,
+      "sha256": "86d99ae82b1cd99aa88c7d881863522795f28dbe1a98cad274692b29473cb9da"
+    },
+    {
+      "file": "vram8192_grpo.jsonl",
+      "rows": 3,
+      "bytes": 227736,
+      "sha256": "b23803e4fcaeb12fcc9822c8c233ff4b54919f345a73385373067f2933ff004f"
+    }
+  ],
+  "supersedes": {
+    "name": "mix_75_25_v3",
+    "rows": 6847,
+    "supervised_tokens": 9266295,
+    "math_share_of_supervised_tokens": 0.75861,
+    "thinking": "per row",
+    "files": {
+      "mix.jsonl": "abc65523c7d6968a81c12cee6162834b47f04e50149b08c6f9174d44744153ae",
+      "row_stats.jsonl": "663be8d4b92aa4ce9c133097a38c041e4eaf935668b87bc92ddedcdabe67ee57",
+      "smoke8.jsonl": "7781a89b08363e53be5b5b2759608865b0950e053f343befa69faaae528542a9",
+      "vram8192_qad.jsonl": "9c24ee9d9aa8c9ef68ceb38709ec16413cf91556080e8787142914adf2057ce4",
+      "mix_rows.jsonl": "6adc816cf411b8cd026953eef680a56ca8d322af4cd325b6622f49bd25ba3243",
+      "grpo_fixture.jsonl": "85073979e3b0b96fcb63aa445fa01e74a5bf1a54be0c4bbf848722ecec2612a0",
+      "grpo_fixture_smoke.jsonl": "86d99ae82b1cd99aa88c7d881863522795f28dbe1a98cad274692b29473cb9da",
+      "vram8192_grpo.jsonl": "b23803e4fcaeb12fcc9822c8c233ff4b54919f345a73385373067f2933ff004f"
+    }
+  },
+  "sources": {
+    "math": {
+      "prompts": "train_math (manifests/dataset_splits_sha256.json), from agentica-org/DeepScaleR-Preview-Dataset@b6ae8c60f5c1f2b594e2140b91c49c9ad0949e29 (MIT)",
+      "completions": "sampled from google/gemma-4-E4B-it@4ecc2ba63bcac23ba4a767fc87025b1450f84c9c in BF16 with vLLM 0.32.0, thinking on, temperature 1.0, top_p 0.95, top_k 64, at most 8192 tokens",
+      "why": "2,060 of the 2,500 train_math problems have no reference solution in the source",
+      "teacher_statistics": {
+        "requests": 2500,
+        "rows": 2351,
+        "left_out": {
+          "hit_token_limit": 149
+        },
+        "teacher_accuracy_on_kept_rows": 0.5466,
+        "rows_rendering_back_to_sampled_tokens": 2224,
+        "rows_compared_with_engine_token_ids": 2351,
+        "completion_tokens_mean": 3049.7,
+        "completion_tokens_median": 2766,
+        "completion_tokens_max": 8179
+      },
+      "kept": "every completion that ended by itself; correctness is recorded per row and decides nothing"
+    },
+    "instruction_following": {
+      "source": "allenai/tulu-3-sft-personas-instruction-following",
+      "revision": "fe0c7d350c9b4542b8d829a6f1daa1c259f0ba0e",
+      "license": "odc-by",
+      "files": [
+        "data/train-00000-of-00001.parquet"
+      ],
+      "usable_rows": 29523,
+      "pool_rows": 9000,
+      "supervised_tokens": 2622776,
+      "mean_supervised_tokens": 291.4
+    },
+    "general_qa": {
+      "source": "HuggingFaceH4/ultrachat_200k",
+      "revision": "8049631c405ae6576f93f445c6b8166f76f5505a",
+      "license": "mit",
+      "files": [
+        "data/train_sft-00000-of-00003-a3ecf92756993583.parquet"
+      ],
+      "usable_rows": 60317,
+      "pool_rows": 9000,
+      "supervised_tokens": 4766026,
+      "mean_supervised_tokens": 529.6
+    },
+    "tool_calling": {
+      "source": "NousResearch/hermes-function-calling-v1",
+      "revision": "dae3e1d28cfbcf4b915c04ea1e072030529b4bda",
+      "license": "apache-2.0",
+      "files": [
+        "func-calling.json",
+        "glaive-function-calling-5k.json"
+      ],
+      "usable_rows": 4468,
+      "pool_rows": 4468,
+      "supervised_tokens": 574395,
+      "mean_supervised_tokens": 128.6,
+      "rendered_mask_validation": "4468 of 4468 usable rows pass",
+      "multi_call_rows": 2302
+    },
+    "left_out_while_building_pools": {
+      "general_qa: empty turn": 9,
+      "general_qa: looks like math": 4158,
+      "general_qa: replies too long": 4805,
+      "instruction_following: reply too long": 457,
+      "tool_calling: a call names an undeclared tool or has no argument mapping": 735,
+      "tool_calling: a tool reply answers another call": 42,
+      "tool_calling: no tools declared": 926,
+      "tool_calling: rendered row refused (UndefinedError: 'dict object' has no attribute 'function')": 1,
+      "tool_calling: rendered row refused (ValueError: the tool call ending at position N is not followed by <|tool_r": 581,
+      "tool_calling: the dialogue does not end on an answer": 182,
+      "tool_calling: tool replies do not match the calls": 167
+    },
+    "eval_prompt_sets_deduplicated_against": {
+      "MATH-500": 500,
+      "AIME-2024-2026": 90,
+      "dev_math": 150,
+      "ifeval_frozen_160": 160,
+      "mmlu_pro_non_math_frozen_240": 240,
+      "bfcl_frozen_160": 160
+    },
+    "onpolicy_non_math_v3": {
+      "what": "first user turns of the deduplicated pools, answered by the BF16 teacher in the thinking mode the row is rendered in",
+      "teacher": "google/gemma-4-E4B-it@4ecc2ba63bcac23ba4a767fc87025b1450f84c9c",
+      "engine": "vLLM 0.32.0, temperature 1.0, top_p 0.95, top_k 64, max_new_tokens 4096",
+      "modal_run": "20261202T222858Z",
+      "requests": 9244,
+      "completion_tokens": 5004301,
+      "truncated": 14,
+      "prompt_token_mismatches": 0,
+      "filter_report": {
+        "requests": {
+          "general_qa/on": 800,
+          "general_qa/off": 1200,
+          "instruction_following/on": 1200,
+          "instruction_following/off": 1600,
+          "tool_calling/on": 4444
+        },
+        "kept": {
+          "general_qa/off": {
+            "rows identical to the sampled tokens: exact": 1152,
+            "rows": 1152,
+            "rows with a tool call": 0
+          },
+          "general_qa/on": {
+            "rows identical to the sampled tokens: exact": 728,
+            "rows": 728,
+            "rows with a tool call": 0
+          },
+          "instruction_following/off": {
+            "rows identical to the sampled tokens: exact": 1531,
+            "rows": 1531,
+            "rows with a tool call": 0
+          },
+          "instruction_following/on": {
+            "rows identical to the sampled tokens: exact": 1077,
+            "rows": 1077,
+            "rows with a tool call": 0
+          },
+          "tool_calling/on": {
+            "rows identical to the sampled tokens: exact": 1118,
+            "rows": 3768,
+            "rows with a tool call": 2653,
+            "rows identical to the sampled tokens: up to the final stop token": 2650
+          }
+        },
+        "left_out": {
+          "general_qa/off": {
+            "does not render back to the sampled tokens": 41,
+            "hit the token limit": 7
+          },
+          "general_qa/on": {
+            "thinking on: no thought channel": 30,
+            "does not render back to the sampled tokens": 35,
+            "hit the token limit": 7
+          },
+          "instruction_following/off": {
+            "does not render back to the sampled tokens": 69
+          },
+          "instruction_following/on": {
+            "thinking on: no thought channel": 60,
+            "does not render back to the sampled tokens": 63
+          },
+          "tool_calling/on": {
+            "thinking on: no thought channel": 659,
+            "more than one tool call in the turn": 9,
+            "tool call not in native form": 2,
+            "does not render back to the sampled tokens": 6
+          }
+        },
+        "completion_tokens": {
+          "general_qa/off": {
+            "total": 987428,
+            "mean": 857.1423611111111,
+            "max": 3622
+          },
+          "general_qa/on": {
+            "total": 1056506,
+            "mean": 1451.2445054945056,
+            "max": 4000
+          },
+          "instruction_following/off": {
+            "total": 597158,
+            "mean": 390.0444154147616,
+            "max": 2436
+          },
+          "instruction_following/on": {
+            "total": 929797,
+            "mean": 863.3212627669452,
+            "max": 3466
+          },
+          "tool_calling/on": {
+            "total": 1060039,
+            "mean": 281.3266985138004,
+            "max": 2340
+          }
+        },
+        "every_kept_row_renders_back_to_the_sampled_tokens": "exactly, or up to the final stop token of a tool call",
+        "math": {
+          "candidates": 2351,
+          "kept": 2219,
+          "left_out_without_a_thought": 132
+        }
+      }
+    },
+    "onpolicy_v4": {
+      "what": "fresh prompts answered by the BF16 teacher: 4,200 math problems of the DeepScaleR source in no existing split, and instruction-following and QA prompts the v3 mix did not use; the tool pool is the v3 pool twice",
+      "teacher": "google/gemma-4-E4B-it@4ecc2ba63bcac23ba4a767fc87025b1450f84c9c",
+      "modal_run": "generate_onpolicy_v4",
+      "engine": "vLLM 0.32.0, temperature 1.0, top_p 0.95, top_k 64; max_new_tokens 8192 (math), 4096 (others)",
+      "requests": 9000,
+      "completion_tokens": 17320949,
+      "truncated": 195,
+      "prompt_token_mismatches": 0,
+      "filter_report": {
+        "requests": {
+          "general_qa/on": 600,
+          "general_qa/off": 1200,
+          "instruction_following/on": 800,
+          "instruction_following/off": 2200
+        },
+        "kept": {
+          "general_qa/off": {
+            "rows identical to the sampled tokens: exact": 1152,
+            "rows": 1152,
+            "rows with a tool call": 0
+          },
+          "general_qa/on": {
+            "rows identical to the sampled tokens: exact": 539,
+            "rows": 539,
+            "rows with a tool call": 0
+          },
+          "instruction_following/off": {
+            "rows identical to the sampled tokens: exact": 2118,
+            "rows": 2118,
+            "rows with a tool call": 0
+          },
+          "instruction_following/on": {
+            "rows identical to the sampled tokens: exact": 710,
+            "rows": 710,
+            "rows with a tool call": 0
+          }
+        },
+        "left_out": {
+          "general_qa/off": {
+            "does not render back to the sampled tokens": 47,
+            "hit the token limit": 1
+          },
+          "general_qa/on": {
+            "does not render back to the sampled tokens": 35,
+            "thinking on: no thought channel": 22,
+            "hit the token limit": 4
+          },
+          "instruction_following/off": {
+            "does not render back to the sampled tokens": 82
+          },
+          "instruction_following/on": {
+            "thinking on: no thought channel": 48,
+            "does not render back to the sampled tokens": 41,
+            "hit the token limit": 1
+          }
+        },
+        "completion_tokens": {
+          "general_qa/off": {
+            "total": 1050096,
+            "mean": 911.5416666666666,
+            "max": 3578
+          },
+          "general_qa/on": {
+            "total": 781023,
+            "mean": 1449.0222634508348,
+            "max": 3911
+          },
+          "instruction_following/off": {
+            "total": 876927,
+            "mean": 414.0354107648725,
+            "max": 2568
+          },
+          "instruction_following/on": {
+            "total": 628429,
+            "mean": 885.1112676056338,
+            "max": 3584
+          }
+        },
+        "every_kept_row_renders_back_to_the_sampled_tokens": "exactly, or up to the final stop token of a tool call",
+        "fresh_math": {
+          "requests": 4200,
+          "rows": 4011,
+          "left_out": {
+            "hit_token_limit": 189
+          },
+          "teacher_accuracy_on_kept_rows": 0.541,
+          "rows_rendering_back_to_sampled_tokens": 3812,
+          "rows_compared_with_engine_token_ids": 4011,
+          "completion_tokens_mean": 3018.5,
+          "completion_tokens_median": 2752,
+          "completion_tokens_max": 8185,
+          "kept_with_exactly_one_thought": 3774,
+          "left_out_without_one": 237
+        },
+        "pool_rows": {
+          "math": 5993,
+          "instruction_following": 5436,
+          "general_qa": 3571,
+          "tool_calling": 7536
+        },
+        "tool_rows": "the v3 pool 2 times: its prompts are used up"
+      }
+    }
+  }
+}

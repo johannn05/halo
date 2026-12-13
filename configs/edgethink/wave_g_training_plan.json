@@ -1,0 +1,887 @@
+{
+  "title": "Wave G training plan: G1 first, then G0, from the post-Wave-D H3-QAT master; costs, screening counts, the curated alternative and forced-budget readiness",
+  "status": "plan only; nothing launched; written 2026-12-07, Modal path, G1-first gate, G0 prespecification and the deferred note added 2026-12-08 (CPU, $0). Every dollar below is an estimate from measured Wave D / Wave E / Wave G Phase 1 / Prompt 23 jobs unless marked measured",
+  "driver": {
+    "script": "scripts/edgethink/wave_g_train.py",
+    "arms": [
+      "configs/edgethink/wave_g_g1.yaml",
+      "configs/edgethink/wave_g_g0.yaml"
+    ],
+    "path": "HF Jobs h200, image public.ecr.aws/whitecircle/halo:hopper-1.3.0, Halo 1.3.0 scripts/training/sft.py run unchanged through h3_qat_23.run_training (Wave D's loader, observer and HeaderMaskingCollator patches)",
+    "kept_from_wave_d": [
+      "fixed affine W3 g=32 gate/up on 3049efa3...84bc (84 buffers byte-checked at each stage and at staging), live symmetric W4 g=64 attention/down",
+      "every tensor outside the 258 decoder linears frozen at stock BF16 (1,818 checked equal to stock at staging); PLE BF16 in training, INT4 at deployment (disclosed mismatch)",
+      "mask_assistant_header (HeaderMaskingCollator), AdamWBF16 via bf16_optimizer, max_length 9,216",
+      "step-0 screen, real pause with full checkpoint, screen and h3_qat_screen.GATE at the pause, exact resume (step and fake-quantized digest), held-out loss at every eval step",
+      "staging of the 258 trained masters with the Hub listing confirmation (h3_qat_23.confirm_published)",
+      "deploy: h3_affine_23 eval job (pack, verify-packed served decoder digest == the run's final fake-quantized digest, probe, frozen 710 seed 0, serving bench) reading <output>/train"
+    ],
+    "added": [
+      "the two step-0 digests split: load_start checks the grid calibration binding 1aa88e95...8adb, start_hybrid the start master's step-0 digest 441ddfb2...7dfe (= Wave D train_report final_snap_sha256, read from artifacts/h3_qat_23/train/train_report.json)",
+      "dataset SHA-256 pinned in the arm and re-hashed in the job from the uploaded Arrow folder",
+      "W3 code mobility (84 fixed-affine layers, INT3 codes under the published grid) and W4 mobility (codes and BF16 group scales, 174 layers) at the pause and at the end, never pooled",
+      "grad norms per step (max, non-finite count), in-run num_unmasked_output_tokens_seen summed over both stages against the offline count (flag beyond 0.5%)",
+      "refusals: wrong master hash, unrecorded start, swapped digests, output outside wave_g_23/<tag> or inside h3_qat_23/ or conv_w4_23/, missing or mismatched dataset hash, row count not 8 x steps, expected time over 90% of the limit, worst case over the cap",
+      "bucket guard: start master listed at 7,780,467,752 bytes, no other wave_g_23/**/decoder_master.safetensors, bucket + fallback repository (5,914,469,108 B) + new master under 80.0 GB"
+    ],
+    "commands_not_run": {
+      "build_g1": "python scripts/edgethink/wave_g_train.py build-g1 --components configs/edgethink/wave_g_training_plan.json --steps 200 --out artifacts/wave_g/g1_v1",
+      "lock_g1": "write manifest.json dataset_sha256 into configs/edgethink/wave_g_g1.yaml (wave_g.dataset_sha256) and commit",
+      "plan_g1": "python scripts/edgethink/wave_g_train.py plan --recipe configs/edgethink/wave_g_g1.yaml --bucket <user>/<bucket>",
+      "launch_g1": "python scripts/edgethink/wave_g_train.py submit --recipe configs/edgethink/wave_g_g1.yaml --bucket <user>/<bucket> --spent-dollars <hf spent on this line> --launch --wait",
+      "deploy_g1": "python scripts/edgethink/wave_g_train.py deploy --recipe configs/edgethink/wave_g_g1.yaml --bucket <user>/<bucket> --launch --wait",
+      "build_g0": "python scripts/edgethink/wave_g_train.py match-g0 --g1-dataset artifacts/wave_g/g1_v1/rows.jsonl --out artifacts/wave_g/g0_v1",
+      "between_arms": "copy wave_g_23/g1_v1/train/decoder_master.safetensors to the Modal Volume (modal_stage_bucket.py --fetch with --sha256), confirm, remove it from the bucket; the guard refuses G0 until then"
+    },
+    "open_items": [
+      "validation-partition scoring (160 items) is not wired into the deploy job; it needs the wave_g_rollouts/wave_g_verify serving path pointed at the arm's packed model",
+      "B200 confirmation needs modal_b200_smoke_23.py to pack a Wave G master (it packs H3-QAT-4 from the Volume today)",
+      "ruff not installed on this workstation; no in-image lint of the new files"
+    ],
+    "modal_path": {
+      "script": "scripts/edgethink/wave_g_train_modal.py (imports wave_g_train: the arm file, check_arm, the digest wiring and train-job unchanged)",
+      "status": "prepared, never run on Modal: needs the 5-step smoke before the full run",
+      "image": "public.ecr.aws/whitecircle/halo:hopper-1.3.0 (the Prompt 23 / modal_affine_sft_23 trainer image, base.TRAINER_ENV), checkout under /opt/edgethink",
+      "gpu_function": "one H200, 4 CPU, 64 GiB, 256 GiB ephemeral disk, retries 0 (a preempted run fails loud; its output folder then refuses a rerun), timeout 42 min (EDGETHINK_WAVE_G_MODAL_TIMEOUT_MIN), smoke function 20 min",
+      "start": "Volume masters/h3_qat_23/decoder_master.safetensors, SHA-256 against masters/h3_qat_23/checksums.json, the arm pin and wave_g_train.START_MASTERS (7,780,467,752 B) on a 4-CPU check function before any GPU starts; train-job's load_start hashes it again",
+      "grid": "Volume b200_smoke_23/inputs_h3_qat_23/affine_params_conv_w4_h3_affine.safetensors (no checksums.json there), checked against the arm pin 3049efa3...84bc in the check and by load_start",
+      "stock": "Volume hf/hub/models--google--gemma-4-E4B-it/snapshots/4ecc2ba6... passed as train-job --stock (no Hub download)",
+      "dataset": "the Arrow folder, its manifest and the screen uploaded to runs/wave_g_<tag>/inputs/; the check and train-job re-hash the dataset against the arm pin, the check hashes the screen against the local file",
+      "outputs": "runs/wave_g_<tag>/train/ (smoke: runs/wave_g_<tag>/smoke/), refused when not empty; train_report.json, screens, stage records, decoder_master.safetensors; seal writes checksums.json only when the job passed and the file on the Volume is the one it hashed at 7,780,467,752 B",
+      "kept_from_hf_path": "step-0 screen, real pause with full checkpoint (container disk), screen and gate at the pause, exact resume (step and fake-quantized digest), held-out loss at every eval step, W3/W4 mobility at pause and end, grad norms, in-run supervised tokens against the offline count (0.5%)",
+      "refusals": "every check_arm refusal except the HF job's own limit and cap; start or grid without a Volume copy; output folder not empty; smoke step leaving no resume; worst case over the arm cap (smoke $2.00); expected time over 90% of the timeout; spent + worst case over the Modal balance ($8.81); a G1 launch whose G0 is not locked and matched to exactly these G1 rows (unless --no-g0-deviation with match-g0's unmatched report); missing uploads",
+      "commands_not_run": {
+        "plan_g1": "python scripts/edgethink/wave_g_train_modal.py plan --recipe configs/edgethink/wave_g_g1.yaml",
+        "smoke_g1": "python scripts/edgethink/wave_g_train_modal.py launch --recipe configs/edgethink/wave_g_g1.yaml --smoke-step 5 --spent-dollars <modal billing report, competition line> --wait",
+        "launch_g1": "python scripts/edgethink/wave_g_train_modal.py launch --recipe configs/edgethink/wave_g_g1.yaml --spent-dollars <after the smoke> --wait",
+        "fetch_records": "python -m modal volume get edgethink-runs runs/wave_g_g1_v1/train/train_report.json artifacts/wave_g_23/g1_v1/train/ (and checksums.json, screen_step*.json, stage*.json)",
+        "stage_master_for_hf_deploy": "python -m modal run scripts/edgethink/modal_stage_bucket.py --bucket <user>/<bucket> --weights runs/wave_g_g1_v1/train/decoder_master.safetensors --aux-dir hf/hub/models--google--gemma-4-E4B-it/snapshots/4ecc2ba63bcac23ba4a767fc87025b1450f84c9c --dest wave_g_23/g1_v1/train --out logs/wave_g/stage_g1_master.json; then hf buckets cp artifacts/wave_g_23/g1_v1/train/train_report.json hf://buckets/<user>/<bucket>/wave_g_23/g1_v1/train/train_report.json",
+        "deploy_g1_on_hf": "python scripts/edgethink/wave_g_train.py deploy --recipe configs/edgethink/wave_g_g1.yaml --bucket <user>/<bucket> --launch --wait",
+        "after_deploy": "remove wave_g_23/g1_v1/train/decoder_master.safetensors from the bucket once the deploy passed (the Volume copy and its checksums.json stay): the bucket then holds no Wave G master for G0's deploy"
+      },
+      "export_and_eval_paths": {
+        "native_export": "HF: the Wave C eval job of wave_g_train.py deploy (overlay, pack h3_qat_ple_int4, verify-packed: served decoder digest == train_report final_snap_sha256, probe, frozen 710 seed 0, serving bench) after one Volume->bucket copy of the master; $0.89 measured for H3-QAT-4. Not on Modal: modal_b200_smoke_23's CPU-Sandbox pack and its overlay hard-wire the H3-QAT-4 master folder and decoder digest 441ddfb2 (a Wave G master needs that script parameterized), and the 710-prompt evaluation would then run on a Modal H200 Sandbox, off the RTX PRO 6000 hardware the incumbent's seed-0 baseline was measured on (the incumbent would have to be re-run there too)",
+        "seed0_eval": "HF RTX PRO 6000 inside the deploy job above (validated in Wave D/E); modal_train_eval generate (vLLM Sandbox, H200) exists but is hardware-mismatched to the baseline; Modal's RTX PRO 6000 lists $3.39/h GPU plus 3x Sandbox CPU and memory against HF's $2.75/h",
+        "validation_160_v2": "not wired anywhere yet (open item): the cheapest correct path is an HF RTX PRO 6000 job on the wave_g_rollouts serving path (pack, serve, one sample per item, seed 9,300,000 + i, verifier v2 locally), incumbent first ($0.49 standalone), G1 the same or appended to its deploy job (+$0.18)"
+      }
+    }
+  },
+  "bucket_finding": {
+    "bucket_bytes_last_measured": 68420000000,
+    "fallback_repository_bytes": 5914469108,
+    "new_master_bytes_guarded": 7900000000,
+    "bucket_peak_bytes": 76320000000,
+    "bucket_guard_bytes": 80000000000,
+    "private_peak_bytes": 82234469108,
+    "private_guard_bytes": 95000000000,
+    "verdict": "the guard as it is now (bucket alone against 80 GB, bucket plus private repositories against 95 GB; Phase 1B) admits G1 on HF: 68.42 + 7.90 = 76.32 GB and 76.32 + 5.91 = 82.23 GB. The earlier verdict (82.19 GB against 80 GB) counted the fallback repository in the bucket line. The Modal path writes no master to the bucket for training; its HF deploy needs one master copy there"
+  },
+  "g1_components": {
+    "note": "provisional supervised-token shares; paths are where the locked component files will be written; a row whose target text an external API generated carries provenance.api_generated_target true and is excluded unless --allow-api-targets (quarantined pending licence)",
+    "components": [
+      {
+        "name": "hard_science_quant",
+        "kind": "new",
+        "path": "artifacts/wave_g/components/hard_science_quant.jsonl",
+        "target_share": 0.35,
+        "g0_stratum": "math"
+      },
+      {
+        "name": "student_math",
+        "kind": "new",
+        "path": "artifacts/wave_g/components/student_math.jsonl",
+        "target_share": 0.3,
+        "g0_stratum": "math"
+      },
+      {
+        "name": "worked_solutions",
+        "kind": "new",
+        "path": "artifacts/wave_g/components/worked_solutions.jsonl",
+        "target_share": 0.1,
+        "g0_stratum": "math"
+      },
+      {
+        "name": "replay",
+        "kind": "replay",
+        "path": "artifacts/sft_efficiency_20a/shortest_natural_sft/dataset",
+        "target_share": 0.25,
+        "categories": [
+          "instruction_following",
+          "general_qa",
+          "tool_calling"
+        ]
+      }
+    ],
+    "rules": {
+      "order": "sha256('wave_g|new|' + id) for new rows, sha256('wave_g|replay|' + id) for replay; each component cut where its supervised tokens reach share x T, T the largest budget whose cuts hold at most 8 x steps rows, replay fills the last few rows",
+      "rejected": "rows over 9,216 rendered tokens under the pinned training template (Halo drops them silently), repeated ids, quarantined API targets",
+      "no_padding": "a component that runs out is reported short; nothing is repeated",
+      "share_tolerance": 0.03,
+      "data_gate": "under 600 new rows G1 is not run (protocol)",
+      "supervised_tokens": "pinned jinja and tokenizer, spans from each '<|turn>model\\n' through '<turn|>' with tool replies masked and the 3 header tokens masked (Halo's padded completion spans + HeaderMaskingCollator)",
+      "counter_check": "on the 4,612 shortest_natural_sft train rows the offline counter gives 1,185.4 supervised tokens per row; Wave D's in-run counter gave 1,195.5 per row on its 2,000-row draw (-0.8%, inside that draw's sampling error); the run must agree within 0.5% with its own epoch"
+    },
+    "expected_mix_at_200_steps": {
+      "basis": "Phase 1 mean tokens of correct attempts (STEM 1,630, math 1,961), worked solutions about 2,500 (assumed), replay rows of shortest_natural_sft general categories 568 (measured: IF 551 x 951 rows, QA 1,096 x 810, tool 281 x 1,432)",
+      "rows": {
+        "hard_science_quant": 405,
+        "student_math": 289,
+        "worked_solutions": 76,
+        "replay": 830
+      },
+      "new_rows": 770,
+      "supervised_tokens_per_step": 9436,
+      "ratio_to_wave_d": 0.99,
+      "at_150_steps_new_rows": 578,
+      "reading": "200 steps uses about 770 verified new rows, 150 steps about 578; the 600-row data gate counts eligible verified rows, so a 150-step G1 still needs 600 verified rows on hand and leaves about 20 unused"
+    }
+  },
+  "g0_matching": {
+    "rule": "identical replay rows (ids); each G1 new row replaced by the first unused shortest_natural_sft train row in sha256('wave_g|g0|' + id) order from its stratum (component g0_stratum; pool math = category math, general = the rest) and supervised-token quantile bin of G1's stratum distribution (10 bins, then 20, then 40; nearest bin when one runs dry, counted)",
+    "criterion": "total supervised tokens within 2% of G1 by the same counter, identical row count and so identical update count (max_steps x 8); else no G0 and a recorded deviation",
+    "pool_fact": "shortest_natural_sft math rows: 1,419, mean 2,574.6 supervised tokens; G1's math-stratum rows are expected around 1,600-2,500, so the length match is feasible on this pool"
+  },
+  "costs": {
+    "basis": {
+      "hf_h200_dollars_per_hour": 5.0,
+      "hf_rtx_pro_6000_dollars_per_hour": 2.75,
+      "wave_d_job": "1,952 s for 250 steps incl. pause, two screens, staging ($2.71 measured): 628 s fixed + 5.296 s/step at 9,564 supervised tokens/step",
+      "proportional_scaling_as_asked": {
+        "200_steps_seconds": 1561.6,
+        "200_steps_dollars": 2.17,
+        "150_steps_seconds": 1171.2,
+        "150_steps_dollars": 1.63
+      },
+      "used_here": "fixed + per-step model of wave_g_protocol.training_seconds plus 120 s for the two mobility checkpoint loads (wave_g_train.expected_training_seconds); more conservative than proportional",
+      "token_sensitivity": "at 1.5 x Wave D's supervised tokens per step: 200 steps 2,336.8 s $3.25, 150 steps 1,939.6 s $2.69; the plan refuses a dataset whose expected time passes 90% of the 48-minute limit (about 1.74 x)"
+    },
+    "items": {
+      "dataset_construction": {
+        "dollars": 3.7,
+        "provider": "HF RTX PRO 6000 (+ Baseten 0.00 while teacher outputs are quarantined; up to 1.80 if cleared)",
+        "basis": "Phase 1: about 2,700 candidates for 800 accepted at 29.4% post-cap acceptance, $3.2 student generation + $0.5 fixed; 150 steps (about 600 new): $2.90",
+        "at_150_steps": 2.9,
+        "prerequisite": "a revised pool (harder math, unit-aware STEM verifier, sealed check, licence decisions); the revised 180-question pilot first: $0.50 HF + $0.15 Baseten"
+      },
+      "revised_pilot": {
+        "dollars": 0.5,
+        "provider": "HF RTX PRO 6000",
+        "note": "Phase 1 recommendation before scaling"
+      },
+      "incumbent_validation_baseline_seed0": {
+        "dollars": 0.49,
+        "provider": "HF RTX PRO 6000",
+        "seconds": 640,
+        "note": "H3-QAT-4 on the 160 validation items, its own job"
+      },
+      "g1_smoke_optional": {
+        "dollars": 0.95,
+        "provider": "HF h200",
+        "note": "5-step pause/resume smoke into wave_g_23/g1_v1/smoke; Wave D's smokes cost $0.91 and $0.99. The new code reuses Wave D's tested stage path; the first refusal point (step-0 digest) is reached about 6 minutes into the full run"
+      },
+      "g1_training": {
+        "dollars": 2.51,
+        "provider": "HF h200",
+        "seconds": 1807.2,
+        "steps": 200,
+        "at_150_steps": {
+          "seconds": 1542.4,
+          "dollars": 2.14
+        },
+        "worst_case_cap": 4.0
+      },
+      "g1_seed0_eval_and_validation": {
+        "dollars": 1.07,
+        "provider": "HF RTX PRO 6000",
+        "note": "0.89 measured (Wave D H3-QAT-4 deploy job, 1,165 s: pack, verify-packed, probe, frozen 710 seed 0, serving bench) + 0.18 for the 160 validation items"
+      },
+      "g0_training": {
+        "dollars": 2.51,
+        "provider": "HF h200",
+        "seconds": 1807.2,
+        "at_150_steps": {
+          "seconds": 1542.4,
+          "dollars": 2.14
+        }
+      },
+      "g0_seed0_eval_and_validation": {
+        "dollars": 1.07,
+        "provider": "HF RTX PRO 6000"
+      },
+      "g1_seeds_1_2": {
+        "dollars": 1.18,
+        "provider": "HF RTX PRO 6000",
+        "conditional": "G1 passes the screen",
+        "note": "0.81 (Wave E W4-4 confirmation, 1,064 s) + 0.37 validation"
+      },
+      "g0_seeds_1_2": {
+        "dollars": 1.18,
+        "provider": "HF RTX PRO 6000",
+        "conditional": "G1 or G0 passes"
+      },
+      "serving_and_b200_confirmation": {
+        "dollars": 1.12,
+        "provider": "Modal (B200 + CPU pack) ",
+        "note": "serving bench is inside the seed-0 job; B200 pack + smoke $0.97 measured for H3-QAT-4 + $0.15 Volume copy; needs modal_b200_smoke_23 to pack a Wave G master"
+      },
+      "h3_affine_4_seeds_1_2": {
+        "dollars": 0.81,
+        "provider": "HF RTX PRO 6000",
+        "note": "completes the pre-Wave-D H3-Affine-4 three-seed record"
+      },
+      "volume_copies_of_masters": {
+        "dollars": 0.3,
+        "provider": "Modal CPU",
+        "note": "two 7.8 GB masters at about $0.15 each; required by the one-master bucket rule"
+      }
+    },
+    "g1_train_plus_initial_eval": {
+      "dollars": 3.58,
+      "at_150_steps": 3.21,
+      "target": 4.0,
+      "reading": "under the $4 target at 200 or 150 steps when supervised tokens per step stay within about 1.3 x Wave D's; the expected mix is about 1.0 x"
+    },
+    "totals": {
+      "hf_g1_first_path": {
+        "dollars": 8.27,
+        "items": "dataset 3.70 + revised pilot 0.50 + incumbent baseline 0.49 + G1 training 2.51 (smoke excluded) + G1 eval 1.07 - not counting G0"
+      },
+      "hf_all_200_steps": {
+        "dollars": 15.02,
+        "with_optional_smoke": 15.97
+      },
+      "hf_all_150_steps": {
+        "dollars": 13.48
+      },
+      "modal": {
+        "dollars": 1.42
+      },
+      "available": {
+        "hf_dev": 16.59,
+        "modal_competition_funded_dev": 8.81
+      }
+    },
+    "provider_recommendation": "HF for all G1/G0 training and evaluation: wave_g_train.py runs only there (h200 trainer image, bucket mount, Hub confirmation), it is the path Wave D validated, and HF RTX PRO 6000 evaluation keeps the incumbent's hardware and image for the seed-0 contrasts. Modal for what already runs there and what HF cannot hold: the B200 confirmation, the Volume copies the one-master bucket rule requires, and (if HF tightens) the H3-Affine-4 seeds. Porting the hybrid QAT job to Modal would need a new driver and its own smoke, which the $8.81 does not justify. All-in HF at 200 steps ($15.02, $15.97 with the smoke) fits $16.59 with little room: run 150 steps or drop the smoke if data costs exceed the estimate. Update 2026-12-08: a Modal launcher for the same job now exists (driver.modal_path); see costs.modal_vs_hf for the itemized comparison and the recommendation (HF primary, Modal prepared as fallback with a mandatory smoke)",
+    "modal_vs_hf": {
+      "rates": {
+        "modal_h200_function_list": "$0.001386/s GPU + 4 cores x $0.0000131 + 64 GiB x $0.00000222 = $5.69/h (modal.com/pricing, read 2026-12-08)",
+        "modal_h200_measured": "$5.35/h billed (Prompt 23: $10.45 for 1.95 H200-hours)",
+        "modal_cpu_sandbox": "$0.00003942 per core-second and $0.00000667 per GiB-second (3x non-preemptible); Volume<->bucket copy of a 7.8 GB master recorded at ~$0.15-0.25",
+        "hf_h200": "$5.00/h",
+        "hf_rtx_pro_6000": "$2.75/h"
+      },
+      "training_time_model": "wave_g_train.expected_training_seconds (Wave D: 628 s fixed + 5.296 s/step x supervised-token ratio + 120 s mobility loads); Modal adds 90 s container start. Light = 200 steps at 1.0x Wave D tokens per step; central = curated 200 steps at 1.24x",
+      "items": {
+        "g1_smoke_5_steps": {
+          "modal": 1.22,
+          "modal_worst": 1.9,
+          "hf": 0.95,
+          "hf_status": "optional (Wave D smokes $0.91, $0.99)",
+          "modal_status": "required: the driver has never run on Modal (Volume stock path, ephemeral disk, seal)"
+        },
+        "input_upload_and_cpu_check": {
+          "modal": 0.01,
+          "hf": 0.0
+        },
+        "g1_training": {
+          "modal_light": 3.0,
+          "modal_central": 3.4,
+          "modal_measured_rate_central": 3.2,
+          "modal_worst": 3.98,
+          "hf_light": 2.51,
+          "hf_central": 2.87,
+          "hf_worst": 4.0,
+          "seconds_light": {
+            "modal": 1897,
+            "hf": 1807
+          },
+          "seconds_central": {
+            "modal": 2153,
+            "hf": 2063
+          }
+        },
+        "master_copy_per_arm": {
+          "modal": 0.25,
+          "hf": 0.25,
+          "note": "Modal path: Volume->bucket for the HF deploy; HF path: bucket->Volume before the next arm (one-master rule)"
+        },
+        "native_export_and_seed0_eval": {
+          "hf": 0.89,
+          "cap": 2.0,
+          "both_paths": "HF RTX PRO 6000 deploy job (pack, verify-packed digest parity, probe, frozen 710 seed 0, bench)"
+        },
+        "validation_160_v2_incumbent": {
+          "hf": 0.49,
+          "note": "not wired; one job"
+        },
+        "validation_160_v2_g1": {
+          "hf_standalone": 0.49,
+          "hf_in_deploy_job": 0.18
+        },
+        "g0_training": {
+          "modal_light": 3.0,
+          "modal_central": 3.4,
+          "hf_light": 2.51,
+          "hf_central": 2.87,
+          "conditional": "G0 locked before G1; run once G1 has been screened or in parallel"
+        },
+        "g0_eval_and_validation": {
+          "hf": 1.07,
+          "hf_with_standalone_validation": 1.38
+        },
+        "inference_seeds_1_2_per_arm": {
+          "hf": 1.18,
+          "note": "Modal is not cheaper for inference (RTX PRO 6000 $3.39/h GPU + Sandbox CPU/memory at 3x)"
+        },
+        "b200_confirmation_optional": {
+          "modal": 1.12,
+          "note": "needs modal_b200_smoke_23 parameterized for a Wave G master"
+        }
+      },
+      "totals": {
+        "g1_first_modal_training": {
+          "modal": "4.48-4.88 (worst 6.14)",
+          "hf": "1.87 (1.56 with validation in the deploy job)",
+          "all": "6.35-6.75"
+        },
+        "g1_first_hf_training": {
+          "hf": "4.38-4.74 (+0.95 optional smoke)",
+          "modal": "0.25",
+          "all": "4.63-4.99"
+        },
+        "with_g0_modal_training": {
+          "modal": "7.73-8.53 expected; the launcher's balance gate (spent + 42-minute worst case <= $8.81) admits G0 only while Modal spend is at most $4.83, so G0 usually lands on HF",
+          "hf": "3.25-3.56"
+        },
+        "with_g0_and_seeds_hf_training": {
+          "hf": "about 11.4 at the central shape (G1 2.87 + 0.89 + 0.49 + 0.49, G0 2.87 + 1.38, seeds 2 x 1.18) of the $16.07 HF development balance",
+          "modal": "0.50"
+        }
+      },
+      "recommendation": "HF for G1 and G0 training: about $1.7 cheaper for G1 (no mandatory smoke, $5.00/h against $5.35-5.69/h), the path Wave D validated end to end, one provider for the matched G1/G0 pair, and the whole G1+G0+seeds program (~$11.4) fits the $16.07 HF balance. Use the Modal path when HF is unavailable or HF dollars must be kept for evaluation: smoke first ($1.22, worst $1.90), then G1 ($3.00-3.40, worst $3.98); expect G0 to fall back to HF under the balance gate and record the provider difference (same H200 class, same image). Evaluation stays on HF RTX PRO 6000 in both cases"
+    }
+  },
+  "screening_seed0": {
+    "baseline": "H3-QAT-4 seed 0 on the frozen 710 (logs/23d/scores/h3_qat_ple_int4_seed0.json candidate.seeds[0])",
+    "baseline_counts": {
+      "strict_math": 85,
+      "relaxed_math": 86,
+      "ifeval": 131,
+      "mmlu_pro_non_math": 150,
+      "bfcl": 142,
+      "boxed_valid": 136,
+      "truncated": 12,
+      "n": {
+        "math": 150,
+        "ifeval": 160,
+        "mmlu_pro_non_math": 240,
+        "bfcl": 160
+      }
+    },
+    "baseline_relaxed_tokens_per_correct": {
+      "value": 6361.08,
+      "total_math_tokens": 547053,
+      "relaxed_correct": 86
+    },
+    "positive_if_any": {
+      "relaxed_math": {
+        "at_least_correct": 89,
+        "of": 150,
+        "percent": 59.33,
+        "gain_items": 3,
+        "rule": "+2 pp = 3.0 items"
+      },
+      "mmlu_pro": {
+        "at_least_correct": 155,
+        "of": 240,
+        "percent": 64.58,
+        "gain_items": 5,
+        "rule": "+2 pp = 4.8 items; 5 is the smallest attainable count at or over +2 pp (+2.08)"
+      },
+      "efficiency": {
+        "relaxed_tokens_per_correct_at_most": 5852,
+        "rule": "-8% of 6,361.08 = 5,852.19, i.e. total math tokens <= 5,852 x relaxed correct",
+        "without_correctness_loss": {
+          "relaxed_math_at_least": 86,
+          "strict_math_at_least": 85
+        }
+      }
+    },
+    "retention_all_required": {
+      "ifeval": {
+        "at_least_correct": 127,
+        "of": 160,
+        "max_drop_items": 4,
+        "rule": "2.0-2.5 pp = 3.2-4.0 items; 4 items (2.50 pp) is the only whole drop in the band"
+      },
+      "bfcl": {
+        "at_least_correct": 138,
+        "of": 160,
+        "max_drop_items": 4,
+        "rule": "as IFEval"
+      },
+      "strict_math": {
+        "at_least_correct": 82,
+        "of": 150,
+        "max_drop_items": 3,
+        "applies": "unless efficiency is the passing path, which requires no loss",
+        "status": "extension of the brief's IFEval/BFCL margins to math (2.5 pp = 3.75 items, rounded down)"
+      },
+      "mmlu_pro_non_math": {
+        "at_least_correct": 144,
+        "of": 240,
+        "max_drop_items": 6,
+        "applies": "unless MMLU-Pro is the passing path",
+        "status": "extension (2.5 pp = 6.0 items)"
+      },
+      "boxed_valid": {
+        "at_least": 130,
+        "of": 150,
+        "percent": 86.67,
+        "source": "wave_g_protocol.json"
+      },
+      "truncated": {
+        "at_most": 18,
+        "of": 150,
+        "percent": 12.0,
+        "source": "wave_g_protocol.json"
+      },
+      "relaxed_math": {
+        "at_least_correct": 84,
+        "of": 150,
+        "max_drop_items": 2,
+        "applies": "on every passing path",
+        "rule": "baseline 86 minus 2 items (1.33 pp) = 84, the lowest relaxed count of the incumbent's own three seeds (86, 85, 84; logs/23d-23e scores): a G1 under it is below anything H3-QAT-4 produced",
+        "binds": "the MMLU-Pro path, which otherwise has no relaxed-math floor; the efficiency path already requires relaxed >= 86 and strict >= 85 (positive_if_any.efficiency.without_correctness_loss), which is stricter and stays"
+      }
+    },
+    "health": {
+      "generation": "710 of 710 completions, 0 failed; collapsed 0; stutters 0; duplicate model headers 0; degenerate_loop_rate <= 0.45 (baseline 0.40)",
+      "training": "gradients on 258/258 layers at the first 4 steps of each stage; grad norms finite; 84 affine buffers identical; 1,818 non-decoder tensors equal stock; resume on the pause step with the stage digest and the same held-out loss before and after; held-out loss at the end not above step 0; in-run supervised tokens within 0.5% of the offline count"
+    },
+    "memory": "serialized checkpoint exactly 5,914,469,108 bytes (the incumbent's format); vLLM 'Model loading took' 5.97 +- 0.05 GiB on the offline probe at max_num_batched_tokens 16,384 (compare only at identical settings)",
+    "export_parity": "verify-packed 258/258 decoder layers exact; served decoder digest == train_report final_snap_sha256; 84 gate/up layers on 3049efa3... scales and zero points; Humming on gate_up_proj, Marlin on qkv/o/down",
+    "positive_transfer_validation_160": {
+      "definition": "on the 160-item validation partition (80 quantitative STEM, 80 math; disjoint from all training prompts by the partition hash), seed 0, one sample per item at the frozen sampling and caps, scored by wave_g_verify: G1 correct minus incumbent correct >= +3 items (+1.9 pp), neither stratum down by more than 2 items, and G1 minus G0 >= 0 once G0 exists",
+      "caveat": "Phase 1 found the STEM verifier and some WebInstruct golds unreliable (units, notation, tolerance); the same verifier scores both arms, so the difference is comparable, but the unit-aware verifier should land before this is read"
+    },
+    "reading": "a screen to decide what to confirm, not a test; one training run, one inference seed. Results between thresholds are inconclusive; H3-QAT-4 stays the locked fallback"
+  },
+  "curated_hard_domain_alternative": {
+    "what": "the same driver and arm file shape (wave_g_train.py, G1 recipe), data restricted to rows needing no licence decision on API outputs: verified student successes of H3-QAT-4 (Type A), worked solutions the project's own models wrote with the gold as a hint and passed the hint-leak check (Type C), and retention replay; teacher (Baseten/DeepSeek) targets stay quarantined",
+    "smallest_credible_config": {
+      "max_steps": 150,
+      "warmup_steps": 11,
+      "pause_step": 75,
+      "eval_steps": 30,
+      "save_steps": 75,
+      "rows": 1200,
+      "new_rows_at_least": 600,
+      "learning_rate": 2e-06,
+      "timeout_minutes": 40,
+      "cap_dollars": 3.5
+    },
+    "why_150": "the protocol's smallest horizon and its 600-row data gate; fewer rows means fewer steps, never padding",
+    "costs": {
+      "data": 2.9,
+      "training": 2.14,
+      "seed0_eval_and_validation": 1.07,
+      "total_hf": 6.11,
+      "baseten": 0.0
+    },
+    "before_dec_9": "compute fits in about 2.5 hours of wall time (two rollout jobs about 15 min each, training about 26 min, deploy about 20 min); what does not fit without the owner: the revised pool (Phase 1's math stratum is too easy for H3-QAT-4), the unit-aware STEM verifier, the sealed check, and the WebInstruct/Big-Math training decision. Runnable before Dec 9 only if those are settled by the morning of Dec 8"
+  },
+  "forced_budget_readiness": {
+    "question": "does the pinned vLLM 0.32.0 (image halo:vllm-0.32.0-1.3.0) accept --reasoning-parser gemma4 and a thinking_token_budget on the EdgeThink request path",
+    "verifiable_here": [
+      "Halo's own Gemma-4 GRPO recipes are written for it: examples/grpo/environmental/gemma4/vllm/gemma4-26b-a4b-code-contests-full-ep1.yaml line 2 serves with '--tool-call-parser gemma4 --reasoning-parser gemma4' on the patched vllm-server image and sets rollout_reasoning_end_token '<channel|>'",
+      "agent-docs/infrastructure/rollout-servers.md (Gemma 4 row of the parser table) asks for VLLM_REASONING_PARSER=gemma4 with any reasoning cap, and states that without a reasoning parser vLLM answers every request carrying thinking_token_budget with a 400",
+      "docker-compose.vllm.yml passes '--reasoning-parser ${VLLM_REASONING_PARSER}'; Halo sends thinking_token_budget only on chat/completions (halo/environments/rollouts/engine_wire.py _thinking_cap_fields)",
+      "the image's patches (docker/vllm/patches/vllm_reasoning_forced_end_patch.py, vllm_thinking_budget_completion_patch.py) act on Model Runner V2's budget; the latter leaves configurations whose forced sequence ends on the natural end marker (every upstream reasoning parser, Gemma 4's single '<channel|>' included) untouched"
+    ],
+    "not_verifiable_here": [
+      "vLLM is not installed on this host (pip show vllm: not found; import fails), so the 0.32.0 reasoning-parser registry cannot be read",
+      "docker/vllm/verify_image.py imports vllm.model_executor.models.gemma4 but asserts no gemma4 reasoning parser; no test in tests/ starts a server with it; no logged run in this repository shows the flag accepted",
+      "whether /v1/completions (the EdgeThink evaluation path, pre-rendered prompts) accepts thinking_token_budget",
+      "the EdgeThink serve command (modal_train_eval.vllm_serve_command) passes no --reasoning-parser today"
+    ],
+    "readiness": "specified, not implemented: documentation-level evidence that the flag exists in the pinned image; the 16-prompt smoke ($0.40, H3-QAT-4, B=1,024) is the gate. It needs a serve-command option for --reasoning-parser gemma4 and a request field, falling back to /v1/chat/completions with the pinned template if /v1/completions refuses the field (prompt token ids compared). The matched cutoff-vs-closure experiment ($2.52 seed 0, four models) waits on that smoke"
+  },
+  "curated_g1_shape": {
+    "basis": "the curated set: about 400-600 new rows plus replay at 30% of supervised tokens; replay rows from shortest_natural_sft general categories at 568 supervised tokens per row (measured); new rows 2,500-4,500 tokens (assumed: OpenR1 R1 traces filtered to fit 9,216 rendered tokens). One epoch, rows = 8 x steps, steps a multiple of 10 in [150, 200] (wave_g_protocol.schedule); build-g1 cuts each component at its token share, so nothing repeats and nothing is padded",
+    "rows_repeat": false,
+    "cases": [
+      {
+        "new_rows": 400,
+        "mean_new_tokens": 2500,
+        "rows_at_30pct": 1155,
+        "steps": 150,
+        "rows": 1200,
+        "replay_rows": 800,
+        "replay_token_share": 0.31,
+        "tokens_per_step_ratio_to_wave_d": 1.01,
+        "note": "1,155 rows is under 150 steps: replay fills to 1,200"
+      },
+      {
+        "new_rows": 500,
+        "mean_new_tokens": 2500,
+        "rows_at_30pct": 1443,
+        "steps": 180,
+        "rows": 1440,
+        "replay_rows": 940,
+        "replay_token_share": 0.3,
+        "tokens_per_step_ratio_to_wave_d": 1.04
+      },
+      {
+        "new_rows": 400,
+        "mean_new_tokens": 3500,
+        "rows_at_30pct": 1456,
+        "steps": 180,
+        "rows": 1440,
+        "replay_rows": 1040,
+        "replay_token_share": 0.3,
+        "tokens_per_step_ratio_to_wave_d": 1.16
+      },
+      {
+        "new_rows": 500,
+        "mean_new_tokens": 3500,
+        "rows_at_30pct": 1820,
+        "steps": 200,
+        "rows": 1600,
+        "replay_token_share_if_all_new_kept": 0.26,
+        "tokens_per_step_ratio_to_wave_d": 1.24,
+        "note": "central case; build-g1 holds 30% by using about 440 of the 500 new rows"
+      },
+      {
+        "new_rows": 600,
+        "mean_new_tokens": 3500,
+        "rows_at_30pct": 2185,
+        "steps": 200,
+        "rows": 1600,
+        "replay_token_share_if_all_new_kept": 0.21,
+        "tokens_per_step_ratio_to_wave_d": 1.39,
+        "note": "30% replay needs about 273 steps, over the protocol's 200: build-g1 keeps the share and leaves about 160 new rows unused"
+      },
+      {
+        "new_rows": 500,
+        "mean_new_tokens": 4500,
+        "rows_at_30pct": 2198,
+        "steps": 200,
+        "rows": 1600,
+        "tokens_per_step_ratio_to_wave_d": 1.5,
+        "note": "with every new row kept the ratio would be 1.50x (over 90% of the 42-minute Modal timeout); build-g1 holds the 30% share instead, using about 360 new rows at 1.22x, which fits"
+      }
+    ],
+    "data_gate": "wave_g_protocol.MIN_NEW_ROWS = 600 eligible verified new rows: a curated G1 with 400-599 rows is under the registered gate and build-g1 reports it as a problem; running it needs a logged deviation (protocol unchanged here)",
+    "messages_schema": "build-g1 reads a messages-schema component (messages as a list) through finalize_training_mix.to_halo_row, which needs id, messages and a boolean thinking key on every row (KeyError otherwise); rows already in Halo's flat format (messages as JSON text) pass unchanged; provenance.api_generated_target true is quarantined unless --allow-api-targets",
+    "share_bound": "at 200 steps and a 30% replay token share, supervised tokens per step are 1,600 rows' worth of x/0.7 where x(1/S + 0.4286/568) = 1,600: 1.15x Wave D at S = 3,500 and 1.22x at S = 4,500, so the costs' central 1.24x is an upper bound for a share-held G1"
+  },
+  "g1_first_gate": {
+    "registered": "2026-12-08, before any G1 or G0 training or result; integer counts on the frozen 710 at seed 0 against H3-QAT-4 seed 0, and on validation_160_v2 at seed 0 against H3-QAT-4 on the same items",
+    "qualifies_when_all": [
+      "positive on at least one path: relaxed math >= 89/150; or MMLU-Pro non-math >= 155/240; or relaxed tokens per correct <= 5,852 (total math tokens <= 5,852 x relaxed correct) with relaxed >= 86 and strict >= 85",
+      "retention floors: IFEval >= 127/160, BFCL >= 138/160, relaxed math >= 84/150 (every path), strict math >= 82/150 (unless the efficiency path, which needs >= 85), MMLU-Pro non-math >= 144/240 (unless the MMLU-Pro path), boxed valid >= 130/150, truncated <= 18/150",
+      "validation_160_v2 transfer: G1 correct - incumbent correct >= +3 of 160; G1 - incumbent >= -2 in each stratum (math 80; quantitative STEM 80: chemistry 41, physics 35, engineering 4); once G0 exists G1 - G0 >= 0; one sample per item, seed 9,300,000 + i, frozen sampling and caps, verifier v2 for both models",
+      "generation health: 710/710 completions, 0 failed requests, 0 collapsed, 0 stutters, 0 duplicate model headers, degenerate_loop_rate <= 0.45",
+      "training health: gradients on 258/258 layers at the first 4 steps of each stage, 0 non-finite grad norms, 84 affine buffers identical to 3049efa3..., 1,818 non-decoder tensors equal to stock, exact resume (pause step and stage digest, same held-out loss), held-out loss at the end <= step 0, in-run supervised tokens within 0.5% of the offline count",
+      "export integrity: verify-packed 258/258 decoder layers exact; served decoder digest == train_report final_snap_sha256 (the run's final fake-quantized digest); packed model.safetensors exactly 5,914,469,108 bytes; Humming on gate_up_proj, Marlin on qkv/o/down",
+      "footprint: vLLM 'Model loading took' within +-0.05 GiB of the incumbent's 5.97 GiB at identical settings (same image, GPU type, max_model_len 16,384, max_num_batched_tokens 16,384)"
+    ],
+    "otherwise": "between thresholds: inconclusive; any floor, health, integrity or footprint failure: not qualified. H3-QAT-4 stays the locked fallback either way; a qualified G1 goes to seeds 1-2 before any claim"
+  },
+  "g0_prespecification": {
+    "fixed_before_g1_results": "G0 is built from the locked G1 rows and its dataset_sha256 pinned in configs/edgethink/wave_g_g0.yaml and committed (with a git tag) before G1 is launched; wave_g_train_modal.py plan/launch refuses a G1 launch until G0 is locked and matched to exactly these G1 rows (same replay ids, G1 row count and supervised tokens as recorded by match-g0, identical Halo keys and wave_g start/grid/digest/pause fields). On the HF path the same check is `python scripts/edgethink/wave_g_train_modal.py plan --recipe configs/edgethink/wave_g_g1.yaml` (it reads nothing remote)",
+    "matched": [
+      "start master c109dac1...bc34, grid 3049efa3...84bc, step-0 digest 441ddfb2...7dfe",
+      "AdamWBF16 (bf16_optimizer), learning rate 2.0e-6, cosine, the schedule of protocol.schedule(steps) (warmup, pause = save, eval cadence), weight decay 0, max_grad_norm 1.0, seed 42, max_length 9,216, header masking",
+      "the replay rows (ids identical)",
+      "update count: max_steps x effective batch 8, one epoch of the same row count"
+    ],
+    "differs": "each G1 new row replaced by the first unused shortest_natural_sft train row in sha256('wave_g|g0|' + id) order from its stratum and supervised-token quantile bin (10, 20, then 40 bins); total supervised tokens within 2% of G1 by the same counter, else no G0 and a recorded deviation (match-g0 writes g0_match_report.json; the G1 launch then needs --no-g0-deviation <reference>)",
+    "commands_not_run": [
+      "the curated G1 (scripts/edgethink/wave_g_curated.py, in progress by another agent) calls build_g1 and write_dataset itself and writes artifacts/wave_g_curated/g1_dataset/ (rows.jsonl with each row's wave_g record, heldout.jsonl, dataset/, manifest.json) beside a messages-schema artifacts/wave_g_curated/g1_training_rows.jsonl",
+      "set wave_g.dataset_dir: artifacts/wave_g_curated/g1_dataset, wave_g.dataset_sha256 (its manifest.json) and max_steps/warmup_steps/eval_steps/save_steps/pause_step/held_out_loss_steps from protocol.schedule(steps_chosen) in configs/edgethink/wave_g_g1.yaml",
+      "python scripts/edgethink/wave_g_train.py match-g0 --g1-dataset artifacts/wave_g_curated/g1_dataset/rows.jsonl --out artifacts/wave_g_curated/g0_dataset",
+      "set the same Halo keys and schedule, wave_g.dataset_dir: artifacts/wave_g_curated/g0_dataset and wave_g.dataset_sha256 (its manifest.json) in configs/edgethink/wave_g_g0.yaml; commit both arms and tag before G1 is launched",
+      "python scripts/edgethink/wave_g_train_modal.py plan --recipe configs/edgethink/wave_g_g1.yaml   # must list no G0 problem (also the check for the HF path)"
+    ],
+    "messages_schema_check": "match-g0 reads the rows.jsonl write_dataset wrote (each row carries its wave_g record: kind, stratum, supervised tokens); the messages-schema g1_training_rows.jsonl is refused with a message naming build-g1. tests/edgethink/test_wave_g_train_modal.py runs a messages-schema component (messages as a list, thinking true) through build-g1 and match-g0 (G0 within 2%, same replay ids and update count) and shows a row without its thinking flag fails in build-g1"
+  },
+  "deferred_future_research": {
+    "status": "deferred until after the freeze; no code, no compute, not part of Wave G",
+    "idea": "quantization-aware excess-loss data selection: score candidate SFT rows by the deployed (fake-quantized W3/W4) student's loss minus a reference model's loss on the same supervised tokens (BF16 teacher or a holdout-trained reference), and train on the rows and tokens with the largest excess loss, which are learnable, worth learning and not yet learned under the quantization grid",
+    "inspired_by": [
+      {
+        "work": "RHO-LOSS: Prioritized Training on Points that are Learnable, Worth Learning, and Not Yet Learnt",
+        "authors": "Mindermann et al.",
+        "venue": "ICML 2022",
+        "url": "https://proceedings.mlr.press/v162/mindermann22a.html"
+      },
+      {
+        "work": "Rho-1: Not All Tokens Are What You Need",
+        "authors": "Lin et al.",
+        "year": 2024,
+        "url": "https://arxiv.org/abs/2404.07965"
+      }
+    ],
+    "open_questions": "the reference (BF16 stock, the incumbent's own BF16 master, or a small holdout-trained model); row- versus token-level selection under Halo's completion masks; whether the excess loss is dominated by grid-boundary effects that SFT cannot move (see the W3/W4 mobility records)"
+  },
+  "curated_v3": {
+    "dataset_dir": "artifacts/wave_g_curated/g1_dataset_v3",
+    "dataset_sha256": "1613dfab87e0e0d150a2c1815cd32243b89c3b42b22e259dae5c25cc0ca9dad5",
+    "messages_file": "artifacts/wave_g_curated/g1_training_rows_v3.jsonl",
+    "messages_sha256": "7a84f09a1a30d788a42db9ae0e1e463ae2469f65d998db46b607bb0a04964d15",
+    "id_text_map": "artifacts/wave_g_curated/id_text_map_v3.jsonl",
+    "id_text_map_sha256": "c07f57c85b45052d76a2bb55e26c6908d65ba91c270a7529712ded04a393de1c",
+    "contamination_gate": {
+      "status": "PASSED",
+      "owner_operated_report": "logs/wave_g_curated/sealed_g1_training_rows_v3.json",
+      "report_sha256": "2f24ca48eb9ffdae8bde2bdc705e133451bda04adf3e6e9fba64c089bbfd4ce6",
+      "gate_record": "logs/wave_g_curated/g1_v3_contamination_gate.json",
+      "candidates": 1200,
+      "decided_ids": 1200,
+      "retained": 1200,
+      "exclusions": 0,
+      "overlaps_any_method": 0,
+      "extraction_or_id_failures": 0,
+      "reference_texts_scanned": 43555,
+      "id_parity_verified": true
+    },
+    "rows": 1200,
+    "new_rows": 545,
+    "replay_rows": 655,
+    "steps": 150,
+    "supervised_tokens": 1195876,
+    "component_shares_supervised_tokens": {
+      "math": {"rows": 221, "tokens": 506716, "percent": 42.37},
+      "chemistry": {"rows": 243, "tokens": 244351, "percent": 20.43},
+      "physics": {"rows": 81, "tokens": 62081, "percent": 5.19},
+      "replay": {"rows": 655, "tokens": 382728, "percent": 32.0}
+    },
+    "sealed_exclusions_applied": [
+      "wave_g_curated/openr1_math/0836b0b5-da89-5d8a-8d51-3441f02cd1a7"
+    ],
+    "repeated_cleared_replay_row": "instruction_following/personas_IF_3ayk37m848lpdbmdbsoqlvk4/off (once, as #repeat1)",
+    "documented_limitations": [
+      "546->545 new rows, under the original 600-row target (owner-accepted deviation)",
+      "easy-mathematics skew: most OpenR1 rows have R1 pass fraction 1.0 under the 3,500-token cap (owner-accepted)"
+    ]
+  },
+  "validation_v2_transfer_rule": {
+    "partition": "artifacts/wave_g2/validation_160_v2.jsonl (math 80, quantitative STEM 80)",
+    "rule": "G1 correct count >= incumbent correct count + 3 (of 160), and neither stratum below the incumbent by more than 2 items",
+    "incumbent_baseline": "not yet measured; one HF RTX job, about $0.49, required before the G1 screen is read"
+  },
+  "protocol_amendment_g0": {
+    "status": "reference-scope investigation resolved (2026-12-08); G0 v3 restoration prepared, training remains disabled pending owner scoped check on revised v3 artifact and explicit clearance",
+    "reason": "G0 v2: 478 of its 546 continuation rows (all from shortest_natural_sft train_math, none of the 654 replay rows) were excluded by the owner's full-reference check because reference/ also holds DeepScaleR (40,315 rows) and train_math (2,500 rows).",
+    "owner_v2_per_folder_resolution": {
+      "aime_2024": {"reference_rows": 30, "overlaps": 0},
+      "aime_2025": {"reference_rows": 30, "overlaps": 0},
+      "aime_2026": {"reference_rows": 30, "overlaps": 0},
+      "math_500": {"reference_rows": 500, "overlaps": 0},
+      "dev_math_isolated": {"reference_rows": 150, "overlaps": 0, "candidates": 1200, "retained": 1200, "exclusions": 0},
+      "deepscaler_training_source": {"reference_rows": 40315, "overlaps": 478, "fuzzy_13gram": 441, "near_duplicate": 11, "structural": 26, "exact": 0, "normalized": 0},
+      "combined_project_splits": {"reference_rows": 2650, "overlaps": 177, "attributable_to": "train_math"}
+    },
+    "scope_qualification": "Accounts for the original G0 v2 exclusions by permitted training-source and training-partition overlap with zero detected overlap against the 590 scanned sealed benchmark questions and 150 development questions under unchanged thresholds; not a complete historical training-lineage contamination audit.",
+    "rule": "Under this documented reference-scope amendment, G0 may be restored as a conditional matched continuation control only after the owner runs the scoped contamination check (MATH-500, AIME 2024-2026, isolated dev_math.jsonl) on the reconciled G0 v3 candidate artifact (which differs from G0 v2 by 13 new continuation rows and 1 repeated cleared replay row), obtains zero exclusions, pins dataset_sha256 in wave_g_g0_curated.yaml, and gives explicit launch authorization.",
+    "fixed_before_g1": true
+  },
+  "g0_v3_restoration_prep": {
+    "status": "prepared_locally_disabled_in_config",
+    "reconciliation_record": "logs/wave_g_curated/g0_v3_reconciliation.json",
+    "dataset_dir": "artifacts/wave_g_curated/g0_dataset_v3",
+    "dataset_sha256": "cbcb1fd54622301b86d9d11f42c5861c167c3abf778039cd7645a6ba1cbcdb9a",
+    "messages_file": "artifacts/wave_g_curated/g0_training_rows_v3.jsonl",
+    "messages_sha256": "d9e9d40cea9cc9d0d63970afa06d2b0036d486f8d675f20d5d9616ac628d0b74",
+    "id_text_map": "artifacts/wave_g_curated/g0_id_text_map_v3.jsonl",
+    "id_text_map_sha256": "f617866fc853f79a5f109afb78fdc03c48e8da764e6c8ad0176c8adb57751c57",
+    "rows": 1200,
+    "continuation_rows": 545,
+    "replay_rows": 655,
+    "steps": 150,
+    "supervised_tokens": 1219202,
+    "relative_difference_vs_g1_v3": 0.01951,
+    "matched_within_2pct": true,
+    "identical_update_count": true,
+    "identical_replay_ids": true,
+    "new_continuation_rows_vs_v2": 13,
+    "dropped_continuation_rows_vs_v2": 14,
+    "shared_continuation_rows_vs_v2": 532,
+    "owner_scoped_check_required": true,
+    "config_pinned_sha256": null
+  },
+  "curated_v4": {
+    "status": "sealed_clearance_passed_authorized_for_execution",
+    "dataset_dir": "artifacts/wave_g_curated/g1_dataset_v4",
+    "dataset_sha256": "379954a4ad2b735338bbf782db94c15bb8b8b55f97c8deeb8fe52465619aa252",
+    "rows_jsonl_sha256": "eaf423ab80ea5b3df4958d7180ca685f2313fb2daf7647d1aa3e40025f6e0c81",
+    "messages_file": "artifacts/wave_g_curated/g1_training_rows_v4.jsonl",
+    "messages_sha256": "df66969cf1d9319f57e6665c176f58531ebd84c84abd0f2da6e333937b21a5f6",
+    "id_text_map": "artifacts/wave_g_curated/id_text_map_v4.jsonl",
+    "id_text_map_sha256": "00256548c82dd730e68322ffccc8a0365d4eae598de341cd9ae11910a09c8a9f",
+    "previous_dataset_sha256": "1613dfab87e0e0d150a2c1815cd32243b89c3b42b22e259dae5c25cc0ca9dad5",
+    "contamination_gate": {
+      "status": "PASSED",
+      "owner_operated_report": "logs/wave_g_curated/sealed_g1_training_rows_v4.json",
+      "report_sha256": "4ccd1b98ea289a5e3e323b914d8c227c4172fcdaeba86c7ed50f8e6eaa62665f",
+      "gate_record": "logs/wave_g_curated/g1_v4_contamination_gate.json",
+      "bound_messages_sha256": "df66969cf1d9319f57e6665c176f58531ebd84c84abd0f2da6e333937b21a5f6",
+      "candidates": 1200,
+      "decided_ids": 1200,
+      "retained": 1200,
+      "exclusions": 0,
+      "overlaps_any_method": 0,
+      "extraction_or_id_failures": 0,
+      "reference_texts_scanned": 43555,
+      "id_parity_verified": true
+    },
+    "rows": 1200,
+    "new_rows": 543,
+    "replay_rows": 657,
+    "unique_replay_rows": 654,
+    "max_replay_multiplicity": 2,
+    "steps": 150,
+    "supervised_tokens": 1193371,
+    "supervised_tokens_per_step": 7955.8,
+    "ratio_to_wave_d": 0.8319,
+    "component_shares_supervised_tokens": {
+      "math": {"rows": 220, "tokens": 505143, "percent": 42.33},
+      "chemistry": {"rows": 242, "tokens": 242625, "percent": 20.33},
+      "physics": {"rows": 81, "tokens": 62081, "percent": 5.20},
+      "replay": {"rows": 657, "tokens": 383522, "percent": 32.14}
+    },
+    "sealed_exclusions_applied": [
+      "wave_g_curated/openr1_math/0836b0b5-da89-5d8a-8d51-3441f02cd1a7"
+    ],
+    "audit_exclusions_applied": [
+      "wave_g_curated/nemotron_science_rqa/09b77513-9dce-4ea6-9eb9-e45b513fc578",
+      "wave_g_curated/openr1_math/341206ea-7c61-5345-b91f-cd0a05add122"
+    ],
+    "repeated_cleared_replay_rows": [
+      "instruction_following/personas_IF_3ayk37m848lpdbmdbsoqlvk4/off#repeat1",
+      "instruction_following/personas_IF_apo853iu6lib3y5p57vo8l6m/off#repeat2",
+      "tool_calling/glaive-function-calling-5k/94884db6-c486-4bf0-8d84-8d4eb3884a12/on#repeat3"
+    ],
+    "documented_limitations": [
+      "546->545->543 new rows, under the original 600-row target (owner-accepted deviation)",
+      "easy-mathematics skew and verbosity limitations (owner-accepted)"
+    ]
+  },
+  "g0_v4_restoration_prep": {
+    "status": "frozen_before_g1_disabled_in_config",
+    "reconciliation_record": "logs/wave_g_curated/g0_v4_reconciliation.json",
+    "dataset_dir": "artifacts/wave_g_curated/g0_dataset_v4",
+    "dataset_sha256": "269352d4e46387a52642424ec277e9c78859cff5ac8439a6ea1ce0a91b5f3143",
+    "rows_jsonl_sha256": "9b10f166f292763a1e81a6034dff5fad9c0b3c10190d136740c883963ce95a1b",
+    "messages_file": "artifacts/wave_g_curated/g0_training_rows_v4.jsonl",
+    "messages_sha256": "ed685ff5fc03734549237c6a065e4bf0cea984e2ce21955dfe145db4045f1023",
+    "id_text_map": "artifacts/wave_g_curated/g0_id_text_map_v4.jsonl",
+    "id_text_map_sha256": "b0702dabc4d4f019e98649851196c1e14011290ed398038041178cffdbc13887",
+    "rows": 1200,
+    "continuation_rows": 543,
+    "replay_rows": 657,
+    "steps": 150,
+    "supervised_tokens": 1216766,
+    "relative_difference_vs_g1_v4": 0.0196,
+    "matched_within_2pct": true,
+    "identical_update_count": true,
+    "identical_replay_ids": true,
+    "new_continuation_rows_vs_v2": 15,
+    "dropped_continuation_rows_vs_v2": 18,
+    "shared_continuation_rows_vs_v2": 528,
+    "owner_scoped_check_required": true,
+    "config_pinned_sha256": null
+  },
+  "storage_placement_plan": {
+    "measured_utc": "2026-12-08T16:15:00Z",
+    "live_bucket_bytes": 68523238291,
+    "live_bucket_files": 1453,
+    "live_private_repos": {
+      "johannn05/edgethink-h3-qat-4-fallback": 5946814441
+    },
+    "live_account_private_bytes": 74470052732,
+    "g1_master_placement": "hf://buckets/johannn05/edgethink-runs/wave_g_23/g1_cur1/train/decoder_master.safetensors (+7.780 GB)",
+    "g1_packed_placement": "private HF model repo johannn05/edgethink-g1-cur1-packed via --persist-private-repo (+5.947 GB, SHA256SUMS verified, 0 bucket bytes)",
+    "projected_peak_bucket_bytes": 76430000000,
+    "bucket_operational_stop_bytes": 80000000000,
+    "bucket_hard_guard_bytes": 82500000000,
+    "projected_peak_account_private_bytes": 88320000000,
+    "account_private_guard_bytes": 95000000000,
+    "ephemeral_only_artifacts": [
+      "Stage B intermediate checkpoint-75 (~32 GB, container /tmp/wave_g/run, deleted immediately after Stage 2 resume)",
+      "Stage A/C/D/E temporary stock overlays and packed working copies (/tmp/wave_c, /tmp/wave_g_val, removed in finally)"
+    ]
+  },
+  "curated_v4_execution": {
+    "completed_utc": "2026-12-08T17:40:00Z",
+    "verdict": "NOT_QUALIFIED_OUTCOME_A_H3_QAT_4_CONFIRMED",
+    "actual_hf_cost_usd": 2.7825,
+    "authorized_hf_cap_usd": 6.25,
+    "other_provider_cost_usd": 0.0,
+    "stage_a_incumbent_val160_v2": {
+      "job_id": "6b18343b126924c4c850be07",
+      "running_seconds": 433,
+      "cost_usd": 0.3308,
+      "correct": 73,
+      "n": 160,
+      "accuracy": 0.45625,
+      "by_stratum": {"math": {"correct": 24, "n": 80}, "stem": {"correct": 49, "n": 80}},
+      "by_domain": {"chemistry": {"correct": 21, "n": 41}, "physics": {"correct": 25, "n": 35}, "engineering": {"correct": 3, "n": 4}, "math": {"correct": 24, "n": 80}}
+    },
+    "stage_b_g1_v4_train": {
+      "job_id": "6b1836646c8590431151bcbc",
+      "running_seconds": 1097,
+      "cost_usd": 1.5236,
+      "final_step": 75,
+      "stopped_by_gate": true,
+      "stop_reason": "held_out_loss 0.424958 > step 0 0.385900 (Wave D shortest_natural_sft test split)",
+      "in_run_supervised_tokens": 600927,
+      "decoder_master_sha256": "2b8021988f065a788e46db3c15b0c85b834da9c850aba138c431f9cd87d00d71",
+      "final_snap_sha256": "9533635febadf4dec5824f66a7a5de1d701c5c80eb1eb5463d6734a4cf0fb590",
+      "w3_codes_changed_fraction": 0.001011,
+      "w4_codes_changed_fraction": 0.004565,
+      "w4_groups_changed_fraction": 0.095218,
+      "non_finite_grad_norms": 0,
+      "affine_buffers_identical": true,
+      "frozen_tensors_equal_to_stock": 1818
+    },
+    "stage_cd_g1_deploy_seed0": {
+      "job_id": "6b183b656c8590431151d222",
+      "running_seconds": 1215,
+      "cost_usd": 0.9281,
+      "verify_packed_passed": true,
+      "serialized_bytes": 5914469108,
+      "model_safetensors_sha256": "3c62e9581117d535306634137d3a954044b2cd2c58b53cc48b35ddbb698f9372",
+      "served_decoder_linear_sha256": "9533635febadf4dec5824f66a7a5de1d701c5c80eb1eb5463d6734a4cf0fb590",
+      "resident_weights_gib": 5.97,
+      "private_packed_repo": "johannn05/edgethink-g1-cur1-packed",
+      "private_packed_repo_bytes": 5946807236,
+      "private_packed_repo_verified_private": true,
+      "seed0_counts": {
+        "strict_math": 64,
+        "relaxed_math": 65,
+        "boxed_valid": 133,
+        "truncated": 7,
+        "ifeval": 127,
+        "mmlu_pro_non_math": 140,
+        "bfcl": 142,
+        "relaxed_tpc": 7805.2
+      },
+      "positive_paths_passed": 0,
+      "floors_failed": ["strict_math (64<82)", "relaxed_math (65<84)", "mmlu_pro_non_math (140<144)"],
+      "serving_c1_tok_s": 216.0,
+      "serving_c32_tok_s": 2792.6
+    },
+    "stage_e_g1_val160_v2": {
+      "status": "SKIPPED_PER_STAGE_D_FAIL_STOP_RULE",
+      "cost_usd": 0.0
+    },
+    "post_campaign_storage_bytes": {
+      "bucket": 76411238103,
+      "private_repos": 11893621677,
+      "account_total_private": 88304859780
+    }
+  }
+}

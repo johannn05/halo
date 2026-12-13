@@ -1,0 +1,164 @@
+{
+  "schema": "edgethink.trajectory_sanitization_and_trufflehog_audit.v1",
+  "generated_utc": "2026-12-12T21:27:26.241043+00:00",
+  "claude_code_cleanup_period_days": "unset (defaults to 30; strictly != 0; verified in ~/.claude/settings.json and settings.local.json)",
+  "other_agents_checked": {
+    "cursor_halo_sessions": 0,
+    "codex_installed": false,
+    "gemini_cli_tmp": false
+  },
+  "coverage": {
+    "total_discovered": 98,
+    "included_total": 83,
+    "excluded_total": 15,
+    "included_by_agent": {
+      "Antigravity": 26,
+      "Claude Code": 5,
+      "Claude Code Subagent": 52
+    },
+    "excluded_by_agent": {
+      "Antigravity": 1,
+      "Claude Code": 14
+    },
+    "exclusion_reasons": {
+      "excluded_unrelated_claude_project": 14,
+      "unrelated_session_no_submission_markers": 1
+    },
+    "included_raw_bytes": 231709538,
+    "included_redacted_bytes": 236112997,
+    "active_session_note": "Includes snapshot of current Antigravity session b59e24b3 up to rebuild timestamp; owner refreshes once more only if capturing final Phase 2 turn prior to upload."
+  },
+  "redaction_summary": {
+    "total_redactions": 90167,
+    "by_category": {
+      "secrets": 15,
+      "pii": 86850,
+      "private_infra": 2994,
+      "sealed_guard": 308,
+      "custom": 0
+    },
+    "by_rule": {
+      "pii:email": 299,
+      "pii:linux_home_path": 14,
+      "pii:local_username": 2496,
+      "pii:macos_user_path": 20454,
+      "pii:phone_context": 6,
+      "pii:windows_user_path": 63581,
+      "private_infra:aws_account_arn": 6,
+      "private_infra:modal_internal_id": 2768,
+      "private_infra:private_ipv4": 132,
+      "private_infra:unc_network_path": 86,
+      "private_infra:vast_ssh_endpoint": 2,
+      "sealed_guard:sealed_reference": 308,
+      "secrets:aws_access_key": 2,
+      "secrets:bearer_auth": 1,
+      "secrets:github_token": 2,
+      "secrets:hf_token": 2,
+      "secrets:openai_or_sk_key": 2,
+      "secrets:url_embedded_creds": 6
+    },
+    "prior_40_sealed_hits_resolved": true,
+    "sealed_guard_total_redactions": 308
+  },
+  "independent_pii_secret_sealed_verification": {
+    "files_scanned": 83,
+    "total_bytes_scanned": 236112997,
+    "total_residual_hits": 0,
+    "passed": true,
+    "extra_raw_text_residual_checks": {
+      "residual_local_username": 0,
+      "residual_edgethink_sealed_path": 0,
+      "residual_final300_gold": 0,
+      "residual_spotcheck_100": 0,
+      "residual_reference_datasets_math500": 0,
+      "residual_prefixed_hf_gh_sk_akia_tokens": 0
+    },
+    "all_extra_checks_zero": true
+  },
+  "standalone_trufflehog_verification": {
+    "competition_compliance_note": "AGENTS.md recommends `trufflehog filesystem ./trajectories` and notes Docker only as a convenience (`runs it without an install`); competition/submission.yaml asks for `a scanner such as trufflehog filesystem ./trajectories`. Docker is NOT mandated by competition rules; using the official pinned standalone TruffleHog v3.88.25 binary satisfies competition requirements.",
+    "docker_status": "Docker Desktop engine unresponsive on host per owner diagnostics; Docker fallback authorized (zero Docker repair attempted).",
+    "release_url": "https://github.com/trufflesecurity/trufflehog/releases/tag/v3.88.25",
+    "release_asset": "trufflehog_3.88.25_windows_amd64.tar.gz",
+    "official_archive_sha256_expected": "d10164b1dc3d9db0844e8dcda7a9b79a1ee37f6a43f89bdd28503fe544b1dcb8",
+    "downloaded_archive_sha256_actual": "d10164b1dc3d9db0844e8dcda7a9b79a1ee37f6a43f89bdd28503fe544b1dcb8",
+    "archive_checksum_verified": true,
+    "extracted_executable_bytes": 195359232,
+    "extracted_executable_sha256": "4a6bc8ae0a5ecbf5e1f994b2b06dcfd84c1aa23822e3f0ac96bd631909a6a6b4",
+    "verified_version_output": "trufflehog 3.88.25",
+    "scan_flags": [
+      "--no-update",
+      "--fail",
+      "--json",
+      "--results=verified,unverified,unknown",
+      "--no-verification"
+    ],
+    "privacy_verification_difference": "Passed --no-verification with --results=verified,unverified,unknown --fail so zero candidate tokens are transmitted to external third-party verification endpoints while every detector regex match (unverified included) is still reported and triggers exit 183. This is strictly more conservative than --only-verified and explains why non-secret git/HF 40-hex SHAs, UUIDs, and Anthropic encrypted thinking signatures trigger unverified hits.",
+    "exit_code": 183,
+    "exit_interpretation": "FINDINGS_DETECTED_EXIT_183",
+    "scanner_errors": [],
+    "stderr_summary": [
+      {
+        "level": "info-0",
+        "msg": "running source"
+      },
+      {
+        "level": "info-0",
+        "msg": "finished scanning",
+        "chunks": 23096,
+        "bytes": 306771660,
+        "verified_secrets": 0,
+        "unverified_secrets": 135,
+        "scan_duration": "5.8897152s",
+        "trufflehog_version": "3.88.25"
+      }
+    ],
+    "pre_scan_file_count": 83,
+    "pre_scan_total_bytes": 236112997,
+    "pre_scan_manifest_sha256": "f95955373a9b80146317871e1e7f73cc079c71dfa8e93e97427b762d7fd26064",
+    "post_scan_manifest_sha256": "f95955373a9b80146317871e1e7f73cc079c71dfa8e93e97427b762d7fd26064",
+    "staging_unchanged_after_scan": true,
+    "raw_detector_findings_total": 135,
+    "findings_by_verified": {
+      "unverified": 135
+    },
+    "findings_by_detector": {
+      "Azure": 1,
+      "Box": 19,
+      "Circle": 27,
+      "Dockerhub": 6,
+      "Github": 59,
+      "NpmToken": 22,
+      "Privacy": 1
+    },
+    "structural_zero_leak_triage": {
+      "actionable_real_secrets": 0,
+      "false_positive_breakdown": {
+        "circle_and_github_40hex_commits_and_revs": 86,
+        "circle_github_hex_subclassification": {
+          "git_or_hf_revision_in_url_or_ref": 6,
+          "substring_of_64char_sha256_digest": 4,
+          "verified_git_commit_sha_in_repo": 38,
+          "verified_public_hf_or_upstream_revision_sha": 38
+        },
+        "npm_dockerhub_privacy_uuid_v4": 29,
+        "box_32char_substrings_inside_anthropic_thinking_signature_field": 19,
+        "azure_34char_lowercase_code_filepath_with_extension": 1
+      }
+    }
+  },
+  "archive": {
+    "archive_filename": "edgethink_trajectories_sanitized_staging.tar.gz",
+    "archive_outside_repo": true,
+    "archive_bytes": 57481017,
+    "archive_mb": 57.481,
+    "archive_mib": 54.818,
+    "archive_sha256": "246ad419170e65d3db8d6364402c4388c2569ed29a30f079111020e4809ed863",
+    "tar_member_file_count": 83,
+    "tar_integrity_verified": true,
+    "exceeds_10mb_github_limit": true,
+    "projected_hf_storage_impact_gb": 0.0575,
+    "uploaded": false,
+    "owner_approval_required_before_upload": true
+  }
+}

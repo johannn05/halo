@@ -1,0 +1,65 @@
+# H3-Affine hybrid QAT-SFT: shortest-natural SFT of the conventional-W4 master with gate/up on the fixed affine W3
+# g=32 grid Wave C published for it and attention/down on the live symmetric W4 g=64 grid
+# (configs/edgethink/exploratory/conventional_w4_g64.json). Launched only by scripts/edgethink/h3_qat_23.py, which
+# lays the master over the stock weights after the load, moves gate/up to the fixed grid and replaces the three
+# paths below with the job's own.
+#
+# Supervision, optimizer, seed and header masking are those of the conventional W4 control
+# (sft_stock_w4_23_shortest_natural.yaml). What differs is the start, the gate/up grid and the horizon: 250 steps,
+# paused on the checkpoint of step 125 for the behavioral gate and resumed from it.
+
+edgethink:
+  stage: sft
+  mask_assistant_header: true
+  quantizer:
+    bits: 3
+    group_size: 64
+    allowed_target_prefixes: [model.language_model]
+    expected_wrapped_linears: 258
+
+# --- Model ---
+model_name_or_path: /tmp/h3_qat/stock
+attn_implementation: sdpa
+use_liger_kernel: false
+
+# --- Dataset ---
+dataset:
+  - /tmp/bundle_io/dataset
+conversation_field: messages
+tools_field: tools
+train_on_completions_only: true
+assistant_message_template: "<|turn>model\n"
+chat_template: configs/edgethink/gemma4_edgethink_train.jinja
+force_chat_template: true
+
+# --- Training (fixed 250-step cosine horizon, effective batch = 8) ---
+per_device_train_batch_size: 2
+gradient_accumulation_steps: 4
+max_steps: 250
+learning_rate: 2.5e-06
+lr_scheduler_type: cosine
+warmup_steps: 18
+adam_beta2: 0.999
+max_grad_norm: 1.0
+weight_decay: 0.0
+seed: 42
+max_length: 9216
+packing: false
+padding_free: false
+gradient_checkpointing: true
+remove_unused_columns: false
+bf16_optimizer: true
+
+# --- Evaluation & Checkpoints ---
+eval_strategy: steps
+eval_steps: 50
+eval_on_start: true
+per_device_eval_batch_size: 2
+output_dir: /tmp/h3_qat/run
+save_strategy: steps
+save_steps: 125
+save_total_limit: 2
+save_only_model: false
+logging_steps: 1
+logging_first_step: true
+report_to: none
