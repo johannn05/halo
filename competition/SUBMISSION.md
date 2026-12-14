@@ -9,7 +9,8 @@ update this file in the same commit as the manifest, and state no number here th
 - Model: `google/gemma-4-E4B-it` (`4ecc2ba63bcac23ba4a767fc87025b1450f84c9c`)
 - Best-use tracks: `modal`, `baseten`
 - Public research writeup: `https://huggingface.co/spaces/johannn05/where-the-bits-go`
-- Branch of the public fork that holds the final code: `final-submission`
+- Public X announcement: `https://x.com/cruyffian/status/2132351039273926858`
+- Branch of the public fork that holds the final code: `final-submission` (`final_review: true`)
 
 ## What changed and why
 
