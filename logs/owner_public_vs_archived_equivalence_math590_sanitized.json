@@ -1,0 +1,838 @@
+{
+  "schema": "edgethink.owner_equivalence_ingested.v1",
+  "source_report_sha256": "6c16d09978bdde030536c115a17fcd318a5e0482b0a7e64b5314e0c404e6184b",
+  "owner_gold_accessed_by_agent": false,
+  "provenance_disclosures": {
+    "stock_w4_4_missing_metadata": "The post-hoc stock_w4_4 control ran in --blind-only mode (writing operational_summary.json and locally scored summary.json rather than sealed_eval_summary.json), so serving_image_recorded, recorded_frozen_decoding, and model_safetensors_sha256_match are absent/null in its archived summary; its suite_manifest (4/4 suites), completions_sha256, 1,770/1,770 ordered IDs and request_seed mappings, and 1,770/1,770 per-item prompt_tokens (63,305/seed, max_abs_diff=0) are verified, and its ephemeral repack hashes are separately recorded in logs/sealed_stock_w4_4_operational_report.json.",
+    "token_count_parity_vs_historical_rendered_prompt_hash": "Historical completions.jsonl files logged per-item vLLM prompt_tokens, id, and request_seed, and did NOT store raw rendered prompt strings or per-run rendered-prompt SHA-256 hashes. Exact 590/590 rendered-prompt SHA-256 parity (397f0d72...) is established via deterministic reconstruction from the identical local reference files and identical pinned chat_template.jinja (0a2c8073...), corroborated against the actual historical runs by zero per-item vLLM prompt_tokens mismatches across all 8,850 completions (63,305 tokens/seed x 3 x 5 arms)."
+  },
+  "verification_report": {
+    "schema": "edgethink.public_vs_archived_eval_equivalence.v2",
+    "owner_sealed_accessed": true,
+    "suites": [
+      "math500",
+      "aime_2024",
+      "aime_2025",
+      "aime_2026"
+    ],
+    "dataset_spec_comparison": {
+      "suites_checked": [
+        "math500",
+        "aime_2024",
+        "aime_2025",
+        "aime_2026"
+      ],
+      "spec_fields_matched": 20,
+      "spec_fields_mismatched": 0,
+      "all_match": true,
+      "per_suite": {
+        "math500": {
+          "public_repo_id": "HuggingFaceH4/MATH-500",
+          "public_revision": "6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be",
+          "archived_repo_id": "HuggingFaceH4/MATH-500",
+          "archived_revision": "6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be",
+          "all_spec_fields_match": true,
+          "field_matches": {
+            "repo_id": true,
+            "revision": true,
+            "hub_filename": true,
+            "n_items": true,
+            "expected_sha256": true
+          }
+        },
+        "aime_2024": {
+          "public_repo_id": "HuggingFaceH4/aime_2024",
+          "public_revision": "2fe88a2f1091d5048c0f36abc874fb997b3dd99a",
+          "archived_repo_id": "HuggingFaceH4/aime_2024",
+          "archived_revision": "2fe88a2f1091d5048c0f36abc874fb997b3dd99a",
+          "all_spec_fields_match": true,
+          "field_matches": {
+            "repo_id": true,
+            "revision": true,
+            "hub_filename": true,
+            "n_items": true,
+            "expected_sha256": true
+          }
+        },
+        "aime_2025": {
+          "public_repo_id": "MathArena/aime_2025",
+          "public_revision": "c94da77eb22bbd6439e62a323bec18493a421302",
+          "archived_repo_id": "MathArena/aime_2025",
+          "archived_revision": "c94da77eb22bbd6439e62a323bec18493a421302",
+          "all_spec_fields_match": true,
+          "field_matches": {
+            "repo_id": true,
+            "revision": true,
+            "hub_filename": true,
+            "n_items": true,
+            "expected_sha256": true
+          }
+        },
+        "aime_2026": {
+          "public_repo_id": "MathArena/aime_2026",
+          "public_revision": "d61f486805306e6e6b5913504c07763a99e1b112",
+          "archived_repo_id": "MathArena/aime_2026",
+          "archived_revision": "d61f486805306e6e6b5913504c07763a99e1b112",
+          "all_spec_fields_match": true,
+          "field_matches": {
+            "repo_id": true,
+            "revision": true,
+            "hub_filename": true,
+            "n_items": true,
+            "expected_sha256": true
+          }
+        }
+      }
+    },
+    "decoding_settings_comparison": {
+      "fields_checked": 14,
+      "fields_matched": 14,
+      "fields_mismatched": 0,
+      "mismatched_keys": [],
+      "all_match": true,
+      "public_supports_3_seeds": true,
+      "serving_concurrency_note": "Live concurrent vLLM batching (e.g. concurrency=32 vs 64) is a serving throughput parameter outside frozen_decoding; under temperature=1.0, batching order can cause normal ~1-2 pp single-seed stochastic variance."
+    },
+    "seed_mapping_comparison": {
+      "formula": "eval_seed * 1_000_003 + idx",
+      "seeds_checked": [
+        0,
+        1,
+        2
+      ],
+      "n_items": 590,
+      "pairs_checked": 1770,
+      "matches": 1770,
+      "mismatches": 0,
+      "all_match": true
+    },
+    "scoring_semantics_comparison": {
+      "fixtures_checked": 8,
+      "strict_matches": 8,
+      "strict_mismatches": 0,
+      "relaxed_matches": 8,
+      "relaxed_mismatches": 0,
+      "mode_compliant_matches": 8,
+      "mode_compliant_mismatches": 0,
+      "all_match": true
+    },
+    "item_and_prompt_comparison": {
+      "public_item_count": 590,
+      "archived_item_count": 590,
+      "count_match": true,
+      "file_sha256_comparison": {
+        "math500": {
+          "public_sha256": "35dc41080a3680858b27fa7e0533d2d547825316fc5dafe5d316f4ccc5a06132",
+          "archived_local_sha256": "35dc41080a3680858b27fa7e0533d2d547825316fc5dafe5d316f4ccc5a06132",
+          "archived_local_source": "local://datasets/math500/test.jsonl",
+          "sha256_match": true
+        },
+        "aime_2024": {
+          "public_sha256": "26139847601a5037c237d5928b195e7260ca8074cf4f264b794af42847f79ccf",
+          "archived_local_sha256": "26139847601a5037c237d5928b195e7260ca8074cf4f264b794af42847f79ccf",
+          "archived_local_source": "local://datasets/aime_2024/data/train-00000-of-00001.parquet",
+          "sha256_match": true
+        },
+        "aime_2025": {
+          "public_sha256": "9f9066ff48ad2e31f9bf1b1ac6d5e80693195f987985f2859f89dd25ffa51c2d",
+          "archived_local_sha256": "9f9066ff48ad2e31f9bf1b1ac6d5e80693195f987985f2859f89dd25ffa51c2d",
+          "archived_local_source": "local://datasets/aime_2025/data/train-00000-of-00001.parquet",
+          "sha256_match": true
+        },
+        "aime_2026": {
+          "public_sha256": "ae72853349a46c5f08666feb42db2d09fb4ac4fd4768c726b29702df21c7768e",
+          "archived_local_sha256": "ae72853349a46c5f08666feb42db2d09fb4ac4fd4768c726b29702df21c7768e",
+          "archived_local_source": "local://datasets/aime_2026/data/train-00000-of-00001.parquet",
+          "sha256_match": true
+        }
+      },
+      "item_ids": {
+        "ordered_id_sha256_public": "15cc199a89b2537df90f76921d50785715a5056c4517e11f41c4b748edf02417",
+        "ordered_id_sha256_archived": "15cc199a89b2537df90f76921d50785715a5056c4517e11f41c4b748edf02417",
+        "ordered_match": true,
+        "position_matches": 590,
+        "position_mismatches": 0,
+        "public_only_id_count": 0,
+        "archived_only_id_count": 0
+      },
+      "ordered_questions": {
+        "ordered_question_sha256_public": "c0ece635663293e0001c2c094287c5d25382334d7ff6eb2d45f2ffa61468bd40",
+        "ordered_question_sha256_archived": "c0ece635663293e0001c2c094287c5d25382334d7ff6eb2d45f2ffa61468bd40",
+        "ordered_match": true,
+        "unordered_question_set_match": true,
+        "position_matches": 590,
+        "position_mismatches": 0,
+        "raw_whitespace_position_matches": 590,
+        "raw_whitespace_position_mismatches": 0,
+        "public_only_question_count": 0,
+        "archived_only_question_count": 0
+      },
+      "rendered_prompts": {
+        "chat_template_sha256": "0a2c8073c878ab1da004bee933a998606537bbb62016310352c7285c3f01c5b5",
+        "ordered_rendered_prompt_sha256_public": "397f0d72086ef01fe8422fe3b331101f5fd581d245e2f789d6626c003c2c37e6",
+        "ordered_rendered_prompt_sha256_archived": "397f0d72086ef01fe8422fe3b331101f5fd581d245e2f789d6626c003c2c37e6",
+        "ordered_match": true,
+        "position_matches": 590,
+        "position_mismatches": 0
+      },
+      "all_items_and_prompts_identical": true
+    },
+    "historical_run_provenance_comparison": {
+      "arms_checked": [
+        "h3_qat_4",
+        "stock_bf16",
+        "google_w4_qat",
+        "trained_w4_4",
+        "stock_w4_4"
+      ],
+      "required_arms_present": true,
+      "public_ordered_id_sha256": "15cc199a89b2537df90f76921d50785715a5056c4517e11f41c4b748edf02417",
+      "public_total_prompt_tokens_per_seed": 63305,
+      "prompt_token_verification_enabled": true,
+      "any_archived_suite_manifest_verified": true,
+      "all_checked_arms_verified": true,
+      "historical_run_provenance_verified": true,
+      "arms": {
+        "h3_qat_4": {
+          "completions_sha256": "2a265e13301e895c75952a16b412b48d80b795f900e6e91dd07a7461e6d7f7cc",
+          "completions_sha256_matches_summary": true,
+          "completions_sha256_matches_sanitized_log": true,
+          "model_safetensors_sha256_match": true,
+          "serving_image_recorded": "public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0",
+          "serving_image_match": true,
+          "recorded_suite_manifest": {
+            "present": true,
+            "all_match": true,
+            "suites": {
+              "math500": {
+                "present": true,
+                "recorded_source": "hf://HuggingFaceH4/MATH-500@6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be/test.jsonl",
+                "repo_id_match": true,
+                "revision_match": true,
+                "sha256_match": true,
+                "n_items_match": true,
+                "sha256_verified": true,
+                "all_fields_match": true
+              },
+              "aime_2024": {
+                "present": true,
+                "recorded_source": "hf://HuggingFaceH4/aime_2024@2fe88a2f1091d5048c0f36abc874fb997b3dd99a/data/train-00000-of-00001.parquet",
+                "repo_id_match": true,
+                "revision_match": true,
+                "sha256_match": true,
+                "n_items_match": true,
+                "sha256_verified": true,
+                "all_fields_match": true
+              },
+              "aime_2025": {
+                "present": true,
+                "recorded_source": "hf://MathArena/aime_2025@c94da77eb22bbd6439e62a323bec18493a421302/data/train-00000-of-00001.parquet",
+                "repo_id_match": true,
+                "revision_match": true,
+                "sha256_match": true,
+                "n_items_match": true,
+                "sha256_verified": true,
+                "all_fields_match": true
+              },
+              "aime_2026": {
+                "present": true,
+                "recorded_source": "hf://MathArena/aime_2026@d61f486805306e6e6b5913504c07763a99e1b112/data/train-00000-of-00001.parquet",
+                "repo_id_match": true,
+                "revision_match": true,
+                "sha256_match": true,
+                "n_items_match": true,
+                "sha256_verified": true,
+                "all_fields_match": true
+              }
+            }
+          },
+          "recorded_frozen_decoding": {
+            "present": true,
+            "fields_checked": 9,
+            "fields_matched": 9,
+            "fields_mismatched": 0,
+            "mismatched_keys": [],
+            "recorded_seeds": [
+              0,
+              1,
+              2
+            ],
+            "all_match": true
+          },
+          "seeds_found": [
+            0,
+            1,
+            2
+          ],
+          "per_seed": {
+            "0": {
+              "archived_row_count": 590,
+              "expected_row_count": 590,
+              "ordered_id_sha256_match": true,
+              "position_id_matches": 590,
+              "position_id_mismatches": 0,
+              "request_seed_matches": 590,
+              "request_seed_mismatches": 0,
+              "out_of_range_request_seed_count": 0,
+              "duplicate_index_count": 0,
+              "prompt_tokens_checked": 590,
+              "prompt_tokens_exact_matches": 590,
+              "prompt_tokens_mismatches": 0,
+              "max_abs_prompt_token_diff": 0,
+              "archived_total_prompt_tokens": 63305,
+              "public_total_prompt_tokens": 63305,
+              "seed_provenance_match": true
+            },
+            "1": {
+              "archived_row_count": 590,
+              "expected_row_count": 590,
+              "ordered_id_sha256_match": true,
+              "position_id_matches": 590,
+              "position_id_mismatches": 0,
+              "request_seed_matches": 590,
+              "request_seed_mismatches": 0,
+              "out_of_range_request_seed_count": 0,
+              "duplicate_index_count": 0,
+              "prompt_tokens_checked": 590,
+              "prompt_tokens_exact_matches": 590,
+              "prompt_tokens_mismatches": 0,
+              "max_abs_prompt_token_diff": 0,
+              "archived_total_prompt_tokens": 63305,
+              "public_total_prompt_tokens": 63305,
+              "seed_provenance_match": true
+            },
+            "2": {
+              "archived_row_count": 590,
+              "expected_row_count": 590,
+              "ordered_id_sha256_match": true,
+              "position_id_matches": 590,
+              "position_id_mismatches": 0,
+              "request_seed_matches": 590,
+              "request_seed_mismatches": 0,
+              "out_of_range_request_seed_count": 0,
+              "duplicate_index_count": 0,
+              "prompt_tokens_checked": 590,
+              "prompt_tokens_exact_matches": 590,
+              "prompt_tokens_mismatches": 0,
+              "max_abs_prompt_token_diff": 0,
+              "archived_total_prompt_tokens": 63305,
+              "public_total_prompt_tokens": 63305,
+              "seed_provenance_match": true
+            }
+          },
+          "arm_provenance_verified": true
+        },
+        "stock_bf16": {
+          "completions_sha256": "693aa5f9f4a71cd208da1c9ee87d556b666ae34829db8a5a8074b07a12b409e2",
+          "completions_sha256_matches_summary": true,
+          "completions_sha256_matches_sanitized_log": true,
+          "model_safetensors_sha256_match": true,
+          "serving_image_recorded": "public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0",
+          "serving_image_match": true,
+          "recorded_suite_manifest": {
+            "present": true,
+            "all_match": true,
+            "suites": {
+              "math500": {
+                "present": true,
+                "recorded_source": "hf://HuggingFaceH4/MATH-500@6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be/test.jsonl",
+                "repo_id_match": true,
+                "revision_match": true,
+                "sha256_match": true,
+                "n_items_match": true,
+                "sha256_verified": true,
+                "all_fields_match": true
+              },
+              "aime_2024": {
+                "present": true,
+                "recorded_source": "hf://HuggingFaceH4/aime_2024@2fe88a2f1091d5048c0f36abc874fb997b3dd99a/data/train-00000-of-00001.parquet",
+                "repo_id_match": true,
+                "revision_match": true,
+                "sha256_match": true,
+                "n_items_match": true,
+                "sha256_verified": true,
+                "all_fields_match": true
+              },
+              "aime_2025": {
+                "present": true,
+                "recorded_source": "hf://MathArena/aime_2025@c94da77eb22bbd6439e62a323bec18493a421302/data/train-00000-of-00001.parquet",
+                "repo_id_match": true,
+                "revision_match": true,
+                "sha256_match": true,
+                "n_items_match": true,
+                "sha256_verified": true,
+                "all_fields_match": true
+              },
+              "aime_2026": {
+                "present": true,
+                "recorded_source": "hf://MathArena/aime_2026@d61f486805306e6e6b5913504c07763a99e1b112/data/train-00000-of-00001.parquet",
+                "repo_id_match": true,
+                "revision_match": true,
+                "sha256_match": true,
+                "n_items_match": true,
+                "sha256_verified": true,
+                "all_fields_match": true
+              }
+            }
+          },
+          "recorded_frozen_decoding": {
+            "present": true,
+            "fields_checked": 9,
+            "fields_matched": 9,
+            "fields_mismatched": 0,
+            "mismatched_keys": [],
+            "recorded_seeds": [
+              0,
+              1,
+              2
+            ],
+            "all_match": true
+          },
+          "seeds_found": [
+            0,
+            1,
+            2
+          ],
+          "per_seed": {
+            "0": {
+              "archived_row_count": 590,
+              "expected_row_count": 590,
+              "ordered_id_sha256_match": true,
+              "position_id_matches": 590,
+              "position_id_mismatches": 0,
+              "request_seed_matches": 590,
+              "request_seed_mismatches": 0,
+              "out_of_range_request_seed_count": 0,
+              "duplicate_index_count": 0,
+              "prompt_tokens_checked": 590,
+              "prompt_tokens_exact_matches": 590,
+              "prompt_tokens_mismatches": 0,
+              "max_abs_prompt_token_diff": 0,
+              "archived_total_prompt_tokens": 63305,
+              "public_total_prompt_tokens": 63305,
+              "seed_provenance_match": true
+            },
+            "1": {
+              "archived_row_count": 590,
+              "expected_row_count": 590,
+              "ordered_id_sha256_match": true,
+              "position_id_matches": 590,
+              "position_id_mismatches": 0,
+              "request_seed_matches": 590,
+              "request_seed_mismatches": 0,
+              "out_of_range_request_seed_count": 0,
+              "duplicate_index_count": 0,
+              "prompt_tokens_checked": 590,
+              "prompt_tokens_exact_matches": 590,
+              "prompt_tokens_mismatches": 0,
+              "max_abs_prompt_token_diff": 0,
+              "archived_total_prompt_tokens": 63305,
+              "public_total_prompt_tokens": 63305,
+              "seed_provenance_match": true
+            },
+            "2": {
+              "archived_row_count": 590,
+              "expected_row_count": 590,
+              "ordered_id_sha256_match": true,
+              "position_id_matches": 590,
+              "position_id_mismatches": 0,
+              "request_seed_matches": 590,
+              "request_seed_mismatches": 0,
+              "out_of_range_request_seed_count": 0,
+              "duplicate_index_count": 0,
+              "prompt_tokens_checked": 590,
+              "prompt_tokens_exact_matches": 590,
+              "prompt_tokens_mismatches": 0,
+              "max_abs_prompt_token_diff": 0,
+              "archived_total_prompt_tokens": 63305,
+              "public_total_prompt_tokens": 63305,
+              "seed_provenance_match": true
+            }
+          },
+          "arm_provenance_verified": true
+        },
+        "google_w4_qat": {
+          "completions_sha256": "943c90cd574fe6a0e56b1b359676f024e639e342c2c748d742048abc849e4d71",
+          "completions_sha256_matches_summary": true,
+          "completions_sha256_matches_sanitized_log": true,
+          "model_safetensors_sha256_match": null,
+          "serving_image_recorded": "public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0",
+          "serving_image_match": true,
+          "recorded_suite_manifest": {
+            "present": true,
+            "all_match": true,
+            "suites": {
+              "math500": {
+                "present": true,
+                "recorded_source": "hf://HuggingFaceH4/MATH-500@6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be/test.jsonl",
+                "repo_id_match": true,
+                "revision_match": true,
+                "sha256_match": true,
+                "n_items_match": true,
+                "sha256_verified": true,
+                "all_fields_match": true
+              },
+              "aime_2024": {
+                "present": true,
+                "recorded_source": "hf://HuggingFaceH4/aime_2024@2fe88a2f1091d5048c0f36abc874fb997b3dd99a/data/train-00000-of-00001.parquet",
+                "repo_id_match": true,
+                "revision_match": true,
+                "sha256_match": true,
+                "n_items_match": true,
+                "sha256_verified": true,
+                "all_fields_match": true
+              },
+              "aime_2025": {
+                "present": true,
+                "recorded_source": "hf://MathArena/aime_2025@c94da77eb22bbd6439e62a323bec18493a421302/data/train-00000-of-00001.parquet",
+                "repo_id_match": true,
+                "revision_match": true,
+                "sha256_match": true,
+                "n_items_match": true,
+                "sha256_verified": true,
+                "all_fields_match": true
+              },
+              "aime_2026": {
+                "present": true,
+                "recorded_source": "hf://MathArena/aime_2026@d61f486805306e6e6b5913504c07763a99e1b112/data/train-00000-of-00001.parquet",
+                "repo_id_match": true,
+                "revision_match": true,
+                "sha256_match": true,
+                "n_items_match": true,
+                "sha256_verified": true,
+                "all_fields_match": true
+              }
+            }
+          },
+          "recorded_frozen_decoding": {
+            "present": true,
+            "fields_checked": 9,
+            "fields_matched": 9,
+            "fields_mismatched": 0,
+            "mismatched_keys": [],
+            "recorded_seeds": [
+              0,
+              1,
+              2
+            ],
+            "all_match": true
+          },
+          "seeds_found": [
+            0,
+            1,
+            2
+          ],
+          "per_seed": {
+            "0": {
+              "archived_row_count": 590,
+              "expected_row_count": 590,
+              "ordered_id_sha256_match": true,
+              "position_id_matches": 590,
+              "position_id_mismatches": 0,
+              "request_seed_matches": 590,
+              "request_seed_mismatches": 0,
+              "out_of_range_request_seed_count": 0,
+              "duplicate_index_count": 0,
+              "prompt_tokens_checked": 590,
+              "prompt_tokens_exact_matches": 590,
+              "prompt_tokens_mismatches": 0,
+              "max_abs_prompt_token_diff": 0,
+              "archived_total_prompt_tokens": 63305,
+              "public_total_prompt_tokens": 63305,
+              "seed_provenance_match": true
+            },
+            "1": {
+              "archived_row_count": 590,
+              "expected_row_count": 590,
+              "ordered_id_sha256_match": true,
+              "position_id_matches": 590,
+              "position_id_mismatches": 0,
+              "request_seed_matches": 590,
+              "request_seed_mismatches": 0,
+              "out_of_range_request_seed_count": 0,
+              "duplicate_index_count": 0,
+              "prompt_tokens_checked": 590,
+              "prompt_tokens_exact_matches": 590,
+              "prompt_tokens_mismatches": 0,
+              "max_abs_prompt_token_diff": 0,
+              "archived_total_prompt_tokens": 63305,
+              "public_total_prompt_tokens": 63305,
+              "seed_provenance_match": true
+            },
+            "2": {
+              "archived_row_count": 590,
+              "expected_row_count": 590,
+              "ordered_id_sha256_match": true,
+              "position_id_matches": 590,
+              "position_id_mismatches": 0,
+              "request_seed_matches": 590,
+              "request_seed_mismatches": 0,
+              "out_of_range_request_seed_count": 0,
+              "duplicate_index_count": 0,
+              "prompt_tokens_checked": 590,
+              "prompt_tokens_exact_matches": 590,
+              "prompt_tokens_mismatches": 0,
+              "max_abs_prompt_token_diff": 0,
+              "archived_total_prompt_tokens": 63305,
+              "public_total_prompt_tokens": 63305,
+              "seed_provenance_match": true
+            }
+          },
+          "arm_provenance_verified": true
+        },
+        "trained_w4_4": {
+          "completions_sha256": "ce9043f43fb39d6a71aa2fd10e47f33b47001791e8d6cbf615da396f158ca218",
+          "completions_sha256_matches_summary": true,
+          "completions_sha256_matches_sanitized_log": true,
+          "model_safetensors_sha256_match": null,
+          "serving_image_recorded": "public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0",
+          "serving_image_match": true,
+          "recorded_suite_manifest": {
+            "present": true,
+            "all_match": true,
+            "suites": {
+              "math500": {
+                "present": true,
+                "recorded_source": "hf://HuggingFaceH4/MATH-500@6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be/test.jsonl",
+                "repo_id_match": true,
+                "revision_match": true,
+                "sha256_match": true,
+                "n_items_match": true,
+                "sha256_verified": true,
+                "all_fields_match": true
+              },
+              "aime_2024": {
+                "present": true,
+                "recorded_source": "hf://HuggingFaceH4/aime_2024@2fe88a2f1091d5048c0f36abc874fb997b3dd99a/data/train-00000-of-00001.parquet",
+                "repo_id_match": true,
+                "revision_match": true,
+                "sha256_match": true,
+                "n_items_match": true,
+                "sha256_verified": true,
+                "all_fields_match": true
+              },
+              "aime_2025": {
+                "present": true,
+                "recorded_source": "hf://MathArena/aime_2025@c94da77eb22bbd6439e62a323bec18493a421302/data/train-00000-of-00001.parquet",
+                "repo_id_match": true,
+                "revision_match": true,
+                "sha256_match": true,
+                "n_items_match": true,
+                "sha256_verified": true,
+                "all_fields_match": true
+              },
+              "aime_2026": {
+                "present": true,
+                "recorded_source": "hf://MathArena/aime_2026@d61f486805306e6e6b5913504c07763a99e1b112/data/train-00000-of-00001.parquet",
+                "repo_id_match": true,
+                "revision_match": true,
+                "sha256_match": true,
+                "n_items_match": true,
+                "sha256_verified": true,
+                "all_fields_match": true
+              }
+            }
+          },
+          "recorded_frozen_decoding": {
+            "present": true,
+            "fields_checked": 9,
+            "fields_matched": 9,
+            "fields_mismatched": 0,
+            "mismatched_keys": [],
+            "recorded_seeds": [
+              0,
+              1,
+              2
+            ],
+            "all_match": true
+          },
+          "seeds_found": [
+            0,
+            1,
+            2
+          ],
+          "per_seed": {
+            "0": {
+              "archived_row_count": 590,
+              "expected_row_count": 590,
+              "ordered_id_sha256_match": true,
+              "position_id_matches": 590,
+              "position_id_mismatches": 0,
+              "request_seed_matches": 590,
+              "request_seed_mismatches": 0,
+              "out_of_range_request_seed_count": 0,
+              "duplicate_index_count": 0,
+              "prompt_tokens_checked": 590,
+              "prompt_tokens_exact_matches": 590,
+              "prompt_tokens_mismatches": 0,
+              "max_abs_prompt_token_diff": 0,
+              "archived_total_prompt_tokens": 63305,
+              "public_total_prompt_tokens": 63305,
+              "seed_provenance_match": true
+            },
+            "1": {
+              "archived_row_count": 590,
+              "expected_row_count": 590,
+              "ordered_id_sha256_match": true,
+              "position_id_matches": 590,
+              "position_id_mismatches": 0,
+              "request_seed_matches": 590,
+              "request_seed_mismatches": 0,
+              "out_of_range_request_seed_count": 0,
+              "duplicate_index_count": 0,
+              "prompt_tokens_checked": 590,
+              "prompt_tokens_exact_matches": 590,
+              "prompt_tokens_mismatches": 0,
+              "max_abs_prompt_token_diff": 0,
+              "archived_total_prompt_tokens": 63305,
+              "public_total_prompt_tokens": 63305,
+              "seed_provenance_match": true
+            },
+            "2": {
+              "archived_row_count": 590,
+              "expected_row_count": 590,
+              "ordered_id_sha256_match": true,
+              "position_id_matches": 590,
+              "position_id_mismatches": 0,
+              "request_seed_matches": 590,
+              "request_seed_mismatches": 0,
+              "out_of_range_request_seed_count": 0,
+              "duplicate_index_count": 0,
+              "prompt_tokens_checked": 590,
+              "prompt_tokens_exact_matches": 590,
+              "prompt_tokens_mismatches": 0,
+              "max_abs_prompt_token_diff": 0,
+              "archived_total_prompt_tokens": 63305,
+              "public_total_prompt_tokens": 63305,
+              "seed_provenance_match": true
+            }
+          },
+          "arm_provenance_verified": true
+        },
+        "stock_w4_4": {
+          "completions_sha256": "87b51a9010aaf9326883f543fa9f27c8f6e77d4234d97ed24af2d3447e184968",
+          "completions_sha256_matches_summary": true,
+          "completions_sha256_matches_sanitized_log": true,
+          "model_safetensors_sha256_match": null,
+          "serving_image_recorded": null,
+          "serving_image_match": null,
+          "recorded_suite_manifest": {
+            "present": true,
+            "all_match": true,
+            "suites": {
+              "math500": {
+                "present": true,
+                "recorded_source": "hf://HuggingFaceH4/MATH-500@6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be/test.jsonl",
+                "repo_id_match": true,
+                "revision_match": true,
+                "sha256_match": true,
+                "n_items_match": true,
+                "sha256_verified": true,
+                "all_fields_match": true
+              },
+              "aime_2024": {
+                "present": true,
+                "recorded_source": "hf://HuggingFaceH4/aime_2024@2fe88a2f1091d5048c0f36abc874fb997b3dd99a/data/train-00000-of-00001.parquet",
+                "repo_id_match": true,
+                "revision_match": true,
+                "sha256_match": true,
+                "n_items_match": true,
+                "sha256_verified": true,
+                "all_fields_match": true
+              },
+              "aime_2025": {
+                "present": true,
+                "recorded_source": "hf://MathArena/aime_2025@c94da77eb22bbd6439e62a323bec18493a421302/data/train-00000-of-00001.parquet",
+                "repo_id_match": true,
+                "revision_match": true,
+                "sha256_match": true,
+                "n_items_match": true,
+                "sha256_verified": true,
+                "all_fields_match": true
+              },
+              "aime_2026": {
+                "present": true,
+                "recorded_source": "hf://MathArena/aime_2026@d61f486805306e6e6b5913504c07763a99e1b112/data/train-00000-of-00001.parquet",
+                "repo_id_match": true,
+                "revision_match": true,
+                "sha256_match": true,
+                "n_items_match": true,
+                "sha256_verified": true,
+                "all_fields_match": true
+              }
+            }
+          },
+          "recorded_frozen_decoding": {
+            "present": false,
+            "all_match": false,
+            "mismatched_keys": []
+          },
+          "seeds_found": [
+            0,
+            1,
+            2
+          ],
+          "per_seed": {
+            "0": {
+              "archived_row_count": 590,
+              "expected_row_count": 590,
+              "ordered_id_sha256_match": true,
+              "position_id_matches": 590,
+              "position_id_mismatches": 0,
+              "request_seed_matches": 590,
+              "request_seed_mismatches": 0,
+              "out_of_range_request_seed_count": 0,
+              "duplicate_index_count": 0,
+              "prompt_tokens_checked": 590,
+              "prompt_tokens_exact_matches": 590,
+              "prompt_tokens_mismatches": 0,
+              "max_abs_prompt_token_diff": 0,
+              "archived_total_prompt_tokens": 63305,
+              "public_total_prompt_tokens": 63305,
+              "seed_provenance_match": true
+            },
+            "1": {
+              "archived_row_count": 590,
+              "expected_row_count": 590,
+              "ordered_id_sha256_match": true,
+              "position_id_matches": 590,
+              "position_id_mismatches": 0,
+              "request_seed_matches": 590,
+              "request_seed_mismatches": 0,
+              "out_of_range_request_seed_count": 0,
+              "duplicate_index_count": 0,
+              "prompt_tokens_checked": 590,
+              "prompt_tokens_exact_matches": 590,
+              "prompt_tokens_mismatches": 0,
+              "max_abs_prompt_token_diff": 0,
+              "archived_total_prompt_tokens": 63305,
+              "public_total_prompt_tokens": 63305,
+              "seed_provenance_match": true
+            },
+            "2": {
+              "archived_row_count": 590,
+              "expected_row_count": 590,
+              "ordered_id_sha256_match": true,
+              "position_id_matches": 590,
+              "position_id_mismatches": 0,
+              "request_seed_matches": 590,
+              "request_seed_mismatches": 0,
+              "out_of_range_request_seed_count": 0,
+              "duplicate_index_count": 0,
+              "prompt_tokens_checked": 590,
+              "prompt_tokens_exact_matches": 590,
+              "prompt_tokens_mismatches": 0,
+              "max_abs_prompt_token_diff": 0,
+              "archived_total_prompt_tokens": 63305,
+              "public_total_prompt_tokens": 63305,
+              "seed_provenance_match": true
+            }
+          },
+          "arm_provenance_verified": true
+        }
+      }
+    },
+    "protocol_equivalence_established": true,
+    "recommendation": "Protocol equivalence established across dataset revisions, local reference files, actual historical run provenance (suite_manifest, frozen_decoding, ordered item IDs, request_seed mapping, and per-item vLLM prompt_tokens), and strict/relaxed scoring semantics."
+  }
+}

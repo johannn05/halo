@@ -1,0 +1,23 @@
+{
+  "name": "pilot_b1_w4_attn_down_act",
+  "status": "exploratory_diagnostic_not_a_candidate",
+  "stock_model": "google/gemma-4-E4B-it",
+  "stock_revision": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c",
+  "group_size": 64,
+  "default_bits": 3,
+  "bits_by_kind": {
+    "attention": 4,
+    "down_proj": 4
+  },
+  "fixed_clip_kinds": [
+    "gate_proj",
+    "up_proj"
+  ],
+  "clip_factors": {
+    "file": "/mnt/halo/calibration/act_full/stock_w4_attn_down_act.clip_factors.safetensors",
+    "sha256": "07efb08dd06862b2588c3b34248f06f68b82ac12f251261ffa95e489c10e12e5",
+    "bytes": 34418080,
+    "calibration": "act"
+  },
+  "reference_snapped_decoder_linear_sha256": "c8a33105639ca3d530771f99948ca229f46295790119c3c6f722f584823951b3"
+}

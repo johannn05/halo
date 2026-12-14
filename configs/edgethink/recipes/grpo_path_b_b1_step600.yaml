@@ -1,0 +1,73 @@
+# Offline GRPO, Path B, on the competition flagship grid: Pilot B1 (W4 on attention and down_proj, W3 with fixed
+# `act` clipping factors on gate_proj and up_proj, group size 64), from its pinned checkpoint-600.
+#
+# Launch: python scripts/edgethink/train_grpo.py configs/edgethink/recipes/grpo_path_b_b1_step600.yaml \
+#             --arm flagship --path b --rollouts <rollouts.jsonl>
+#         (and the same command with --arm control; the launcher appends the arm to `output_dir`)
+#
+# The student is wrapped as `train_qad.py --exploratory-quantizer` wraps it: the clip file's SHA-256, the
+# checkpoint's sidecar and, before any step, the snap digest of checkpoint-600's evaluated export are checked.
+# The KL reference is Halo's run-start sweep of that wrapped policy, not a separately loaded model.
+# Everything below `model_name_or_path` is grpo_path_b_offline.yaml's, unchanged.
+
+edgethink:
+  stage: grpo
+  path: b
+  offline_advantage:
+    scale: batch
+    std_floor: 0.05
+  quantizer:                        # the wrap the exploratory quantizer then moves to its own grid
+    bits: 3
+    group_size: 64
+    allowed_target_prefixes: [model.language_model]
+    expected_wrapped_linears: 258
+  exploratory_quantizer: configs/edgethink/exploratory/pilot_b1_w4_attn_down_act.json
+  start_checkpoint: /mnt/halo/runs/pilot_b1_w4_attn_down_act/pinned/checkpoint-600
+  start_snap_sha256: 33ed86c4f08f85c9de1c6db06a94ca064e2a798bc849fb37476048e99c9bd96f
+
+# --- Model: Pilot B1's pinned checkpoint-600 (BF16 master weights, model.safetensors 533a361a...914d) ---
+model_name_or_path: /mnt/halo/runs/pilot_b1_w4_attn_down_act/pinned/checkpoint-600
+attn_implementation: sdpa
+
+# --- Dataset: written by the launcher from --rollouts ---
+dataset:
+  - set-by-the-launcher.jsonl
+test_size: 0.02
+
+# --- Chat template: as grpo_path_b_offline.yaml ---
+chat_template: configs/edgethink/gemma4_edgethink_train.jinja
+force_chat_template: true
+
+# --- Offline GRPO, identical for both arms ---
+kl_beta: 0.02                       # non-zero KL to the run-start reference
+drop_degenerate_groups: true
+use_chunked_grpo_logprobs: true
+best_completion_emphasis: 0.0
+remove_unused_columns: false
+dataset_num_proc: 1                 # Halo computes advantages in its tokenization map: keep that map in this process
+advantage_method: z_norm            # replaced at runtime; never applied
+loss_type: dapo
+policy_gradient_formulation: prob_weighted
+
+# --- Training ---
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 8
+learning_rate: 1.0e-06
+lr_scheduler_type: cosine
+warmup_steps: 10
+num_train_epochs: 1.0
+bf16_optimizer: true                # locked: halo.optimizers.adamw_bf16.AdamWBF16 (BF16 moments)
+
+# --- Sequence lengths ---
+max_prompt_length: 1024
+max_completion_length: 8192
+
+# --- Output ---
+output_dir: /mnt/halo/runs/grpo_b1_round1
+save_strategy: steps
+save_steps: 50
+save_total_limit: 3
+save_only_model: false
+logging_steps: 1
+logging_first_step: true
+report_to: none

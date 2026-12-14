@@ -1,0 +1,19 @@
+{
+  "conv_w4_bf16_master": {
+    "passed": true,
+    "checks": {
+      "request_file_sha256": true,
+      "queue_order": true,
+      "prompts": true,
+      "seeds": true,
+      "completions_in_queue_order": true,
+      "no_failed_request_and_pinned_prompt_tokens": true,
+      "no_prompt_token_mismatch": true
+    },
+    "completions": "artifacts\\deploy_22f\\conv_w4_bf16_master_seed0\\completions.jsonl",
+    "completions_sha256": "403c1e781a2d610528d19c8149ca689df9f5f2f38c2e7133c2a48a410614e2de",
+    "rows": 710,
+    "used_requests_sha256": "138ca5da059a5c8d07c610a4488ab3b941a560e0e32e626f2106da8c08702eb7",
+    "frozen_requests_sha256": "138ca5da059a5c8d07c610a4488ab3b941a560e0e32e626f2106da8c08702eb7"
+  }
+}

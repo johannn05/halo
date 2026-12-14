@@ -1,0 +1,345 @@
+{
+  "schema": "edgethink.supp_s5a_operational_audit.v1",
+  "gold_accessed": false,
+  "cumulative_hf_usd_running": 1.1282,
+  "cumulative_hf_usd_total": 1.1458,
+  "hard_hf_cap_usd": 2.25,
+  "within_cap": true,
+  "models": {
+    "h3_qat_4": {
+      "hf_job": {
+        "job_id": "6b1b626a1d2c2e31c0b41441",
+        "name": "edgethink_s5a_h3_qat_4",
+        "stage": "COMPLETED",
+        "failureCount": null,
+        "message": null,
+        "created_at": "2026-12-11T02:39:38.559000+00:00",
+        "started_at": "2026-12-11T02:39:49.242000+00:00",
+        "finished_at": "2026-12-11T02:47:27.146000+00:00",
+        "scheduling_secs": 10,
+        "running_secs": 457.0,
+        "total_secs": 468.0,
+        "settled_hf_usd_running": 0.3491,
+        "settled_hf_usd_total": 0.3575
+      },
+      "digest_verified": true,
+      "meta": {
+        "schema": "edgethink.s5a_if_bfcl_run.v1",
+        "arm_id": "h3_qat_4",
+        "measurement_mode": "live_vllm_gpu",
+        "n_items": 627,
+        "batch_wall_seconds": {
+          "standalone_k1": 83.873,
+          "fast_core_incremental_repair": 15.901,
+          "fast_core_combined_est": 99.774,
+          "uniform_k3_incremental_c1c2": 125.318,
+          "uniform_k3_combined_est": 209.191
+        },
+        "modes": {
+          "standalone": {
+            "rows": 627,
+            "unique_generated_tokens": 308702,
+            "unique_prefill_tokens": 90125,
+            "repair_triggered_count": 0,
+            "summed_request_wall_seconds": 2487.77,
+            "file_sha256": "cd74a14d6b4dc58b6a9d6cabc7e22ba497e935ca6b102ba74026801ca790cbad"
+          },
+          "fast_core": {
+            "rows": 627,
+            "unique_generated_tokens": 349967,
+            "unique_prefill_tokens": 96197,
+            "repair_triggered_count": 67,
+            "summed_request_wall_seconds": 2738.139,
+            "file_sha256": "1885c567a68b4071c9a26e33aa2d45769c98bd6c27628fcc50e125f4fab6c7c5"
+          },
+          "uniform_k3": {
+            "rows": 627,
+            "unique_generated_tokens": 930087,
+            "unique_prefill_tokens": 270375,
+            "repair_triggered_count": 0,
+            "summed_request_wall_seconds": 6431.504,
+            "file_sha256": "6d65921cce601fa7ac3dc58729847e2c2c0c6d029bd8cae724fceb7ad282c1f8"
+          }
+        },
+        "blind_inference_only": true,
+        "cold_startup_seconds": 204.11,
+        "peak_vram_mib": 87017.0,
+        "vllm_memory_telemetry": {
+          "vllm_model_loading_gib": 5.97,
+          "vllm_available_kv_cache_gib": 71.09,
+          "vllm_kv_cache_tokens": 1329254,
+          "oom_detected": false,
+          "oom_patterns_matched": []
+        },
+        "digest_verification": {
+          "arm_id": "h3_qat_4",
+          "checkpoint_dir": "/tmp/hf/hub/models--johannn05--edgethink-h3-qat-4-fallback/snapshots/efeda5974ca1189180f07943d4ba3b6d3d1e69eb",
+          "model_safetensors_bytes": 5914469108,
+          "model_safetensors_sha256": "83f8829ee1717ec91813cb78ab9bf2711674aaf1e0fb0cae8e340af487f1d0a3",
+          "verified": true
+        }
+      },
+      "modes": {
+        "standalone": {
+          "present": true,
+          "rows": 627,
+          "by_suite": {
+            "ifeval": 327,
+            "bfcl": 300
+          },
+          "repairs_triggered_by_suite": {},
+          "unique_generated_tokens": 308702,
+          "sha256": "cd74a14d6b4dc58b6a9d6cabc7e22ba497e935ca6b102ba74026801ca790cbad"
+        },
+        "fast_core": {
+          "present": true,
+          "rows": 627,
+          "by_suite": {
+            "ifeval": 327,
+            "bfcl": 300
+          },
+          "repairs_triggered_by_suite": {
+            "ifeval": 67
+          },
+          "unique_generated_tokens": 349967,
+          "sha256": "1885c567a68b4071c9a26e33aa2d45769c98bd6c27628fcc50e125f4fab6c7c5"
+        },
+        "uniform_k3": {
+          "present": true,
+          "rows": 627,
+          "by_suite": {
+            "ifeval": 327,
+            "bfcl": 300
+          },
+          "repairs_triggered_by_suite": {},
+          "unique_generated_tokens": 930087,
+          "sha256": "6d65921cce601fa7ac3dc58729847e2c2c0c6d029bd8cae724fceb7ad282c1f8"
+        }
+      }
+    },
+    "google_w4_qat": {
+      "hf_job": {
+        "job_id": "6b1b62701d2c2e31c0b41463",
+        "name": "edgethink_s5a_google_w4_qat",
+        "stage": "COMPLETED",
+        "failureCount": null,
+        "message": null,
+        "created_at": "2026-12-11T02:39:44.204000+00:00",
+        "started_at": "2026-12-11T02:39:50.670000+00:00",
+        "finished_at": "2026-12-11T02:47:35.401000+00:00",
+        "scheduling_secs": 6,
+        "running_secs": 464.0,
+        "total_secs": 471.0,
+        "settled_hf_usd_running": 0.3544,
+        "settled_hf_usd_total": 0.3598
+      },
+      "digest_verified": true,
+      "meta": {
+        "schema": "edgethink.s5a_if_bfcl_run.v1",
+        "arm_id": "google_w4_qat",
+        "measurement_mode": "live_vllm_gpu",
+        "n_items": 627,
+        "batch_wall_seconds": {
+          "standalone_k1": 93.449,
+          "fast_core_incremental_repair": 18.774,
+          "fast_core_combined_est": 112.223,
+          "uniform_k3_incremental_c1c2": 143.604,
+          "uniform_k3_combined_est": 237.053
+        },
+        "modes": {
+          "standalone": {
+            "rows": 627,
+            "unique_generated_tokens": 296051,
+            "unique_prefill_tokens": 90125,
+            "repair_triggered_count": 0,
+            "summed_request_wall_seconds": 2829.915,
+            "file_sha256": "eb67b381a7da19e1fe33a30a5b63d09e26187866131f1461fe13b2d8271acf09"
+          },
+          "fast_core": {
+            "rows": 627,
+            "unique_generated_tokens": 340691,
+            "unique_prefill_tokens": 99603,
+            "repair_triggered_count": 80,
+            "summed_request_wall_seconds": 3169.309,
+            "file_sha256": "375b283f395d1e38b9e5250596f8f58f6654f71a47ff036614eed276325e6c19"
+          },
+          "uniform_k3": {
+            "rows": 627,
+            "unique_generated_tokens": 880944,
+            "unique_prefill_tokens": 270375,
+            "repair_triggered_count": 0,
+            "summed_request_wall_seconds": 7331.627,
+            "file_sha256": "e6d6c471f309dedb2fe62cd8873806ff31e950b1d67512967b06e52386245743"
+          }
+        },
+        "blind_inference_only": true,
+        "cold_startup_seconds": 178.06,
+        "peak_vram_mib": 87409.0,
+        "vllm_memory_telemetry": {
+          "vllm_model_loading_gib": 11.32,
+          "vllm_available_kv_cache_gib": 65.85,
+          "vllm_kv_cache_tokens": 1231233,
+          "oom_detected": false,
+          "oom_patterns_matched": []
+        },
+        "digest_verification": {
+          "arm_id": "google_w4_qat",
+          "checkpoint_dir": "/tmp/hf/hub/models--google--gemma-4-E4B-it-qat-w4a16-ct/snapshots/6cd26aaa2357fb2bad8c51699a7558a4d1a965bb",
+          "model_safetensors_bytes": 11513861828,
+          "model_safetensors_sha256": "19d89d2a4b3e401a3eae75ec08ab112810421a036c91d8c8226b686be7fe0c5d",
+          "verified": true
+        }
+      },
+      "modes": {
+        "standalone": {
+          "present": true,
+          "rows": 627,
+          "by_suite": {
+            "ifeval": 327,
+            "bfcl": 300
+          },
+          "repairs_triggered_by_suite": {},
+          "unique_generated_tokens": 296051,
+          "sha256": "eb67b381a7da19e1fe33a30a5b63d09e26187866131f1461fe13b2d8271acf09"
+        },
+        "fast_core": {
+          "present": true,
+          "rows": 627,
+          "by_suite": {
+            "ifeval": 327,
+            "bfcl": 300
+          },
+          "repairs_triggered_by_suite": {
+            "ifeval": 66,
+            "bfcl": 14
+          },
+          "unique_generated_tokens": 340691,
+          "sha256": "375b283f395d1e38b9e5250596f8f58f6654f71a47ff036614eed276325e6c19"
+        },
+        "uniform_k3": {
+          "present": true,
+          "rows": 627,
+          "by_suite": {
+            "ifeval": 327,
+            "bfcl": 300
+          },
+          "repairs_triggered_by_suite": {},
+          "unique_generated_tokens": 880944,
+          "sha256": "e6d6c471f309dedb2fe62cd8873806ff31e950b1d67512967b06e52386245743"
+        }
+      }
+    },
+    "stock_bf16": {
+      "hf_job": {
+        "job_id": "6b1b62751d2c2e31c0b41481",
+        "name": "edgethink_s5a_stock_bf16",
+        "stage": "COMPLETED",
+        "failureCount": null,
+        "message": null,
+        "created_at": "2026-12-11T02:39:49.877000+00:00",
+        "started_at": "2026-12-11T02:39:55.707000+00:00",
+        "finished_at": "2026-12-11T02:49:11.760000+00:00",
+        "scheduling_secs": 5,
+        "running_secs": 556.0,
+        "total_secs": 561.0,
+        "settled_hf_usd_running": 0.4247,
+        "settled_hf_usd_total": 0.4285
+      },
+      "digest_verified": true,
+      "meta": {
+        "schema": "edgethink.s5a_if_bfcl_run.v1",
+        "arm_id": "stock_bf16",
+        "measurement_mode": "live_vllm_gpu",
+        "n_items": 627,
+        "batch_wall_seconds": {
+          "standalone_k1": 119.685,
+          "fast_core_incremental_repair": 27.753,
+          "fast_core_combined_est": 147.438,
+          "uniform_k3_incremental_c1c2": 202.467,
+          "uniform_k3_combined_est": 322.152
+        },
+        "modes": {
+          "standalone": {
+            "rows": 627,
+            "unique_generated_tokens": 297996,
+            "unique_prefill_tokens": 90125,
+            "repair_triggered_count": 0,
+            "summed_request_wall_seconds": 3602.905,
+            "file_sha256": "8e0b7f2d2bbd0053294f607a41ad680888d0cae566e068846d184cfe528a41cc"
+          },
+          "fast_core": {
+            "rows": 627,
+            "unique_generated_tokens": 346981,
+            "unique_prefill_tokens": 102616,
+            "repair_triggered_count": 90,
+            "summed_request_wall_seconds": 4117.327,
+            "file_sha256": "27aade26d35c442bc4399a2cce051c51005925e5b56514e7c5ead88d29a813d3"
+          },
+          "uniform_k3": {
+            "rows": 627,
+            "unique_generated_tokens": 895417,
+            "unique_prefill_tokens": 270375,
+            "repair_triggered_count": 0,
+            "summed_request_wall_seconds": 9957.28,
+            "file_sha256": "2b19e759086df646c6b59bb276e44e4589570a55bc6a335a23e815b948b5c6ab"
+          }
+        },
+        "blind_inference_only": true,
+        "cold_startup_seconds": 170.07,
+        "peak_vram_mib": 87015.0,
+        "vllm_memory_telemetry": {
+          "vllm_model_loading_gib": 15.36,
+          "vllm_available_kv_cache_gib": 61.86,
+          "vllm_kv_cache_tokens": 1156694,
+          "oom_detected": false,
+          "oom_patterns_matched": []
+        },
+        "digest_verification": {
+          "arm_id": "stock_bf16",
+          "checkpoint_dir": "/tmp/hf/hub/models--google--gemma-4-E4B-it/snapshots/4ecc2ba63bcac23ba4a767fc87025b1450f84c9c",
+          "model_safetensors_bytes": 15992595884,
+          "model_safetensors_sha256": "cfbd3d2f1cd71bd471c37fe2bf8546d5028d41e5736f64e1ca6c6b8893125503",
+          "verified": true
+        }
+      },
+      "modes": {
+        "standalone": {
+          "present": true,
+          "rows": 627,
+          "by_suite": {
+            "ifeval": 327,
+            "bfcl": 300
+          },
+          "repairs_triggered_by_suite": {},
+          "unique_generated_tokens": 297996,
+          "sha256": "8e0b7f2d2bbd0053294f607a41ad680888d0cae566e068846d184cfe528a41cc"
+        },
+        "fast_core": {
+          "present": true,
+          "rows": 627,
+          "by_suite": {
+            "ifeval": 327,
+            "bfcl": 300
+          },
+          "repairs_triggered_by_suite": {
+            "ifeval": 69,
+            "bfcl": 21
+          },
+          "unique_generated_tokens": 346981,
+          "sha256": "27aade26d35c442bc4399a2cce051c51005925e5b56514e7c5ead88d29a813d3"
+        },
+        "uniform_k3": {
+          "present": true,
+          "rows": 627,
+          "by_suite": {
+            "ifeval": 327,
+            "bfcl": 300
+          },
+          "repairs_triggered_by_suite": {},
+          "unique_generated_tokens": 895417,
+          "sha256": "2b19e759086df646c6b59bb276e44e4589570a55bc6a335a23e815b948b5c6ab"
+        }
+      }
+    }
+  }
+}

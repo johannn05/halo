@@ -1,0 +1,72 @@
+# Prompt 23, fixed-affine SFT arm A (orig): the historical continuous master of Arm B-350 on its calibrated
+# 5c_nosmooth grid. The three affine_sft_23_* recipes differ ONLY in the edgethink.affine_sft block and `output_dir`.
+#
+# Launch: python scripts/edgethink/train_sft.py configs/edgethink/recipes/affine_sft_23_orig.yaml \
+#             --abort-if-eval-loss-jump-above 0.25
+
+edgethink:
+  stage: sft
+  quantizer:
+    grid: 5c_nosmooth
+    bits: 3
+    group_size: 32
+    allowed_target_prefixes: [model.language_model]
+    expected_wrapped_linears: 258
+  mask_assistant_header: true
+  affine_sft:
+    arm: orig
+    # Every arm loads the stock snapshot, so the tensors outside the decoder linears are the same bytes in all three.
+    non_decoder_source: /mnt/halo/hf/hub/models--google--gemma-4-E4B-it/snapshots/4ecc2ba63bcac23ba4a767fc87025b1450f84c9c
+    start_snap_sha256: 785d7c7eb72aea6afc5a8b56edde71062e504c94dc282f8aaa4ceeb9b881bbf6
+    intermediate_checkpoint_step: 125
+    master_checkpoint: /mnt/halo/runs/sft_21a_b1_shortest_natural/pinned/checkpoint-350
+    master_sha256: 6d288887332e091989a1aa6f605fe165f6b06ec6963c7b485051ad49d752eea5
+    affine_params_file: /mnt/halo/calibration/pregate_21b2/affine_params_arm_b_350_own_moments_5c_nosmooth.safetensors
+    affine_params_sha256: fa79702f9adb653d1793e11673309a4f71c03be239f09e71924628f4dfb3efa7
+
+# --- Model ---
+model_name_or_path: /mnt/halo/hf/hub/models--google--gemma-4-E4B-it/snapshots/4ecc2ba63bcac23ba4a767fc87025b1450f84c9c
+attn_implementation: sdpa
+use_liger_kernel: false
+
+# --- Dataset (shortest natural verified-correct math + matched general replay) ---
+dataset:
+  - /mnt/halo/datasets/sft_efficiency_20a/shortest_natural_sft/dataset
+conversation_field: messages
+tools_field: tools
+train_on_completions_only: true
+assistant_message_template: "<|turn>model\n"
+chat_template: configs/edgethink/gemma4_edgethink_train.jinja
+force_chat_template: true
+
+# --- Training (one 350-step cosine horizon, effective batch = 8) ---
+per_device_train_batch_size: 2
+gradient_accumulation_steps: 4
+max_steps: 350
+learning_rate: 2.5e-06
+lr_scheduler_type: cosine
+warmup_steps: 18
+adam_beta2: 0.999
+max_grad_norm: 1.0
+weight_decay: 0.0
+seed: 42
+max_length: 9216
+packing: false
+padding_free: false
+gradient_checkpointing: true
+remove_unused_columns: false
+bf16_optimizer: true
+
+# --- Evaluation & Checkpoints (step 125 is saved by the arm's own callback, step 350 by save_steps) ---
+eval_strategy: steps
+eval_steps: 50
+eval_on_start: true
+per_device_eval_batch_size: 2
+output_dir: /mnt/halo/runs/affine_sft_23_orig
+save_strategy: steps
+save_steps: 350
+save_total_limit: 2
+save_only_model: false
+logging_steps: 1
+logging_first_step: true
+report_to: none

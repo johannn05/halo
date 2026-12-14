@@ -1,0 +1,1345 @@
+{
+  "schema": "edgethink.lf_clean_checkout_test_inventory.v1",
+  "checkout_mode": "git clone --config core.autocrlf=false --branch work --single-branch (byte-preserving .gitattributes)",
+  "commit": "a9452f85beee71782184031321802ed17fdca812",
+  "totals": {
+    "total_files": 130,
+    "files_all_passed_or_skipped": 130,
+    "files_with_failures_or_errors": 0,
+    "passed": 2036,
+    "failed": 0,
+    "skipped": 36,
+    "errors": 0,
+    "wall_seconds": 575.97
+  },
+  "failing_files": [],
+  "files": [
+    {
+      "file": "tests/edgethink/test_act_calibration_report.py",
+      "returncode": 0,
+      "seconds": 4.47,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_activation_calibration.py",
+      "returncode": 0,
+      "seconds": 70.12,
+      "passed": 18,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_adaptive_infer_cli.py",
+      "returncode": 0,
+      "seconds": 43.84,
+      "passed": 16,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_adjudicate_historical_contamination.py",
+      "returncode": 0,
+      "seconds": 48.59,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 1,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_anchor_w3_22f.py",
+      "returncode": 0,
+      "seconds": 60.17,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_b1r_and_bootstrap_resolution.py",
+      "returncode": 0,
+      "seconds": 24.97,
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_behavioral_audit_followup.py",
+      "returncode": 0,
+      "seconds": 21.11,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 1,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_constrained_memory_eval.py",
+      "returncode": 0,
+      "seconds": 4.25,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 1,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_consumer_gpu_smoke.py",
+      "returncode": 0,
+      "seconds": 38.92,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_conv_w4_bf16_master_eval.py",
+      "returncode": 0,
+      "seconds": 21.11,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_conventional_w4_23.py",
+      "returncode": 0,
+      "seconds": 59.28,
+      "passed": 15,
+      "failed": 0,
+      "skipped": 4,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_correct_math_mix.py",
+      "returncode": 0,
+      "seconds": 42.61,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_counterfactual_forks.py",
+      "returncode": 0,
+      "seconds": 60.7,
+      "passed": 22,
+      "failed": 0,
+      "skipped": 1,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_cpdi_feasibility.py",
+      "returncode": 0,
+      "seconds": 58.94,
+      "passed": 16,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_dataset_release_bundle.py",
+      "returncode": 0,
+      "seconds": 7.17,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_deploy_bench_22f.py",
+      "returncode": 0,
+      "seconds": 61.11,
+      "passed": 93,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_depth_breadth_sentinel_23.py",
+      "returncode": 0,
+      "seconds": 48.23,
+      "passed": 28,
+      "failed": 0,
+      "skipped": 2,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_diag_a_oracle_archive.py",
+      "returncode": 0,
+      "seconds": 25.88,
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_diag_b_boundary_audit.py",
+      "returncode": 0,
+      "seconds": 19.45,
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_eac_offline_audit.py",
+      "returncode": 0,
+      "seconds": 19.52,
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_eac_scientific_followup.py",
+      "returncode": 0,
+      "seconds": 54.42,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_edgethink.py",
+      "returncode": 0,
+      "seconds": 21.95,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_edgethink_eval_suite.py",
+      "returncode": 0,
+      "seconds": 19.3,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_edgethink_live_runner.py",
+      "returncode": 0,
+      "seconds": 20.19,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_evaluation_and_data.py",
+      "returncode": 0,
+      "seconds": 33.59,
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_final300_freeze_and_safeguards.py",
+      "returncode": 0,
+      "seconds": 22.94,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_final_evaluation_manifest.py",
+      "returncode": 0,
+      "seconds": 7.88,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_fixed_clip.py",
+      "returncode": 0,
+      "seconds": 48.56,
+      "passed": 22,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_fixed_clip_checks.py",
+      "returncode": 0,
+      "seconds": 34.97,
+      "passed": 18,
+      "failed": 0,
+      "skipped": 1,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_fresh_math_and_eval.py",
+      "returncode": 0,
+      "seconds": 35.22,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_frozen_manifests.py",
+      "returncode": 0,
+      "seconds": 25.66,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_gate12_probe.py",
+      "returncode": 0,
+      "seconds": 308.89,
+      "passed": 71,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_gate3_baseline_report.py",
+      "returncode": 0,
+      "seconds": 27.56,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 2,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_gate4_health.py",
+      "returncode": 0,
+      "seconds": 20.69,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_gemma4_templates.py",
+      "returncode": 0,
+      "seconds": 33.92,
+      "passed": 24,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_general_retention.py",
+      "returncode": 0,
+      "seconds": 22.47,
+      "passed": 61,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_gi2_mmlu_pro_runner.py",
+      "returncode": 0,
+      "seconds": 21.75,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_google_qat_23f.py",
+      "returncode": 0,
+      "seconds": 35.25,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_grpo_pilot18b.py",
+      "returncode": 0,
+      "seconds": 35.73,
+      "passed": 14,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_grpo_signal_pilot.py",
+      "returncode": 0,
+      "seconds": 18.72,
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_h3_affine_23.py",
+      "returncode": 0,
+      "seconds": 39.59,
+      "passed": 50,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_h3_qat_23.py",
+      "returncode": 0,
+      "seconds": 51.83,
+      "passed": 74,
+      "failed": 0,
+      "skipped": 1,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_hf_jobs_act_calibration.py",
+      "returncode": 0,
+      "seconds": 34.12,
+      "passed": 19,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_hf_jobs_pcd_diagnostics.py",
+      "returncode": 0,
+      "seconds": 29.17,
+      "passed": 15,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_hf_jobs_snap_sweep.py",
+      "returncode": 0,
+      "seconds": 15.89,
+      "passed": 14,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_hf_jobs_vllm.py",
+      "returncode": 0,
+      "seconds": 16.39,
+      "passed": 17,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_historical_audit_bundles.py",
+      "returncode": 0,
+      "seconds": 27.95,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_ingest_supp_reports_audit.py",
+      "returncode": 0,
+      "seconds": 3.8,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 1,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_live_conditional_runner.py",
+      "returncode": 0,
+      "seconds": 16.98,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_mechanistic_error_audit.py",
+      "returncode": 0,
+      "seconds": 14.58,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": [],
+      "verified_at_commit": "a9452f85beee71782184031321802ed17fdca812"
+    },
+    {
+      "file": "tests/edgethink/test_memory_demo_23f.py",
+      "returncode": 0,
+      "seconds": 33.19,
+      "passed": 13,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_mix_design_audit.py",
+      "returncode": 0,
+      "seconds": 18.05,
+      "passed": 24,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_mixed_precision.py",
+      "returncode": 0,
+      "seconds": 55.97,
+      "passed": 40,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_modal_b200_smoke_23.py",
+      "returncode": 0,
+      "seconds": 45.64,
+      "passed": 46,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_modal_stage_bucket.py",
+      "returncode": 0,
+      "seconds": 12.61,
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_modal_train_eval.py",
+      "returncode": 0,
+      "seconds": 40.75,
+      "passed": 19,
+      "failed": 0,
+      "skipped": 1,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_objectives.py",
+      "returncode": 0,
+      "seconds": 64.42,
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_onpolicy_mix.py",
+      "returncode": 0,
+      "seconds": 28.36,
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_opd_w3_pilot19.py",
+      "returncode": 0,
+      "seconds": 47.62,
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_packed_probe.py",
+      "returncode": 0,
+      "seconds": 19.03,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_plan_b_end_to_end.py",
+      "returncode": 0,
+      "seconds": 22.92,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_plan_b_forensic_addendum.py",
+      "returncode": 0,
+      "seconds": 18.2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_plan_b_report.py",
+      "returncode": 0,
+      "seconds": 18.22,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_post_training_attribution.py",
+      "returncode": 0,
+      "seconds": 16.03,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_pre_gpu_prep.py",
+      "returncode": 0,
+      "seconds": 33.89,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_precision_audit.py",
+      "returncode": 0,
+      "seconds": 25.3,
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_predictive_compression.py",
+      "returncode": 0,
+      "seconds": 43.66,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_prepare_trajectories.py",
+      "returncode": 0,
+      "seconds": 6.06,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_prompt20a_data.py",
+      "returncode": 0,
+      "seconds": 32.81,
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_prompt20a_diagnostic.py",
+      "returncode": 0,
+      "seconds": 27.0,
+      "passed": 22,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_prompt20a_ecn.py",
+      "returncode": 0,
+      "seconds": 30.61,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_prompt20a_trainers.py",
+      "returncode": 0,
+      "seconds": 35.55,
+      "passed": 23,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_prompt20b_representations.py",
+      "returncode": 0,
+      "seconds": 17.36,
+      "passed": 22,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_prompt20b_screen.py",
+      "returncode": 0,
+      "seconds": 229.64,
+      "passed": 19,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_prompt21a_sft.py",
+      "returncode": 0,
+      "seconds": 50.11,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_prompt21b1_confirm.py",
+      "returncode": 0,
+      "seconds": 40.42,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_prompt21b2_affine_ste.py",
+      "returncode": 0,
+      "seconds": 87.41,
+      "passed": 17,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_prompt21c1_int3.py",
+      "returncode": 0,
+      "seconds": 40.73,
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_prompt21c2_ple.py",
+      "returncode": 0,
+      "seconds": 27.05,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_prompt21c3_combined.py",
+      "returncode": 0,
+      "seconds": 42.73,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_prompt21d_smpo.py",
+      "returncode": 0,
+      "seconds": 86.17,
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_prompt21q_qep.py",
+      "returncode": 0,
+      "seconds": 46.39,
+      "passed": 14,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_prompt22e_sft_header_masking.py",
+      "returncode": 0,
+      "seconds": 37.34,
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_prompt23_affine_sft_cpdi.py",
+      "returncode": 0,
+      "seconds": 131.47,
+      "passed": 33,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_prompt23_ecn_audit.py",
+      "returncode": 0,
+      "seconds": 9.69,
+      "passed": 67,
+      "failed": 0,
+      "skipped": 1,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_protocol_v32.py",
+      "returncode": 0,
+      "seconds": 22.77,
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_quantization.py",
+      "returncode": 0,
+      "seconds": 26.94,
+      "passed": 38,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_quantization_hardening.py",
+      "returncode": 0,
+      "seconds": 28.92,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_reasoning_budget_eval.py",
+      "returncode": 0,
+      "seconds": 41.34,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_reproduce_eval.py",
+      "returncode": 0,
+      "seconds": 37.3,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_retention_pipeline.py",
+      "returncode": 0,
+      "seconds": 27.12,
+      "passed": 38,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_rtx5070_feasibility_audit.py",
+      "returncode": 0,
+      "seconds": 3.59,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_runtime_patch.py",
+      "returncode": 0,
+      "seconds": 48.2,
+      "passed": 18,
+      "failed": 0,
+      "skipped": 2,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_s4_advmath_runner.py",
+      "returncode": 0,
+      "seconds": 19.67,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_s5a_if_bfcl_runner.py",
+      "returncode": 0,
+      "seconds": 19.77,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_sealed_eval_runner.py",
+      "returncode": 0,
+      "seconds": 17.8,
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_style_controlled_likelihood.py",
+      "returncode": 0,
+      "seconds": 44.38,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_supp_reporting_audit_addendum.py",
+      "returncode": 0,
+      "seconds": 19.41,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_sweep_diagnostics.py",
+      "returncode": 0,
+      "seconds": 23.19,
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_sweep_pack_23.py",
+      "returncode": 0,
+      "seconds": 45.64,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_systems_gates.py",
+      "returncode": 0,
+      "seconds": 151.31,
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_three_way_report.py",
+      "returncode": 0,
+      "seconds": 50.41,
+      "passed": 15,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_three_way_scorer.py",
+      "returncode": 0,
+      "seconds": 69.22,
+      "passed": 17,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_token_balanced_mix.py",
+      "returncode": 0,
+      "seconds": 26.27,
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_training_launchers.py",
+      "returncode": 0,
+      "seconds": 48.14,
+      "passed": 38,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_training_pools.py",
+      "returncode": 0,
+      "seconds": 32.5,
+      "passed": 17,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_unified_attribution_table.py",
+      "returncode": 0,
+      "seconds": 39.64,
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_v3a_statistical_closure.py",
+      "returncode": 0,
+      "seconds": 4.47,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_verified_solver.py",
+      "returncode": 0,
+      "seconds": 59.86,
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_verifier_v3.py",
+      "returncode": 0,
+      "seconds": 22.19,
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_wave_e_verify.py",
+      "returncode": 0,
+      "seconds": 45.42,
+      "passed": 13,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_wave_f_mining.py",
+      "returncode": 0,
+      "seconds": 56.47,
+      "passed": 26,
+      "failed": 0,
+      "skipped": 1,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_wave_g2_pool.py",
+      "returncode": 0,
+      "seconds": 120.09,
+      "passed": 64,
+      "failed": 0,
+      "skipped": 2,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_wave_g2_yield.py",
+      "returncode": 0,
+      "seconds": 18.61,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_wave_g_audit_sheet.py",
+      "returncode": 0,
+      "seconds": 4.33,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 1,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_wave_g_baselines.py",
+      "returncode": 0,
+      "seconds": 45.16,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_wave_g_candidates.py",
+      "returncode": 0,
+      "seconds": 23.64,
+      "passed": 29,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_wave_g_confirm_eval.py",
+      "returncode": 0,
+      "seconds": 19.75,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_wave_g_curated.py",
+      "returncode": 0,
+      "seconds": 74.53,
+      "passed": 34,
+      "failed": 0,
+      "skipped": 2,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_wave_g_pool.py",
+      "returncode": 0,
+      "seconds": 95.41,
+      "passed": 34,
+      "failed": 0,
+      "skipped": 3,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_wave_g_protocol.py",
+      "returncode": 0,
+      "seconds": 11.19,
+      "passed": 22,
+      "failed": 0,
+      "skipped": 5,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_wave_g_rescore.py",
+      "returncode": 0,
+      "seconds": 24.55,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 1,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_wave_g_rollouts.py",
+      "returncode": 0,
+      "seconds": 48.97,
+      "passed": 19,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_wave_g_score.py",
+      "returncode": 0,
+      "seconds": 20.42,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_wave_g_sealed_check.py",
+      "returncode": 0,
+      "seconds": 192.39,
+      "passed": 16,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_wave_g_teacher.py",
+      "returncode": 0,
+      "seconds": 23.25,
+      "passed": 20,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_wave_g_train.py",
+      "returncode": 0,
+      "seconds": 61.33,
+      "passed": 39,
+      "failed": 0,
+      "skipped": 1,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_wave_g_train_modal.py",
+      "returncode": 0,
+      "seconds": 69.75,
+      "passed": 23,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_wave_g_val_eval.py",
+      "returncode": 0,
+      "seconds": 43.62,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 1,
+      "errors": 0,
+      "failures": []
+    },
+    {
+      "file": "tests/edgethink/test_wave_g_verify.py",
+      "returncode": 0,
+      "seconds": 24.34,
+      "passed": 115,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "failures": []
+    }
+  ],
+  "full_suite_commit": "585af3a4b81aeaa923acdc8dcd5c1c5d2d2f31ab",
+  "delta_verification": {
+    "verified_commit": "a9452f85beee71782184031321802ed17fdca812",
+    "files_changed_since_full_suite": [
+      "docs/CONSUMER_GPU_DEPLOYMENT_RUNBOOK.md",
+      "tests/edgethink/test_mechanistic_error_audit.py"
+    ],
+    "reverified_files_in_fresh_clean_clone": [
+      "tests/edgethink/test_consumer_gpu_smoke.py",
+      "tests/edgethink/test_conv_w4_bf16_master_eval.py",
+      "tests/edgethink/test_final300_freeze_and_safeguards.py",
+      "tests/edgethink/test_final_evaluation_manifest.py",
+      "tests/edgethink/test_google_qat_23f.py",
+      "tests/edgethink/test_h3_affine_23.py",
+      "tests/edgethink/test_h3_qat_23.py",
+      "tests/edgethink/test_mechanistic_error_audit.py",
+      "tests/edgethink/test_rtx5070_feasibility_audit.py",
+      "tests/edgethink/test_wave_g_curated.py"
+    ],
+    "reverified_passed": 189,
+    "reverified_failed": 0,
+    "reverified_skipped": 3,
+    "reverified_errors": 0,
+    "reverified_wall_seconds": 64.48,
+    "note": "Only docs/CONSUMER_GPU_DEPLOYMENT_RUNBOOK.md and tests/edgethink/test_mechanistic_error_audit.py changed between full_suite_commit (585af3a4, 129/130 files passing, 2,035 passed, 1 failed, 36 skipped) and verified_commit (a9452f85). All 10 modified/previously-failing/runbook-adjacent test files were re-verified in a fresh LF clean clone with 0 failures."
+  }
+}

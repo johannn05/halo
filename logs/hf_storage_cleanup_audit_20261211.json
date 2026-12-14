@@ -1,0 +1,259 @@
+{
+  "schema": "edgethink.hf_storage_cleanup_audit.v1",
+  "executed": false,
+  "authorized_prefixes": [
+    "deploy_22f/_inputs",
+    "deploy_21c2/_inputs",
+    "deploy_21c3/_inputs",
+    "gate4_mixed_sweep/_jobs"
+  ],
+  "enumerated_candidates_count": 29,
+  "enumerated_candidates_bytes": 757928960,
+  "verified_redundant_count": 0,
+  "verified_redundant_bytes": 0,
+  "deleted_count": 0,
+  "skipped_count": 29,
+  "skipped_bytes": 757928960,
+  "deleted_or_planned": [],
+  "skipped": [
+    {
+      "path": "deploy_22f/_inputs/bf16_anchors/edgethink_checkout.tar.gz",
+      "size": 26284346,
+      "xet_hash": "452ea94539216bb23c16a504da612b8cf3769d76d02484b1361cf3aa45cdde74",
+      "mtime": "2026-12-06T22:01:55.261000+00:00",
+      "verified": false,
+      "basis": "download_failed: Error: 1 file(s) not found in bucket 'johannn05/edgethink-runs': deploy_22f/_inputs/bf16_anchors/edgethink_checkout.tar.gz\nHint: set HF_DEBUG=1 as environment v"
+    },
+    {
+      "path": "deploy_22f/_inputs/google_qat/edgethink_checkout.tar.gz",
+      "size": 26541125,
+      "xet_hash": "f92abd58bbfcfcafd0c4d92ce5c41084485d069c25eb9b11ef8cf8f00a620f61",
+      "mtime": "2026-12-07T19:34:04.557000+00:00",
+      "verified": false,
+      "basis": "download_failed: Error: 1 file(s) not found in bucket 'johannn05/edgethink-runs': deploy_22f/_inputs/google_qat/edgethink_checkout.tar.gz\nHint: set HF_DEBUG=1 as environment var"
+    },
+    {
+      "path": "deploy_22f/_inputs/google_qat_seeds12/edgethink_checkout.tar.gz",
+      "size": 26806004,
+      "xet_hash": "fad47cceafbea74fded3ff491f2e310ee6ab2b33ac0fc1ff4df18e7db76bdfb4",
+      "mtime": "2026-12-08T04:11:11.241000+00:00",
+      "verified": false,
+      "basis": "download_failed: Error: 1 file(s) not found in bucket 'johannn05/edgethink-runs': deploy_22f/_inputs/google_qat_seeds12/edgethink_checkout.tar.gz\nHint: set HF_DEBUG=1 as environ"
+    },
+    {
+      "path": "deploy_22f/_inputs/hybrid/edgethink_checkout.tar.gz",
+      "size": 26241345,
+      "xet_hash": "6bc6906fb764b8db7a782e8fd986a3a15c1a0c39aa12f6a7ad3810833f19f86d",
+      "mtime": "2026-12-06T21:53:14.655000+00:00",
+      "verified": false,
+      "basis": "download_failed: Error: 1 file(s) not found in bucket 'johannn05/edgethink-runs': deploy_22f/_inputs/hybrid/edgethink_checkout.tar.gz\nHint: set HF_DEBUG=1 as environment variabl"
+    },
+    {
+      "path": "deploy_22f/_inputs/hybrid_int4/edgethink_checkout.tar.gz",
+      "size": 26295062,
+      "xet_hash": "f1d93c8e92d0c44296499a909a4b8e97cbb9d0bf57fe2e7d96c112c5edc6ea9f",
+      "mtime": "2026-12-06T22:39:27.899000+00:00",
+      "verified": false,
+      "basis": "download_failed: Error: 1 file(s) not found in bucket 'johannn05/edgethink-runs': deploy_22f/_inputs/hybrid_int4/edgethink_checkout.tar.gz\nHint: set HF_DEBUG=1 as environment va"
+    },
+    {
+      "path": "deploy_22f/_inputs/int4_confirm/edgethink_checkout.tar.gz",
+      "size": 26410716,
+      "xet_hash": "3bbaebec9d66ab8b34fc63f644e1a0923a35f10524f067d9a28acc4a5e2717ea",
+      "mtime": "2026-12-07T09:34:33.213000+00:00",
+      "verified": false,
+      "basis": "download_failed: Error: 1 file(s) not found in bucket 'johannn05/edgethink-runs': deploy_22f/_inputs/int4_confirm/edgethink_checkout.tar.gz\nHint: set HF_DEBUG=1 as environment v"
+    },
+    {
+      "path": "deploy_22f/_inputs/parity/edgethink_checkout.tar.gz",
+      "size": 26410716,
+      "xet_hash": "3bbaebec9d66ab8b34fc63f644e1a0923a35f10524f067d9a28acc4a5e2717ea",
+      "mtime": "2026-12-07T09:35:52.970000+00:00",
+      "verified": false,
+      "basis": "download_failed: Error: 1 file(s) not found in bucket 'johannn05/edgethink-runs': deploy_22f/_inputs/int4_confirm/edgethink_checkout.tar.gz\nHint: set HF_DEBUG=1 as environment v"
+    },
+    {
+      "path": "deploy_22f/_inputs/pregate/edgethink_checkout.tar.gz",
+      "size": 26302635,
+      "xet_hash": "001547707da6f76453ba1e8256dd217593af53b10c63d74ea2d48076dac57f2f",
+      "mtime": "2026-12-07T02:22:46.401000+00:00",
+      "verified": false,
+      "basis": "unmatched_unique_tarball_skip",
+      "sha256": "2a71981f464a1647d43cef369bf49f08c2e3fb4c9e3db38e09c9ed04f6350ed4"
+    },
+    {
+      "path": "deploy_22f/_inputs/quasar/edgethink_checkout.tar.gz",
+      "size": 26241345,
+      "xet_hash": "6bc6906fb764b8db7a782e8fd986a3a15c1a0c39aa12f6a7ad3810833f19f86d",
+      "mtime": "2026-12-06T21:54:22.098000+00:00",
+      "verified": false,
+      "basis": "download_failed: Error: 1 file(s) not found in bucket 'johannn05/edgethink-runs': deploy_22f/_inputs/hybrid/edgethink_checkout.tar.gz\nHint: set HF_DEBUG=1 as environment variabl"
+    },
+    {
+      "path": "deploy_22f/_inputs/seeds/edgethink_checkout.tar.gz",
+      "size": 26295062,
+      "xet_hash": "f1d93c8e92d0c44296499a909a4b8e97cbb9d0bf57fe2e7d96c112c5edc6ea9f",
+      "mtime": "2026-12-06T22:40:53.702000+00:00",
+      "verified": false,
+      "basis": "download_failed: Error: 1 file(s) not found in bucket 'johannn05/edgethink-runs': deploy_22f/_inputs/hybrid_int4/edgethink_checkout.tar.gz\nHint: set HF_DEBUG=1 as environment va"
+    },
+    {
+      "path": "deploy_22f/_inputs/seeds_baselines/edgethink_checkout.tar.gz",
+      "size": 26299443,
+      "xet_hash": "04e587b07cda0793413d196df0ba55fe19d170508e87d45b71e78e56017eb287",
+      "mtime": "2026-12-07T02:09:35.553000+00:00",
+      "verified": false,
+      "basis": "download_failed: Error: 1 file(s) not found in bucket 'johannn05/edgethink-runs': deploy_22f/_inputs/seeds_baselines/edgethink_checkout.tar.gz\nHint: set HF_DEBUG=1 as environmen"
+    },
+    {
+      "path": "deploy_22f/_inputs/stock_controls/edgethink_checkout.tar.gz",
+      "size": 26284346,
+      "xet_hash": "452ea94539216bb23c16a504da612b8cf3769d76d02484b1361cf3aa45cdde74",
+      "mtime": "2026-12-06T22:00:48.572000+00:00",
+      "verified": false,
+      "basis": "download_failed: Error: 1 file(s) not found in bucket 'johannn05/edgethink-runs': deploy_22f/_inputs/bf16_anchors/edgethink_checkout.tar.gz\nHint: set HF_DEBUG=1 as environment v"
+    },
+    {
+      "path": "deploy_22f/_inputs/sweep_full_affine_sft_23_cpdi_s350_ple_int8/edgethink_checkout.tar.gz",
+      "size": 26397551,
+      "xet_hash": "2b11fc1c1d7d6eda1345ab941ab0acafa4827649f1eae54fecd2f536167d6502",
+      "mtime": "2026-12-07T04:30:29.235000+00:00",
+      "verified": false,
+      "basis": "download_failed: Error: 1 file(s) not found in bucket 'johannn05/edgethink-runs': deploy_22f/_inputs/sweep_full_affine_sft_23_cpdi_s350_ple_int8/edgethink_checkout.tar.gz\nHint: "
+    },
+    {
+      "path": "deploy_22f/_inputs/sweep_full_affine_sft_23_orig_s350_ple_int8/edgethink_checkout.tar.gz",
+      "size": 26397551,
+      "xet_hash": "2b11fc1c1d7d6eda1345ab941ab0acafa4827649f1eae54fecd2f536167d6502",
+      "mtime": "2026-12-07T05:29:45.931000+00:00",
+      "verified": false,
+      "basis": "download_failed: Error: 1 file(s) not found in bucket 'johannn05/edgethink-runs': deploy_22f/_inputs/sweep_full_affine_sft_23_cpdi_s350_ple_int8/edgethink_checkout.tar.gz\nHint: "
+    },
+    {
+      "path": "deploy_22f/_inputs/sweep_gate_affine_sft_23_centered_s350_ple_int8/edgethink_checkout.tar.gz",
+      "size": 26397551,
+      "xet_hash": "2b11fc1c1d7d6eda1345ab941ab0acafa4827649f1eae54fecd2f536167d6502",
+      "mtime": "2026-12-07T05:52:33.266000+00:00",
+      "verified": false,
+      "basis": "download_failed: Error: 1 file(s) not found in bucket 'johannn05/edgethink-runs': deploy_22f/_inputs/sweep_full_affine_sft_23_cpdi_s350_ple_int8/edgethink_checkout.tar.gz\nHint: "
+    },
+    {
+      "path": "deploy_22f/_inputs/sweep_gate_affine_sft_23_cpdi_s125_ple_int8/edgethink_checkout.tar.gz",
+      "size": 26397551,
+      "xet_hash": "2b11fc1c1d7d6eda1345ab941ab0acafa4827649f1eae54fecd2f536167d6502",
+      "mtime": "2026-12-07T06:03:24.633000+00:00",
+      "verified": false,
+      "basis": "download_failed: Error: 1 file(s) not found in bucket 'johannn05/edgethink-runs': deploy_22f/_inputs/sweep_full_affine_sft_23_cpdi_s350_ple_int8/edgethink_checkout.tar.gz\nHint: "
+    },
+    {
+      "path": "deploy_22f/_inputs/sweep_gate_affine_sft_23_orig_s125_ple_int8/edgethink_checkout.tar.gz",
+      "size": 26397551,
+      "xet_hash": "2b11fc1c1d7d6eda1345ab941ab0acafa4827649f1eae54fecd2f536167d6502",
+      "mtime": "2026-12-07T06:14:37.149000+00:00",
+      "verified": false,
+      "basis": "download_failed: Error: 1 file(s) not found in bucket 'johannn05/edgethink-runs': deploy_22f/_inputs/sweep_full_affine_sft_23_cpdi_s350_ple_int8/edgethink_checkout.tar.gz\nHint: "
+    },
+    {
+      "path": "deploy_21c2/_inputs/int4/edgethink_checkout.tar.gz",
+      "size": 26029782,
+      "xet_hash": "d736727a3391c1383de586be91061b93e95416fff17ff2624fd22af130d78625",
+      "mtime": "2026-12-05T19:17:51.289000+00:00",
+      "verified": false,
+      "basis": "download_failed: Error: 1 file(s) not found in bucket 'johannn05/edgethink-runs': deploy_21c2/_inputs/int4/edgethink_checkout.tar.gz\nHint: set HF_DEBUG=1 as environment variable"
+    },
+    {
+      "path": "deploy_21c2/_inputs/int4_screen/edgethink_checkout.tar.gz",
+      "size": 26029355,
+      "xet_hash": "04900d18bc68e50be897dd7e51a95416006e72a5d60d090d728ccf1cb77e8b66",
+      "mtime": "2026-12-05T19:30:11.320000+00:00",
+      "verified": false,
+      "basis": "download_failed: Error: 1 file(s) not found in bucket 'johannn05/edgethink-runs': deploy_21c2/_inputs/int4_screen/edgethink_checkout.tar.gz\nHint: set HF_DEBUG=1 as environment v"
+    },
+    {
+      "path": "deploy_21c2/_inputs/int8/edgethink_checkout.tar.gz",
+      "size": 26017930,
+      "xet_hash": "713926268d6784349402b98ba750c266b3df43de9a54144661b0ea2b433078aa",
+      "mtime": "2026-12-05T19:01:07.384000+00:00",
+      "verified": false,
+      "basis": "download_failed: Error: 1 file(s) not found in bucket 'johannn05/edgethink-runs': deploy_21c2/_inputs/int8/edgethink_checkout.tar.gz\nHint: set HF_DEBUG=1 as environment variable"
+    },
+    {
+      "path": "deploy_21c3/_inputs/job1/edgethink_checkout.tar.gz",
+      "size": 26089786,
+      "xet_hash": "0e0cdc308766b4057fd85ff2cfc47cf7e571fb557832be4195f0fe8fffbdb1bb",
+      "mtime": "2026-12-05T21:55:09.943000+00:00",
+      "verified": false,
+      "basis": "download_failed: Error: 1 file(s) not found in bucket 'johannn05/edgethink-runs': deploy_21c3/_inputs/job1/edgethink_checkout.tar.gz\nHint: set HF_DEBUG=1 as environment variable"
+    },
+    {
+      "path": "deploy_21c3/_inputs/job1b/edgethink_checkout.tar.gz",
+      "size": 26090796,
+      "xet_hash": "d093e63c9b9bf83334768873e906043fdb25fffa0926051b45867a3052196289",
+      "mtime": "2026-12-05T22:07:24.177000+00:00",
+      "verified": false,
+      "basis": "download_failed: Error: 1 file(s) not found in bucket 'johannn05/edgethink-runs': deploy_21c3/_inputs/job1b/edgethink_checkout.tar.gz\nHint: set HF_DEBUG=1 as environment variabl"
+    },
+    {
+      "path": "deploy_21c3/_inputs/job2/edgethink_checkout.tar.gz",
+      "size": 26090796,
+      "xet_hash": "d093e63c9b9bf83334768873e906043fdb25fffa0926051b45867a3052196289",
+      "mtime": "2026-12-05T22:33:07.877000+00:00",
+      "verified": false,
+      "basis": "download_failed: Error: 1 file(s) not found in bucket 'johannn05/edgethink-runs': deploy_21c3/_inputs/job1b/edgethink_checkout.tar.gz\nHint: set HF_DEBUG=1 as environment variabl"
+    },
+    {
+      "path": "gate4_mixed_sweep/_jobs/stock_attn_down_mse/edgethink_checkout.tar.gz",
+      "size": 25604108,
+      "xet_hash": "56789a26f2ef5385f0988388d20237b824bb3d1376ae95fd390e0134b87bf6b9",
+      "mtime": "2026-12-04T00:37:35.035000+00:00",
+      "verified": false,
+      "basis": "download_failed: Error: 1 file(s) not found in bucket 'johannn05/edgethink-runs': gate4_mixed_sweep/_jobs/stock_attn_down_mse/edgethink_checkout.tar.gz\nHint: set HF_DEBUG=1 as e"
+    },
+    {
+      "path": "gate4_mixed_sweep/_jobs/stock_cliff_a/edgethink_checkout.tar.gz",
+      "size": 25524127,
+      "xet_hash": "2194e4ec36e870003c4fb461ff3f098276c0eae22e7e05c824b08fdd8a0526b3",
+      "mtime": "2026-12-03T20:44:15.689000+00:00",
+      "verified": false,
+      "basis": "download_failed: Error: 1 file(s) not found in bucket 'johannn05/edgethink-runs': gate4_mixed_sweep/_jobs/stock_cliff_a/edgethink_checkout.tar.gz\nHint: set HF_DEBUG=1 as environ"
+    },
+    {
+      "path": "gate4_mixed_sweep/_jobs/stock_cliff_b/edgethink_checkout.tar.gz",
+      "size": 25524127,
+      "xet_hash": "2194e4ec36e870003c4fb461ff3f098276c0eae22e7e05c824b08fdd8a0526b3",
+      "mtime": "2026-12-03T20:44:24.814000+00:00",
+      "verified": false,
+      "basis": "download_failed: Error: 1 file(s) not found in bucket 'johannn05/edgethink-runs': gate4_mixed_sweep/_jobs/stock_cliff_a/edgethink_checkout.tar.gz\nHint: set HF_DEBUG=1 as environ"
+    },
+    {
+      "path": "gate4_mixed_sweep/_jobs/stock_w4_ret/edgethink_checkout.tar.gz",
+      "size": 25524127,
+      "xet_hash": "2194e4ec36e870003c4fb461ff3f098276c0eae22e7e05c824b08fdd8a0526b3",
+      "mtime": "2026-12-03T20:44:24.967000+00:00",
+      "verified": false,
+      "basis": "download_failed: Error: 1 file(s) not found in bucket 'johannn05/edgethink-runs': gate4_mixed_sweep/_jobs/stock_cliff_a/edgethink_checkout.tar.gz\nHint: set HF_DEBUG=1 as environ"
+    },
+    {
+      "path": "gate4_mixed_sweep/_jobs/sweep1/edgethink_checkout.tar.gz",
+      "size": 25502063,
+      "xet_hash": "368dee267eb70de9937c494f1a178289fad019c648150653976ba10fbb3d9bc6",
+      "mtime": "2026-12-03T18:21:25.018000+00:00",
+      "verified": false,
+      "basis": "download_failed: Error: 1 file(s) not found in bucket 'johannn05/edgethink-runs': gate4_mixed_sweep/_jobs/sweep1/edgethink_checkout.tar.gz\nHint: set HF_DEBUG=1 as environment va"
+    },
+    {
+      "path": "gate4_mixed_sweep/_jobs/sweep2/edgethink_checkout.tar.gz",
+      "size": 25502063,
+      "xet_hash": "368dee267eb70de9937c494f1a178289fad019c648150653976ba10fbb3d9bc6",
+      "mtime": "2026-12-03T18:26:08.445000+00:00",
+      "verified": false,
+      "basis": "download_failed: Error: 1 file(s) not found in bucket 'johannn05/edgethink-runs': gate4_mixed_sweep/_jobs/sweep1/edgethink_checkout.tar.gz\nHint: set HF_DEBUG=1 as environment va"
+    }
+  ],
+  "live_storage_after": {
+    "private_bucket_gb": 68.9432,
+    "hf_repos_gb": 23.8107,
+    "total_conservative_gb": 92.7539,
+    "headroom_below_95gb": 2.2461
+  }
+}

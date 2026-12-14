@@ -1,0 +1,1749 @@
+{
+  "schema": "edgethink.live_adaptive_cli_regression.v1",
+  "generated_utc": "2026-12-11T20:53:41.292631+00:00",
+  "code_commit": "b0d9609e86638948ff30ef4d9982f1bb03f8c438",
+  "hardware_disclosure": "Executed on Hugging Face Jobs NVIDIA RTX PRO 6000 (NOT physical RTX 5070).",
+  "gpu_nvidia_smi": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB, 620.73.04",
+  "container_env": {
+    "CUDA_VERSION": "13.0.2",
+    "VLLM_BUILD_COMMIT": "5df63a7203cdb9328d824a27b682e77c7b9928be"
+  },
+  "model": {
+    "repo_id": "johannn05/edgethink-gemma4-e4b-h3-qat-4",
+    "revision": "eaad65b60fe31dfd12a1c01374808e6a6cc85571",
+    "safetensors_sha256": "83f8829ee1717ec91813cb78ab9bf2711674aaf1e0fb0cae8e340af487f1d0a3",
+    "sha256_verified": true,
+    "anonymous_download": true,
+    "download_seconds": 8.57
+  },
+  "server": {
+    "boot_seconds": 130.05,
+    "vram_used_mib": 28367,
+    "cleanup_gpu_procs_after": []
+  },
+  "cases": [
+    {
+      "case_id": "arith_699__fast_v2",
+      "prompt_id": "arith_699",
+      "domain": "math",
+      "mode": "fast",
+      "verifier": "v2",
+      "thinking": true,
+      "expected_key": "699",
+      "expect_v3a_engage": false,
+      "returncode": 0,
+      "wall_seconds": 14.13,
+      "n_errors": 0,
+      "policy_sha256": "ef7feea90be2ab2460b5009fa644dc03abed73e34bdea9d9043851f622fe6f5d",
+      "operational_status": {
+        "operationally_runnable": true,
+        "live_performance_measured": false,
+        "measurement_classification": "RUNNABLE_REPLAY_MEASURED_ONLY",
+        "evidence_note": "Operationally runnable via this CLI (delegates to frozen fast_verified). Final-300 measurements used archived replay pools; standalone live end-to-end fast_verified latency has NOT been measured on GPU."
+      },
+      "prompt_rendering": {
+        "canonical_renderer": "edgethink_live_runner._render_base_prompt",
+        "thinking_enabled": true,
+        "bos_count": 1,
+        "user_turn_count": 1,
+        "model_turn_count": 1,
+        "has_think_marker": true,
+        "ends_with_generation_prompt": true,
+        "no_double_templating_verified": true,
+        "tokenizer_source": "/tmp/h3_snap",
+        "tokenizer_revision": "local_dir",
+        "tokenizer_class": "GemmaTokenizer"
+      },
+      "num_candidates_generated": 1,
+      "chosen_key": "699",
+      "chosen_text_len": 895,
+      "chosen_text_preview": "<|channel>thought\nThe user has asked to compute the expression $37 \\times 24 - 189$.\n\n1. Calculate $37 \\times 24$.\n2. Subtract $189$ from the result.\n\nStep 1: $37 \\times 24$\n$37 \\times 24 = 37 \\times (20 + 4)$\n$37 \\times 20 = 740$\n$37 \\time",
+      "chosen_text_tail": "times 4 = 148$$\n$$740 + 148 = 888$$\n\nNext, subtract 189 from 888:\n$$888 - 189$$\n$$888 - 100 = 788$$\n$$788 - 80 = 708$$\n$$708 - 9 = 699$$\n\nThe final integer is 699.\n\n$$\\boxed{699}$$",
+      "tokens": {
+        "generated_kept": 505,
+        "discarded_aborted": 0,
+        "prefill_initial": 39,
+        "prefill_continuation": 0,
+        "retry_tokens": 0,
+        "self_critique_tokens": 0,
+        "total_generated_billed": 505
+      },
+      "gpu_seconds": 8.2136,
+      "verifier_meta": {
+        "verifier_calls": 0,
+        "verifier_exec_ok": 0,
+        "verifier_confirmed": 0,
+        "verifier_confirmed_final": 0,
+        "verifier_confirmed_partial": 0,
+        "verifier_falsified": 0,
+        "verifier_covered": false,
+        "verifier_overhead_seconds": 0.0,
+        "sandbox_cpu_seconds": 0.0,
+        "tool_counts": {},
+        "verifier_version": "v2"
+      },
+      "candidate_summaries": [
+        {
+          "attempt_idx": 0,
+          "completion_tokens": 505,
+          "finish_reason": "stop",
+          "extracted_key": "699",
+          "valid_format": true,
+          "verifier_status": "unverifiable",
+          "verifier_scope": null
+        }
+      ],
+      "answer_matches_expected": true,
+      "software_issues": [],
+      "classification": "PASS"
+    },
+    {
+      "case_id": "arith_699__fast_v3a",
+      "prompt_id": "arith_699",
+      "domain": "math",
+      "mode": "fast",
+      "verifier": "v3a",
+      "thinking": true,
+      "expected_key": "699",
+      "expect_v3a_engage": false,
+      "returncode": 0,
+      "wall_seconds": 7.34,
+      "n_errors": 0,
+      "policy_sha256": "ef7feea90be2ab2460b5009fa644dc03abed73e34bdea9d9043851f622fe6f5d",
+      "operational_status": {
+        "operationally_runnable": true,
+        "live_performance_measured": false,
+        "measurement_classification": "RUNNABLE_UNMEASURED_LIVE_REPLAY_ONLY_FOR_BALANCED",
+        "evidence_note": "Operationally runnable with V3-A applicability guards. Live GPU performance has NOT been measured; V3-A has only been validated via balanced replay on the 120-item targeted set."
+      },
+      "prompt_rendering": {
+        "canonical_renderer": "edgethink_live_runner._render_base_prompt",
+        "thinking_enabled": true,
+        "bos_count": 1,
+        "user_turn_count": 1,
+        "model_turn_count": 1,
+        "has_think_marker": true,
+        "ends_with_generation_prompt": true,
+        "no_double_templating_verified": true,
+        "tokenizer_source": "/tmp/h3_snap",
+        "tokenizer_revision": "local_dir",
+        "tokenizer_class": "GemmaTokenizer"
+      },
+      "num_candidates_generated": 1,
+      "chosen_key": "699",
+      "chosen_text_len": 695,
+      "chosen_text_preview": "<|channel>thought\nThe user has asked to compute the expression $37 \\times 24 - 189$.\n\n1. Calculate $37 \\times 24$.\n2. Subtract $189$ from the result.\n\nStep 1: $37 \\times 24$\n$37 \\times 24 = 37 \\times (20 + 4)$\n$37 \\times 20 = 740$\n$37 \\time",
+      "chosen_text_tail": " 24 - 189$.\n\nFirst, we calculate the product $37 \\times 24$:\n$$37 \\times 24 = 888$$\n\nNext, we subtract 189 from 888:\n$$888 - 189 = 699$$\n\nThe final integer is 699.\n\n$$\\boxed{699}$$",
+      "tokens": {
+        "generated_kept": 358,
+        "discarded_aborted": 0,
+        "prefill_initial": 39,
+        "prefill_continuation": 0,
+        "retry_tokens": 0,
+        "self_critique_tokens": 0,
+        "total_generated_billed": 358
+      },
+      "gpu_seconds": 1.7581,
+      "verifier_meta": {
+        "verifier_version": "v3a",
+        "verifier_calls": 0,
+        "verifier_exec_ok": 0,
+        "verifier_confirmed": 0,
+        "verifier_confirmed_final": 0,
+        "verifier_confirmed_partial": 0,
+        "verifier_falsified": 0,
+        "verifier_inconclusive": 1,
+        "verifier_covered": false,
+        "verifier_overhead_seconds": 0.0,
+        "sandbox_cpu_seconds": 0.0,
+        "tool_counts": {},
+        "rule_counts": {}
+      },
+      "candidate_summaries": [
+        {
+          "attempt_idx": 0,
+          "completion_tokens": 358,
+          "finish_reason": "stop",
+          "extracted_key": "699",
+          "valid_format": true,
+          "verifier_status": "unverifiable",
+          "verifier_scope": null
+        }
+      ],
+      "answer_matches_expected": true,
+      "software_issues": [],
+      "classification": "PASS"
+    },
+    {
+      "case_id": "arith_699__balanced_v2",
+      "prompt_id": "arith_699",
+      "domain": "math",
+      "mode": "balanced",
+      "verifier": "v2",
+      "thinking": true,
+      "expected_key": "699",
+      "expect_v3a_engage": false,
+      "returncode": 0,
+      "wall_seconds": 7.39,
+      "n_errors": 0,
+      "policy_sha256": "ef7feea90be2ab2460b5009fa644dc03abed73e34bdea9d9043851f622fe6f5d",
+      "operational_status": {
+        "operationally_runnable": true,
+        "live_performance_measured": true,
+        "measurement_classification": "LIVE_MEASURED_AND_RUNNABLE",
+        "evidence_note": "Operationally runnable and live-measured in S1 / S1-R on RTX PRO 6000 (240 Final-300 roots: H3-QAT-4 95.42%, +7.08 pp vs standalone, median 16.43 s/item)."
+      },
+      "prompt_rendering": {
+        "canonical_renderer": "edgethink_live_runner._render_base_prompt",
+        "thinking_enabled": true,
+        "bos_count": 1,
+        "user_turn_count": 1,
+        "model_turn_count": 1,
+        "has_think_marker": true,
+        "ends_with_generation_prompt": true,
+        "no_double_templating_verified": true,
+        "tokenizer_source": "/tmp/h3_snap",
+        "tokenizer_revision": "local_dir",
+        "tokenizer_class": "GemmaTokenizer"
+      },
+      "num_candidates_generated": 1,
+      "chosen_key": "699",
+      "chosen_text_len": 695,
+      "chosen_text_preview": "<|channel>thought\nThe user has asked to compute the expression $37 \\times 24 - 189$.\n\n1. Calculate $37 \\times 24$.\n2. Subtract $189$ from the result.\n\nStep 1: $37 \\times 24$\n$37 \\times 24 = 37 \\times (20 + 4)$\n$37 \\times 20 = 740$\n$37 \\time",
+      "chosen_text_tail": " 24 - 189$.\n\nFirst, we calculate the product $37 \\times 24$:\n$$37 \\times 24 = 888$$\n\nNext, we subtract 189 from 888:\n$$888 - 189 = 699$$\n\nThe final integer is 699.\n\n$$\\boxed{699}$$",
+      "tokens": {
+        "generated_kept": 358,
+        "discarded_aborted": 0,
+        "prefill_initial": 39,
+        "prefill_continuation": 0,
+        "retry_tokens": 0,
+        "self_critique_tokens": 0,
+        "total_generated_billed": 358
+      },
+      "gpu_seconds": 1.7551,
+      "verifier_meta": {
+        "verifier_calls": 0,
+        "verifier_exec_ok": 0,
+        "verifier_confirmed": 0,
+        "verifier_confirmed_final": 0,
+        "verifier_confirmed_partial": 0,
+        "verifier_falsified": 0,
+        "verifier_covered": false,
+        "verifier_overhead_seconds": 0.0,
+        "sandbox_cpu_seconds": 0.0,
+        "tool_counts": {},
+        "verifier_version": "v2"
+      },
+      "candidate_summaries": [
+        {
+          "attempt_idx": 0,
+          "completion_tokens": 358,
+          "finish_reason": "stop",
+          "extracted_key": "699",
+          "valid_format": true,
+          "verifier_status": "unverifiable",
+          "verifier_scope": null
+        }
+      ],
+      "answer_matches_expected": true,
+      "software_issues": [],
+      "classification": "PASS"
+    },
+    {
+      "case_id": "arith_699__balanced_v3a",
+      "prompt_id": "arith_699",
+      "domain": "math",
+      "mode": "balanced",
+      "verifier": "v3a",
+      "thinking": true,
+      "expected_key": "699",
+      "expect_v3a_engage": false,
+      "returncode": 0,
+      "wall_seconds": 7.39,
+      "n_errors": 0,
+      "policy_sha256": "ef7feea90be2ab2460b5009fa644dc03abed73e34bdea9d9043851f622fe6f5d",
+      "operational_status": {
+        "operationally_runnable": true,
+        "live_performance_measured": false,
+        "measurement_classification": "RUNNABLE_REPLAY_VALIDATED_ONLY_NOT_LIVE_MEASURED",
+        "evidence_note": "Operationally runnable with V3-A applicability guards. Evaluated ONLY via replay over an identical K=3 pool on the separate 120-item targeted validation set (0 false confirmations vs 7 in V2 on H3-QAT-4). Live GPU timing and Final-300 live evaluation have NOT been run."
+      },
+      "prompt_rendering": {
+        "canonical_renderer": "edgethink_live_runner._render_base_prompt",
+        "thinking_enabled": true,
+        "bos_count": 1,
+        "user_turn_count": 1,
+        "model_turn_count": 1,
+        "has_think_marker": true,
+        "ends_with_generation_prompt": true,
+        "no_double_templating_verified": true,
+        "tokenizer_source": "/tmp/h3_snap",
+        "tokenizer_revision": "local_dir",
+        "tokenizer_class": "GemmaTokenizer"
+      },
+      "num_candidates_generated": 1,
+      "chosen_key": "699",
+      "chosen_text_len": 695,
+      "chosen_text_preview": "<|channel>thought\nThe user has asked to compute the expression $37 \\times 24 - 189$.\n\n1. Calculate $37 \\times 24$.\n2. Subtract $189$ from the result.\n\nStep 1: $37 \\times 24$\n$37 \\times 24 = 37 \\times (20 + 4)$\n$37 \\times 20 = 740$\n$37 \\time",
+      "chosen_text_tail": " 24 - 189$.\n\nFirst, we calculate the product $37 \\times 24$:\n$$37 \\times 24 = 888$$\n\nNext, we subtract 189 from 888:\n$$888 - 189 = 699$$\n\nThe final integer is 699.\n\n$$\\boxed{699}$$",
+      "tokens": {
+        "generated_kept": 358,
+        "discarded_aborted": 0,
+        "prefill_initial": 39,
+        "prefill_continuation": 0,
+        "retry_tokens": 0,
+        "self_critique_tokens": 0,
+        "total_generated_billed": 358
+      },
+      "gpu_seconds": 1.7555,
+      "verifier_meta": {
+        "verifier_version": "v3a",
+        "verifier_calls": 0,
+        "verifier_exec_ok": 0,
+        "verifier_confirmed": 0,
+        "verifier_confirmed_final": 0,
+        "verifier_confirmed_partial": 0,
+        "verifier_falsified": 0,
+        "verifier_inconclusive": 1,
+        "verifier_covered": false,
+        "verifier_overhead_seconds": 0.0,
+        "sandbox_cpu_seconds": 0.0,
+        "tool_counts": {},
+        "rule_counts": {}
+      },
+      "candidate_summaries": [
+        {
+          "attempt_idx": 0,
+          "completion_tokens": 358,
+          "finish_reason": "stop",
+          "extracted_key": "699",
+          "valid_format": true,
+          "verifier_status": "unverifiable",
+          "verifier_scope": null
+        }
+      ],
+      "answer_matches_expected": true,
+      "software_issues": [],
+      "classification": "PASS"
+    },
+    {
+      "case_id": "arith_699__deep_v2",
+      "prompt_id": "arith_699",
+      "domain": "math",
+      "mode": "deep",
+      "verifier": "v2",
+      "thinking": true,
+      "expected_key": "699",
+      "expect_v3a_engage": false,
+      "returncode": 0,
+      "wall_seconds": 16.06,
+      "n_errors": 0,
+      "policy_sha256": "ef7feea90be2ab2460b5009fa644dc03abed73e34bdea9d9043851f622fe6f5d",
+      "operational_status": {
+        "operationally_runnable": true,
+        "live_performance_measured": false,
+        "measurement_classification": "RUNNABLE_REPLAY_MEASURED_ONLY",
+        "evidence_note": "Operationally runnable via this CLI (delegates to frozen deep_verified, K=5). Final-300 accuracy (95.42%) was measured via trajectory replay; live GPU wall-clock latency for deep_verified has NOT been measured."
+      },
+      "prompt_rendering": {
+        "canonical_renderer": "edgethink_live_runner._render_base_prompt",
+        "thinking_enabled": true,
+        "bos_count": 1,
+        "user_turn_count": 1,
+        "model_turn_count": 1,
+        "has_think_marker": true,
+        "ends_with_generation_prompt": true,
+        "no_double_templating_verified": true,
+        "tokenizer_source": "/tmp/h3_snap",
+        "tokenizer_revision": "local_dir",
+        "tokenizer_class": "GemmaTokenizer"
+      },
+      "num_candidates_generated": 5,
+      "chosen_key": "699",
+      "chosen_text_len": 684,
+      "chosen_text_preview": "<|channel>thought\nThe user wants me to compute the expression $37 \\times 24 - 189$.\n\n1. Calculate $37 \\times 24$.\n   $37 \\times 20 = 740$\n   $37 \\times 4 = 148$\n   $740 + 148 = 888$.\n\n2. Subtract 189 from 888.\n   $888 - 189$\n   $888 - 100 =",
+      "chosen_text_tail": " + 4)$$\n$$37 \\times 20 = 740$$\n$$37 \\times 4 = 148$$\n$$740 + 148 = 888$$\n\nNext, subtract 189 from 888:\n$$888 - 189$$\n$$888 - 189 = 699$$\n\nThe final integer is 699.\n\n$$\\boxed{699}$$",
+      "tokens": {
+        "generated_kept": 2161,
+        "discarded_aborted": 0,
+        "prefill_initial": 195,
+        "prefill_continuation": 0,
+        "retry_tokens": 0,
+        "self_critique_tokens": 0,
+        "total_generated_billed": 2161
+      },
+      "gpu_seconds": 10.495,
+      "verifier_meta": {
+        "verifier_calls": 0,
+        "verifier_exec_ok": 0,
+        "verifier_confirmed": 0,
+        "verifier_confirmed_final": 0,
+        "verifier_confirmed_partial": 0,
+        "verifier_falsified": 0,
+        "verifier_covered": false,
+        "verifier_overhead_seconds": 0.0,
+        "sandbox_cpu_seconds": 0.0,
+        "tool_counts": {},
+        "verifier_version": "v2"
+      },
+      "candidate_summaries": [
+        {
+          "attempt_idx": 0,
+          "completion_tokens": 358,
+          "finish_reason": "stop",
+          "extracted_key": "699",
+          "valid_format": true,
+          "verifier_status": "unverifiable",
+          "verifier_scope": null
+        },
+        {
+          "attempt_idx": 1,
+          "completion_tokens": 433,
+          "finish_reason": "stop",
+          "extracted_key": "699",
+          "valid_format": true,
+          "verifier_status": "unverifiable",
+          "verifier_scope": null
+        },
+        {
+          "attempt_idx": 2,
+          "completion_tokens": 356,
+          "finish_reason": "stop",
+          "extracted_key": "699",
+          "valid_format": true,
+          "verifier_status": "unverifiable",
+          "verifier_scope": null
+        },
+        {
+          "attempt_idx": 3,
+          "completion_tokens": 495,
+          "finish_reason": "stop",
+          "extracted_key": "699",
+          "valid_format": true,
+          "verifier_status": "unverifiable",
+          "verifier_scope": null
+        },
+        {
+          "attempt_idx": 4,
+          "completion_tokens": 519,
+          "finish_reason": "stop",
+          "extracted_key": "699",
+          "valid_format": true,
+          "verifier_status": "unverifiable",
+          "verifier_scope": null
+        }
+      ],
+      "answer_matches_expected": true,
+      "software_issues": [],
+      "classification": "PASS"
+    },
+    {
+      "case_id": "arith_699__deep_v3a",
+      "prompt_id": "arith_699",
+      "domain": "math",
+      "mode": "deep",
+      "verifier": "v3a",
+      "thinking": true,
+      "expected_key": "699",
+      "expect_v3a_engage": false,
+      "returncode": 0,
+      "wall_seconds": 16.05,
+      "n_errors": 0,
+      "policy_sha256": "ef7feea90be2ab2460b5009fa644dc03abed73e34bdea9d9043851f622fe6f5d",
+      "operational_status": {
+        "operationally_runnable": true,
+        "live_performance_measured": false,
+        "measurement_classification": "RUNNABLE_UNMEASURED_LIVE_REPLAY_ONLY_FOR_BALANCED",
+        "evidence_note": "Operationally runnable with V3-A applicability guards across K=5 candidates. Neither live GPU timing nor K=5 replay accuracy under V3-A has been measured."
+      },
+      "prompt_rendering": {
+        "canonical_renderer": "edgethink_live_runner._render_base_prompt",
+        "thinking_enabled": true,
+        "bos_count": 1,
+        "user_turn_count": 1,
+        "model_turn_count": 1,
+        "has_think_marker": true,
+        "ends_with_generation_prompt": true,
+        "no_double_templating_verified": true,
+        "tokenizer_source": "/tmp/h3_snap",
+        "tokenizer_revision": "local_dir",
+        "tokenizer_class": "GemmaTokenizer"
+      },
+      "num_candidates_generated": 5,
+      "chosen_key": "699",
+      "chosen_text_len": 684,
+      "chosen_text_preview": "<|channel>thought\nThe user wants me to compute the expression $37 \\times 24 - 189$.\n\n1. Calculate $37 \\times 24$.\n   $37 \\times 20 = 740$\n   $37 \\times 4 = 148$\n   $740 + 148 = 888$.\n\n2. Subtract 189 from 888.\n   $888 - 189$\n   $888 - 100 =",
+      "chosen_text_tail": " + 4)$$\n$$37 \\times 20 = 740$$\n$$37 \\times 4 = 148$$\n$$740 + 148 = 888$$\n\nNext, subtract 189 from 888:\n$$888 - 189$$\n$$888 - 189 = 699$$\n\nThe final integer is 699.\n\n$$\\boxed{699}$$",
+      "tokens": {
+        "generated_kept": 2161,
+        "discarded_aborted": 0,
+        "prefill_initial": 195,
+        "prefill_continuation": 0,
+        "retry_tokens": 0,
+        "self_critique_tokens": 0,
+        "total_generated_billed": 2161
+      },
+      "gpu_seconds": 10.5052,
+      "verifier_meta": {
+        "verifier_version": "v3a",
+        "verifier_calls": 0,
+        "verifier_exec_ok": 0,
+        "verifier_confirmed": 0,
+        "verifier_confirmed_final": 0,
+        "verifier_confirmed_partial": 0,
+        "verifier_falsified": 0,
+        "verifier_inconclusive": 5,
+        "verifier_covered": false,
+        "verifier_overhead_seconds": 0.0,
+        "sandbox_cpu_seconds": 0.0,
+        "tool_counts": {},
+        "rule_counts": {}
+      },
+      "candidate_summaries": [
+        {
+          "attempt_idx": 0,
+          "completion_tokens": 358,
+          "finish_reason": "stop",
+          "extracted_key": "699",
+          "valid_format": true,
+          "verifier_status": "unverifiable",
+          "verifier_scope": null
+        },
+        {
+          "attempt_idx": 1,
+          "completion_tokens": 433,
+          "finish_reason": "stop",
+          "extracted_key": "699",
+          "valid_format": true,
+          "verifier_status": "unverifiable",
+          "verifier_scope": null
+        },
+        {
+          "attempt_idx": 2,
+          "completion_tokens": 356,
+          "finish_reason": "stop",
+          "extracted_key": "699",
+          "valid_format": true,
+          "verifier_status": "unverifiable",
+          "verifier_scope": null
+        },
+        {
+          "attempt_idx": 3,
+          "completion_tokens": 495,
+          "finish_reason": "stop",
+          "extracted_key": "699",
+          "valid_format": true,
+          "verifier_status": "unverifiable",
+          "verifier_scope": null
+        },
+        {
+          "attempt_idx": 4,
+          "completion_tokens": 519,
+          "finish_reason": "stop",
+          "extracted_key": "699",
+          "valid_format": true,
+          "verifier_status": "unverifiable",
+          "verifier_scope": null
+        }
+      ],
+      "answer_matches_expected": true,
+      "software_issues": [],
+      "classification": "PASS"
+    },
+    {
+      "case_id": "ph_1p70__fast_v2",
+      "prompt_id": "ph_1p70",
+      "domain": "stem",
+      "mode": "fast",
+      "verifier": "v2",
+      "thinking": true,
+      "expected_key": "17/10",
+      "expect_v3a_engage": false,
+      "returncode": 0,
+      "wall_seconds": 14.07,
+      "n_errors": 0,
+      "policy_sha256": "ef7feea90be2ab2460b5009fa644dc03abed73e34bdea9d9043851f622fe6f5d",
+      "operational_status": {
+        "operationally_runnable": true,
+        "live_performance_measured": false,
+        "measurement_classification": "RUNNABLE_REPLAY_MEASURED_ONLY",
+        "evidence_note": "Operationally runnable via this CLI (delegates to frozen fast_verified). Final-300 measurements used archived replay pools; standalone live end-to-end fast_verified latency has NOT been measured on GPU."
+      },
+      "prompt_rendering": {
+        "canonical_renderer": "edgethink_live_runner._render_base_prompt",
+        "thinking_enabled": true,
+        "bos_count": 1,
+        "user_turn_count": 1,
+        "model_turn_count": 1,
+        "has_think_marker": true,
+        "ends_with_generation_prompt": true,
+        "no_double_templating_verified": true,
+        "tokenizer_source": "/tmp/h3_snap",
+        "tokenizer_revision": "local_dir",
+        "tokenizer_class": "GemmaTokenizer"
+      },
+      "num_candidates_generated": 1,
+      "chosen_key": "17/10",
+      "chosen_text_len": 4554,
+      "chosen_text_preview": "<|channel>thought\nHere's a thinking process to solve the problem:\n\n1.  **Understand the reaction:** The problem involves mixing hydrochloric acid ($\\text{HCl}$) and sodium hydroxide ($\\text{NaOH}$). These are both strong acids and strong ba",
+      "chosen_text_tail": "} = -\\log[\\text{H}^+]$$\n$$\\text{pH} = -\\log(0.020)$$\n$$\\text{pH} \\approx 1.69897$$\n\nRounding to 2 decimal places, the $\\text{pH}$ is $1.70$.\n\n$$\\text{pH} = 1.70$$\n\n$$\\boxed{1.70}$$",
+      "tokens": {
+        "generated_kept": 1703,
+        "discarded_aborted": 0,
+        "prefill_initial": 70,
+        "prefill_continuation": 0,
+        "retry_tokens": 0,
+        "self_critique_tokens": 0,
+        "total_generated_billed": 1703
+      },
+      "gpu_seconds": 8.3912,
+      "verifier_meta": {
+        "verifier_calls": 1,
+        "verifier_exec_ok": 1,
+        "verifier_confirmed": 1,
+        "verifier_confirmed_final": 1,
+        "verifier_confirmed_partial": 0,
+        "verifier_falsified": 0,
+        "verifier_covered": true,
+        "verifier_overhead_seconds": 0.0005,
+        "sandbox_cpu_seconds": 0.0,
+        "tool_counts": {
+          "arithmetic": 1
+        },
+        "verifier_version": "v2"
+      },
+      "candidate_summaries": [
+        {
+          "attempt_idx": 0,
+          "completion_tokens": 1703,
+          "finish_reason": "stop",
+          "extracted_key": "17/10",
+          "valid_format": true,
+          "verifier_status": "confirmed",
+          "verifier_scope": "final_answer_sufficient"
+        }
+      ],
+      "answer_matches_expected": true,
+      "software_issues": [],
+      "classification": "PASS"
+    },
+    {
+      "case_id": "ph_1p70__fast_v3a",
+      "prompt_id": "ph_1p70",
+      "domain": "stem",
+      "mode": "fast",
+      "verifier": "v3a",
+      "thinking": true,
+      "expected_key": "17/10",
+      "expect_v3a_engage": true,
+      "returncode": 0,
+      "wall_seconds": 14.58,
+      "n_errors": 0,
+      "policy_sha256": "ef7feea90be2ab2460b5009fa644dc03abed73e34bdea9d9043851f622fe6f5d",
+      "operational_status": {
+        "operationally_runnable": true,
+        "live_performance_measured": false,
+        "measurement_classification": "RUNNABLE_UNMEASURED_LIVE_REPLAY_ONLY_FOR_BALANCED",
+        "evidence_note": "Operationally runnable with V3-A applicability guards. Live GPU performance has NOT been measured; V3-A has only been validated via balanced replay on the 120-item targeted set."
+      },
+      "prompt_rendering": {
+        "canonical_renderer": "edgethink_live_runner._render_base_prompt",
+        "thinking_enabled": true,
+        "bos_count": 1,
+        "user_turn_count": 1,
+        "model_turn_count": 1,
+        "has_think_marker": true,
+        "ends_with_generation_prompt": true,
+        "no_double_templating_verified": true,
+        "tokenizer_source": "/tmp/h3_snap",
+        "tokenizer_revision": "local_dir",
+        "tokenizer_class": "GemmaTokenizer"
+      },
+      "num_candidates_generated": 1,
+      "chosen_key": "17/10",
+      "chosen_text_len": 4751,
+      "chosen_text_preview": "<|channel>thought\nHere's a thinking process to solve the problem:\n\n1.  **Understand the reaction:** The problem involves mixing hydrochloric acid ($\\text{HCl}$) and sodium hydroxide ($\\text{NaOH}$). These are a strong acid and a strong base",
+      "chosen_text_tail": "ate the pH\n\n$$\\text{pH} = -\\log[\\text{H}^+]$$\n$$\\text{pH} = -\\log(0.020)$$\n$$\\text{pH} \\approx 1.70$$\n\nRounding to 2 decimal places, the pH is $1.70$.\n\n$$\\text{pH} = \\boxed{1.70}$$",
+      "tokens": {
+        "generated_kept": 1817,
+        "discarded_aborted": 0,
+        "prefill_initial": 70,
+        "prefill_continuation": 0,
+        "retry_tokens": 0,
+        "self_critique_tokens": 0,
+        "total_generated_billed": 1817
+      },
+      "gpu_seconds": 8.9258,
+      "verifier_meta": {
+        "verifier_version": "v3a",
+        "verifier_calls": 1,
+        "verifier_exec_ok": 1,
+        "verifier_confirmed": 1,
+        "verifier_confirmed_final": 1,
+        "verifier_confirmed_partial": 0,
+        "verifier_falsified": 0,
+        "verifier_inconclusive": 0,
+        "verifier_covered": true,
+        "verifier_overhead_seconds": 0.0006,
+        "sandbox_cpu_seconds": 0.0,
+        "tool_counts": {
+          "arithmetic": 1
+        },
+        "rule_counts": {
+          "v3a_ph_strong_acid_base_mix": 1
+        }
+      },
+      "candidate_summaries": [
+        {
+          "attempt_idx": 0,
+          "completion_tokens": 1817,
+          "finish_reason": "stop",
+          "extracted_key": "17/10",
+          "valid_format": true,
+          "verifier_status": "confirmed",
+          "verifier_scope": "final_answer_sufficient"
+        }
+      ],
+      "answer_matches_expected": true,
+      "software_issues": [],
+      "classification": "PASS"
+    },
+    {
+      "case_id": "ph_1p70__balanced_v2",
+      "prompt_id": "ph_1p70",
+      "domain": "stem",
+      "mode": "balanced",
+      "verifier": "v2",
+      "thinking": true,
+      "expected_key": "17/10",
+      "expect_v3a_engage": false,
+      "returncode": 0,
+      "wall_seconds": 14.54,
+      "n_errors": 0,
+      "policy_sha256": "ef7feea90be2ab2460b5009fa644dc03abed73e34bdea9d9043851f622fe6f5d",
+      "operational_status": {
+        "operationally_runnable": true,
+        "live_performance_measured": true,
+        "measurement_classification": "LIVE_MEASURED_AND_RUNNABLE",
+        "evidence_note": "Operationally runnable and live-measured in S1 / S1-R on RTX PRO 6000 (240 Final-300 roots: H3-QAT-4 95.42%, +7.08 pp vs standalone, median 16.43 s/item)."
+      },
+      "prompt_rendering": {
+        "canonical_renderer": "edgethink_live_runner._render_base_prompt",
+        "thinking_enabled": true,
+        "bos_count": 1,
+        "user_turn_count": 1,
+        "model_turn_count": 1,
+        "has_think_marker": true,
+        "ends_with_generation_prompt": true,
+        "no_double_templating_verified": true,
+        "tokenizer_source": "/tmp/h3_snap",
+        "tokenizer_revision": "local_dir",
+        "tokenizer_class": "GemmaTokenizer"
+      },
+      "num_candidates_generated": 1,
+      "chosen_key": "17/10",
+      "chosen_text_len": 4751,
+      "chosen_text_preview": "<|channel>thought\nHere's a thinking process to solve the problem:\n\n1.  **Understand the reaction:** The problem involves mixing hydrochloric acid ($\\text{HCl}$) and sodium hydroxide ($\\text{NaOH}$). These are a strong acid and a strong base",
+      "chosen_text_tail": "ate the pH\n\n$$\\text{pH} = -\\log[\\text{H}^+]$$\n$$\\text{pH} = -\\log(0.020)$$\n$$\\text{pH} \\approx 1.70$$\n\nRounding to 2 decimal places, the pH is $1.70$.\n\n$$\\text{pH} = \\boxed{1.70}$$",
+      "tokens": {
+        "generated_kept": 1817,
+        "discarded_aborted": 0,
+        "prefill_initial": 70,
+        "prefill_continuation": 0,
+        "retry_tokens": 0,
+        "self_critique_tokens": 0,
+        "total_generated_billed": 1817
+      },
+      "gpu_seconds": 8.9218,
+      "verifier_meta": {
+        "verifier_calls": 1,
+        "verifier_exec_ok": 1,
+        "verifier_confirmed": 1,
+        "verifier_confirmed_final": 1,
+        "verifier_confirmed_partial": 0,
+        "verifier_falsified": 0,
+        "verifier_covered": true,
+        "verifier_overhead_seconds": 0.0005,
+        "sandbox_cpu_seconds": 0.0,
+        "tool_counts": {
+          "arithmetic": 1
+        },
+        "verifier_version": "v2"
+      },
+      "candidate_summaries": [
+        {
+          "attempt_idx": 0,
+          "completion_tokens": 1817,
+          "finish_reason": "stop",
+          "extracted_key": "17/10",
+          "valid_format": true,
+          "verifier_status": "confirmed",
+          "verifier_scope": "final_answer_sufficient"
+        }
+      ],
+      "answer_matches_expected": true,
+      "software_issues": [],
+      "classification": "PASS"
+    },
+    {
+      "case_id": "ph_1p70__balanced_v3a",
+      "prompt_id": "ph_1p70",
+      "domain": "stem",
+      "mode": "balanced",
+      "verifier": "v3a",
+      "thinking": true,
+      "expected_key": "17/10",
+      "expect_v3a_engage": true,
+      "returncode": 0,
+      "wall_seconds": 14.48,
+      "n_errors": 0,
+      "policy_sha256": "ef7feea90be2ab2460b5009fa644dc03abed73e34bdea9d9043851f622fe6f5d",
+      "operational_status": {
+        "operationally_runnable": true,
+        "live_performance_measured": false,
+        "measurement_classification": "RUNNABLE_REPLAY_VALIDATED_ONLY_NOT_LIVE_MEASURED",
+        "evidence_note": "Operationally runnable with V3-A applicability guards. Evaluated ONLY via replay over an identical K=3 pool on the separate 120-item targeted validation set (0 false confirmations vs 7 in V2 on H3-QAT-4). Live GPU timing and Final-300 live evaluation have NOT been run."
+      },
+      "prompt_rendering": {
+        "canonical_renderer": "edgethink_live_runner._render_base_prompt",
+        "thinking_enabled": true,
+        "bos_count": 1,
+        "user_turn_count": 1,
+        "model_turn_count": 1,
+        "has_think_marker": true,
+        "ends_with_generation_prompt": true,
+        "no_double_templating_verified": true,
+        "tokenizer_source": "/tmp/h3_snap",
+        "tokenizer_revision": "local_dir",
+        "tokenizer_class": "GemmaTokenizer"
+      },
+      "num_candidates_generated": 1,
+      "chosen_key": "17/10",
+      "chosen_text_len": 4751,
+      "chosen_text_preview": "<|channel>thought\nHere's a thinking process to solve the problem:\n\n1.  **Understand the reaction:** The problem involves mixing hydrochloric acid ($\\text{HCl}$) and sodium hydroxide ($\\text{NaOH}$). These are a strong acid and a strong base",
+      "chosen_text_tail": "ate the pH\n\n$$\\text{pH} = -\\log[\\text{H}^+]$$\n$$\\text{pH} = -\\log(0.020)$$\n$$\\text{pH} \\approx 1.70$$\n\nRounding to 2 decimal places, the pH is $1.70$.\n\n$$\\text{pH} = \\boxed{1.70}$$",
+      "tokens": {
+        "generated_kept": 1817,
+        "discarded_aborted": 0,
+        "prefill_initial": 70,
+        "prefill_continuation": 0,
+        "retry_tokens": 0,
+        "self_critique_tokens": 0,
+        "total_generated_billed": 1817
+      },
+      "gpu_seconds": 8.9251,
+      "verifier_meta": {
+        "verifier_version": "v3a",
+        "verifier_calls": 1,
+        "verifier_exec_ok": 1,
+        "verifier_confirmed": 1,
+        "verifier_confirmed_final": 1,
+        "verifier_confirmed_partial": 0,
+        "verifier_falsified": 0,
+        "verifier_inconclusive": 0,
+        "verifier_covered": true,
+        "verifier_overhead_seconds": 0.0005,
+        "sandbox_cpu_seconds": 0.0,
+        "tool_counts": {
+          "arithmetic": 1
+        },
+        "rule_counts": {
+          "v3a_ph_strong_acid_base_mix": 1
+        }
+      },
+      "candidate_summaries": [
+        {
+          "attempt_idx": 0,
+          "completion_tokens": 1817,
+          "finish_reason": "stop",
+          "extracted_key": "17/10",
+          "valid_format": true,
+          "verifier_status": "confirmed",
+          "verifier_scope": "final_answer_sufficient"
+        }
+      ],
+      "answer_matches_expected": true,
+      "software_issues": [],
+      "classification": "PASS"
+    },
+    {
+      "case_id": "ph_1p70__deep_v2",
+      "prompt_id": "ph_1p70",
+      "domain": "stem",
+      "mode": "deep",
+      "verifier": "v2",
+      "thinking": true,
+      "expected_key": "17/10",
+      "expect_v3a_engage": false,
+      "returncode": 0,
+      "wall_seconds": 45.89,
+      "n_errors": 0,
+      "policy_sha256": "ef7feea90be2ab2460b5009fa644dc03abed73e34bdea9d9043851f622fe6f5d",
+      "operational_status": {
+        "operationally_runnable": true,
+        "live_performance_measured": false,
+        "measurement_classification": "RUNNABLE_REPLAY_MEASURED_ONLY",
+        "evidence_note": "Operationally runnable via this CLI (delegates to frozen deep_verified, K=5). Final-300 accuracy (95.42%) was measured via trajectory replay; live GPU wall-clock latency for deep_verified has NOT been measured."
+      },
+      "prompt_rendering": {
+        "canonical_renderer": "edgethink_live_runner._render_base_prompt",
+        "thinking_enabled": true,
+        "bos_count": 1,
+        "user_turn_count": 1,
+        "model_turn_count": 1,
+        "has_think_marker": true,
+        "ends_with_generation_prompt": true,
+        "no_double_templating_verified": true,
+        "tokenizer_source": "/tmp/h3_snap",
+        "tokenizer_revision": "local_dir",
+        "tokenizer_class": "GemmaTokenizer"
+      },
+      "num_candidates_generated": 5,
+      "chosen_key": "17/10",
+      "chosen_text_len": 4237,
+      "chosen_text_preview": "<|channel>thought\nHere's a thinking process to solve the problem:\n\n1.  **Identify the reactants and the reaction:**\n    *   Reactant 1: HCl (Strong acid)\n    *   Reactant 2: NaOH (Strong base)\n    *   Reaction: $\\text{HCl}(aq) + \\text{NaOH}",
+      "chosen_text_tail": "ulate the pH\n\n$$\\text{pH} = -\\log[\\text{H}^+]$$\n$$\\text{pH} = -\\log(0.020)$$\n$$\\text{pH} \\approx 1.70$$\n\nRounding to 2 decimal places, the pH is 1.70.\n\n$$\\text{pH} = \\boxed{1.70}$$",
+      "tokens": {
+        "generated_kept": 8210,
+        "discarded_aborted": 0,
+        "prefill_initial": 350,
+        "prefill_continuation": 0,
+        "retry_tokens": 0,
+        "self_critique_tokens": 0,
+        "total_generated_billed": 8210
+      },
+      "gpu_seconds": 40.1953,
+      "verifier_meta": {
+        "verifier_calls": 5,
+        "verifier_exec_ok": 5,
+        "verifier_confirmed": 5,
+        "verifier_confirmed_final": 5,
+        "verifier_confirmed_partial": 0,
+        "verifier_falsified": 0,
+        "verifier_covered": true,
+        "verifier_overhead_seconds": 0.0009,
+        "sandbox_cpu_seconds": 0.0,
+        "tool_counts": {
+          "arithmetic": 5
+        },
+        "verifier_version": "v2"
+      },
+      "candidate_summaries": [
+        {
+          "attempt_idx": 0,
+          "completion_tokens": 1817,
+          "finish_reason": "stop",
+          "extracted_key": "17/10",
+          "valid_format": true,
+          "verifier_status": "confirmed",
+          "verifier_scope": "final_answer_sufficient"
+        },
+        {
+          "attempt_idx": 1,
+          "completion_tokens": 1606,
+          "finish_reason": "stop",
+          "extracted_key": "17/10",
+          "valid_format": true,
+          "verifier_status": "confirmed",
+          "verifier_scope": "final_answer_sufficient"
+        },
+        {
+          "attempt_idx": 2,
+          "completion_tokens": 1539,
+          "finish_reason": "stop",
+          "extracted_key": "17/10",
+          "valid_format": true,
+          "verifier_status": "confirmed",
+          "verifier_scope": "final_answer_sufficient"
+        },
+        {
+          "attempt_idx": 3,
+          "completion_tokens": 1543,
+          "finish_reason": "stop",
+          "extracted_key": "17/10",
+          "valid_format": true,
+          "verifier_status": "confirmed",
+          "verifier_scope": "final_answer_sufficient"
+        },
+        {
+          "attempt_idx": 4,
+          "completion_tokens": 1705,
+          "finish_reason": "stop",
+          "extracted_key": "17/10",
+          "valid_format": true,
+          "verifier_status": "confirmed",
+          "verifier_scope": "final_answer_sufficient"
+        }
+      ],
+      "answer_matches_expected": true,
+      "software_issues": [],
+      "classification": "PASS"
+    },
+    {
+      "case_id": "ph_1p70__deep_v3a",
+      "prompt_id": "ph_1p70",
+      "domain": "stem",
+      "mode": "deep",
+      "verifier": "v3a",
+      "thinking": true,
+      "expected_key": "17/10",
+      "expect_v3a_engage": true,
+      "returncode": 0,
+      "wall_seconds": 45.82,
+      "n_errors": 0,
+      "policy_sha256": "ef7feea90be2ab2460b5009fa644dc03abed73e34bdea9d9043851f622fe6f5d",
+      "operational_status": {
+        "operationally_runnable": true,
+        "live_performance_measured": false,
+        "measurement_classification": "RUNNABLE_UNMEASURED_LIVE_REPLAY_ONLY_FOR_BALANCED",
+        "evidence_note": "Operationally runnable with V3-A applicability guards across K=5 candidates. Neither live GPU timing nor K=5 replay accuracy under V3-A has been measured."
+      },
+      "prompt_rendering": {
+        "canonical_renderer": "edgethink_live_runner._render_base_prompt",
+        "thinking_enabled": true,
+        "bos_count": 1,
+        "user_turn_count": 1,
+        "model_turn_count": 1,
+        "has_think_marker": true,
+        "ends_with_generation_prompt": true,
+        "no_double_templating_verified": true,
+        "tokenizer_source": "/tmp/h3_snap",
+        "tokenizer_revision": "local_dir",
+        "tokenizer_class": "GemmaTokenizer"
+      },
+      "num_candidates_generated": 5,
+      "chosen_key": "17/10",
+      "chosen_text_len": 4237,
+      "chosen_text_preview": "<|channel>thought\nHere's a thinking process to solve the problem:\n\n1.  **Identify the reactants and the reaction:**\n    *   Reactant 1: HCl (Strong acid)\n    *   Reactant 2: NaOH (Strong base)\n    *   Reaction: $\\text{HCl}(aq) + \\text{NaOH}",
+      "chosen_text_tail": "ulate the pH\n\n$$\\text{pH} = -\\log[\\text{H}^+]$$\n$$\\text{pH} = -\\log(0.020)$$\n$$\\text{pH} \\approx 1.70$$\n\nRounding to 2 decimal places, the pH is 1.70.\n\n$$\\text{pH} = \\boxed{1.70}$$",
+      "tokens": {
+        "generated_kept": 8210,
+        "discarded_aborted": 0,
+        "prefill_initial": 350,
+        "prefill_continuation": 0,
+        "retry_tokens": 0,
+        "self_critique_tokens": 0,
+        "total_generated_billed": 8210
+      },
+      "gpu_seconds": 40.1939,
+      "verifier_meta": {
+        "verifier_version": "v3a",
+        "verifier_calls": 5,
+        "verifier_exec_ok": 5,
+        "verifier_confirmed": 5,
+        "verifier_confirmed_final": 5,
+        "verifier_confirmed_partial": 0,
+        "verifier_falsified": 0,
+        "verifier_inconclusive": 0,
+        "verifier_covered": true,
+        "verifier_overhead_seconds": 0.001,
+        "sandbox_cpu_seconds": 0.0,
+        "tool_counts": {
+          "arithmetic": 5
+        },
+        "rule_counts": {
+          "v3a_ph_strong_acid_base_mix": 5
+        }
+      },
+      "candidate_summaries": [
+        {
+          "attempt_idx": 0,
+          "completion_tokens": 1817,
+          "finish_reason": "stop",
+          "extracted_key": "17/10",
+          "valid_format": true,
+          "verifier_status": "confirmed",
+          "verifier_scope": "final_answer_sufficient"
+        },
+        {
+          "attempt_idx": 1,
+          "completion_tokens": 1606,
+          "finish_reason": "stop",
+          "extracted_key": "17/10",
+          "valid_format": true,
+          "verifier_status": "confirmed",
+          "verifier_scope": "final_answer_sufficient"
+        },
+        {
+          "attempt_idx": 2,
+          "completion_tokens": 1539,
+          "finish_reason": "stop",
+          "extracted_key": "17/10",
+          "valid_format": true,
+          "verifier_status": "confirmed",
+          "verifier_scope": "final_answer_sufficient"
+        },
+        {
+          "attempt_idx": 3,
+          "completion_tokens": 1543,
+          "finish_reason": "stop",
+          "extracted_key": "17/10",
+          "valid_format": true,
+          "verifier_status": "confirmed",
+          "verifier_scope": "final_answer_sufficient"
+        },
+        {
+          "attempt_idx": 4,
+          "completion_tokens": 1705,
+          "finish_reason": "stop",
+          "extracted_key": "17/10",
+          "valid_format": true,
+          "verifier_status": "confirmed",
+          "verifier_scope": "final_answer_sufficient"
+        }
+      ],
+      "answer_matches_expected": true,
+      "software_issues": [],
+      "classification": "PASS"
+    },
+    {
+      "case_id": "geo_3069__fast_v2",
+      "prompt_id": "geo_3069",
+      "domain": "math",
+      "mode": "fast",
+      "verifier": "v2",
+      "thinking": true,
+      "expected_key": "3069",
+      "expect_v3a_engage": false,
+      "returncode": 0,
+      "wall_seconds": 9.55,
+      "n_errors": 0,
+      "policy_sha256": "ef7feea90be2ab2460b5009fa644dc03abed73e34bdea9d9043851f622fe6f5d",
+      "operational_status": {
+        "operationally_runnable": true,
+        "live_performance_measured": false,
+        "measurement_classification": "RUNNABLE_REPLAY_MEASURED_ONLY",
+        "evidence_note": "Operationally runnable via this CLI (delegates to frozen fast_verified). Final-300 measurements used archived replay pools; standalone live end-to-end fast_verified latency has NOT been measured on GPU."
+      },
+      "prompt_rendering": {
+        "canonical_renderer": "edgethink_live_runner._render_base_prompt",
+        "thinking_enabled": true,
+        "bos_count": 1,
+        "user_turn_count": 1,
+        "model_turn_count": 1,
+        "has_think_marker": true,
+        "ends_with_generation_prompt": true,
+        "no_double_templating_verified": true,
+        "tokenizer_source": "/tmp/h3_snap",
+        "tokenizer_revision": "local_dir",
+        "tokenizer_class": "GemmaTokenizer"
+      },
+      "num_candidates_generated": 1,
+      "chosen_key": "3069",
+      "chosen_text_len": 1627,
+      "chosen_text_preview": "<|channel>thought\nThe user is asking for the sum of the first 10 terms of a geometric series with the first term $a_1 = 3$ and common ratio $r = 2$.\n\nThe formula for the sum of the first $n$ terms of a geometric series is:\n$S_n = \\frac{a_1(",
+      "chosen_text_tail": "on:\n$$S_{10} = 3(1024 - 1)$$\n$$S_{10} = 3(1023)$$\n\nFinally, calculate the product:\n$$S_{10} = 3 \\times 1023 = 3069$$\n\nThe exact sum of the first 10 terms is 3069.\n\n$$\\boxed{3069}$$",
+      "tokens": {
+        "generated_kept": 783,
+        "discarded_aborted": 0,
+        "prefill_initial": 58,
+        "prefill_continuation": 0,
+        "retry_tokens": 0,
+        "self_critique_tokens": 0,
+        "total_generated_billed": 783
+      },
+      "gpu_seconds": 3.8555,
+      "verifier_meta": {
+        "verifier_calls": 0,
+        "verifier_exec_ok": 0,
+        "verifier_confirmed": 0,
+        "verifier_confirmed_final": 0,
+        "verifier_confirmed_partial": 0,
+        "verifier_falsified": 0,
+        "verifier_covered": false,
+        "verifier_overhead_seconds": 0.0,
+        "sandbox_cpu_seconds": 0.0,
+        "tool_counts": {},
+        "verifier_version": "v2"
+      },
+      "candidate_summaries": [
+        {
+          "attempt_idx": 0,
+          "completion_tokens": 783,
+          "finish_reason": "stop",
+          "extracted_key": "3069",
+          "valid_format": true,
+          "verifier_status": "unverifiable",
+          "verifier_scope": null
+        }
+      ],
+      "answer_matches_expected": true,
+      "software_issues": [],
+      "classification": "PASS"
+    },
+    {
+      "case_id": "geo_3069__fast_v3a",
+      "prompt_id": "geo_3069",
+      "domain": "math",
+      "mode": "fast",
+      "verifier": "v3a",
+      "thinking": true,
+      "expected_key": "3069",
+      "expect_v3a_engage": true,
+      "returncode": 0,
+      "wall_seconds": 8.3,
+      "n_errors": 0,
+      "policy_sha256": "ef7feea90be2ab2460b5009fa644dc03abed73e34bdea9d9043851f622fe6f5d",
+      "operational_status": {
+        "operationally_runnable": true,
+        "live_performance_measured": false,
+        "measurement_classification": "RUNNABLE_UNMEASURED_LIVE_REPLAY_ONLY_FOR_BALANCED",
+        "evidence_note": "Operationally runnable with V3-A applicability guards. Live GPU performance has NOT been measured; V3-A has only been validated via balanced replay on the 120-item targeted set."
+      },
+      "prompt_rendering": {
+        "canonical_renderer": "edgethink_live_runner._render_base_prompt",
+        "thinking_enabled": true,
+        "bos_count": 1,
+        "user_turn_count": 1,
+        "model_turn_count": 1,
+        "has_think_marker": true,
+        "ends_with_generation_prompt": true,
+        "no_double_templating_verified": true,
+        "tokenizer_source": "/tmp/h3_snap",
+        "tokenizer_revision": "local_dir",
+        "tokenizer_class": "GemmaTokenizer"
+      },
+      "num_candidates_generated": 1,
+      "chosen_key": "3069",
+      "chosen_text_len": 1285,
+      "chosen_text_preview": "<|channel>thought\nThe user is asking for the sum of the first 10 terms of a geometric series.\nThe given values are:\nFirst term $a_1 = 3$\nCommon ratio $r = 2$\nNumber of terms $n = 10$\n\nThe formula for the sum of the first $n$ terms of a geom",
+      "chosen_text_tail": " the formula:\n$$S_{10} = \\frac{3(1024 - 1)}{1}$$\n$$S_{10} = 3(1023)$$\n\nFinally, calculate the sum:\n$$S_{10} = 3069$$\n\nThe exact sum of the first 10 terms is 3069.\n\n$$\\boxed{3069}$$",
+      "tokens": {
+        "generated_kept": 538,
+        "discarded_aborted": 0,
+        "prefill_initial": 58,
+        "prefill_continuation": 0,
+        "retry_tokens": 0,
+        "self_critique_tokens": 0,
+        "total_generated_billed": 538
+      },
+      "gpu_seconds": 2.6617,
+      "verifier_meta": {
+        "verifier_version": "v3a",
+        "verifier_calls": 1,
+        "verifier_exec_ok": 1,
+        "verifier_confirmed": 1,
+        "verifier_confirmed_final": 1,
+        "verifier_confirmed_partial": 0,
+        "verifier_falsified": 0,
+        "verifier_inconclusive": 0,
+        "verifier_covered": true,
+        "verifier_overhead_seconds": 0.0005,
+        "sandbox_cpu_seconds": 0.0,
+        "tool_counts": {
+          "arithmetic": 1
+        },
+        "rule_counts": {
+          "v3a_geom_series_prose_exact": 1
+        }
+      },
+      "candidate_summaries": [
+        {
+          "attempt_idx": 0,
+          "completion_tokens": 538,
+          "finish_reason": "stop",
+          "extracted_key": "3069",
+          "valid_format": true,
+          "verifier_status": "confirmed",
+          "verifier_scope": "final_answer_sufficient"
+        }
+      ],
+      "answer_matches_expected": true,
+      "software_issues": [],
+      "classification": "PASS"
+    },
+    {
+      "case_id": "geo_3069__balanced_v2",
+      "prompt_id": "geo_3069",
+      "domain": "math",
+      "mode": "balanced",
+      "verifier": "v2",
+      "thinking": true,
+      "expected_key": "3069",
+      "expect_v3a_engage": false,
+      "returncode": 0,
+      "wall_seconds": 8.42,
+      "n_errors": 0,
+      "policy_sha256": "ef7feea90be2ab2460b5009fa644dc03abed73e34bdea9d9043851f622fe6f5d",
+      "operational_status": {
+        "operationally_runnable": true,
+        "live_performance_measured": true,
+        "measurement_classification": "LIVE_MEASURED_AND_RUNNABLE",
+        "evidence_note": "Operationally runnable and live-measured in S1 / S1-R on RTX PRO 6000 (240 Final-300 roots: H3-QAT-4 95.42%, +7.08 pp vs standalone, median 16.43 s/item)."
+      },
+      "prompt_rendering": {
+        "canonical_renderer": "edgethink_live_runner._render_base_prompt",
+        "thinking_enabled": true,
+        "bos_count": 1,
+        "user_turn_count": 1,
+        "model_turn_count": 1,
+        "has_think_marker": true,
+        "ends_with_generation_prompt": true,
+        "no_double_templating_verified": true,
+        "tokenizer_source": "/tmp/h3_snap",
+        "tokenizer_revision": "local_dir",
+        "tokenizer_class": "GemmaTokenizer"
+      },
+      "num_candidates_generated": 1,
+      "chosen_key": "3069",
+      "chosen_text_len": 1285,
+      "chosen_text_preview": "<|channel>thought\nThe user is asking for the sum of the first 10 terms of a geometric series.\nThe given values are:\nFirst term $a_1 = 3$\nCommon ratio $r = 2$\nNumber of terms $n = 10$\n\nThe formula for the sum of the first $n$ terms of a geom",
+      "chosen_text_tail": " the formula:\n$$S_{10} = \\frac{3(1024 - 1)}{1}$$\n$$S_{10} = 3(1023)$$\n\nFinally, calculate the sum:\n$$S_{10} = 3069$$\n\nThe exact sum of the first 10 terms is 3069.\n\n$$\\boxed{3069}$$",
+      "tokens": {
+        "generated_kept": 538,
+        "discarded_aborted": 0,
+        "prefill_initial": 58,
+        "prefill_continuation": 0,
+        "retry_tokens": 0,
+        "self_critique_tokens": 0,
+        "total_generated_billed": 538
+      },
+      "gpu_seconds": 2.6506,
+      "verifier_meta": {
+        "verifier_calls": 0,
+        "verifier_exec_ok": 0,
+        "verifier_confirmed": 0,
+        "verifier_confirmed_final": 0,
+        "verifier_confirmed_partial": 0,
+        "verifier_falsified": 0,
+        "verifier_covered": false,
+        "verifier_overhead_seconds": 0.0,
+        "sandbox_cpu_seconds": 0.0,
+        "tool_counts": {},
+        "verifier_version": "v2"
+      },
+      "candidate_summaries": [
+        {
+          "attempt_idx": 0,
+          "completion_tokens": 538,
+          "finish_reason": "stop",
+          "extracted_key": "3069",
+          "valid_format": true,
+          "verifier_status": "unverifiable",
+          "verifier_scope": null
+        }
+      ],
+      "answer_matches_expected": true,
+      "software_issues": [],
+      "classification": "PASS"
+    },
+    {
+      "case_id": "geo_3069__balanced_v3a",
+      "prompt_id": "geo_3069",
+      "domain": "math",
+      "mode": "balanced",
+      "verifier": "v3a",
+      "thinking": true,
+      "expected_key": "3069",
+      "expect_v3a_engage": true,
+      "returncode": 0,
+      "wall_seconds": 8.32,
+      "n_errors": 0,
+      "policy_sha256": "ef7feea90be2ab2460b5009fa644dc03abed73e34bdea9d9043851f622fe6f5d",
+      "operational_status": {
+        "operationally_runnable": true,
+        "live_performance_measured": false,
+        "measurement_classification": "RUNNABLE_REPLAY_VALIDATED_ONLY_NOT_LIVE_MEASURED",
+        "evidence_note": "Operationally runnable with V3-A applicability guards. Evaluated ONLY via replay over an identical K=3 pool on the separate 120-item targeted validation set (0 false confirmations vs 7 in V2 on H3-QAT-4). Live GPU timing and Final-300 live evaluation have NOT been run."
+      },
+      "prompt_rendering": {
+        "canonical_renderer": "edgethink_live_runner._render_base_prompt",
+        "thinking_enabled": true,
+        "bos_count": 1,
+        "user_turn_count": 1,
+        "model_turn_count": 1,
+        "has_think_marker": true,
+        "ends_with_generation_prompt": true,
+        "no_double_templating_verified": true,
+        "tokenizer_source": "/tmp/h3_snap",
+        "tokenizer_revision": "local_dir",
+        "tokenizer_class": "GemmaTokenizer"
+      },
+      "num_candidates_generated": 1,
+      "chosen_key": "3069",
+      "chosen_text_len": 1285,
+      "chosen_text_preview": "<|channel>thought\nThe user is asking for the sum of the first 10 terms of a geometric series.\nThe given values are:\nFirst term $a_1 = 3$\nCommon ratio $r = 2$\nNumber of terms $n = 10$\n\nThe formula for the sum of the first $n$ terms of a geom",
+      "chosen_text_tail": " the formula:\n$$S_{10} = \\frac{3(1024 - 1)}{1}$$\n$$S_{10} = 3(1023)$$\n\nFinally, calculate the sum:\n$$S_{10} = 3069$$\n\nThe exact sum of the first 10 terms is 3069.\n\n$$\\boxed{3069}$$",
+      "tokens": {
+        "generated_kept": 538,
+        "discarded_aborted": 0,
+        "prefill_initial": 58,
+        "prefill_continuation": 0,
+        "retry_tokens": 0,
+        "self_critique_tokens": 0,
+        "total_generated_billed": 538
+      },
+      "gpu_seconds": 2.6504,
+      "verifier_meta": {
+        "verifier_version": "v3a",
+        "verifier_calls": 1,
+        "verifier_exec_ok": 1,
+        "verifier_confirmed": 1,
+        "verifier_confirmed_final": 1,
+        "verifier_confirmed_partial": 0,
+        "verifier_falsified": 0,
+        "verifier_inconclusive": 0,
+        "verifier_covered": true,
+        "verifier_overhead_seconds": 0.0005,
+        "sandbox_cpu_seconds": 0.0,
+        "tool_counts": {
+          "arithmetic": 1
+        },
+        "rule_counts": {
+          "v3a_geom_series_prose_exact": 1
+        }
+      },
+      "candidate_summaries": [
+        {
+          "attempt_idx": 0,
+          "completion_tokens": 538,
+          "finish_reason": "stop",
+          "extracted_key": "3069",
+          "valid_format": true,
+          "verifier_status": "confirmed",
+          "verifier_scope": "final_answer_sufficient"
+        }
+      ],
+      "answer_matches_expected": true,
+      "software_issues": [],
+      "classification": "PASS"
+    },
+    {
+      "case_id": "geo_3069__deep_v2",
+      "prompt_id": "geo_3069",
+      "domain": "math",
+      "mode": "deep",
+      "verifier": "v2",
+      "thinking": true,
+      "expected_key": "3069",
+      "expect_v3a_engage": false,
+      "returncode": 0,
+      "wall_seconds": 21.34,
+      "n_errors": 0,
+      "policy_sha256": "ef7feea90be2ab2460b5009fa644dc03abed73e34bdea9d9043851f622fe6f5d",
+      "operational_status": {
+        "operationally_runnable": true,
+        "live_performance_measured": false,
+        "measurement_classification": "RUNNABLE_REPLAY_MEASURED_ONLY",
+        "evidence_note": "Operationally runnable via this CLI (delegates to frozen deep_verified, K=5). Final-300 accuracy (95.42%) was measured via trajectory replay; live GPU wall-clock latency for deep_verified has NOT been measured."
+      },
+      "prompt_rendering": {
+        "canonical_renderer": "edgethink_live_runner._render_base_prompt",
+        "thinking_enabled": true,
+        "bos_count": 1,
+        "user_turn_count": 1,
+        "model_turn_count": 1,
+        "has_think_marker": true,
+        "ends_with_generation_prompt": true,
+        "no_double_templating_verified": true,
+        "tokenizer_source": "/tmp/h3_snap",
+        "tokenizer_revision": "local_dir",
+        "tokenizer_class": "GemmaTokenizer"
+      },
+      "num_candidates_generated": 5,
+      "chosen_key": "3069",
+      "chosen_text_len": 1285,
+      "chosen_text_preview": "<|channel>thought\nThe user is asking for the sum of the first 10 terms of a geometric series.\nThe given values are:\nFirst term $a_1 = 3$\nCommon ratio $r = 2$\nNumber of terms $n = 10$\n\nThe formula for the sum of the first $n$ terms of a geom",
+      "chosen_text_tail": " the formula:\n$$S_{10} = \\frac{3(1024 - 1)}{1}$$\n$$S_{10} = 3(1023)$$\n\nFinally, calculate the sum:\n$$S_{10} = 3069$$\n\nThe exact sum of the first 10 terms is 3069.\n\n$$\\boxed{3069}$$",
+      "tokens": {
+        "generated_kept": 3189,
+        "discarded_aborted": 0,
+        "prefill_initial": 290,
+        "prefill_continuation": 0,
+        "retry_tokens": 0,
+        "self_critique_tokens": 0,
+        "total_generated_billed": 3189
+      },
+      "gpu_seconds": 15.6076,
+      "verifier_meta": {
+        "verifier_calls": 0,
+        "verifier_exec_ok": 0,
+        "verifier_confirmed": 0,
+        "verifier_confirmed_final": 0,
+        "verifier_confirmed_partial": 0,
+        "verifier_falsified": 0,
+        "verifier_covered": false,
+        "verifier_overhead_seconds": 0.0,
+        "sandbox_cpu_seconds": 0.0,
+        "tool_counts": {},
+        "verifier_version": "v2"
+      },
+      "candidate_summaries": [
+        {
+          "attempt_idx": 0,
+          "completion_tokens": 538,
+          "finish_reason": "stop",
+          "extracted_key": "3069",
+          "valid_format": true,
+          "verifier_status": "unverifiable",
+          "verifier_scope": null
+        },
+        {
+          "attempt_idx": 1,
+          "completion_tokens": 595,
+          "finish_reason": "stop",
+          "extracted_key": "3069",
+          "valid_format": true,
+          "verifier_status": "unverifiable",
+          "verifier_scope": null
+        },
+        {
+          "attempt_idx": 2,
+          "completion_tokens": 696,
+          "finish_reason": "stop",
+          "extracted_key": "3069",
+          "valid_format": true,
+          "verifier_status": "unverifiable",
+          "verifier_scope": null
+        },
+        {
+          "attempt_idx": 3,
+          "completion_tokens": 585,
+          "finish_reason": "stop",
+          "extracted_key": "3069",
+          "valid_format": true,
+          "verifier_status": "unverifiable",
+          "verifier_scope": null
+        },
+        {
+          "attempt_idx": 4,
+          "completion_tokens": 775,
+          "finish_reason": "stop",
+          "extracted_key": "3069",
+          "valid_format": true,
+          "verifier_status": "unverifiable",
+          "verifier_scope": null
+        }
+      ],
+      "answer_matches_expected": true,
+      "software_issues": [],
+      "classification": "PASS"
+    },
+    {
+      "case_id": "geo_3069__deep_v3a",
+      "prompt_id": "geo_3069",
+      "domain": "math",
+      "mode": "deep",
+      "verifier": "v3a",
+      "thinking": true,
+      "expected_key": "3069",
+      "expect_v3a_engage": true,
+      "returncode": 0,
+      "wall_seconds": 21.29,
+      "n_errors": 0,
+      "policy_sha256": "ef7feea90be2ab2460b5009fa644dc03abed73e34bdea9d9043851f622fe6f5d",
+      "operational_status": {
+        "operationally_runnable": true,
+        "live_performance_measured": false,
+        "measurement_classification": "RUNNABLE_UNMEASURED_LIVE_REPLAY_ONLY_FOR_BALANCED",
+        "evidence_note": "Operationally runnable with V3-A applicability guards across K=5 candidates. Neither live GPU timing nor K=5 replay accuracy under V3-A has been measured."
+      },
+      "prompt_rendering": {
+        "canonical_renderer": "edgethink_live_runner._render_base_prompt",
+        "thinking_enabled": true,
+        "bos_count": 1,
+        "user_turn_count": 1,
+        "model_turn_count": 1,
+        "has_think_marker": true,
+        "ends_with_generation_prompt": true,
+        "no_double_templating_verified": true,
+        "tokenizer_source": "/tmp/h3_snap",
+        "tokenizer_revision": "local_dir",
+        "tokenizer_class": "GemmaTokenizer"
+      },
+      "num_candidates_generated": 5,
+      "chosen_key": "3069",
+      "chosen_text_len": 1285,
+      "chosen_text_preview": "<|channel>thought\nThe user is asking for the sum of the first 10 terms of a geometric series.\nThe given values are:\nFirst term $a_1 = 3$\nCommon ratio $r = 2$\nNumber of terms $n = 10$\n\nThe formula for the sum of the first $n$ terms of a geom",
+      "chosen_text_tail": " the formula:\n$$S_{10} = \\frac{3(1024 - 1)}{1}$$\n$$S_{10} = 3(1023)$$\n\nFinally, calculate the sum:\n$$S_{10} = 3069$$\n\nThe exact sum of the first 10 terms is 3069.\n\n$$\\boxed{3069}$$",
+      "tokens": {
+        "generated_kept": 3189,
+        "discarded_aborted": 0,
+        "prefill_initial": 290,
+        "prefill_continuation": 0,
+        "retry_tokens": 0,
+        "self_critique_tokens": 0,
+        "total_generated_billed": 3189
+      },
+      "gpu_seconds": 15.606,
+      "verifier_meta": {
+        "verifier_version": "v3a",
+        "verifier_calls": 5,
+        "verifier_exec_ok": 5,
+        "verifier_confirmed": 5,
+        "verifier_confirmed_final": 5,
+        "verifier_confirmed_partial": 0,
+        "verifier_falsified": 0,
+        "verifier_inconclusive": 0,
+        "verifier_covered": true,
+        "verifier_overhead_seconds": 0.0009,
+        "sandbox_cpu_seconds": 0.0,
+        "tool_counts": {
+          "arithmetic": 5
+        },
+        "rule_counts": {
+          "v3a_geom_series_prose_exact": 5
+        }
+      },
+      "candidate_summaries": [
+        {
+          "attempt_idx": 0,
+          "completion_tokens": 538,
+          "finish_reason": "stop",
+          "extracted_key": "3069",
+          "valid_format": true,
+          "verifier_status": "confirmed",
+          "verifier_scope": "final_answer_sufficient"
+        },
+        {
+          "attempt_idx": 1,
+          "completion_tokens": 595,
+          "finish_reason": "stop",
+          "extracted_key": "3069",
+          "valid_format": true,
+          "verifier_status": "confirmed",
+          "verifier_scope": "final_answer_sufficient"
+        },
+        {
+          "attempt_idx": 2,
+          "completion_tokens": 696,
+          "finish_reason": "stop",
+          "extracted_key": "3069",
+          "valid_format": true,
+          "verifier_status": "confirmed",
+          "verifier_scope": "final_answer_sufficient"
+        },
+        {
+          "attempt_idx": 3,
+          "completion_tokens": 585,
+          "finish_reason": "stop",
+          "extracted_key": "3069",
+          "valid_format": true,
+          "verifier_status": "confirmed",
+          "verifier_scope": "final_answer_sufficient"
+        },
+        {
+          "attempt_idx": 4,
+          "completion_tokens": 775,
+          "finish_reason": "stop",
+          "extracted_key": "3069",
+          "valid_format": true,
+          "verifier_status": "confirmed",
+          "verifier_scope": "final_answer_sufficient"
+        }
+      ],
+      "answer_matches_expected": true,
+      "software_issues": [],
+      "classification": "PASS"
+    }
+  ],
+  "thinking_off_check": {
+    "case_id": "arith_699__fast_v3a_nothink",
+    "prompt_id": "arith_699",
+    "domain": "math",
+    "mode": "fast",
+    "verifier": "v3a",
+    "thinking": false,
+    "expected_key": "699",
+    "expect_v3a_engage": false,
+    "returncode": 0,
+    "wall_seconds": 7.84,
+    "n_errors": 0,
+    "policy_sha256": "ef7feea90be2ab2460b5009fa644dc03abed73e34bdea9d9043851f622fe6f5d",
+    "operational_status": {
+      "operationally_runnable": true,
+      "live_performance_measured": false,
+      "measurement_classification": "RUNNABLE_UNMEASURED_LIVE_REPLAY_ONLY_FOR_BALANCED",
+      "evidence_note": "Operationally runnable with V3-A applicability guards. Live GPU performance has NOT been measured; V3-A has only been validated via balanced replay on the 120-item targeted set."
+    },
+    "prompt_rendering": {
+      "canonical_renderer": "edgethink_live_runner._render_base_prompt",
+      "thinking_enabled": false,
+      "bos_count": 1,
+      "user_turn_count": 1,
+      "model_turn_count": 1,
+      "has_think_marker": false,
+      "ends_with_generation_prompt": true,
+      "no_double_templating_verified": true,
+      "tokenizer_source": "/tmp/h3_snap",
+      "tokenizer_revision": "local_dir",
+      "tokenizer_class": "GemmaTokenizer"
+    },
+    "num_candidates_generated": 1,
+    "chosen_key": null,
+    "chosen_text_len": 1067,
+    "chosen_text_preview": "We are asked to compute the expression $37 \\times 24 - 189$.\n\nFirst, we compute the product $37 \\times 24$:\n$$37 \\times 24 = 37 \\times (20 + 4)$$\n$$37 \\times 20 = 740$$\n$$37 \\times 4 = 148$$\n$$740 + 148 = 888$$\nAlternatively, using standard",
+    "chosen_text_tail": "dreds column: $7 - 1 = 6$.\n\\end{enumerate}\nThe result is $699$.\n\nAlternatively:\n$$888 - 100 = 788$$\n$$788 - 80 = 708$$\n$$708 - 9 = 699$$\n\nThe final integer is 699.\n\n$$\\boxed{699}$$",
+    "tokens": {
+      "generated_kept": 457,
+      "discarded_aborted": 0,
+      "prefill_initial": 32,
+      "prefill_continuation": 0,
+      "retry_tokens": 0,
+      "self_critique_tokens": 0,
+      "total_generated_billed": 457
+    },
+    "gpu_seconds": 2.2552,
+    "verifier_meta": {
+      "verifier_version": "v3a",
+      "verifier_calls": 0,
+      "verifier_exec_ok": 0,
+      "verifier_confirmed": 0,
+      "verifier_confirmed_final": 0,
+      "verifier_confirmed_partial": 0,
+      "verifier_falsified": 0,
+      "verifier_inconclusive": 1,
+      "verifier_covered": false,
+      "verifier_overhead_seconds": 0.0,
+      "sandbox_cpu_seconds": 0.0,
+      "tool_counts": {},
+      "rule_counts": {}
+    },
+    "candidate_summaries": [
+      {
+        "attempt_idx": 0,
+        "completion_tokens": 457,
+        "finish_reason": "stop",
+        "extracted_key": null,
+        "valid_format": false,
+        "verifier_status": "unverifiable",
+        "verifier_scope": null
+      }
+    ],
+    "answer_matches_expected": false,
+    "software_issues": [],
+    "classification": "MODEL_REASONING_ERROR"
+  },
+  "summary": {
+    "total_cases": 18,
+    "passed": 18,
+    "software_integration_failures": 0,
+    "model_reasoning_errors": 0,
+    "thinking_off_classification": "MODEL_REASONING_ERROR",
+    "all_18_passed": true,
+    "zero_software_integration_failures": true
+  },
+  "total_job_wall_seconds": 448.99,
+  "hf_job_provenance": {
+    "job_id": "6b1c62c2cc12545d6562c87b",
+    "job_name": "edgethink-cli-live-reg",
+    "flavor": "rtx-pro-6000",
+    "image": "public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0",
+    "attempts": 1,
+    "retry": 0,
+    "timeout_cap": "12m",
+    "max_cap_usd": 0.55,
+    "scheduling_secs": 6,
+    "running_secs": 453,
+    "total_secs": 459,
+    "settled_running_usd": 0.346,
+    "settled_total_usd": 0.3506,
+    "active_hf_jobs_after": 0,
+    "private_bucket_bytes_after": 69234597249,
+    "private_bucket_gb_after": 69.2346,
+    "raw_bucket_report_bytes": 66638,
+    "raw_bucket_report_sha256": "403613caf9b48bd2342199cb7bcf767bb5a4edff1df94793063b3712ae53bb86",
+    "post_write_wrapper_note": "All 18 primary cases, the extra --no-thinking check, clean vllm serve shutdown (0 leaked GPU procs), and writing live_cli_regression_report.json to /outputs completed cleanly in 448.99s; a trailing non-essential shutil.copy2 of a duplicate .tar.gz raised NameError on line 311 after publication, resulting in HF wrapper stage=ERROR with retry=0 and zero lost evidence."
+  },
+  "thinking_off_interpretation_note": "Canonical thinking=False prompt serialization verified (bos_count=1, has_think_marker=False, no_double_templating_verified=True) and H3-QAT-4 produced the correct step-by-step derivation ending in $$\\boxed{699}$$ (457 tok, finish_reason=stop); chosen_key was None solely because frozen edgethink_live_runner.extract_candidate_key enforces thinking-channel markers on math/stem domains (NOT a prompt-serialization defect and NOT a model arithmetic error)."
+}

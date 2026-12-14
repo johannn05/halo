@@ -1,0 +1,140 @@
+EdgeThink — White Circle Halo Competition (ft-gemma)
+Licensing & Third-Party Attribution Notice
+
+================================================================================
+1. REPOSITORY LICENSE BOUNDARIES
+================================================================================
+
+- Unmodified Halo 1.3.0 core (`halo/`, `scripts/training/`, `pyproject.toml`,
+  `uv.lock`, and upstream files at base_commit e4048dd7cbbfbc71dacf58281fa0f9063675af9f):
+  Licensed under the Halo License (see `LICENSE` and `APACHE-2.0.txt`).
+  Trained with Halo (https://github.com/whitecircle/halo).
+  No core Halo files were modified by this submission.
+
+- Separate EdgeThink competition code, configs, evaluation harnesses, packaging
+  scripts, sanitized evidence logs, original synthetic evaluation suites
+  (`eval_style_controlled_math_60`, `eval_cal72_dev`), and sanitized coding-agent
+  trajectories (`scripts/edgethink/`, `configs/edgethink/`, `quantization/`,
+  `objectives/`, `evaluation/`, `integrations/`, `data/`, `manifests/`):
+  Licensed under the Apache License, Version 2.0 (see `APACHE-2.0.txt`),
+  subject to all applicable third-party rights below.
+
+- Trained flagship model weights (`johannn05/edgethink-gemma4-e4b-h3-qat-4`,
+  evaluated revision `eaad65b60fe31dfd12a1c01374808e6a6cc85571`):
+  Retains the base model's license: Apache License, Version 2.0, as published
+  by Google for Gemma 4 (`google/gemma-4-E4B-it`,
+  https://ai.google.dev/gemma/docs/gemma_4_license).
+
+- Upstream third-party datasets and models are NOT relicensed under Apache-2.0
+  where their original licenses impose distinct terms; each retains its own
+  upstream license and attribution obligations listed below.
+
+================================================================================
+2. BASE MODEL, SERVING STACK & COMPARISON BASELINES
+================================================================================
+
+- google/gemma-4-E4B-it (rev 4ecc2ba63bcac23ba4a767fc87025b1450f84c9c)
+  License: Apache-2.0 (https://ai.google.dev/gemma/docs/gemma_4_license)
+  Role: Base model for post-training and local teacher for non-math replay,
+  held-out test, and calibration traces.
+
+- google/gemma-4-E4B-it-qat-q4_0-unquantized (rev 476025a01dbf99361c062bbeca3d6a76bb4c4566)
+  and google/gemma-4-E4B-it-qat-w4a16-ct
+  License: Apache-2.0
+  Role: Official Google quantized evaluation baseline only (not a training start).
+
+- QUASAR-QAT/gemma-4-E4B-it-QUASAR-W4A16-G64 (rev 2847dd01, arXiv:2608.13966)
+  License: Apache-2.0
+  Role: External published evaluation baseline referenced in analysis only.
+
+- whitecircle/halo 1.3.0 (base_commit e4048dd7cbbfbc71dacf58281fa0f9063675af9f)
+  License: Halo License (Apache-2.0 + White Circle Supplemental Terms)
+  Role: Unmodified training (`hopper-1.3.0`) and serving (`vllm-0.32.0-1.3.0`)
+  containers, `DistributedSFTTrainer`, `AdamWBF16`, `HaloArgumentParser`, and
+  `BasetenSandbox`.
+
+- Serving & math stack shipped in Halo 1.3.0:
+  vLLM 0.32.0 (Apache-2.0), compressed-tensors 0.17.0 (Apache-2.0;
+  HummingLinearKernel, MarlinLinearKernel, CompressedTensorsEmbeddingWNA16Int),
+  Humming 0.1.17, FlashInfer 0.7.0.post1 (Apache-2.0), SymPy 1.14.0 (BSD-3-Clause).
+
+================================================================================
+3. THIRD-PARTY TRAINING & CALIBRATION PROMPT SOURCES
+================================================================================
+
+Upstream datasets supplied prompts only; all assistant completions in
+`johannn05/edgethink-gemma4-e4b-datasets` were generated locally in Halo 1.3.0.
+
+- NousResearch/hermes-function-calling-v1
+  Revision: dae3e1d28cfbcf4b915c04ea1e072030529b4bda
+  License: Apache-2.0 (https://www.apache.org/licenses/LICENSE-2.0)
+  Modifications (Apache-2.0 §4(b)): Subset selection (1,432 train / 39 test /
+  44 calibration), Gemma-4 chat/tool formatting, and replacement of assistant
+  completions with locally generated `google/gemma-4-E4B-it` traces.
+
+- allenai/tulu-3-sft-personas-instruction-following
+  Revision: fe0c7d350c9b4542b8d829a6f1daa1c259f0ba0e
+  License: ODC-By 1.0 (https://opendatacommons.org/licenses/by/1-0/)
+  Attribution: Allen Institute for AI (Tulu-3). Subset selection (951 train /
+  35 test / 51 calibration) with locally generated `google/gemma-4-E4B-it` traces.
+
+- HuggingFaceH4/ultrachat_200k
+  Revision: 8049631c405ae6576f93f445c6b8166f76f5505a
+  License: MIT (https://opensource.org/licenses/MIT)
+  Attribution: HuggingFaceH4 / UltraChat. Subset selection (810 train /
+  10 test / 37 calibration) with locally generated `google/gemma-4-E4B-it` traces.
+
+- agentica-org/DeepScaleR-Preview-Dataset
+  Revision: b6ae8c60f5c1f2b594e2140b91c49c9ad0949e29 (`deepscaler.json`
+  SHA-256 4e9e7b18248d982b4498a54a6bdb37b1bb653cf5f77bc309fa67a6c2533c8ba4)
+  License: MIT repository card (upstream README notes compilation of third-party
+  AIME/AMC/Omni-MATH competition problems). Prompts are distributed via
+  deterministic SHA-256-verified reconstruction pointers rather than verbatim
+  redistribution; locally generated Pilot B1 step 600 (1,419 train) and stock
+  BF16 (53 test / 40 calibration) assistant traces are published in full text.
+
+================================================================================
+4. THIRD-PARTY EVALUATION DATASETS (NEVER TRAINED ON)
+================================================================================
+
+- HuggingFaceH4/MATH-500 (rev 6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be)
+  Hub license: undeclared (derived from Hendrycks MATH / Lightman et al.).
+  Fetched directly at evaluation time; never redistributed.
+
+- HuggingFaceH4/aime_2024 (rev 2fe88a2f1091d5048c0f36abc874fb997b3dd99a)
+  Hub license: undeclared (MAA AIME 2024). Fetched directly; never redistributed.
+
+- MathArena/aime_2025 (rev c94da77eb22bbd6439e62a323bec18493a421302) &
+  MathArena/aime_2026 (rev d61f486805306e6e6b5913504c07763a99e1b112)
+  License: CC-BY-NC-SA-4.0. Fetched directly at evaluation time; never redistributed.
+
+- TIGER-Lab/MMLU-Pro (rev b189ec765aa7ed75c8acfea42df31fdae71f97be) — MIT.
+- google/IFEval (rev 966cd89545d6b6acfd7638bc708b98261ca58e84) — Apache-2.0.
+- gorilla-llm/Berkeley-Function-Calling-Leaderboard
+  (rev 61fc0608cfd831fcfbbaa676ebdfef0ed963eeda) — Apache-2.0.
+- KbsdJames/Omni-MATH (rev 40ba231d8f16e29ecd40e6407e2c8640145a8f62) — Apache-2.0.
+- di-zhang-fdu/AIME_1983_2024 (rev 3e2cc86390666c5c756622afc0eeb9e6194496bc) — MIT.
+- TIGER-Lab/TheoremQA (rev a340b1782960a712843aae3ed25f1e013cc008a5) — MIT.
+- nvidia/Nemotron-Science-v1 (rev 8c656d058a5646c5a9af8c1902e645d0fc087eef)
+  License: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+  Attribution: Nemotron-Science-v1, NVIDIA, CC BY 4.0. Modifications: subset
+  filtering, answer normalization, and prompt formatting (eval only).
+- open-r1/OpenR1-Math-220k (rev e4e141ec9dea9f8326f4d347be56105859b2bd68)
+  License: Apache-2.0 compilation over AI-MO/NuminaMath-1.5. Eval only; prompts
+  distributed via pointer only and `reference_solution` permanently stripped.
+
+================================================================================
+5. EXTERNAL API SERVICES & PUBLISHED METHODS REFERENCED
+================================================================================
+
+- Baseten Model APIs (offline audit/screening ONLY; zero outputs in training
+  targets; zero test-time cloud LLM calls):
+  * deepseek-ai/DeepSeek-V4.1-Flash (672 offline audit/screening calls)
+  * deepseek-ai/DeepSeek-V4-Pro-0813 (50 offline audit calls)
+  Subject to Baseten Terms of Service (default Zero Data Retention) and upstream
+  DeepSeek model licenses.
+
+- Published research methods adapted in exploratory/diagnostic code:
+  * Lotfi et al. (arXiv:2606.00206) — hesitation markers (`evaluation/lotfi_penalty.py`)
+  * Jin et al. (arXiv:2603.07079) — additive EOPD (`objectives/eopd.py`)
+  * LACONIC-inspired length penalty (arXiv:2602.14468, `objectives/efficiency_reward.py`)

@@ -1,0 +1,142 @@
+{
+  "title": "Wave F: quantization-gap corrective supervision for H3-QAT-4 (proposal, nothing launched)",
+  "status": "proposal; the pilot mining job (scripts/edgethink/wave_f_mining.py) is prepared, not run; the pilot Type-I yield is not measured",
+  "goal": "close H3-QAT-4's deficits against stock BF16 (MMLU-Pro 64.6 vs 69.3; relaxed math 56.7 vs 60.0, three seeds) while keeping strict math (56.4), IFEval (83.1), BFCL (88.8), concise termination and the served grid",
+  "caveat": "Type-I items (stock BF16 right, H3-QAT-4 wrong) identify capability gaps; they do not establish quantization causality: the two files differ by the H3-QAT training lineage (W4 master 350 steps + 250 QAT steps on shortest_natural_sft) as well as by the grid. A single H3-QAT-4 sample is also right on resampling for part of them (regression to the mean), which the F0 arm and the held-out Type-I split absorb.",
+
+  "shared_by_both_arms": {
+    "start_master": {"remote": "h3_qat_23/train/decoder_master.safetensors", "sha256": "c109dac12f1c4f587287b9bad03594c80b38696b317ac5ca134e9e79e139bc34", "fake_quantized_digest": "441ddfb22139c50df4ba68a8edb5a35d91888688cd81ac4c1d8848a4cbe27dfe"},
+    "grid": {"gate_up": "affine INT3 g=32 on the fixed published parameters 3049efa31c09ab22df4f730dbdecd90fe020cbcb9cd14d419d2aab4e4f7784bc (not re-searched)", "attention_down": "live symmetric W4 g=64", "ple": "frozen during training; served INT4 (h3_qat_ple_int4)"},
+    "recipe": "configs/edgethink/controls/sft_h3_qat_23_shortest_natural.yaml unchanged except the dataset: Halo SFT script, completion-only loss, mask_assistant_header (HeaderMaskingCollator), lr 2.5e-6, cosine over 250 steps, 18 warmup, adam beta2 0.999, weight_decay 0, max_grad_norm 1.0, effective batch 8 (2 x 4), max_length 9216, packing off, seed 42, pause on the full checkpoint of step 125 with the Wave D screen and gate, resume to 250",
+    "held_out_loss": "the 137-row test split of shortest_natural_sft, as in Wave D",
+    "deploy": "pack and serve as h3_qat_ple_int4 is served (verify-packed against the arm's final fake-quantized digest, Humming gate/up, Marlin elsewhere)",
+    "code_dependency": "h3_qat_23.py and h3_affine_23.py hard-code the h3_qat_23/train folder and the Wave D dataset; a Wave F driver must parameterize the dataset, the start master and the train/deploy folders (new scripts/edgethink/wave_f_*.py importing them; the shared drivers stay untouched)"
+  },
+
+  "exposure_matching": {
+    "steps": 250,
+    "row_presentations_per_arm": 2000,
+    "corrective_share_r": "n_corrective / 2000, target 0.5 (1,000 rows); 800-1,200 allowed, r = 0.4-0.6",
+    "replay": "the same seeded draw of (2000 - n_corrective) shortest_natural_sft train rows in both arms",
+    "F0_fill": "n_corrective further shortest_natural_sft train rows (not in the replay draw), chosen greedily so their supervised-token total is within +-2% of the corrective rows' total",
+    "order": "one seeded shuffle of each arm's 2,000 rows, so the corrective (F1) or fill (F0) share per 50-step window stays within r +- 0.05 (checked before launch)",
+    "matched_quantities_checked_before_launch": ["steps", "row presentations", "supervised tokens (+-2%)", "replay rows (identical ids)", "corrective/fill share per 50-step window"]
+  },
+
+  "arms": {
+    "F0": {"name": "matched continuation control", "data": "shortest_natural_sft replay + shortest_natural_sft fill, exposure-matched to F1", "reads": "what 250 more steps on the original distribution do from the same master"},
+    "F1": {"name": "corrective mix", "data": "800-1,200 verified corrective examples (target 1,000) + the matched replay", "reads": "F1 - F0 is the effect of the corrective rows at matched exposure"}
+  },
+
+  "corrective_targets": {
+    "source": "stock BF16's own single completion of each Type-I item from the mining jobs (same server, sampling and prompt rendering as the frozen evaluation, thinking on); no third checkpoint",
+    "type_i_reading": "math: stock strict-correct (boxed, locked sympy grader) and H3-QAT-4 wrong even by the relaxed reading; multiple choice: stock letter = key and H3-QAT-4 letter != key (frozen MMLU-Pro extraction)",
+    "format": "native Gemma 4 thinking turn (<|channel>thought ... <channel|> answer <turn|>), rendered by configs/edgethink/gemma4_edgethink_train.jinja as shortest_natural_sft rows are (evaluation.gemma4_tokenizer.assistant_message_from_generated), user turn worded exactly as the frozen dev_math / MMLU-Pro prompts",
+    "screen_rules_applied_by_score": {
+      "strictly_correct": "math: one boxed final answer after the thought, equal to the gold by the locked grader; MC: extracted letter equals the key",
+      "one_thought_block": "exactly one <|channel> opener and one <channel|> closer",
+      "terminated": "finish_reason stop (not length): not truncated",
+      "max_tokens": {"math": 6144, "knowledge": 3072},
+      "max_final_answer_chars": 2000,
+      "no_degenerate_loop": "no 8-gram five times and no 16-gram three times (evaluation.parsing.compute_degenerate_loop_rate)"
+    },
+    "screen_rules_added_for_F1_targets": {
+      "math_reasoning_validity": "the gold value (locked grader) appears in the last 25% of the thought before the closer, so the boxed answer is derived in the reasoning, not first produced after it; the final answer section holds exactly one \\boxed{}",
+      "mc_reasoning_validity": "the thought names the chosen option (its letter or its text) and no other option is named in the final answer section",
+      "concision": "drop the longest decile of eligible targets within each source; report median target tokens against stock's frozen-queue median",
+      "manual_audit": "read 30 random targets (15 math, 15 MC) before launch; stop if more than 3 show invalid reasoning reaching a correct answer",
+      "auditor_model": "none: Baseten/OpenRouter/Nebius credentials are not set on this workstation"
+    },
+    "optional_resample": "a Type-I item whose single stock completion fails the screen may get one more stock-only sample (k <= 2); costed separately below; not used in the pilot"
+  },
+
+  "validation_split": {
+    "rule": "20% of eligible Type-I items, stratified by source and held out by problem before any training; at least 150 items; never trained in either arm",
+    "also": "the full frozen 710-prompt queue, seed 0 (decision), seeds 1-2 (confirmation); the Wave D pause screen for the in-run gate",
+    "note": "items in the held-out split were selected on one H3-QAT-4 sample, so H3-QAT-4 and F0 will score above 0 on them; only F1 - F0 is read"
+  },
+
+  "data_gates_before_training": {
+    "min_corrective_rows": 800,
+    "fallback": "600-799 eligible rows: run with r = n/2000 and record the deviation; under 600: stop and do not train",
+    "decontamination": "fail-closed re-check of the final rows with wave_f_pool.decontaminate (exact, normalized, 13-gram, near-duplicate) against the sealed, public-test, frozen/screen and training sets: zero overlaps required",
+    "licence": "only sources with f1_eligible_by_licence = true; SciQ (CC BY-NC) excluded unless explicitly approved; OpenBookQA only after its upstream Apache-2.0 licence is confirmed"
+  },
+
+  "screening_gates": {
+    "decision_eval": "seed 0 of the frozen 710 prompts plus the held-out Type-I split, each arm, after 250 steps",
+    "promote_F1_to_three_seed_confirmation_if_all": [
+      "MMLU-Pro (240): F1 - F0 >= +2.0 points, or relaxed math (150): F1 - F0 >= +2.0 points",
+      "held-out Type-I split: F1 - F0 >= +5.0 points",
+      "F1 strict math >= 53.4 (H3-QAT-4 three-seed 56.4 minus 3.0)",
+      "F1 IFEval >= 80.6 and BFCL >= 86.3 (H3-QAT-4 three-seed means minus 2.5)",
+      "F1 math truncation <= 11.9% (H3-QAT-4 three-seed 8.9% + 3.0) and tokens per strict-correct <= 7,164 (6,513 x 1.10)"
+    ],
+    "stop_if_any": [
+      "IFEval or BFCL of F1 4.0 or more points under the H3-QAT-4 three-seed mean",
+      "F1 boxed-valid rate 5.0 or more points under H3-QAT-4's 90.7",
+      "F1 held-out loss at step 250 above its step-0 value",
+      "the Wave D pause gate stops either arm"
+    ],
+    "otherwise": "inconclusive: no confirmation spend; report both arms",
+    "confirmation": "seeds 1 and 2 for both arms; pooled paired F1 - F0 contrasts over three seeds, 10,000 prompt-level resamples, Holm across the four suites; a gain is claimed only where the Holm-adjusted 95% interval excludes 0; F1 - H3-QAT-4 reported for retention"
+  },
+
+  "licences": {
+    "deepscaler_unused": {"repo": "agentica-org/DeepScaleR-Preview-Dataset@b6ae8c60", "licence": "MIT", "redistribution": "allowed as declared; constituent AIME/AMC/Omni-MATH/STILL problems keep their original terms", "f1": true, "capacity_note": "only 527 fresh_math_v4 rows are unused by any split, mix or screen"},
+    "hendrycks_math_train": {"repo": "EleutherAI/hendrycks_math@21a56338 (train)", "licence": "MIT", "redistribution": "allowed", "f1": true, "capacity_note": "3,512 Level 4-5 rows without [asy]; about 20% overlap the training mixes and are removed"},
+    "arc_challenge_train": {"repo": "allenai/ai2_arc@210d026f (ARC-Challenge train)", "licence": "CC BY-SA 4.0", "redistribution": "allowed with attribution; the published corrective set must be CC BY-SA 4.0", "f1": true},
+    "qasc_train": {"repo": "allenai/qasc@a34ba204 (train)", "licence": "CC BY 4.0", "redistribution": "allowed with attribution", "f1": true},
+    "openbookqa_main_train": {"repo": "allenai/openbookqa@388097ea (main train)", "licence": "unknown on the Hub card; upstream states Apache-2.0 (not verified)", "redistribution": "unresolved", "f1": "only after confirmation"},
+    "sciq_train": {"repo": "allenai/sciq@2c94ad3e (train)", "licence": "CC BY-NC 3.0", "redistribution": "non-commercial only", "f1": "no, unless approved"},
+    "corrective_targets": {"what": "stock google/gemma-4-E4B-it completions", "licence": "Apache-2.0 (the model's Hub licence); check Gemma terms on publishing model outputs before release"},
+    "candidates_not_used_in_the_pilot": {
+      "openlifescienceai/medmcqa": "Apache-2.0, 182k medical MC (86 MB file, keys noisy); harder knowledge, likely higher yield",
+      "cais/mmlu auxiliary_train": "MIT; ARC/OBQA/RACE/MCTest repackaged, duplicates the above",
+      "TIGER-Lab/MMLU-Pro (test/validation)": "excluded: the evaluated benchmark",
+      "openai/gsm8k train": "MIT; too easy to yield Type-I items at this level"
+    }
+  },
+
+  "cost_basis": {
+    "prices": {"rtx-pro-6000": 2.75, "h200": 5.00, "unit": "dollars per hour, hf_jobs_vllm.DOLLARS_PER_HOUR"},
+    "measured": {
+      "mean_completion_tokens_h3_qat_4": {"math": 3647, "mmlu_pro": 1817},
+      "mean_completion_tokens_stock_bf16": {"math": 3231, "mmlu_pro": 1603},
+      "throughput_tokens_per_second": 5100,
+      "per_job_overhead_seconds": 936,
+      "source": "seed-0 frozen-queue completions of H3-QAT-4 (Wave D) and stock BF16 (bf16_rtx_seed0); Wave D deploy report (pack 73 s, reference 23 s, probe 190 s, server start 175 s); setup 300 s assumed"
+    },
+    "per_paired_request_dollars": 0.00077,
+    "per_paired_request_basis": "(2,732 + 2,417) tokens / 5,100 tok/s = 1.01 s at $2.75/h, for a 50/50 math/knowledge pool"
+  },
+
+  "costs": {
+    "pilot_mining": {"expected": 1.10, "worst_case": 1.65, "cap": 2.00, "timeout_minutes": 36, "requests": 140},
+    "f1_mining_formula": {
+      "requests_needed": "N = ceil(T / y_e), T = corrective targets wanted (800-1,200, plus 25% for the held-out split: T_total = 1.25 T), y_e = eligible Type-I yield per paired prompt measured by the pilot (wave_f_mining.py score: overall.eligible_type_i_yield)",
+      "jobs": "J = ceil(N / 2,000) (a 58-minute rtx-pro-6000 job holds about 2,000 paired prompts after its 936 s overhead and two 180 s tails); the pilot job design (160 prompts max) needs a larger allowance per job for this",
+      "dollars": "C_mine = 0.715 J + 0.00077 N",
+      "worked_examples_T_1000_with_holdout_T_total_1250": [
+        {"y_e": 0.05, "N": 25000, "J": 13, "dollars": 28.55},
+        {"y_e": 0.10, "N": 12500, "J": 7, "dollars": 14.63},
+        {"y_e": 0.15, "N": 8334, "J": 5, "dollars": 9.99},
+        {"y_e": 0.20, "N": 6250, "J": 4, "dollars": 7.67}
+      ],
+      "pilot_scaling": "C_mine(T) = C_pilot_variable x (1.25 T / eligible_type_i_pilot) + 0.715 J, with C_pilot_variable = pilot dollars minus 0.715",
+      "capacity_warning": "the f1-eligible pools listed hold about 12,500 prompts (unused DeepScaleR 527, MATH L4-5 ~2,800 after overlap removal, ARC-C 1,113, QASC 8,133); math holds only ~3,300, so a 50/50 pool tops out near 6,600 prompts; y_e under about 0.15 needs more math sources (e.g. MATH Level 3) or a harder licensed knowledge source (e.g. MedMCQA)",
+      "optional_resample": "0.00036 dollars per stock-only resample (stock tokens only)"
+    },
+    "training": {"per_arm": 2.71, "arms": 2, "expected": 5.42, "worst_case": 9.67, "basis": "Wave D full run on h200: 1,952 s, $2.71 for 250 steps with the pause and screen; worst case at its 58-minute limit"},
+    "evaluation_seed0": {"per_arm": 0.89, "arms": 2, "expected": 1.78, "basis": "Wave D 710-prompt seed-0 deploy job with serving trials ($0.89)", "held_out_type_i_split": "about +0.10 per arm when appended to the same job (about 250 prompts)"},
+    "confirmation_three_seeds": {"per_arm": 0.81, "arms": 2, "expected": 1.62, "basis": "Wave E: seeds 1 and 2 of one packed target without serving trials, $0.81", "only_if": "F1 passes the promote gate"},
+    "total_without_mining": {"expected": 7.40, "with_confirmation": 9.02, "items": "training 5.42 + seed-0 evaluation 1.78 + held-out split 0.20 (+ confirmation 1.62)"},
+    "total_with_mining_at_y_e_0_10_T_1000": {"expected": 24.75, "items": "pilot 1.10 + mining 14.63 + training, evaluation and confirmation 9.02"},
+    "budget_context": "Hugging Face about $35.10 left after Wave E part 1 (RUN_LOG); the B200 smoke of f33bb259 is on Modal"
+  },
+
+  "alternatives_if_yield_is_low": [
+    "teacher-forced screening: score stock BF16's correct completions under H3-QAT-4 (prefill only, no H3-QAT-4 generation) and keep the highest-NLL ones; a fraction of the generation cost, but it selects for likelihood gaps, not behavioral misses",
+    "harder licensed knowledge sources (MedMCQA, Apache-2.0) instead of ARC/QASC-level questions"
+  ]
+}

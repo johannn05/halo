@@ -1,0 +1,122 @@
+{
+  "schema": "edgethink.s2_mmlu_pro_blind_operational.v1",
+  "arm_id": "trained_w4_8",
+  "display_name": "Trained W4-8 (conv_w4_marlin_ple_int8)",
+  "blind_only": true,
+  "graded": false,
+  "owner_gold_accessed": false,
+  "flagship_auto_switch": false,
+  "model": "trained_w4_8",
+  "n_items": 700,
+  "seeds": [
+    0
+  ],
+  "k_samples": 1,
+  "startup_seconds": 176.07,
+  "wall_seconds": 324.22,
+  "completions_file": "gi2_k1_trained_w4_8.jsonl",
+  "completions_bytes": 4457484,
+  "completions_sha256": "ce8c915da1339af19e36bf5e7c72240bd7bd3971b157ffdb46c2412b975314f0",
+  "blind_items_sha256": "2530cd930a8add9918a53f1ebc7edd7c6d105dea7ff48fddb81d737bd0fb8f8b",
+  "digest_verification": {
+    "arm_id": "trained_w4_8",
+    "display_name": "Trained W4-8 (conv_w4_marlin_ple_int8)",
+    "verified": true,
+    "repack_config": "stock_w4_marlin_ple_int8",
+    "master_sha256": "acb4226fb2416cbc4b5748367d495876765b3a37fb28c3cda50af6d7b18c9b55",
+    "served_decoder_linear_sha256": "ef0cd7f83ebb8d39079aeac6f13f9ac845f2c4df0b630a5735b5a9044a5256ad",
+    "embed_tokens_sha256": "0d41d67b6c68cbf4e5858b1e680c1679879cbbc336a9d6251da578819e4d9721",
+    "model_safetensors_bytes": 7504377444,
+    "model_safetensors_sha256": "d3a538c3ad116c2ed5f85ca829fa367efa5d9e82643ca5849d2a7dd99d11c926",
+    "serialized_checkpoint_gib": 6.989,
+    "numerical_decoder_bpw": 4.25,
+    "physical_decoder_bpw": 4.25,
+    "ple_stats": {
+      "scheme_name": "int8_pack_g128",
+      "ple_shape": [
+        262144,
+        10752
+      ],
+      "stock_ple_bytes": 5637144576,
+      "serialized_ple_weight_bytes": 2818572288,
+      "serialized_ple_metadata_bytes": 44040208,
+      "serialized_ple_total_bytes": 2862612496,
+      "serialized_ple_savings_gib": 2.584,
+      "effective_ple_bpw": 8.125,
+      "ple_rel_rmse": 0.00729,
+      "ple_max_abs_err": 0.004639
+    },
+    "pack_wall_seconds": 81.6,
+    "ephemeral_tmp_only_zero_hf_upload": true
+  },
+  "historical_recipe_parity": {
+    "historical_reference": "hf://buckets/johannn05/edgethink-runs/conv_w4_23/deploy/pack.json",
+    "master_sha256_exact_match": true,
+    "served_decoder_linear_sha256_exact_match": true,
+    "embed_tokens_sha256_exact_match": true,
+    "model_safetensors_bytes_exact_match": true,
+    "ple_scheme_exact_match": true
+  },
+  "vllm_kernel_check": {
+    "log_present": true,
+    "kernels_seen": [
+      "MarlinLinearKernel",
+      "compressed-tensors"
+    ],
+    "startup_telemetry_lines": [
+      "(EngineCore pid=1074) INFO 12-12 02:58:35 [__init__.py:923] Using MarlinLinearKernel for mixed-precision linear",
+      "(EngineCore pid=1074) INFO 12-12 02:58:35 [compressed_tensors_wNa16.py:138] Using MarlinLinearKernel for CompressedTensorsWNA16",
+      "(EngineCore pid=1074) INFO 12-12 02:58:43 [model_runner.py:424] Model loading took 7.49 GiB memory and 14.104808 seconds",
+      "(EngineCore pid=1074) INFO 12-12 03:00:24 [gpu_worker.py:759] Available KV cache memory: 69.63 GiB",
+      "(EngineCore pid=1074) INFO 12-12 03:00:24 [kv_cache_utils.py:2327] GPU KV cache size: 1,302,046 tokens, Maximum concurrency for 16,384 tokens per request: 79.47x",
+      "(EngineCore pid=1074) INFO 12-12 03:00:36 [core.py:395] init engine (profile, create kv cache, warmup model) took 112.53 s (compilation: 56.11 s)"
+    ]
+  },
+  "vllm_memory_telemetry": {
+    "vllm_model_loading_gib": 7.49,
+    "vllm_available_kv_cache_gib": 69.63,
+    "vllm_kv_cache_tokens": 1302046,
+    "oom_detected": false,
+    "oom_patterns_matched": []
+  },
+  "blind_inference_only": true,
+  "zero_weights_uploaded": true,
+  "hf_job": {
+    "job_id": "6b1cb7bf83f78225c49faa71",
+    "name": "edgethink-s2-trained-w4-8-k1",
+    "flavor": "rtx-pro-6000",
+    "docker_image": "public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0",
+    "stage": "COMPLETED",
+    "retry": 0,
+    "created_at": "2026-12-12T02:55:59.507000+00:00",
+    "started_at": "2026-12-12T02:56:05.747000+00:00",
+    "finished_at": "2026-12-12T03:06:12.597000+00:00",
+    "scheduling_secs": 6,
+    "running_secs": 606,
+    "total_secs": 613,
+    "rate_usd_per_hour": 2.75,
+    "settled_hf_usd_running": 0.4629,
+    "settled_hf_usd_total": 0.4683,
+    "hard_cap_usd": 0.69,
+    "within_cap": true
+  },
+  "bucket_artifacts": {
+    "prefix": "hf://buckets/johannn05/edgethink-runs/supp_20261211/s2/trained_w4_8",
+    "completions_uri": "hf://buckets/johannn05/edgethink-runs/supp_20261211/s2/trained_w4_8/gi2_k1_trained_w4_8.jsonl",
+    "meta_uri": "hf://buckets/johannn05/edgethink-runs/supp_20261211/s2/trained_w4_8/gi2_meta_trained_w4_8.json",
+    "vllm_log_uri": "hf://buckets/johannn05/edgethink-runs/supp_20261211/s2/trained_w4_8/vllm_gi2_trained_w4_8.log",
+    "code_tarball_uri": "hf://buckets/johannn05/edgethink-runs/supp_20261211/s2/trained_w4_8/_inputs/w4_8_checkout.tar.gz",
+    "code_tarball_sha256": "853e12ab3f59da2af14c94c28a79e369b6305c71b549ea66356e6b84a3faea3a",
+    "checkpoint_weights_uploaded_bytes": 0
+  },
+  "post_run_hf_storage": {
+    "private_bucket_bytes": 69256416480,
+    "private_bucket_gb": 69.2564,
+    "private_bucket_limit_gb": 82.5,
+    "hf_repos_gb_conservative": 23.8107,
+    "total_conservative_gb": 93.0671,
+    "total_limit_gb": 95.0,
+    "headroom_gb": 1.9329,
+    "active_hf_jobs": 0
+  }
+}

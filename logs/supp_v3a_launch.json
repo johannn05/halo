@@ -1,0 +1,37 @@
+{
+  "experiment": "V3-A",
+  "code_ref": "e5b07b39e08019bab548b4f3ba1c9673acb26907",
+  "code_archive_sha256": "bff4892cefd6c01952c76e986e5631da6f66ca6879731c4a4cd82fef04328674",
+  "freeze_manifest_sha256": "816709d2e0452d9c6439671772c81a3a94efb963afea0b9ddb6076bbfad83460",
+  "blind_sha256": "1452eb849214efa9ddc7430fe16d695208421d5a63df905fc71039c18ebf7371",
+  "cumulative_worst_hf_usd": 1.5583,
+  "hard_hf_cap_usd": 8.0,
+  "cumulative_sbx_cap_usd": 0.08,
+  "hard_sbx_cap_usd": 0.15,
+  "jobs": {
+    "h3_qat_4": {
+      "job_id": "6b1ba3367e960a4a63377e9a",
+      "job_name": "edgethink_v3a_val_h3_qat_4",
+      "url": "https://huggingface.co/jobs/johannn05/6b1ba3367e960a4a63377e9a",
+      "model": "h3_qat_4",
+      "flavor": "rtx-pro-6000",
+      "timeout_minutes": 16,
+      "cap_hf_usd": 0.7333,
+      "sbx_cap_usd": 0.04,
+      "attempts": 1,
+      "publish_dir": "supp_20261211/v3a/h3_qat_4"
+    },
+    "stock_bf16": {
+      "job_id": "6b1ba3387e960a4a63377ea0",
+      "job_name": "edgethink_v3a_val_stock_bf16",
+      "url": "https://huggingface.co/jobs/johannn05/6b1ba3387e960a4a63377ea0",
+      "model": "stock_bf16",
+      "flavor": "rtx-pro-6000",
+      "timeout_minutes": 18,
+      "cap_hf_usd": 0.825,
+      "sbx_cap_usd": 0.04,
+      "attempts": 1,
+      "publish_dir": "supp_20261211/v3a/stock_bf16"
+    }
+  }
+}

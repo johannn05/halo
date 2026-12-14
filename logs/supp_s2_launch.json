@@ -1,0 +1,38 @@
+{
+  "experiment": "S2",
+  "code_ref": "53a39ff48018b3bf31b4901a50018f75e98fd621",
+  "code_archive_sha256": "00380aa399947c0058421ddf53f73afc1db1dda8c5394f1b6ef2b36da917189b",
+  "blind_sha256": "2530cd930a8add9918a53f1ebc7edd7c6d105dea7ff48fddb81d737bd0fb8f8b",
+  "cumulative_worst_hf_usd": 7.975,
+  "hard_hf_cap_usd": 7.98,
+  "cumulative_sbx_cap_usd": 0.0,
+  "jobs": {
+    "h3_qat_4": {
+      "job_name": "edgethink_s2_h3_qat_4",
+      "model": "h3_qat_4",
+      "timeout_minutes": 48,
+      "cap_hf_usd": 2.2,
+      "sbx_cap_usd": 0.0,
+      "attempts": 1,
+      "submit_stdout": "id=6b1b629a1d2c2e31c0b4151b name=edgethink_s2_h3_qat_4 url=https://huggingface.co/jobs/johannn05/6b1b629a1d2c2e31c0b4151b"
+    },
+    "google_w4_qat": {
+      "job_name": "edgethink_s2_google_w4_qat",
+      "model": "google_w4_qat",
+      "timeout_minutes": 54,
+      "cap_hf_usd": 2.475,
+      "sbx_cap_usd": 0.0,
+      "attempts": 1,
+      "submit_stdout": "id=6b1b629f7e960a4a6336204a name=edgethink_s2_google_w4_qat url=https://huggingface.co/jobs/johannn05/6b1b629f7e960a4a6336204a"
+    },
+    "stock_bf16": {
+      "job_name": "edgethink_s2_stock_bf16",
+      "model": "stock_bf16",
+      "timeout_minutes": 72,
+      "cap_hf_usd": 3.3,
+      "sbx_cap_usd": 0.0,
+      "attempts": 1,
+      "submit_stdout": "id=6b1b62a51d2c2e31c0b4155a name=edgethink_s2_stock_bf16 url=https://huggingface.co/jobs/johannn05/6b1b62a51d2c2e31c0b4155a"
+    }
+  }
+}

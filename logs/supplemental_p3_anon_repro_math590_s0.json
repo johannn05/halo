@@ -1,0 +1,1012 @@
+{
+  "schema": "edgethink.supplemental_p3_anon_repro_math590_s0.v1",
+  "job_id": "6b1f1f4dcc12545d65675b9b",
+  "job_url": "https://huggingface.co/jobs/johannn05/6b1f1f4dcc12545d65675b9b",
+  "job_name": "edgethink-p3-anon-repro-math590-s0",
+  "status": "COMPLETED",
+  "container_image": "public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0",
+  "hardware_flavor": "rtx-pro-6000",
+  "gpu_reported": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB, 620.73.04",
+  "timeout": "36m",
+  "attempts": 1,
+  "retry_count": 0,
+  "branch_cloned": "https://github.com/johannn05/halo.git (repro-check)",
+  "commit_tested": "CHECKED_OUT_HEAD=1b22d553bd064e9eeb96f4f828e935c6e828973c",
+  "parent_commit_verified": "CHECKED_OUT_PARENT=e4048dd7cbbfbc71dacf58281fa0f9063675af9f",
+  "env_check": "ENV_CHECK HF_TOKEN=<unset> HUGGING_FACE_HUB_TOKEN=<unset> HF_HUB_TOKEN=<unset> BASETEN_API_KEY=<unset> HF_HOME=/tmp/empty_hf HF_HUB_DISABLE_IMPLICIT_TOKEN=1",
+  "cached_token_files": "CACHED_TOKEN_FILES=0",
+  "pytest_exit_code": "PYTEST_EXIT_CODE=0",
+  "repro_exit_code": "REPRO_EXIT_CODE=0",
+  "orphan_vllm_count": "ORPHAN_VLLM_COUNT=0",
+  "gpu_apps_after": "GPU_APPS_AFTER=0",
+  "timing_and_cost": {
+    "created_at": "2026-12-13T22:42:21.195000+00:00",
+    "started_at": "2026-12-13T22:42:25.152000+00:00",
+    "scheduling_secs": 3,
+    "running_secs": 1080,
+    "total_secs": 1084,
+    "running_minutes": 18.0,
+    "hourly_rate_usd": 2.75,
+    "running_cost_usd": 0.825,
+    "total_cost_usd": 0.8281
+  },
+  "artifact_sha256_in_container": {
+    "summary.json": "248df849a22b0b08577c9f7ea71088038fd1cb76af0328062af050080626f191",
+    "predictions_base.jsonl": "762aeb58df7de1436e01a6f9a28b6817a40a4ddbf6c0856cd9cfb70fd479c215",
+    "predictions_trained.jsonl": "489ff2c93bea2b59b3a22eac193ce33221795a718d6c65f45033353370fca55c"
+  },
+  "extended_per_suite_metrics_and_paired_stats": {
+    "overall_590": {
+      "base": {
+        "n": 590,
+        "strict_correct": 375,
+        "strict_acc": 0.635593,
+        "relaxed_correct": 418,
+        "relaxed_acc": 0.708475,
+        "valid_format_count": 434,
+        "valid_format_rate": 0.735593,
+        "extractable_count": 508,
+        "extractable_rate": 0.861017,
+        "truncation_count": 50,
+        "truncation_rate": 0.084746,
+        "finish_reason_counts": {
+          "stop": 540,
+          "length": 50
+        },
+        "total_tokens": 1419395,
+        "mean_tokens": 2405.75,
+        "median_tokens": 1798.5
+      },
+      "trained": {
+        "n": 590,
+        "strict_correct": 420,
+        "strict_acc": 0.711864,
+        "relaxed_correct": 430,
+        "relaxed_acc": 0.728814,
+        "valid_format_count": 507,
+        "valid_format_rate": 0.859322,
+        "extractable_count": 540,
+        "extractable_rate": 0.915254,
+        "truncation_count": 80,
+        "truncation_rate": 0.135593,
+        "finish_reason_counts": {
+          "stop": 510,
+          "length": 80
+        },
+        "total_tokens": 1549889,
+        "mean_tokens": 2626.93,
+        "median_tokens": 1828.5
+      },
+      "paired_strict": {
+        "n": 590,
+        "delta_pp": 7.6271,
+        "ci95_low_pp": 3.7288,
+        "ci95_high_pp": 11.5254,
+        "both_correct": 328,
+        "trained_only": 92,
+        "base_only": 47,
+        "both_wrong": 123,
+        "mcnemar_exact_p": 0.000169,
+        "B": 10000
+      },
+      "paired_relaxed": {
+        "n": 590,
+        "delta_pp": 2.0339,
+        "ci95_low_pp": -1.6949,
+        "ci95_high_pp": 5.7627,
+        "both_correct": 360,
+        "trained_only": 70,
+        "base_only": 58,
+        "both_wrong": 102,
+        "mcnemar_exact_p": 0.330936,
+        "B": 10000
+      }
+    },
+    "math500": {
+      "base": {
+        "n": 500,
+        "strict_correct": 347,
+        "strict_acc": 0.694,
+        "relaxed_correct": 381,
+        "relaxed_acc": 0.762,
+        "valid_format_count": 390,
+        "valid_format_rate": 0.78,
+        "extractable_count": 435,
+        "extractable_rate": 0.87,
+        "truncation_count": 21,
+        "truncation_rate": 0.042,
+        "finish_reason_counts": {
+          "stop": 479,
+          "length": 21
+        },
+        "total_tokens": 1003566,
+        "mean_tokens": 2007.13,
+        "median_tokens": 1437.0
+      },
+      "trained": {
+        "n": 500,
+        "strict_correct": 398,
+        "strict_acc": 0.796,
+        "relaxed_correct": 408,
+        "relaxed_acc": 0.816,
+        "valid_format_count": 458,
+        "valid_format_rate": 0.916,
+        "extractable_count": 475,
+        "extractable_rate": 0.95,
+        "truncation_count": 39,
+        "truncation_rate": 0.078,
+        "finish_reason_counts": {
+          "stop": 461,
+          "length": 39
+        },
+        "total_tokens": 1102373,
+        "mean_tokens": 2204.75,
+        "median_tokens": 1493.5
+      },
+      "paired_strict": {
+        "n": 500,
+        "delta_pp": 10.2,
+        "ci95_low_pp": 6.0,
+        "ci95_high_pp": 14.4,
+        "both_correct": 312,
+        "trained_only": 86,
+        "base_only": 35,
+        "both_wrong": 67,
+        "mcnemar_exact_p": 4e-06,
+        "B": 10000
+      },
+      "paired_relaxed": {
+        "n": 500,
+        "delta_pp": 5.4,
+        "ci95_low_pp": 1.4,
+        "ci95_high_pp": 9.4,
+        "both_correct": 342,
+        "trained_only": 66,
+        "base_only": 39,
+        "both_wrong": 53,
+        "mcnemar_exact_p": 0.010818,
+        "B": 10000
+      }
+    },
+    "aime_2024_2026_combined": {
+      "base": {
+        "n": 90,
+        "strict_correct": 28,
+        "strict_acc": 0.311111,
+        "relaxed_correct": 37,
+        "relaxed_acc": 0.411111,
+        "valid_format_count": 44,
+        "valid_format_rate": 0.488889,
+        "extractable_count": 73,
+        "extractable_rate": 0.811111,
+        "truncation_count": 29,
+        "truncation_rate": 0.322222,
+        "finish_reason_counts": {
+          "stop": 61,
+          "length": 29
+        },
+        "total_tokens": 415829,
+        "mean_tokens": 4620.32,
+        "median_tokens": 4824.0
+      },
+      "trained": {
+        "n": 90,
+        "strict_correct": 22,
+        "strict_acc": 0.244444,
+        "relaxed_correct": 22,
+        "relaxed_acc": 0.244444,
+        "valid_format_count": 49,
+        "valid_format_rate": 0.544444,
+        "extractable_count": 65,
+        "extractable_rate": 0.722222,
+        "truncation_count": 41,
+        "truncation_rate": 0.455556,
+        "finish_reason_counts": {
+          "stop": 49,
+          "length": 41
+        },
+        "total_tokens": 447516,
+        "mean_tokens": 4972.4,
+        "median_tokens": 5717.5
+      },
+      "paired_strict": {
+        "n": 90,
+        "delta_pp": -6.6667,
+        "ci95_low_pp": -15.5556,
+        "ci95_high_pp": 2.2222,
+        "both_correct": 16,
+        "trained_only": 6,
+        "base_only": 12,
+        "both_wrong": 56,
+        "mcnemar_exact_p": 0.237885,
+        "B": 10000
+      },
+      "paired_relaxed": {
+        "n": 90,
+        "delta_pp": -16.6667,
+        "ci95_low_pp": -26.6667,
+        "ci95_high_pp": -6.6667,
+        "both_correct": 18,
+        "trained_only": 4,
+        "base_only": 19,
+        "both_wrong": 49,
+        "mcnemar_exact_p": 0.002599,
+        "B": 10000
+      }
+    },
+    "aime_2024": {
+      "base": {
+        "n": 30,
+        "strict_correct": 9,
+        "strict_acc": 0.3,
+        "relaxed_correct": 12,
+        "relaxed_acc": 0.4,
+        "valid_format_count": 16,
+        "valid_format_rate": 0.533333,
+        "extractable_count": 25,
+        "extractable_rate": 0.833333,
+        "truncation_count": 9,
+        "truncation_rate": 0.3,
+        "finish_reason_counts": {
+          "stop": 21,
+          "length": 9
+        },
+        "total_tokens": 140179,
+        "mean_tokens": 4672.63,
+        "median_tokens": 4860.0
+      },
+      "trained": {
+        "n": 30,
+        "strict_correct": 10,
+        "strict_acc": 0.333333,
+        "relaxed_correct": 10,
+        "relaxed_acc": 0.333333,
+        "valid_format_count": 16,
+        "valid_format_rate": 0.533333,
+        "extractable_count": 24,
+        "extractable_rate": 0.8,
+        "truncation_count": 14,
+        "truncation_rate": 0.466667,
+        "finish_reason_counts": {
+          "stop": 16,
+          "length": 14
+        },
+        "total_tokens": 156511,
+        "mean_tokens": 5217.03,
+        "median_tokens": 5970.5
+      },
+      "paired_strict": {
+        "n": 30,
+        "delta_pp": 3.3333,
+        "ci95_low_pp": -13.3333,
+        "ci95_high_pp": 20.0,
+        "both_correct": 6,
+        "trained_only": 4,
+        "base_only": 3,
+        "both_wrong": 17,
+        "mcnemar_exact_p": 1.0,
+        "B": 10000
+      },
+      "paired_relaxed": {
+        "n": 30,
+        "delta_pp": -6.6667,
+        "ci95_low_pp": -23.3333,
+        "ci95_high_pp": 10.0,
+        "both_correct": 8,
+        "trained_only": 2,
+        "base_only": 4,
+        "both_wrong": 16,
+        "mcnemar_exact_p": 0.6875,
+        "B": 10000
+      }
+    },
+    "aime_2025": {
+      "base": {
+        "n": 30,
+        "strict_correct": 10,
+        "strict_acc": 0.333333,
+        "relaxed_correct": 12,
+        "relaxed_acc": 0.4,
+        "valid_format_count": 15,
+        "valid_format_rate": 0.5,
+        "extractable_count": 22,
+        "extractable_rate": 0.733333,
+        "truncation_count": 10,
+        "truncation_rate": 0.333333,
+        "finish_reason_counts": {
+          "stop": 20,
+          "length": 10
+        },
+        "total_tokens": 135744,
+        "mean_tokens": 4524.8,
+        "median_tokens": 4824.0
+      },
+      "trained": {
+        "n": 30,
+        "strict_correct": 7,
+        "strict_acc": 0.233333,
+        "relaxed_correct": 7,
+        "relaxed_acc": 0.233333,
+        "valid_format_count": 16,
+        "valid_format_rate": 0.533333,
+        "extractable_count": 20,
+        "extractable_rate": 0.666667,
+        "truncation_count": 14,
+        "truncation_rate": 0.466667,
+        "finish_reason_counts": {
+          "stop": 16,
+          "length": 14
+        },
+        "total_tokens": 149291,
+        "mean_tokens": 4976.37,
+        "median_tokens": 5476.5
+      },
+      "paired_strict": {
+        "n": 30,
+        "delta_pp": -10.0,
+        "ci95_low_pp": -26.6667,
+        "ci95_high_pp": 6.6667,
+        "both_correct": 5,
+        "trained_only": 2,
+        "base_only": 5,
+        "both_wrong": 18,
+        "mcnemar_exact_p": 0.453125,
+        "B": 10000
+      },
+      "paired_relaxed": {
+        "n": 30,
+        "delta_pp": -16.6667,
+        "ci95_low_pp": -36.6667,
+        "ci95_high_pp": 3.3333,
+        "both_correct": 5,
+        "trained_only": 2,
+        "base_only": 7,
+        "both_wrong": 16,
+        "mcnemar_exact_p": 0.179688,
+        "B": 10000
+      }
+    },
+    "aime_2026": {
+      "base": {
+        "n": 30,
+        "strict_correct": 9,
+        "strict_acc": 0.3,
+        "relaxed_correct": 13,
+        "relaxed_acc": 0.433333,
+        "valid_format_count": 13,
+        "valid_format_rate": 0.433333,
+        "extractable_count": 26,
+        "extractable_rate": 0.866667,
+        "truncation_count": 10,
+        "truncation_rate": 0.333333,
+        "finish_reason_counts": {
+          "stop": 20,
+          "length": 10
+        },
+        "total_tokens": 139906,
+        "mean_tokens": 4663.53,
+        "median_tokens": 4814.0
+      },
+      "trained": {
+        "n": 30,
+        "strict_correct": 5,
+        "strict_acc": 0.166667,
+        "relaxed_correct": 5,
+        "relaxed_acc": 0.166667,
+        "valid_format_count": 17,
+        "valid_format_rate": 0.566667,
+        "extractable_count": 21,
+        "extractable_rate": 0.7,
+        "truncation_count": 13,
+        "truncation_rate": 0.433333,
+        "finish_reason_counts": {
+          "stop": 17,
+          "length": 13
+        },
+        "total_tokens": 141714,
+        "mean_tokens": 4723.8,
+        "median_tokens": 5124.0
+      },
+      "paired_strict": {
+        "n": 30,
+        "delta_pp": -13.3333,
+        "ci95_low_pp": -26.6667,
+        "ci95_high_pp": -3.3333,
+        "both_correct": 5,
+        "trained_only": 0,
+        "base_only": 4,
+        "both_wrong": 21,
+        "mcnemar_exact_p": 0.125,
+        "B": 10000
+      },
+      "paired_relaxed": {
+        "n": 30,
+        "delta_pp": -26.6667,
+        "ci95_low_pp": -43.3333,
+        "ci95_high_pp": -10.0,
+        "both_correct": 5,
+        "trained_only": 0,
+        "base_only": 8,
+        "both_wrong": 17,
+        "mcnemar_exact_p": 0.007812,
+        "B": 10000
+      }
+    }
+  },
+  "reproduce_eval_summary": {
+    "schema": "edgethink.reproduce_eval.v2",
+    "suite": "math590_public",
+    "report_to": "none",
+    "anonymous": true,
+    "container_image": "public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0",
+    "hardware_requirement": "RTX 6000 PRO (1x 96 GB GPU; >=24 GB Hopper/Blackwell SM90/SM100/SM120 for side-by-side BF16+H3)",
+    "endpoint_mode": "completions",
+    "concurrency": 64,
+    "seed": 0,
+    "seeds": [
+      0
+    ],
+    "max_tokens": 6144,
+    "max_model_len": 16384,
+    "max_num_batched_tokens": 16384,
+    "sampling": {
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 64
+    },
+    "eval_source": "math590_public",
+    "n_prompts": 590,
+    "n_items": 590,
+    "out_dir": "/tmp/edgethink_eval_out",
+    "elapsed_seconds": 1060.16,
+    "results": {
+      "base": {
+        "n_items": 590,
+        "n_prompts": 590,
+        "seeds": [
+          0
+        ],
+        "n_gradable": 590,
+        "strict_correct": 375,
+        "strict_accuracy": 0.6356,
+        "strict_per_seed": {
+          "0": 0.6356
+        },
+        "relaxed_correct": 418,
+        "relaxed_accuracy": 0.7085,
+        "relaxed_per_seed": {
+          "0": 0.7085
+        },
+        "safe_numeric_sensitivity": {
+          "strict_correct": 375,
+          "strict_accuracy": 0.6356,
+          "relaxed_correct": 418,
+          "relaxed_accuracy": 0.7085,
+          "strict_rescued_count": 0,
+          "relaxed_rescued_count": 0,
+          "note": "Sensitivity diagnostic only (zero-eval AST-allowlisted safe numeric parser); original frozen SymPy strict/relaxed scores above remain primary and untouched."
+        },
+        "valid_format_rate": 0.7356,
+        "tokens_per_correct_strict": 3785.05,
+        "tokens_per_correct_relaxed": 3395.68,
+        "truncation_count": 50,
+        "truncation_rate": 0.0847,
+        "total_completion_tokens": 1419395,
+        "mean_completion_tokens": 2405.8,
+        "median_latency_seconds": 25.564,
+        "wall_seconds": 362.12,
+        "by_suite": {
+          "aime_2024": {
+            "n_items": 30,
+            "n_prompts": 30,
+            "seeds": [
+              0
+            ],
+            "n_gradable": 30,
+            "strict_correct": 9,
+            "strict_accuracy": 0.3,
+            "strict_per_seed": {
+              "0": 0.3
+            },
+            "relaxed_correct": 12,
+            "relaxed_accuracy": 0.4,
+            "relaxed_per_seed": {
+              "0": 0.4
+            },
+            "safe_numeric_sensitivity": {
+              "strict_correct": 9,
+              "strict_accuracy": 0.3,
+              "relaxed_correct": 12,
+              "relaxed_accuracy": 0.4,
+              "strict_rescued_count": 0,
+              "relaxed_rescued_count": 0,
+              "note": "Sensitivity diagnostic only (zero-eval AST-allowlisted safe numeric parser); original frozen SymPy strict/relaxed scores above remain primary and untouched."
+            },
+            "valid_format_rate": 0.5333,
+            "tokens_per_correct_strict": 15575.44,
+            "tokens_per_correct_relaxed": 11681.58,
+            "truncation_count": 9,
+            "truncation_rate": 0.3,
+            "total_completion_tokens": 140179,
+            "mean_completion_tokens": 4672.6,
+            "median_latency_seconds": 71.504
+          },
+          "aime_2025": {
+            "n_items": 30,
+            "n_prompts": 30,
+            "seeds": [
+              0
+            ],
+            "n_gradable": 30,
+            "strict_correct": 10,
+            "strict_accuracy": 0.3333,
+            "strict_per_seed": {
+              "0": 0.3333
+            },
+            "relaxed_correct": 12,
+            "relaxed_accuracy": 0.4,
+            "relaxed_per_seed": {
+              "0": 0.4
+            },
+            "safe_numeric_sensitivity": {
+              "strict_correct": 10,
+              "strict_accuracy": 0.3333,
+              "relaxed_correct": 12,
+              "relaxed_accuracy": 0.4,
+              "strict_rescued_count": 0,
+              "relaxed_rescued_count": 0,
+              "note": "Sensitivity diagnostic only (zero-eval AST-allowlisted safe numeric parser); original frozen SymPy strict/relaxed scores above remain primary and untouched."
+            },
+            "valid_format_rate": 0.5,
+            "tokens_per_correct_strict": 13574.4,
+            "tokens_per_correct_relaxed": 11312.0,
+            "truncation_count": 10,
+            "truncation_rate": 0.3333,
+            "total_completion_tokens": 135744,
+            "mean_completion_tokens": 4524.8,
+            "median_latency_seconds": 71.817
+          },
+          "aime_2026": {
+            "n_items": 30,
+            "n_prompts": 30,
+            "seeds": [
+              0
+            ],
+            "n_gradable": 30,
+            "strict_correct": 9,
+            "strict_accuracy": 0.3,
+            "strict_per_seed": {
+              "0": 0.3
+            },
+            "relaxed_correct": 13,
+            "relaxed_accuracy": 0.4333,
+            "relaxed_per_seed": {
+              "0": 0.4333
+            },
+            "safe_numeric_sensitivity": {
+              "strict_correct": 9,
+              "strict_accuracy": 0.3,
+              "relaxed_correct": 13,
+              "relaxed_accuracy": 0.4333,
+              "strict_rescued_count": 0,
+              "relaxed_rescued_count": 0,
+              "note": "Sensitivity diagnostic only (zero-eval AST-allowlisted safe numeric parser); original frozen SymPy strict/relaxed scores above remain primary and untouched."
+            },
+            "valid_format_rate": 0.4333,
+            "tokens_per_correct_strict": 15545.11,
+            "tokens_per_correct_relaxed": 10762.0,
+            "truncation_count": 10,
+            "truncation_rate": 0.3333,
+            "total_completion_tokens": 139906,
+            "mean_completion_tokens": 4663.5,
+            "median_latency_seconds": 67.886
+          },
+          "math500": {
+            "n_items": 500,
+            "n_prompts": 500,
+            "seeds": [
+              0
+            ],
+            "n_gradable": 500,
+            "strict_correct": 347,
+            "strict_accuracy": 0.694,
+            "strict_per_seed": {
+              "0": 0.694
+            },
+            "relaxed_correct": 381,
+            "relaxed_accuracy": 0.762,
+            "relaxed_per_seed": {
+              "0": 0.762
+            },
+            "safe_numeric_sensitivity": {
+              "strict_correct": 347,
+              "strict_accuracy": 0.694,
+              "relaxed_correct": 381,
+              "relaxed_accuracy": 0.762,
+              "strict_rescued_count": 0,
+              "relaxed_rescued_count": 0,
+              "note": "Sensitivity diagnostic only (zero-eval AST-allowlisted safe numeric parser); original frozen SymPy strict/relaxed scores above remain primary and untouched."
+            },
+            "valid_format_rate": 0.78,
+            "tokens_per_correct_strict": 2892.12,
+            "tokens_per_correct_relaxed": 2634.03,
+            "truncation_count": 21,
+            "truncation_rate": 0.042,
+            "total_completion_tokens": 1003566,
+            "mean_completion_tokens": 2007.1,
+            "median_latency_seconds": 21.18
+          },
+          "aime_2024_2026_combined": {
+            "n_items": 90,
+            "n_prompts": 90,
+            "seeds": [
+              0
+            ],
+            "n_gradable": 90,
+            "strict_correct": 28,
+            "strict_accuracy": 0.3111,
+            "strict_per_seed": {
+              "0": 0.3111
+            },
+            "relaxed_correct": 37,
+            "relaxed_accuracy": 0.4111,
+            "relaxed_per_seed": {
+              "0": 0.4111
+            },
+            "safe_numeric_sensitivity": {
+              "strict_correct": 28,
+              "strict_accuracy": 0.3111,
+              "relaxed_correct": 37,
+              "relaxed_accuracy": 0.4111,
+              "strict_rescued_count": 0,
+              "relaxed_rescued_count": 0,
+              "note": "Sensitivity diagnostic only (zero-eval AST-allowlisted safe numeric parser); original frozen SymPy strict/relaxed scores above remain primary and untouched."
+            },
+            "valid_format_rate": 0.4889,
+            "tokens_per_correct_strict": 14851.04,
+            "tokens_per_correct_relaxed": 11238.62,
+            "truncation_count": 29,
+            "truncation_rate": 0.3222,
+            "total_completion_tokens": 415829,
+            "mean_completion_tokens": 4620.3,
+            "median_latency_seconds": 71.576
+          }
+        },
+        "label": "base",
+        "model": "google/gemma-4-E4B-it",
+        "revision": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c",
+        "endpoint_mode": "completions",
+        "server_mode": "local_vllm_serve",
+        "server_url": "http://127.0.0.1:8000",
+        "served_model_name": "edgethink-eval",
+        "vllm_serve_command": [
+          "vllm",
+          "serve",
+          "google/gemma-4-E4B-it",
+          "--port",
+          "8000",
+          "--served-model-name",
+          "edgethink-eval",
+          "--dtype",
+          "bfloat16",
+          "--max-model-len",
+          "16384",
+          "--max-num-batched-tokens",
+          "16384",
+          "--gpu-memory-utilization",
+          "0.85",
+          "--enable-prefix-caching",
+          "--revision",
+          "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c"
+        ],
+        "server_startup_seconds": 186.05,
+        "predictions_file": "/tmp/edgethink_eval_out/predictions_base.jsonl"
+      },
+      "trained": {
+        "n_items": 590,
+        "n_prompts": 590,
+        "seeds": [
+          0
+        ],
+        "n_gradable": 590,
+        "strict_correct": 420,
+        "strict_accuracy": 0.7119,
+        "strict_per_seed": {
+          "0": 0.7119
+        },
+        "relaxed_correct": 430,
+        "relaxed_accuracy": 0.7288,
+        "relaxed_per_seed": {
+          "0": 0.7288
+        },
+        "safe_numeric_sensitivity": {
+          "strict_correct": 420,
+          "strict_accuracy": 0.7119,
+          "relaxed_correct": 430,
+          "relaxed_accuracy": 0.7288,
+          "strict_rescued_count": 0,
+          "relaxed_rescued_count": 0,
+          "note": "Sensitivity diagnostic only (zero-eval AST-allowlisted safe numeric parser); original frozen SymPy strict/relaxed scores above remain primary and untouched."
+        },
+        "valid_format_rate": 0.8593,
+        "tokens_per_correct_strict": 3690.21,
+        "tokens_per_correct_relaxed": 3604.39,
+        "truncation_count": 80,
+        "truncation_rate": 0.1356,
+        "total_completion_tokens": 1549889,
+        "mean_completion_tokens": 2626.9,
+        "median_latency_seconds": 20.746,
+        "wall_seconds": 307.64,
+        "by_suite": {
+          "aime_2024": {
+            "n_items": 30,
+            "n_prompts": 30,
+            "seeds": [
+              0
+            ],
+            "n_gradable": 30,
+            "strict_correct": 10,
+            "strict_accuracy": 0.3333,
+            "strict_per_seed": {
+              "0": 0.3333
+            },
+            "relaxed_correct": 10,
+            "relaxed_accuracy": 0.3333,
+            "relaxed_per_seed": {
+              "0": 0.3333
+            },
+            "safe_numeric_sensitivity": {
+              "strict_correct": 10,
+              "strict_accuracy": 0.3333,
+              "relaxed_correct": 10,
+              "relaxed_accuracy": 0.3333,
+              "strict_rescued_count": 0,
+              "relaxed_rescued_count": 0,
+              "note": "Sensitivity diagnostic only (zero-eval AST-allowlisted safe numeric parser); original frozen SymPy strict/relaxed scores above remain primary and untouched."
+            },
+            "valid_format_rate": 0.5333,
+            "tokens_per_correct_strict": 15651.1,
+            "tokens_per_correct_relaxed": 15651.1,
+            "truncation_count": 14,
+            "truncation_rate": 0.4667,
+            "total_completion_tokens": 156511,
+            "mean_completion_tokens": 5217.0,
+            "median_latency_seconds": 71.751
+          },
+          "aime_2025": {
+            "n_items": 30,
+            "n_prompts": 30,
+            "seeds": [
+              0
+            ],
+            "n_gradable": 30,
+            "strict_correct": 7,
+            "strict_accuracy": 0.2333,
+            "strict_per_seed": {
+              "0": 0.2333
+            },
+            "relaxed_correct": 7,
+            "relaxed_accuracy": 0.2333,
+            "relaxed_per_seed": {
+              "0": 0.2333
+            },
+            "safe_numeric_sensitivity": {
+              "strict_correct": 7,
+              "strict_accuracy": 0.2333,
+              "relaxed_correct": 7,
+              "relaxed_accuracy": 0.2333,
+              "strict_rescued_count": 0,
+              "relaxed_rescued_count": 0,
+              "note": "Sensitivity diagnostic only (zero-eval AST-allowlisted safe numeric parser); original frozen SymPy strict/relaxed scores above remain primary and untouched."
+            },
+            "valid_format_rate": 0.5333,
+            "tokens_per_correct_strict": 21327.29,
+            "tokens_per_correct_relaxed": 21327.29,
+            "truncation_count": 14,
+            "truncation_rate": 0.4667,
+            "total_completion_tokens": 149291,
+            "mean_completion_tokens": 4976.4,
+            "median_latency_seconds": 66.459
+          },
+          "aime_2026": {
+            "n_items": 30,
+            "n_prompts": 30,
+            "seeds": [
+              0
+            ],
+            "n_gradable": 30,
+            "strict_correct": 5,
+            "strict_accuracy": 0.1667,
+            "strict_per_seed": {
+              "0": 0.1667
+            },
+            "relaxed_correct": 5,
+            "relaxed_accuracy": 0.1667,
+            "relaxed_per_seed": {
+              "0": 0.1667
+            },
+            "safe_numeric_sensitivity": {
+              "strict_correct": 5,
+              "strict_accuracy": 0.1667,
+              "relaxed_correct": 5,
+              "relaxed_accuracy": 0.1667,
+              "strict_rescued_count": 0,
+              "relaxed_rescued_count": 0,
+              "note": "Sensitivity diagnostic only (zero-eval AST-allowlisted safe numeric parser); original frozen SymPy strict/relaxed scores above remain primary and untouched."
+            },
+            "valid_format_rate": 0.5667,
+            "tokens_per_correct_strict": 28342.8,
+            "tokens_per_correct_relaxed": 28342.8,
+            "truncation_count": 13,
+            "truncation_rate": 0.4333,
+            "total_completion_tokens": 141714,
+            "mean_completion_tokens": 4723.8,
+            "median_latency_seconds": 55.183
+          },
+          "math500": {
+            "n_items": 500,
+            "n_prompts": 500,
+            "seeds": [
+              0
+            ],
+            "n_gradable": 500,
+            "strict_correct": 398,
+            "strict_accuracy": 0.796,
+            "strict_per_seed": {
+              "0": 0.796
+            },
+            "relaxed_correct": 408,
+            "relaxed_accuracy": 0.816,
+            "relaxed_per_seed": {
+              "0": 0.816
+            },
+            "safe_numeric_sensitivity": {
+              "strict_correct": 398,
+              "strict_accuracy": 0.796,
+              "relaxed_correct": 408,
+              "relaxed_accuracy": 0.816,
+              "strict_rescued_count": 0,
+              "relaxed_rescued_count": 0,
+              "note": "Sensitivity diagnostic only (zero-eval AST-allowlisted safe numeric parser); original frozen SymPy strict/relaxed scores above remain primary and untouched."
+            },
+            "valid_format_rate": 0.916,
+            "tokens_per_correct_strict": 2769.78,
+            "tokens_per_correct_relaxed": 2701.89,
+            "truncation_count": 39,
+            "truncation_rate": 0.078,
+            "total_completion_tokens": 1102373,
+            "mean_completion_tokens": 2204.7,
+            "median_latency_seconds": 17.34
+          },
+          "aime_2024_2026_combined": {
+            "n_items": 90,
+            "n_prompts": 90,
+            "seeds": [
+              0
+            ],
+            "n_gradable": 90,
+            "strict_correct": 22,
+            "strict_accuracy": 0.2444,
+            "strict_per_seed": {
+              "0": 0.2444
+            },
+            "relaxed_correct": 22,
+            "relaxed_accuracy": 0.2444,
+            "relaxed_per_seed": {
+              "0": 0.2444
+            },
+            "safe_numeric_sensitivity": {
+              "strict_correct": 22,
+              "strict_accuracy": 0.2444,
+              "relaxed_correct": 22,
+              "relaxed_accuracy": 0.2444,
+              "strict_rescued_count": 0,
+              "relaxed_rescued_count": 0,
+              "note": "Sensitivity diagnostic only (zero-eval AST-allowlisted safe numeric parser); original frozen SymPy strict/relaxed scores above remain primary and untouched."
+            },
+            "valid_format_rate": 0.5444,
+            "tokens_per_correct_strict": 20341.64,
+            "tokens_per_correct_relaxed": 20341.64,
+            "truncation_count": 41,
+            "truncation_rate": 0.4556,
+            "total_completion_tokens": 447516,
+            "mean_completion_tokens": 4972.4,
+            "median_latency_seconds": 59.552
+          }
+        },
+        "label": "trained",
+        "model": "johannn05/edgethink-gemma4-e4b-h3-qat-4",
+        "revision": "eaad65b60fe31dfd12a1c01374808e6a6cc85571",
+        "endpoint_mode": "completions",
+        "server_mode": "local_vllm_serve",
+        "server_url": "http://127.0.0.1:8000",
+        "served_model_name": "edgethink-eval",
+        "vllm_serve_command": [
+          "vllm",
+          "serve",
+          "johannn05/edgethink-gemma4-e4b-h3-qat-4",
+          "--port",
+          "8000",
+          "--served-model-name",
+          "edgethink-eval",
+          "--dtype",
+          "bfloat16",
+          "--max-model-len",
+          "16384",
+          "--max-num-batched-tokens",
+          "16384",
+          "--gpu-memory-utilization",
+          "0.85",
+          "--enable-prefix-caching",
+          "--revision",
+          "eaad65b60fe31dfd12a1c01374808e6a6cc85571"
+        ],
+        "server_startup_seconds": 196.05,
+        "predictions_file": "/tmp/edgethink_eval_out/predictions_trained.jsonl"
+      }
+    },
+    "suite_manifest": {
+      "math500": {
+        "n_items": 500,
+        "repo_id": "HuggingFaceH4/MATH-500",
+        "revision": "6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be",
+        "hub_filename": "test.jsonl",
+        "sha256": "35dc41080a3680858b27fa7e0533d2d547825316fc5dafe5d316f4ccc5a06132",
+        "sha256_verified": true,
+        "upstream_license_note": "Public ungated HF Hub dataset (MATH-500; fetched directly, not redistributed)",
+        "ordered_unique_id_sha256": "f59cccea6ec23dc33ee15d110c013a2eac63fad91327b4d3ac4ba3445d874e53",
+        "ordered_problem_sha256": "f22dc40b368e944c869f4ace76db512dca936e3fb17a063e123930ef4e86f005",
+        "item_order_verified": true
+      },
+      "aime_2024": {
+        "n_items": 30,
+        "repo_id": "HuggingFaceH4/aime_2024",
+        "revision": "2fe88a2f1091d5048c0f36abc874fb997b3dd99a",
+        "hub_filename": "data/train-00000-of-00001.parquet",
+        "sha256": "26139847601a5037c237d5928b195e7260ca8074cf4f264b794af42847f79ccf",
+        "sha256_verified": true,
+        "upstream_license_note": "Public ungated HF Hub dataset (AIME 2024; fetched directly, not redistributed)"
+      },
+      "aime_2025": {
+        "n_items": 30,
+        "repo_id": "MathArena/aime_2025",
+        "revision": "c94da77eb22bbd6439e62a323bec18493a421302",
+        "hub_filename": "data/train-00000-of-00001.parquet",
+        "sha256": "9f9066ff48ad2e31f9bf1b1ac6d5e80693195f987985f2859f89dd25ffa51c2d",
+        "sha256_verified": true,
+        "upstream_license_note": "Public ungated HF Hub dataset (CC-BY-NC-SA-4.0; fetched directly, not redistributed)"
+      },
+      "aime_2026": {
+        "n_items": 30,
+        "repo_id": "MathArena/aime_2026",
+        "revision": "d61f486805306e6e6b5913504c07763a99e1b112",
+        "hub_filename": "data/train-00000-of-00001.parquet",
+        "sha256": "ae72853349a46c5f08666feb42db2d09fb4ac4fd4768c726b29702df21c7768e",
+        "sha256_verified": true,
+        "upstream_license_note": "Public ungated HF Hub dataset (CC-BY-NC-SA-4.0; fetched directly, not redistributed)"
+      },
+      "prompt_set_sha256_verified": {
+        "math500": "d7bd0d3f0b4b75e375ab8f9693d46375bc8bf7a88c328fcfb63fef4967c87e94",
+        "aime_2024_2026": "c7f1f59d7802cf1206d90451d5f0907e633c544fa2bb9ffde0f981f998638f76"
+      },
+      "archived_sealed_equivalence_disclosure": "Public upstream Hub reproduction fetches pinned files directly via token=False (HuggingFaceH4/MATH-500@6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be; test.jsonl SHA-256 35dc41080a3680858b27fa7e0533d2d547825316fc5dafe5d316f4ccc5a06132; ordered_unique_id_sha256 f59cccea6ec23dc33ee15d110c013a2eac63fad91327b4d3ac4ba3445d874e53; ordered_problem_sha256 f22dc40b368e944c869f4ace76db512dca936e3fb17a063e123930ef4e86f005) and runs live stochastic vLLM decoding; it does NOT silently claim exact equivalence to the archived owner-sealed run."
+    },
+    "delta_trained_minus_base_pp": 7.63,
+    "delta_relaxed_trained_minus_base_pp": 2.03,
+    "paired_bootstrap_strict": {
+      "n_prompts": 590,
+      "delta_pp": 7.63,
+      "ci95_low_pp": 3.73,
+      "ci95_high_pp": 11.19,
+      "n_resamples": 2000
+    },
+    "paired_bootstrap_relaxed": {
+      "n_prompts": 590,
+      "delta_pp": 2.03,
+      "ci95_low_pp": -1.69,
+      "ci95_high_pp": 5.59,
+      "n_resamples": 2000
+    }
+  },
+  "disclosure_note": "Executed as a single fresh clean-clone anonymous job running the canonical public entrypoint `reproduce_eval.py --suite math590_public --seeds 0 --concurrency 64 --anonymous --report_to=none` on public/repro-check@1b22d553, covering BOTH MATH-500 (500) and AIME 2024-2026 (90) = 590 questions within the same run (distinct from the earlier Attempt 2 MATH-500-only job 6b1de1ee, and distinct from the historical 3-seed sealed evaluation)."
+}

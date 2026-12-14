@@ -1,0 +1,190 @@
+{
+  "schema": "edgethink.sealed_eval_blind_operational.v1",
+  "arm_id": "stock_w4_4",
+  "display_name": "Untrained Stock W4-4 (stock_w4_marlin_ple_int4)",
+  "blind_only": true,
+  "graded": false,
+  "owner_gold_accessed": false,
+  "digest_verification": {
+    "arm_id": "stock_w4_4",
+    "verified": true,
+    "source_stock_bf16_sha256": "cfbd3d2f1cd71bd471c37fe2bf8546d5028d41e5736f64e1ca6c6b8893125503",
+    "served_decoder_linear_sha256": "d4e935b2096b90a676990262f49f1616a8b71e2e6621fed0ce6d04d4f6997086",
+    "embed_tokens_sha256": "0d41d67b6c68cbf4e5858b1e680c1679879cbbc336a9d6251da578819e4d9721",
+    "model_safetensors_bytes": 6095091300,
+    "model_safetensors_sha256": "d3612ba555bfb10bbb80fe09f1c51faebd44a0fc79dd4f0a0064a26f73edeb8b",
+    "serialized_checkpoint_gib": 5.6765,
+    "numerical_decoder_bpw": 4.25,
+    "physical_decoder_bpw": 4.25,
+    "ple_stats": {
+      "scheme_name": "int4_pack_g128",
+      "ple_shape": [
+        262144,
+        10752
+      ],
+      "stock_ple_bytes": 5637144576,
+      "serialized_ple_weight_bytes": 1409286144,
+      "serialized_ple_metadata_bytes": 44040208,
+      "serialized_ple_total_bytes": 1453326352,
+      "serialized_ple_savings_gib": 3.8965,
+      "effective_ple_bpw": 4.125,
+      "ple_rel_rmse": 0.129151,
+      "ple_max_abs_err": 0.074219
+    },
+    "pack_wall_seconds": 84.93
+  },
+  "vllm_kernel_check": {
+    "log_present": true,
+    "kernels_seen": [
+      "MarlinLinearKernel",
+      "compressed-tensors"
+    ],
+    "startup_telemetry_lines": [
+      "(EngineCore pid=1093) INFO 12-12 02:01:45 [__init__.py:923] Using MarlinLinearKernel for mixed-precision linear",
+      "(EngineCore pid=1093) INFO 12-12 02:01:45 [compressed_tensors_wNa16.py:138] Using MarlinLinearKernel for CompressedTensorsWNA16",
+      "(EngineCore pid=1093) INFO 12-12 02:01:53 [model_runner.py:424] Model loading took 6.18 GiB memory and 14.290604 seconds",
+      "(EngineCore pid=1093) INFO 12-12 02:03:33 [gpu_worker.py:759] Available KV cache memory: 70.95 GiB",
+      "(EngineCore pid=1093) INFO 12-12 02:03:33 [kv_cache_utils.py:2327] GPU KV cache size: 1,326,588 tokens, Maximum concurrency for 16,384 tokens per request: 80.97x",
+      "(EngineCore pid=1093) INFO 12-12 02:03:44 [core.py:395] init engine (profile, create kv cache, warmup model) took 110.85 s (compilation: 55.59 s)"
+    ]
+  },
+  "startup_seconds": 174.04,
+  "eval_seconds": 871.86,
+  "total_arm_seconds": 1134.6,
+  "request_errors": 0,
+  "completions_blind_file": "completions_blind.jsonl",
+  "completions_blind_bytes": 11696729,
+  "completions_blind_sha256": "cc149803ba3a6613c1a4b493a3b90f4061d37e36bc3a1e6bdb7db608190a649f",
+  "suite_manifest": {
+    "math500": {
+      "n_items": 500,
+      "repo_id": "HuggingFaceH4/MATH-500",
+      "revision": "6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be",
+      "source": "hf://HuggingFaceH4/MATH-500@6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be/test.jsonl",
+      "sha256": "35dc41080a3680858b27fa7e0533d2d547825316fc5dafe5d316f4ccc5a06132",
+      "expected_sha256": "35dc41080a3680858b27fa7e0533d2d547825316fc5dafe5d316f4ccc5a06132",
+      "sha256_verified": true,
+      "prompt_set_sha256_verified": true
+    },
+    "aime_2024": {
+      "n_items": 30,
+      "repo_id": "HuggingFaceH4/aime_2024",
+      "revision": "2fe88a2f1091d5048c0f36abc874fb997b3dd99a",
+      "source": "hf://HuggingFaceH4/aime_2024@2fe88a2f1091d5048c0f36abc874fb997b3dd99a/data/train-00000-of-00001.parquet",
+      "sha256": "26139847601a5037c237d5928b195e7260ca8074cf4f264b794af42847f79ccf",
+      "expected_sha256": "26139847601a5037c237d5928b195e7260ca8074cf4f264b794af42847f79ccf",
+      "sha256_verified": true
+    },
+    "aime_2025": {
+      "n_items": 30,
+      "repo_id": "MathArena/aime_2025",
+      "revision": "c94da77eb22bbd6439e62a323bec18493a421302",
+      "source": "hf://MathArena/aime_2025@c94da77eb22bbd6439e62a323bec18493a421302/data/train-00000-of-00001.parquet",
+      "sha256": "9f9066ff48ad2e31f9bf1b1ac6d5e80693195f987985f2859f89dd25ffa51c2d",
+      "expected_sha256": "9f9066ff48ad2e31f9bf1b1ac6d5e80693195f987985f2859f89dd25ffa51c2d",
+      "sha256_verified": true
+    },
+    "aime_2026": {
+      "n_items": 30,
+      "repo_id": "MathArena/aime_2026",
+      "revision": "d61f486805306e6e6b5913504c07763a99e1b112",
+      "source": "hf://MathArena/aime_2026@d61f486805306e6e6b5913504c07763a99e1b112/data/train-00000-of-00001.parquet",
+      "sha256": "ae72853349a46c5f08666feb42db2d09fb4ac4fd4768c726b29702df21c7768e",
+      "expected_sha256": "ae72853349a46c5f08666feb42db2d09fb4ac4fd4768c726b29702df21c7768e",
+      "sha256_verified": true
+    },
+    "aime_2024_2026_prompt_set_sha256_verified": true
+  },
+  "overall_590": {
+    "n_completions": 1770,
+    "n_prompts": 590,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "request_errors": 0,
+    "truncation_count": 203,
+    "truncation_rate": 0.11469,
+    "total_prompt_tokens": 189915,
+    "total_completion_tokens": 4520729,
+    "mean_completion_tokens": 2554.08
+  },
+  "by_suite": {
+    "aime_2024": {
+      "n_completions": 90,
+      "n_prompts": 30,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "request_errors": 0,
+      "truncation_count": 33,
+      "truncation_rate": 0.36667,
+      "total_prompt_tokens": 11808,
+      "total_completion_tokens": 424575,
+      "mean_completion_tokens": 4717.5
+    },
+    "aime_2025": {
+      "n_completions": 90,
+      "n_prompts": 30,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "request_errors": 0,
+      "truncation_count": 30,
+      "truncation_rate": 0.33333,
+      "total_prompt_tokens": 19386,
+      "total_completion_tokens": 395844,
+      "mean_completion_tokens": 4398.27
+    },
+    "aime_2026": {
+      "n_completions": 90,
+      "n_prompts": 30,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "request_errors": 0,
+      "truncation_count": 22,
+      "truncation_rate": 0.24444,
+      "total_prompt_tokens": 13380,
+      "total_completion_tokens": 388029,
+      "mean_completion_tokens": 4311.43
+    },
+    "math500": {
+      "n_completions": 1500,
+      "n_prompts": 500,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "request_errors": 0,
+      "truncation_count": 118,
+      "truncation_rate": 0.07867,
+      "total_prompt_tokens": 145341,
+      "total_completion_tokens": 3312281,
+      "mean_completion_tokens": 2208.19
+    },
+    "aime_2024_2026_combined": {
+      "n_completions": 270,
+      "n_prompts": 90,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "request_errors": 0,
+      "truncation_count": 85,
+      "truncation_rate": 0.31481,
+      "total_prompt_tokens": 44574,
+      "total_completion_tokens": 1208448,
+      "mean_completion_tokens": 4475.73
+    }
+  }
+}

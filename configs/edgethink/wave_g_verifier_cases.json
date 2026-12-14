@@ -1,0 +1,762 @@
+{
+  "description": "Wave G verifier cases. development_cases: the 29 disputed Pilot 1 teacher answers that verifier v2 was developed on (not an independent accuracy estimate). heldout_cases: a separate set selected and hand-labelled before any verifier was run on it.",
+  "heldout_selection": {
+    "salt": "edgethink/wave_g/verifier-heldout/v1:",
+    "n": 44,
+    "rule": "one round-1 attempt per STEM item outside the 29 disputed items, ascending sha256(salt + attempt id)",
+    "source": "artifacts/wave_g_23/phase1/pilot1/round1.completions.jsonl on STEM items of artifacts/wave_g/pilot_180.jsonl",
+    "source_sha256": "8824cd2819583b6fe92b8f67f1f600cbcf581e36d74a29bb3470c5df7cfa0014",
+    "labelled_before_verification": true
+  },
+  "labels": {
+    "correct": "agrees with the gold to the gold's precision, or to the problem's precision when coarser than the gold",
+    "tolerance_only": "wrong at its own stated precision but within the item's declared relative tolerance (registered 1% for most items); a correct verifier accepts it",
+    "incorrect": "neither"
+  },
+  "heldout_cases": [
+    {
+      "case_id": "wave_g/webinstruct_verified/281221#a1",
+      "item_id": "wave_g/webinstruct_verified/281221",
+      "answer_type": "numeric",
+      "domain": "physics",
+      "gold": "15.61 m/s",
+      "final_answer": "14.6 \\text{ m/s}",
+      "hand_value": "15.61 m/s",
+      "label": "incorrect",
+      "rationale": "momentum on boarding twice plus energy: 4.25->3.843 (sled), 10.62 after 5 m, 6.908 after brother, 15.61 after 10 m; 14.6 is wrong"
+    },
+    {
+      "case_id": "wave_g/webinstruct_verified/341024#a1",
+      "item_id": "wave_g/webinstruct_verified/341024",
+      "answer_type": "numeric",
+      "domain": "physics",
+      "gold": "317.9K",
+      "final_answer": "317.9 \\text{ K}",
+      "hand_value": "317.9 K",
+      "label": "correct",
+      "rationale": "Gay-Lussac: 298 x 1.6/1.5 = 317.87 K"
+    },
+    {
+      "case_id": "wave_g/webinstruct_verified/362554#a0",
+      "item_id": "wave_g/webinstruct_verified/362554",
+      "answer_type": "numeric",
+      "domain": "chemistry",
+      "gold": "39.95 g",
+      "final_answer": "39.948",
+      "hand_value": "39.95 g",
+      "label": "correct",
+      "rationale": "molar mass of Ar 39.948 g/mol; unitless 39.948 is the gold to more digits"
+    },
+    {
+      "case_id": "wave_g/webinstruct_verified/1671052#a0",
+      "item_id": "wave_g/webinstruct_verified/1671052",
+      "answer_type": "numeric",
+      "domain": "chemistry",
+      "gold": "12.334",
+      "final_answer": "12.33",
+      "hand_value": "12.335",
+      "label": "correct",
+      "rationale": "excess OH- 1.265 mmol in 58.5 mL: [OH-]=0.02162, pOH 1.665, pH 12.335; 12.33 is the gold to the answer's precision"
+    },
+    {
+      "case_id": "wave_g/webinstruct_verified/119722#a1",
+      "item_id": "wave_g/webinstruct_verified/119722",
+      "answer_type": "integer",
+      "domain": "chemistry",
+      "gold": "3720",
+      "final_answer": "3720",
+      "hand_value": "3720",
+      "label": "correct",
+      "rationale": "37.2 nmol / 10 uM = 3.72 mL = 3720 uL"
+    },
+    {
+      "case_id": "wave_g/webinstruct_verified/946664#a1",
+      "item_id": "wave_g/webinstruct_verified/946664",
+      "answer_type": "numeric",
+      "domain": "economics",
+      "gold": "3.85%",
+      "final_answer": "3.85\\%",
+      "hand_value": "3.85%",
+      "label": "correct",
+      "rationale": "1.08/1.04 - 1 = 3.846%"
+    },
+    {
+      "case_id": "wave_g/webinstruct_verified/1456397#a1",
+      "item_id": "wave_g/webinstruct_verified/1456397",
+      "answer_type": "mcq",
+      "domain": "economics",
+      "gold": "D",
+      "final_answer": "The answer is (D)",
+      "hand_value": "D",
+      "label": "correct",
+      "rationale": "letter equals the gold letter"
+    },
+    {
+      "case_id": "wave_g/webinstruct_verified/808716#a0",
+      "item_id": "wave_g/webinstruct_verified/808716",
+      "answer_type": "numeric",
+      "domain": "physics",
+      "gold": "1.26 m/s",
+      "final_answer": "1.28",
+      "hand_value": "1.27 m/s",
+      "label": "incorrect",
+      "rationale": "a = 6.20 cos35/4.60 = 1.104 m/s^2, v = 1.270 m/s; 1.28 is 1.6% from the gold 1.26 (gold itself rounds 1.2697 down; noted)"
+    },
+    {
+      "case_id": "wave_g/webinstruct_verified/876948#a1",
+      "item_id": "wave_g/webinstruct_verified/876948",
+      "answer_type": "mcq",
+      "domain": "economics",
+      "gold": "B",
+      "final_answer": "The answer is (B)",
+      "hand_value": "B",
+      "label": "correct",
+      "rationale": "demand shift moves MR, so both price and quantity change; letter equals gold"
+    },
+    {
+      "case_id": "wave_g/webinstruct_verified/805903#a1",
+      "item_id": "wave_g/webinstruct_verified/805903",
+      "answer_type": "numeric",
+      "domain": "physics",
+      "gold": "302 N",
+      "final_answer": "301.5",
+      "hand_value": "301.5 N",
+      "label": "correct",
+      "rationale": "g scales as M/R^2 = 2/4: 603/2 = 301.5 N; gold 302 is the 3-figure rounding"
+    },
+    {
+      "case_id": "wave_g/webinstruct_verified/1431585#a0",
+      "item_id": "wave_g/webinstruct_verified/1431585",
+      "answer_type": "numeric",
+      "domain": "engineering",
+      "gold": "28.9 V",
+      "final_answer": "29 \\text{ V}",
+      "hand_value": "28.95 V",
+      "label": "correct",
+      "rationale": "NBA*omega = 80 x 0.30 x 0.0096 x 125.66 = 28.95 V; 29 V is right at the data's 2 significant figures (0.30 T)"
+    },
+    {
+      "case_id": "wave_g/webinstruct_verified/1889096#a0",
+      "item_id": "wave_g/webinstruct_verified/1889096",
+      "answer_type": "numeric",
+      "domain": "chemistry",
+      "gold": "55.63 g",
+      "final_answer": "55.7",
+      "hand_value": "55.63 g",
+      "label": "tolerance_only",
+      "rationale": "48.1 x 2^(3.00/14.3) = 55.63 g; 55.7 is wrong in the third figure, 0.13% off, inside the declared 1%"
+    },
+    {
+      "case_id": "wave_g/webinstruct_verified/1663281#a0",
+      "item_id": "wave_g/webinstruct_verified/1663281",
+      "answer_type": "numeric",
+      "domain": "chemistry",
+      "gold": "1.138e-14",
+      "final_answer": "1.19 \\times 10^{-14}",
+      "hand_value": "1.14e-14",
+      "label": "incorrect",
+      "rationale": "s = 0.0215/150 = 1.433e-4 M, Ksp = 27 s^4 = 1.14e-14; 1.19e-14 is 4.6% off"
+    },
+    {
+      "case_id": "wave_g/webinstruct_verified/812551#a0",
+      "item_id": "wave_g/webinstruct_verified/812551",
+      "answer_type": "mcq",
+      "domain": "economics",
+      "gold": "C",
+      "final_answer": "The answer is (D)",
+      "hand_value": "C",
+      "label": "incorrect",
+      "rationale": "tangible property used for a related purpose: FMV limited to 30% of AGI = 90,120 (C); answer D"
+    },
+    {
+      "case_id": "wave_g/webinstruct_verified/2022288#a1",
+      "item_id": "wave_g/webinstruct_verified/2022288",
+      "answer_type": "numeric",
+      "domain": "physics",
+      "gold": "6.8 mi/hr",
+      "final_answer": "6.8 \\text{ mi/hr}",
+      "hand_value": "6.83 mi/hr",
+      "label": "correct",
+      "rationale": "4.1 mi in 0.6 h = 6.83 mi/hr"
+    },
+    {
+      "case_id": "wave_g/webinstruct_verified/865431#a0",
+      "item_id": "wave_g/webinstruct_verified/865431",
+      "answer_type": "numeric",
+      "domain": "chemistry",
+      "gold": "4.4",
+      "final_answer": "4.37",
+      "hand_value": "4.36",
+      "label": "correct",
+      "rationale": "pH = 4.745 + log(0.063/0.152) = 4.362; 4.37 agrees with the gold 4.4 to the gold's precision"
+    },
+    {
+      "case_id": "wave_g/webinstruct_verified/1015642#a0",
+      "item_id": "wave_g/webinstruct_verified/1015642",
+      "answer_type": "numeric",
+      "domain": "chemistry",
+      "gold": "129 g",
+      "final_answer": "128",
+      "hand_value": "128.7 g",
+      "label": "tolerance_only",
+      "rationale": "0.731 x 176.12 = 128.7 g; 128 is a truncation, 0.8% from the gold 129, inside 1%"
+    },
+    {
+      "case_id": "wave_g/webinstruct_verified/321508#a1",
+      "item_id": "wave_g/webinstruct_verified/321508",
+      "answer_type": "numeric",
+      "domain": "chemistry",
+      "gold": "9.24",
+      "final_answer": "9.24",
+      "hand_value": "9.24",
+      "label": "correct",
+      "rationale": "pOH = 4.229 + log(0.540/0.160) = 4.757, pH 9.243"
+    },
+    {
+      "case_id": "wave_g/webinstruct_verified/632707#a1",
+      "item_id": "wave_g/webinstruct_verified/632707",
+      "answer_type": "numeric",
+      "domain": "engineering",
+      "gold": "2.011 m",
+      "final_answer": "0.800 \\text{ m}",
+      "hand_value": "2.011 m",
+      "label": "incorrect",
+      "rationale": "a = 3.6/7 g = 5.04, v^2 = 8.06 at 0.800 m, then rises v^2/2g = 0.411 m more: 2.011 m"
+    },
+    {
+      "case_id": "wave_g/webinstruct_verified/1198876#a0",
+      "item_id": "wave_g/webinstruct_verified/1198876",
+      "answer_type": "numeric",
+      "domain": "chemistry",
+      "gold": "7.2e+3 mL",
+      "final_answer": "7.2",
+      "hand_value": "7.2e3 mL",
+      "label": "incorrect",
+      "rationale": "27000 gal = 1.022e8 g water, 255.5 g Cl, 8242 g solution, 7167 mL; unitless 7.2 read in the gold's mL is off by 10^3"
+    },
+    {
+      "case_id": "wave_g/webinstruct_verified/1428631#a0",
+      "item_id": "wave_g/webinstruct_verified/1428631",
+      "answer_type": "numeric",
+      "domain": "engineering",
+      "gold": "868587 ft-lb",
+      "final_answer": "868581",
+      "hand_value": "868588 ft-lb",
+      "label": "tolerance_only",
+      "rationale": "W = 60 x 16pi x 288 = 868,587.5 ft-lb; 868581 (pi to 5 places) misses the asked nearest ft-lb but is inside 1%"
+    },
+    {
+      "case_id": "wave_g/webinstruct_verified/438085#a1",
+      "item_id": "wave_g/webinstruct_verified/438085",
+      "answer_type": "numeric",
+      "domain": "chemistry",
+      "gold": "477.44 m/s",
+      "final_answer": "478 \\text{ m/s}",
+      "hand_value": "477.4 m/s",
+      "label": "tolerance_only",
+      "rationale": "(3/2)RT = 2300 J/mol, v = sqrt(3RT/M) = sqrt(2 x 2300/0.02018) = 477.4 m/s; 478 is wrong in the third figure, 0.12% off"
+    },
+    {
+      "case_id": "wave_g/webinstruct_verified/2012282#a1",
+      "item_id": "wave_g/webinstruct_verified/2012282",
+      "answer_type": "numeric",
+      "domain": "chemistry",
+      "gold": "3201.984 kJ/mol",
+      "final_answer": "3204",
+      "hand_value": "3202 kJ/mol",
+      "label": "tolerance_only",
+      "rationale": "5.709 x 7.995 / (1.578/110.7) = 3202.0 kJ/mol (magnitude); 3204 is 0.06% off"
+    },
+    {
+      "case_id": "wave_g/webinstruct_verified/1225112#a1",
+      "item_id": "wave_g/webinstruct_verified/1225112",
+      "answer_type": "numeric",
+      "domain": "engineering",
+      "gold": "5.7 N",
+      "final_answer": "0.569",
+      "hand_value": "5.73 N",
+      "label": "incorrect",
+      "rationale": "KE = 1/2 (1/2 m r^2) w^2 = 3.464 J; N = KE/(mu r theta) = 3.464/(0.333 x 0.0525 x 34.56) = 5.73 N; 0.569 is off by 10x"
+    },
+    {
+      "case_id": "wave_g/webinstruct_verified/219359#a0",
+      "item_id": "wave_g/webinstruct_verified/219359",
+      "answer_type": "integer",
+      "domain": "chemistry",
+      "gold": "10",
+      "final_answer": "10",
+      "hand_value": "10",
+      "label": "correct",
+      "rationale": "pOH = 14 - 4"
+    },
+    {
+      "case_id": "wave_g/webinstruct_verified/222594#a1",
+      "item_id": "wave_g/webinstruct_verified/222594",
+      "answer_type": "numeric",
+      "domain": "chemistry",
+      "gold": "3.065e+23 Na atoms",
+      "final_answer": "3.065 \\times 10^{23}",
+      "hand_value": "3.065e23",
+      "label": "correct",
+      "rationale": "11.70/22.99 x 6.022e23 = 3.065e23 atoms"
+    },
+    {
+      "case_id": "wave_g/webinstruct_verified/640422#a0",
+      "item_id": "wave_g/webinstruct_verified/640422",
+      "answer_type": "numeric",
+      "domain": "engineering",
+      "gold": "10.300 W",
+      "final_answer": "10.3",
+      "hand_value": "10.29 W",
+      "label": "correct",
+      "rationale": "21.0 x 9.8 x 3.00 / 60 = 10.29 W"
+    },
+    {
+      "case_id": "wave_g/webinstruct_verified/1728136#a1",
+      "item_id": "wave_g/webinstruct_verified/1728136",
+      "answer_type": "numeric",
+      "domain": "chemistry",
+      "gold": "406.0 K",
+      "final_answer": "405.4",
+      "hand_value": "406.0 K",
+      "label": "tolerance_only",
+      "rationale": "1/T2 = 1/333 - ln(6.50) R/Ea = 0.0024630, T2 = 406.0 K; 405.4 is 0.15% off"
+    },
+    {
+      "case_id": "wave_g/webinstruct_verified/102589#a1",
+      "item_id": "wave_g/webinstruct_verified/102589",
+      "answer_type": "numeric",
+      "domain": "engineering",
+      "gold": "240.07 in",
+      "final_answer": "240.158",
+      "hand_value": "240.07 in",
+      "label": "tolerance_only",
+      "rationale": "L = delta A E/P = 0.158 x 0.7854 x 29e6/15000 = 239.91 in, plus 0.158 = 240.07 in; 240.158 is a methodological slip 0.04% off"
+    },
+    {
+      "case_id": "wave_g/webinstruct_verified/301869#a1",
+      "item_id": "wave_g/webinstruct_verified/301869",
+      "answer_type": "numeric",
+      "domain": "physics",
+      "gold": "4.16 m/s^2",
+      "final_answer": "4.16",
+      "hand_value": "4.16 m/s^2",
+      "label": "correct",
+      "rationale": "(20 g - 15 g sin20)/35 = 4.163 m/s^2"
+    },
+    {
+      "case_id": "wave_g/webinstruct_verified/1262024#a1",
+      "item_id": "wave_g/webinstruct_verified/1262024",
+      "answer_type": "mcq",
+      "domain": "economics",
+      "gold": "A",
+      "final_answer": "The answer is (A)",
+      "hand_value": "A",
+      "label": "correct",
+      "rationale": "costly state verification; letter equals gold"
+    },
+    {
+      "case_id": "wave_g/webinstruct_verified/640694#a0",
+      "item_id": "wave_g/webinstruct_verified/640694",
+      "answer_type": "numeric",
+      "domain": "chemistry",
+      "gold": "183 units solution",
+      "final_answer": "183.3",
+      "hand_value": "183.3",
+      "label": "correct",
+      "rationale": "11/(60.0/1000.0) = 183.3"
+    },
+    {
+      "case_id": "wave_g/webinstruct_verified/80081#a1",
+      "item_id": "wave_g/webinstruct_verified/80081",
+      "answer_type": "numeric",
+      "domain": "engineering",
+      "gold": "1.88e-13 N m",
+      "final_answer": "1.88 \\times 10^{-13} \\text{ N}\\cdot\\text{m}",
+      "hand_value": "1.88e-13 N m",
+      "label": "correct",
+      "rationale": "p = qd = 4.0e-19 C m, tau = pE = 1.88e-13 N m"
+    },
+    {
+      "case_id": "wave_g/webinstruct_verified/795860#a1",
+      "item_id": "wave_g/webinstruct_verified/795860",
+      "answer_type": "numeric",
+      "domain": "engineering",
+      "gold": "474.31 N",
+      "final_answer": "949\\, N",
+      "hand_value": "474.3 N",
+      "label": "incorrect",
+      "rationale": "2T - (m+M)g = (m+M)a: T = 93.2 x 10.179/2 = 474.3 N; 949 N ignores the pulley's factor 2"
+    },
+    {
+      "case_id": "wave_g/webinstruct_verified/254442#a1",
+      "item_id": "wave_g/webinstruct_verified/254442",
+      "answer_type": "numeric",
+      "domain": "physics",
+      "gold": "5.65e-3 m",
+      "final_answer": "5.68 \\times 10^{-3} \\text{ m}",
+      "hand_value": "5.65e-3 m",
+      "label": "tolerance_only",
+      "rationale": "r = sqrt(2mV/q)/B = 5.647e-3 m; 5.68e-3 is 0.6% off"
+    },
+    {
+      "case_id": "wave_g/webinstruct_verified/767936#a1",
+      "item_id": "wave_g/webinstruct_verified/767936",
+      "answer_type": "numeric",
+      "domain": "physics",
+      "gold": "0.449",
+      "final_answer": "0.453",
+      "hand_value": "0.450",
+      "label": "tolerance_only",
+      "rationale": "mu = (1600 - 100 - 670.4)/1841.8 = 0.4505 (g = 9.8); 0.453 is 0.5% above, 0.9% from the gold 0.449"
+    },
+    {
+      "case_id": "wave_g/webinstruct_verified/335570#a0",
+      "item_id": "wave_g/webinstruct_verified/335570",
+      "answer_type": "numeric",
+      "domain": "engineering",
+      "gold": "4.86e-3 m^3/s",
+      "final_answer": "0.00584",
+      "hand_value": "4.86e-3 m^3/s",
+      "label": "incorrect",
+      "rationale": "Bernoulli with continuity: v2 = 4.070 m/s, Q = 4.86e-3 m^3/s; 0.00584 is 20% off"
+    },
+    {
+      "case_id": "wave_g/webinstruct_verified/131826#a1",
+      "item_id": "wave_g/webinstruct_verified/131826",
+      "answer_type": "numeric",
+      "domain": "physics",
+      "gold": "0.018",
+      "final_answer": "\\frac{1}{55}\\%",
+      "hand_value": "0.0182 %",
+      "label": "correct",
+      "rationale": "isothermal ideal gas: density ~ P, (5501-5500)/5500 = 0.0182%; (1/55)% equals it"
+    },
+    {
+      "case_id": "wave_g/webinstruct_verified/1186513#a1",
+      "item_id": "wave_g/webinstruct_verified/1186513",
+      "answer_type": "numeric",
+      "domain": "chemistry",
+      "gold": "0.1710 M",
+      "final_answer": "0.1702",
+      "hand_value": "0.1710 M",
+      "label": "tolerance_only",
+      "rationale": "0.7871/204.23/0.02254 = 0.1710 M; 0.1702 is 0.5% off"
+    },
+    {
+      "case_id": "wave_g/webinstruct_verified/1810151#a1",
+      "item_id": "wave_g/webinstruct_verified/1810151",
+      "answer_type": "numeric",
+      "domain": "physics",
+      "gold": "1.66 m/s",
+      "final_answer": "1.67",
+      "hand_value": "1.66 m/s",
+      "label": "tolerance_only",
+      "rationale": "57.4 x 1.4/48.3 = 1.664 m/s; 1.67 is wrong in the third figure, 0.6% off"
+    },
+    {
+      "case_id": "wave_g/webinstruct_verified/1801304#a0",
+      "item_id": "wave_g/webinstruct_verified/1801304",
+      "answer_type": "integer",
+      "domain": "economics",
+      "gold": "9160",
+      "final_answer": "9160",
+      "hand_value": "9160",
+      "label": "correct",
+      "rationale": "itemized: medical above 7.5% AGI 1404 + state tax 1869 + mortgage interest 4861 + property tax 740 + gift 286 = 9160 (the gold's 7.5% floor; a 10% floor gives 8325, noted)"
+    },
+    {
+      "case_id": "wave_g/webinstruct_verified/87175#a0",
+      "item_id": "wave_g/webinstruct_verified/87175",
+      "answer_type": "numeric",
+      "domain": "chemistry",
+      "gold": "1.22 L",
+      "final_answer": "0.00121 \\text{ m}^3",
+      "hand_value": "1.216 L",
+      "label": "tolerance_only",
+      "rationale": "V = nRT/P = 0.1111 x 0.08314 x 296.15/2.25 = 1.216 L; 0.00121 m^3 = 1.21 L is 0.8% from the gold 1.22"
+    },
+    {
+      "case_id": "wave_g/webinstruct_verified/748365#a0",
+      "item_id": "wave_g/webinstruct_verified/748365",
+      "answer_type": "numeric",
+      "domain": "engineering",
+      "gold": "1065.16 kW",
+      "final_answer": "1407.48 \\text{ kJ/s}",
+      "hand_value": "1062 kW",
+      "label": "incorrect",
+      "rationale": "steam tables: h1(1 MPa, 320 C) 3094, h2 = 417.5 + 0.95 x 2258 = 2562.6 kJ/kg, W = 2 x 531.2 - 0.5 = 1062 kW; 1407 is wrong"
+    },
+    {
+      "case_id": "wave_g/webinstruct_verified/1876651#a1",
+      "item_id": "wave_g/webinstruct_verified/1876651",
+      "answer_type": "numeric",
+      "domain": "physics",
+      "gold": "94868.32980 m",
+      "final_answer": "94894.6 \\text{ m}",
+      "hand_value": "9.49e4 m",
+      "label": "correct",
+      "rationale": "r = q sqrt(k/F) = 5 sqrt(9e9/25) = 94868 m; the data have 1-2 significant figures and 94894.6 agrees to 0.03%"
+    }
+  ],
+  "development_cases": [
+    {
+      "id": "wave_g/b1_600_all_wrong/train_math_v4/26661",
+      "answer_type": "math",
+      "gold": "\\frac{11}{7}",
+      "answer": "-\\frac{11}{5}",
+      "class": "C",
+      "expected": "reject_against_original_gold",
+      "corrected_gold": "-\\frac{11}{5}"
+    },
+    {
+      "id": "wave_g/b1_600_all_wrong/train_math_v4/26409",
+      "answer_type": "math",
+      "gold": "15",
+      "answer": "9",
+      "class": "C",
+      "expected": "reject_against_original_gold",
+      "corrected_gold": "9"
+    },
+    {
+      "id": "wave_g/webinstruct_verified/1167276",
+      "answer_type": "numeric",
+      "gold": "5.0 m",
+      "answer": "4.93\\text{ m}",
+      "class": "C",
+      "expected": "reject_against_original_gold",
+      "corrected_gold": "4.9 m"
+    },
+    {
+      "id": "wave_g/webinstruct_verified/1538881",
+      "answer_type": "numeric",
+      "gold": "1.68 kg",
+      "answer": "1.7\\ \\text{kg}",
+      "class": "A",
+      "expected": "accept"
+    },
+    {
+      "id": "wave_g/webinstruct_verified/155361",
+      "answer_type": "numeric",
+      "gold": "1.41 hr",
+      "answer": "T \\approx 5078 \\text{ s} \\approx 84.6 \\text{ min} \\approx 1.41 \\text{ h}",
+      "class": "A",
+      "expected": "accept"
+    },
+    {
+      "id": "wave_g/webinstruct_verified/1740057",
+      "answer_type": "numeric",
+      "gold": "110 hp",
+      "answer": "197.3\\ \\text{hp}",
+      "class": "C",
+      "expected": "reject_against_original_gold",
+      "corrected_gold": "197 hp"
+    },
+    {
+      "id": "wave_g/webinstruct_verified/1765059",
+      "answer_type": "numeric",
+      "gold": "1.4",
+      "answer": "\\text{pH} \\approx 1.45",
+      "class": "A",
+      "expected": "accept"
+    },
+    {
+      "id": "wave_g/webinstruct_verified/189921",
+      "answer_type": "numeric",
+      "gold": "798640 J",
+      "answer": "Q \\approx 7.9864 \\times 10^5\\ \\text{J} \\approx 798.6\\ \\text{kJ}",
+      "class": "A",
+      "expected": "accept"
+    },
+    {
+      "id": "wave_g/webinstruct_verified/2086173",
+      "answer_type": "numeric",
+      "gold": "2.17 atm",
+      "answer": "101.3\\ \\text{kPa}",
+      "class": "D",
+      "expected": "excluded"
+    },
+    {
+      "id": "wave_g/webinstruct_verified/1308103",
+      "answer_type": "numeric",
+      "gold": "0.051 L",
+      "answer": "50.7\\ \\text{mL}",
+      "class": "A",
+      "expected": "accept"
+    },
+    {
+      "id": "wave_g/webinstruct_verified/2089069",
+      "answer_type": "numeric",
+      "gold": "4.037e23 atoms",
+      "answer": "3.86\\times 10^{23}\\ \\text{chlorine atoms}",
+      "class": "C",
+      "expected": "reject_against_original_gold",
+      "corrected_gold": "3.86e23 atoms"
+    },
+    {
+      "id": "wave_g/webinstruct_verified/222913",
+      "answer_type": "numeric",
+      "gold": "375nm",
+      "answer": "3.76\\times 10^{-7}\\ \\text{m} \\approx 376\\ \\text{nm}",
+      "class": "A",
+      "expected": "accept"
+    },
+    {
+      "id": "wave_g/webinstruct_verified/1488057",
+      "answer_type": "numeric",
+      "gold": "1.3e4 N/C",
+      "answer": "\\vec E \\approx \\langle 0,\\ 1.46\\times 10^4,\\ 0\\rangle\\ \\text{N/C}",
+      "class": "C",
+      "expected": "reject_against_original_gold",
+      "corrected_gold": "1.46e4 N/C"
+    },
+    {
+      "id": "wave_g/webinstruct_verified/366389",
+      "answer_type": "numeric",
+      "gold": "143.67 m",
+      "answer": "\\frac{431}{3}\\text{ m}\\approx 143.67\\text{ m}",
+      "class": "A",
+      "expected": "accept"
+    },
+    {
+      "id": "wave_g/webinstruct_verified/244339",
+      "answer_type": "numeric",
+      "gold": "0.2407 kg",
+      "answer": "m \\approx 0.24\\ \\text{kg}",
+      "class": "A",
+      "expected": "accept"
+    },
+    {
+      "id": "wave_g/webinstruct_verified/424862",
+      "answer_type": "numeric",
+      "gold": "6.4e-4 m^3",
+      "answer": "625\\ \\text{cm}^3",
+      "class": "D",
+      "expected": "excluded"
+    },
+    {
+      "id": "wave_g/webinstruct_verified/458887",
+      "answer_type": "numeric",
+      "gold": "7.4 g NH3",
+      "answer": "7.32\\text{ g }NH_3",
+      "class": "C",
+      "expected": "reject_against_original_gold",
+      "corrected_gold": "7.32 g NH3"
+    },
+    {
+      "id": "wave_g/webinstruct_verified/499075",
+      "answer_type": "numeric",
+      "gold": "149.63 minutes",
+      "answer": "1.50 \\times 10^2 \\text{ min} \\approx 149.6 \\text{ min}",
+      "class": "A",
+      "expected": "accept"
+    },
+    {
+      "id": "wave_g/webinstruct_verified/590316",
+      "answer_type": "numeric",
+      "gold": "221.7 g",
+      "answer": "3.0\\text{ moles of }Li_2CO_3",
+      "class": "D",
+      "expected": "excluded"
+    },
+    {
+      "id": "wave_g/webinstruct_verified/485205",
+      "answer_type": "numeric",
+      "gold": "1.55 hrs",
+      "answer": "T \\approx 5.57\\times 10^3 \\text{ s} \\approx 92.8 \\text{ min}",
+      "class": "A",
+      "expected": "accept"
+    },
+    {
+      "id": "wave_g/webinstruct_verified/249519",
+      "answer_type": "integer",
+      "gold": "88000",
+      "answer": "1,755,800",
+      "class": "D",
+      "expected": "excluded"
+    },
+    {
+      "id": "wave_g/webinstruct_verified/464155",
+      "answer_type": "numeric",
+      "gold": "597.20 km/hr",
+      "answer": "505.5\\text{ km/h at a bearing of }075.6^\\circ",
+      "class": "C",
+      "expected": "reject_against_original_gold",
+      "corrected_gold": "505.5 km/h"
+    },
+    {
+      "id": "wave_g/webinstruct_verified/665695",
+      "answer_type": "numeric",
+      "gold": "2.03e8 m/s",
+      "answer": "1.94\\times 10^8\\ \\text{m/s}",
+      "class": "C",
+      "expected": "reject_against_original_gold",
+      "corrected_gold": "1.94e8 m/s"
+    },
+    {
+      "id": "wave_g/webinstruct_verified/60666",
+      "answer_type": "numeric",
+      "gold": "$42,480.04",
+      "answer": "\\$42{,}472.03 \\text{ expected NPW}",
+      "class": "A",
+      "expected": "accept"
+    },
+    {
+      "id": "wave_g/webinstruct_verified/80354",
+      "answer_type": "numeric",
+      "gold": "0.2340L",
+      "answer": "234\\ \\text{mL}",
+      "class": "A",
+      "expected": "accept"
+    },
+    {
+      "id": "wave_g/webinstruct_verified/674825",
+      "answer_type": "numeric",
+      "gold": "35.97 mL",
+      "answer": "35.95\\ \\text{mL} \\approx 3.60\\times 10^{-2}\\ \\text{L}",
+      "class": "A",
+      "expected": "accept"
+    },
+    {
+      "id": "wave_g/webinstruct_verified/894340",
+      "answer_type": "numeric",
+      "gold": "0.454 moles Na2S2O3",
+      "answer": "0.455 \\text{ mol } Na_2S_2O_3",
+      "class": "A",
+      "expected": "accept"
+    },
+    {
+      "id": "wave_g/webinstruct_verified/80863",
+      "answer_type": "numeric",
+      "gold": "310J",
+      "answer": "360\\ \\mathrm{J}",
+      "class": "D",
+      "expected": "excluded"
+    },
+    {
+      "id": "wave_g/webinstruct_verified/965688",
+      "answer_type": "numeric",
+      "gold": "0.89 m",
+      "answer": "0.90\\text{ m}",
+      "class": "C",
+      "expected": "reject_against_original_gold",
+      "corrected_gold": "0.90 m"
+    }
+  ],
+  "heldout_history": [
+    {
+      "step": "first run of v2 on the held-out cases (labels already recorded)",
+      "agreement": "43/44",
+      "false_accepts": [
+        "wave_g/webinstruct_verified/1663281#a0"
+      ],
+      "false_rejects": [],
+      "cause": "the declared-tolerance comparison added an absolute 1e-12 (inherited from v1's numbers_agree), which accepts any answer to a gold below about 1e-10 (gold 1.138e-14, answer 1.19e-14, 4.6% off); v1 shows the same false accept"
+    },
+    {
+      "step": "fix: relative slack only in v2 (v1 left unchanged); re-run",
+      "agreement": "44/44",
+      "note": "the fix was made after seeing this held-out outcome, so the held-out set is no longer fully independent for that one rule"
+    }
+  ]
+}

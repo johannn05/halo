@@ -1,0 +1,18 @@
+# Byte-preserving line endings for the 14 frozen files pinned in
+# configs/edgethink/plan_b_final300_freeze_manifest.json.
+# Preserves exact historical SHA-256 digests on both Linux and Windows clean clones
+# without modifying any frozen hash or weakening any safeguard.
+configs/edgethink/frozen_policies_b1r/frozen_policy_b1r_h3_qat_4.json text eol=lf
+configs/edgethink/frozen_policies_b1r/frozen_policy_b1r_google_w4_qat.json text eol=lf
+configs/edgethink/frozen_policies_b1r/frozen_policy_b1r_stock_bf16.json text eol=lf
+scripts/edgethink/edgethink_eval_suite.py text eol=lf
+evaluation/parsing.py text eol=lf
+evaluation/general_retention.py text eol=lf
+scripts/edgethink/wave_g_verify.py text eol=crlf
+scripts/edgethink/unboxed_answer_audit.py text eol=lf
+scripts/edgethink/verified_solver.py text eol=lf
+scripts/edgethink/edgethink_live_runner.py text eol=lf
+scripts/edgethink/plan_b_campaign.py text eol=lf
+scripts/edgethink/plan_b_bundles.py text eol=lf
+scripts/edgethink/plan_b_report.py text eol=lf
+scripts/edgethink/verify_final300_owner_bundle.py text eol=lf

@@ -1,0 +1,83 @@
+{
+  "schema": "edgethink.conv_w4_bf16_master_diag.v1",
+  "diagnostic_distinction": "Evaluates the continuous BF16 master weights of Stage-1 conv_w4_23 (trained under live symmetric W4 g=64 STE fake-quantization, NOT pure unquantized BF16 SFT) overlaid onto stock BF16 without deployment quantization. Continuous-master inference is explicitly distinct from the fake-quantized training policy and from W4-8 / W4-4 / H3-QAT-4 deployment quantization.",
+  "stock_model_id": "google/gemma-4-E4B-it",
+  "stock_revision": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c",
+  "eval_tag": "conv_w4_bf16_master_seed0",
+  "eval_queue": "frozen_710_seed0",
+  "concurrency": 96,
+  "no_full_model_uploaded": true,
+  "passed": true,
+  "stock_download_seconds": 13.2,
+  "verification": {
+    "master_file": "decoder_master.safetensors",
+    "master_bytes": 7780467752,
+    "master_sha256": "acb4226fb2416cbc4b5748367d495876765b3a37fb28c3cda50af6d7b18c9b55",
+    "decoder_tensors_verified_bf16": 258,
+    "decoder_tensors_changed_vs_stock": 258,
+    "non_decoder_tensors_verified_unchanged": 1872,
+    "total_merged_tensors": 2130,
+    "merged_safetensors_bytes": 15992595884,
+    "stock_decoder_bf16_sha256": "8ce691dfcbdc4d50b0a0679773b075c4e7d8b94293abb2f62f15707828a8bb5b",
+    "merged_decoder_bf16_sha256": "b84b40eed8e3fdf20ceae5ae33a82c3f35996ea5979fefaa4f6f425ac4611701",
+    "config_has_quantization_config": false,
+    "packed_quantized_keys_count": 0,
+    "copied_aux_files": [
+      "README.md",
+      "chat_template.jinja",
+      "config.json",
+      "generation_config.json",
+      "processor_config.json",
+      "tokenizer.json",
+      "tokenizer_config.json"
+    ],
+    "deployment_quantization_absent": true,
+    "overlay_and_verify_seconds": 30.1
+  },
+  "seconds": 472.6,
+  "eval": {
+    "tag": "conv_w4_bf16_master_seed0",
+    "model": "/tmp/conv_w4_bf16_master/source",
+    "passed": true,
+    "server_ready_seconds": 165.0,
+    "sanity": [
+      {
+        "id": "sanity/arithmetic",
+        "text": "42",
+        "num_tokens": 3,
+        "finish_reason": "stop",
+        "truncated": false,
+        "prompt_tokens": 25,
+        "prompt_tokens_match": true,
+        "seconds": 5.83
+      },
+      {
+        "id": "sanity/capital",
+        "text": "Paris",
+        "num_tokens": 2,
+        "finish_reason": "stop",
+        "truncated": false,
+        "prompt_tokens": 21,
+        "prompt_tokens_match": true,
+        "seconds": 0.03
+      }
+    ],
+    "requests": 710,
+    "generation_seconds": 254.2,
+    "completion_tokens": 1111704,
+    "tokens_per_second": 4374.1,
+    "failed_requests": 0,
+    "first_errors": [],
+    "empty_completions": 0,
+    "truncated": 18,
+    "prompt_token_mismatches": 0,
+    "completions_file": "conv_w4_bf16_master_seed0.completions.jsonl"
+  },
+  "vllm_bf16_audit": {
+    "unquantized_bf16_confirmed": true,
+    "quantization_log_hits": [],
+    "vllm_quantization_field": "None",
+    "loaded_model_weights_gib": 15.2,
+    "bfloat16_mentioned": true
+  }
+}

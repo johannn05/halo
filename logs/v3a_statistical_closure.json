@@ -1,0 +1,1680 @@
+{
+  "schema": "edgethink.v3a_statistical_closure.v1",
+  "generated_utc": "2026-12-11T10:29:07.656471+00:00",
+  "owner_gold_accessed": false,
+  "s4_theoremqa_schema_audit": {
+    "canonical_schema_field": "gold_answer",
+    "keyerror_gold_fix_verified": true,
+    "files": {
+      "build_s4_advmath_holdout.py": {
+        "gold_answer_occurrences": 4,
+        "bare_gold_key_occurrences": 0,
+        "bare_gold_matches": []
+      },
+      "s4_advmath_runner.py": {
+        "gold_answer_occurrences": 2,
+        "bare_gold_key_occurrences": 0,
+        "bare_gold_matches": []
+      },
+      "supp_reporting_audit_addendum.py": {
+        "gold_answer_occurrences": 10,
+        "bare_gold_key_occurrences": 0,
+        "bare_gold_matches": []
+      }
+    }
+  },
+  "grader_independence_audit": {
+    "verifier_imports_dataset_builder": false,
+    "dataset_builder_imports_verifier": false,
+    "verifier_calls_eval_grader": false,
+    "verifier_forbidden_gold_key_accesses": [],
+    "verifier_uses_blind_tool_executor": true,
+    "verifier_shares_unit_parser_wave_g_verify": true,
+    "shared_physics_model_25c_kw_1e_14": true,
+    "independent_verification_properties": [
+      "verifier_v3.py does NOT import build_v3a_validation_dataset.py or call edgethink_eval_suite.grade_suite_item.",
+      "Zero gold-key reads inside verifier_v3.py; all checks parse the blind user prompt text and execute through frozen verified_solver.ToolExecutor.",
+      "Unaffected control items (40/120) delegate verbatim to frozen V2 verifier rules with 0 behavioral divergence."
+    ],
+    "shared_coupling_and_limitations_disclosed": [
+      "Shared parsing utility: both verifier_v3.py and evaluation parsing rely on wave_g_verify.answer_quantities for dimensionless unit parsing.",
+      "Common-mode template & physics coupling: build_v3a_validation_dataset.py generates fresh synthetic instances of the exact two targeted families (strong monoprotic acid/base pH at 25 C Kw=1e-14 and finite arithmetic/geometric/AG integer series) that verifier_v3.py was engineered to fix.",
+      "Therefore V3-A validation establishes targeted-family soundness and zero regression on 40 unaffected controls, NOT independent broad-domain or real-world phrasing generalization."
+    ],
+    "inspected_files": [
+      "verifier_v3.py",
+      "build_v3a_validation_dataset.py",
+      "edgethink_eval_suite.py",
+      "wave_g_verify.py"
+    ]
+  },
+  "family_dependence_and_finite_sample_caveats": [
+    "The 80 targeted V3-A validation items belong to only TWO synthetic problem families (40 strong acid/base pH mixtures + 40 finite arithmetic/geometric/AG series), plus 40 unaffected controls from 6 existing families.",
+    "Standard binomial Clopper-Pearson bounds and McNemar tests treat items as conditionally independent draws within each slice, NOT as independent draws across arbitrary unseen STEM/math families.",
+    "Observed 0/120 false confirmations overall still admits a 95% exact upper bound of 2.47% (one-sided) / 3.03% (two-sided); 0/80 targeted admits 3.68% (one-sided) / 4.51% (two-sided); 0/40 per family admits 7.22% (one-sided) / 8.81% (two-sided).",
+    "Both V2 and V3-A metrics on this 120-item set are deterministic replay over identical K=3 candidate pools; live GPU serving latency under V3-A has NOT been measured.",
+    "DENOMINATOR AUDIT FINDING (reconciled 100%): In v3a_validation_scored_*.json, false_final_confirmations_item_rate and false_final_confirmations_item_wilson_95ci use unconditional denominator n_items (120/80/40), whereas false_final_confirmations_item_zero_exact_upper95 uses the stricter conditional-on-confirmed-item denominator confirmed_final_unique_items (e.g. 107/68/30 for H3 full pool; 105/66/28 for H3 active BV) with two-sided Clopper-Pearson 1 - 0.025^(1/n_confirmed). Both unconditional and conditional exact Clopper-Pearson bounds (two-sided 95% and one-sided 95%) are reported explicitly here."
+  ],
+  "models": {
+    "h3_qat_4": {
+      "source_file": "v3a_validation_scored_h3_qat_4.json",
+      "promotion_gates": {
+        "gate1_lower_false_confirmations_on_targeted": true,
+        "gate2_no_material_coverage_degradation": true,
+        "gate3_no_accuracy_regression_overall": true,
+        "gate4_zero_unaffected_control_regressions": true,
+        "gate5_zero_new_reliability_defects": true,
+        "all_prespecified_gates_passed": true
+      },
+      "denominator_audit": {
+        "n_checks": 95,
+        "n_passed": 95,
+        "n_failed": 0,
+        "all_passed": true,
+        "failed_checks": []
+      },
+      "slices": {
+        "overall_120": {
+          "n_items": 120,
+          "n_pool_candidates": 360,
+          "v2_item_level_false_conf_full_pool_unconditional": {
+            "k": 7,
+            "n": 120,
+            "rate": 0.058333,
+            "clopper_pearson_95ci_two_sided": [
+              0.023772,
+              0.116498
+            ],
+            "exact_95_upper_one_sided": 0.106772
+          },
+          "v3a_item_level_false_conf_full_pool_unconditional": {
+            "k": 0,
+            "n": 120,
+            "rate": 0.0,
+            "clopper_pearson_95ci_two_sided": [
+              0.0,
+              0.030273
+            ],
+            "exact_95_upper_one_sided": 0.024655
+          },
+          "v2_item_level_false_conf_full_pool_conditional_confirmed": {
+            "k": 7,
+            "n": 83,
+            "rate": 0.084337,
+            "clopper_pearson_95ci_two_sided": [
+              0.034582,
+              0.166077
+            ],
+            "exact_95_upper_one_sided": 0.152576
+          },
+          "v3a_item_level_false_conf_full_pool_conditional_confirmed": {
+            "k": 0,
+            "n": 107,
+            "rate": 0.0,
+            "clopper_pearson_95ci_two_sided": [
+              0.0,
+              0.033888
+            ],
+            "exact_95_upper_one_sided": 0.027609
+          },
+          "v2_item_level_false_conf_active_bv_unconditional": {
+            "k": 5,
+            "n": 120,
+            "rate": 0.041667,
+            "clopper_pearson_95ci_two_sided": [
+              0.013665,
+              0.094559
+            ],
+            "exact_95_upper_one_sided": 0.085608
+          },
+          "v3a_item_level_false_conf_active_bv_unconditional": {
+            "k": 0,
+            "n": 120,
+            "rate": 0.0,
+            "clopper_pearson_95ci_two_sided": [
+              0.0,
+              0.030273
+            ],
+            "exact_95_upper_one_sided": 0.024655
+          },
+          "v2_item_level_false_conf_active_bv_conditional_confirmed": {
+            "k": 5,
+            "n": 83,
+            "rate": 0.060241,
+            "clopper_pearson_95ci_two_sided": [
+              0.019847,
+              0.135008
+            ],
+            "exact_95_upper_one_sided": 0.122493
+          },
+          "v3a_item_level_false_conf_active_bv_conditional_confirmed": {
+            "k": 0,
+            "n": 105,
+            "rate": 0.0,
+            "clopper_pearson_95ci_two_sided": [
+              0.0,
+              0.034522
+            ],
+            "exact_95_upper_one_sided": 0.028128
+          },
+          "v2_candidate_level_false_conf_descriptive": {
+            "k": 14,
+            "n": 360,
+            "rate": 0.038889,
+            "clopper_pearson_95ci_two_sided": [
+              0.021421,
+              0.064389
+            ],
+            "exact_95_upper_one_sided": 0.060129,
+            "clustering_caveat": "Descriptive only: K=3 candidates per item are correlated within item; use item-level bounds for primary inference."
+          },
+          "v3a_candidate_level_false_conf_descriptive": {
+            "k": 0,
+            "n": 360,
+            "rate": 0.0,
+            "clopper_pearson_95ci_two_sided": [
+              0.0,
+              0.010195
+            ],
+            "exact_95_upper_one_sided": 0.008287,
+            "clustering_caveat": "Descriptive only: K=3 candidates per item are correlated within item; use item-level bounds for primary inference."
+          },
+          "paired_tests": {
+            "accuracy": {
+              "v2_correct": 110,
+              "v3a_correct": 110,
+              "rescues_v3a_over_v2": 0,
+              "regressions_v3a_vs_v2": 0,
+              "mcnemar_exact_p": 1.0,
+              "paired_bootstrap": {
+                "n": 120,
+                "mean": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "p_emp_two_sided": 1.0
+              }
+            },
+            "full_pool_false_conf_items": {
+              "v2_items": 7,
+              "v3a_items": 0,
+              "discordant_v2_only": 7,
+              "discordant_v3a_only": 0,
+              "mcnemar_exact_p": 0.015625,
+              "paired_bootstrap": {
+                "n": 120,
+                "mean": -0.058333,
+                "ci95": [
+                  -0.1,
+                  -0.016667
+                ],
+                "p_emp_two_sided": 0.002
+              }
+            },
+            "active_bv_false_conf_items": {
+              "v2_items": 5,
+              "v3a_items": 0,
+              "discordant_v2_only": 5,
+              "discordant_v3a_only": 0,
+              "mcnemar_exact_p": 0.0625,
+              "paired_bootstrap_ci_available": false,
+              "note": "Exact McNemar is uniquely determined because V3-A had 0 active BV false confirmations; raw item bootstrap vector is not archived in the aggregate JSON."
+            },
+            "tokens_per_item": {
+              "n": 120,
+              "mean": -208.9,
+              "ci95": [
+                -391.408333,
+                -54.066667
+              ],
+              "p_emp_two_sided": 0.01
+            }
+          }
+        },
+        "targeted_combined_80": {
+          "n_items": 80,
+          "n_pool_candidates": 240,
+          "v2_item_level_false_conf_full_pool_unconditional": {
+            "k": 7,
+            "n": 80,
+            "rate": 0.0875,
+            "clopper_pearson_95ci_two_sided": [
+              0.035906,
+              0.172008
+            ],
+            "exact_95_upper_one_sided": 0.158072
+          },
+          "v3a_item_level_false_conf_full_pool_unconditional": {
+            "k": 0,
+            "n": 80,
+            "rate": 0.0,
+            "clopper_pearson_95ci_two_sided": [
+              0.0,
+              0.045064
+            ],
+            "exact_95_upper_one_sided": 0.036754
+          },
+          "v2_item_level_false_conf_full_pool_conditional_confirmed": {
+            "k": 7,
+            "n": 44,
+            "rate": 0.159091,
+            "clopper_pearson_95ci_two_sided": [
+              0.066443,
+              0.300653
+            ],
+            "exact_95_upper_one_sided": 0.278145
+          },
+          "v3a_item_level_false_conf_full_pool_conditional_confirmed": {
+            "k": 0,
+            "n": 68,
+            "rate": 0.0,
+            "clopper_pearson_95ci_two_sided": [
+              0.0,
+              0.052803
+            ],
+            "exact_95_upper_one_sided": 0.043099
+          },
+          "v2_item_level_false_conf_active_bv_unconditional": {
+            "k": 5,
+            "n": 80,
+            "rate": 0.0625,
+            "clopper_pearson_95ci_two_sided": [
+              0.020603,
+              0.139857
+            ],
+            "exact_95_upper_one_sided": 0.126926
+          },
+          "v3a_item_level_false_conf_active_bv_unconditional": {
+            "k": 0,
+            "n": 80,
+            "rate": 0.0,
+            "clopper_pearson_95ci_two_sided": [
+              0.0,
+              0.045064
+            ],
+            "exact_95_upper_one_sided": 0.036754
+          },
+          "v2_item_level_false_conf_active_bv_conditional_confirmed": {
+            "k": 5,
+            "n": 44,
+            "rate": 0.113636,
+            "clopper_pearson_95ci_two_sided": [
+              0.037944,
+              0.245577
+            ],
+            "exact_95_upper_one_sided": 0.224203
+          },
+          "v3a_item_level_false_conf_active_bv_conditional_confirmed": {
+            "k": 0,
+            "n": 66,
+            "rate": 0.0,
+            "clopper_pearson_95ci_two_sided": [
+              0.0,
+              0.054359
+            ],
+            "exact_95_upper_one_sided": 0.044375
+          },
+          "v2_candidate_level_false_conf_descriptive": {
+            "k": 14,
+            "n": 240,
+            "rate": 0.058333,
+            "clopper_pearson_95ci_two_sided": [
+              0.032255,
+              0.095937
+            ],
+            "exact_95_upper_one_sided": 0.089691,
+            "clustering_caveat": "Descriptive only: K=3 candidates per item are correlated within item; use item-level bounds for primary inference."
+          },
+          "v3a_candidate_level_false_conf_descriptive": {
+            "k": 0,
+            "n": 240,
+            "rate": 0.0,
+            "clopper_pearson_95ci_two_sided": [
+              0.0,
+              0.015253
+            ],
+            "exact_95_upper_one_sided": 0.012405,
+            "clustering_caveat": "Descriptive only: K=3 candidates per item are correlated within item; use item-level bounds for primary inference."
+          },
+          "paired_tests": {
+            "accuracy": {
+              "v2_correct": 71,
+              "v3a_correct": 71,
+              "rescues_v3a_over_v2": 0,
+              "regressions_v3a_vs_v2": 0,
+              "mcnemar_exact_p": 1.0,
+              "paired_bootstrap": {
+                "n": 80,
+                "mean": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "p_emp_two_sided": 1.0
+              }
+            },
+            "full_pool_false_conf_items": {
+              "v2_items": 7,
+              "v3a_items": 0,
+              "discordant_v2_only": 7,
+              "discordant_v3a_only": 0,
+              "mcnemar_exact_p": 0.015625,
+              "paired_bootstrap": {
+                "n": 80,
+                "mean": -0.0875,
+                "ci95": [
+                  -0.15,
+                  -0.025
+                ],
+                "p_emp_two_sided": 0.0024
+              }
+            },
+            "active_bv_false_conf_items": {
+              "v2_items": 5,
+              "v3a_items": 0,
+              "discordant_v2_only": 5,
+              "discordant_v3a_only": 0,
+              "mcnemar_exact_p": 0.0625,
+              "paired_bootstrap_ci_available": false,
+              "note": "Exact McNemar is uniquely determined because V3-A had 0 active BV false confirmations; raw item bootstrap vector is not archived in the aggregate JSON."
+            },
+            "tokens_per_item": {
+              "n": 80,
+              "mean": -313.35,
+              "ci95": [
+                -581.45,
+                -83.7875
+              ],
+              "p_emp_two_sided": 0.01
+            }
+          }
+        },
+        "ph_strong_acid_base_mix_40": {
+          "n_items": 40,
+          "n_pool_candidates": 120,
+          "v2_item_level_false_conf_full_pool_unconditional": {
+            "k": 6,
+            "n": 40,
+            "rate": 0.15,
+            "clopper_pearson_95ci_two_sided": [
+              0.057102,
+              0.298353
+            ],
+            "exact_95_upper_one_sided": 0.274745
+          },
+          "v3a_item_level_false_conf_full_pool_unconditional": {
+            "k": 0,
+            "n": 40,
+            "rate": 0.0,
+            "clopper_pearson_95ci_two_sided": [
+              0.0,
+              0.088097
+            ],
+            "exact_95_upper_one_sided": 0.072158
+          },
+          "v2_item_level_false_conf_full_pool_conditional_confirmed": {
+            "k": 6,
+            "n": 28,
+            "rate": 0.214286,
+            "clopper_pearson_95ci_two_sided": [
+              0.082961,
+              0.409531
+            ],
+            "exact_95_upper_one_sided": 0.37967
+          },
+          "v3a_item_level_false_conf_full_pool_conditional_confirmed": {
+            "k": 0,
+            "n": 30,
+            "rate": 0.0,
+            "clopper_pearson_95ci_two_sided": [
+              0.0,
+              0.115703
+            ],
+            "exact_95_upper_one_sided": 0.095034
+          },
+          "v2_item_level_false_conf_active_bv_unconditional": {
+            "k": 5,
+            "n": 40,
+            "rate": 0.125,
+            "clopper_pearson_95ci_two_sided": [
+              0.04186,
+              0.268033
+            ],
+            "exact_95_upper_one_sided": 0.245031
+          },
+          "v3a_item_level_false_conf_active_bv_unconditional": {
+            "k": 0,
+            "n": 40,
+            "rate": 0.0,
+            "clopper_pearson_95ci_two_sided": [
+              0.0,
+              0.088097
+            ],
+            "exact_95_upper_one_sided": 0.072158
+          },
+          "v2_item_level_false_conf_active_bv_conditional_confirmed": {
+            "k": 5,
+            "n": 28,
+            "rate": 0.178571,
+            "clopper_pearson_95ci_two_sided": [
+              0.060643,
+              0.368933
+            ],
+            "exact_95_upper_one_sided": 0.339402
+          },
+          "v3a_item_level_false_conf_active_bv_conditional_confirmed": {
+            "k": 0,
+            "n": 28,
+            "rate": 0.0,
+            "clopper_pearson_95ci_two_sided": [
+              0.0,
+              0.123436
+            ],
+            "exact_95_upper_one_sided": 0.101466
+          },
+          "v2_candidate_level_false_conf_descriptive": {
+            "k": 13,
+            "n": 120,
+            "rate": 0.108333,
+            "clopper_pearson_95ci_two_sided": [
+              0.058958,
+              0.178127
+            ],
+            "exact_95_upper_one_sided": 0.166712,
+            "clustering_caveat": "Descriptive only: K=3 candidates per item are correlated within item; use item-level bounds for primary inference."
+          },
+          "v3a_candidate_level_false_conf_descriptive": {
+            "k": 0,
+            "n": 120,
+            "rate": 0.0,
+            "clopper_pearson_95ci_two_sided": [
+              0.0,
+              0.030273
+            ],
+            "exact_95_upper_one_sided": 0.024655,
+            "clustering_caveat": "Descriptive only: K=3 candidates per item are correlated within item; use item-level bounds for primary inference."
+          },
+          "paired_tests": {
+            "accuracy": {
+              "v2_correct": 32,
+              "v3a_correct": 32,
+              "rescues_v3a_over_v2": 0,
+              "regressions_v3a_vs_v2": 0,
+              "mcnemar_exact_p": 1.0,
+              "paired_bootstrap": {
+                "n": 40,
+                "mean": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "p_emp_two_sided": 1.0
+              }
+            },
+            "full_pool_false_conf_items": {
+              "v2_items": 6,
+              "v3a_items": 0,
+              "discordant_v2_only": 6,
+              "discordant_v3a_only": 0,
+              "mcnemar_exact_p": 0.03125,
+              "paired_bootstrap": {
+                "n": 40,
+                "mean": -0.15,
+                "ci95": [
+                  -0.275,
+                  -0.05
+                ],
+                "p_emp_two_sided": 0.0036
+              }
+            },
+            "active_bv_false_conf_items": {
+              "v2_items": 5,
+              "v3a_items": 0,
+              "discordant_v2_only": 5,
+              "discordant_v3a_only": 0,
+              "mcnemar_exact_p": 0.0625,
+              "paired_bootstrap_ci_available": false,
+              "note": "Exact McNemar is uniquely determined because V3-A had 0 active BV false confirmations; raw item bootstrap vector is not archived in the aggregate JSON."
+            },
+            "tokens_per_item": {
+              "n": 40,
+              "mean": -102.2,
+              "ci95": [
+                -409.4,
+                172.75
+              ],
+              "p_emp_two_sided": 0.6115
+            }
+          }
+        },
+        "arith_geom_series_40": {
+          "n_items": 40,
+          "n_pool_candidates": 120,
+          "v2_item_level_false_conf_full_pool_unconditional": {
+            "k": 1,
+            "n": 40,
+            "rate": 0.025,
+            "clopper_pearson_95ci_two_sided": [
+              0.000633,
+              0.131586
+            ],
+            "exact_95_upper_one_sided": 0.113188
+          },
+          "v3a_item_level_false_conf_full_pool_unconditional": {
+            "k": 0,
+            "n": 40,
+            "rate": 0.0,
+            "clopper_pearson_95ci_two_sided": [
+              0.0,
+              0.088097
+            ],
+            "exact_95_upper_one_sided": 0.072158
+          },
+          "v2_item_level_false_conf_full_pool_conditional_confirmed": {
+            "k": 1,
+            "n": 16,
+            "rate": 0.0625,
+            "clopper_pearson_95ci_two_sided": [
+              0.001581,
+              0.302321
+            ],
+            "exact_95_upper_one_sided": 0.263957
+          },
+          "v3a_item_level_false_conf_full_pool_conditional_confirmed": {
+            "k": 0,
+            "n": 38,
+            "rate": 0.0,
+            "clopper_pearson_95ci_two_sided": [
+              0.0,
+              0.092513
+            ],
+            "exact_95_upper_one_sided": 0.075808
+          },
+          "v2_item_level_false_conf_active_bv_unconditional": {
+            "k": 0,
+            "n": 40,
+            "rate": 0.0,
+            "clopper_pearson_95ci_two_sided": [
+              0.0,
+              0.088097
+            ],
+            "exact_95_upper_one_sided": 0.072158
+          },
+          "v3a_item_level_false_conf_active_bv_unconditional": {
+            "k": 0,
+            "n": 40,
+            "rate": 0.0,
+            "clopper_pearson_95ci_two_sided": [
+              0.0,
+              0.088097
+            ],
+            "exact_95_upper_one_sided": 0.072158
+          },
+          "v2_item_level_false_conf_active_bv_conditional_confirmed": {
+            "k": 0,
+            "n": 16,
+            "rate": 0.0,
+            "clopper_pearson_95ci_two_sided": [
+              0.0,
+              0.205907
+            ],
+            "exact_95_upper_one_sided": 0.17075
+          },
+          "v3a_item_level_false_conf_active_bv_conditional_confirmed": {
+            "k": 0,
+            "n": 38,
+            "rate": 0.0,
+            "clopper_pearson_95ci_two_sided": [
+              0.0,
+              0.092513
+            ],
+            "exact_95_upper_one_sided": 0.075808
+          },
+          "v2_candidate_level_false_conf_descriptive": {
+            "k": 1,
+            "n": 120,
+            "rate": 0.008333,
+            "clopper_pearson_95ci_two_sided": [
+              0.000211,
+              0.045556
+            ],
+            "exact_95_upper_one_sided": 0.038921,
+            "clustering_caveat": "Descriptive only: K=3 candidates per item are correlated within item; use item-level bounds for primary inference."
+          },
+          "v3a_candidate_level_false_conf_descriptive": {
+            "k": 0,
+            "n": 120,
+            "rate": 0.0,
+            "clopper_pearson_95ci_two_sided": [
+              0.0,
+              0.030273
+            ],
+            "exact_95_upper_one_sided": 0.024655,
+            "clustering_caveat": "Descriptive only: K=3 candidates per item are correlated within item; use item-level bounds for primary inference."
+          },
+          "paired_tests": {
+            "accuracy": {
+              "v2_correct": 39,
+              "v3a_correct": 39,
+              "rescues_v3a_over_v2": 0,
+              "regressions_v3a_vs_v2": 0,
+              "mcnemar_exact_p": 1.0,
+              "paired_bootstrap": {
+                "n": 40,
+                "mean": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "p_emp_two_sided": 1.0
+              }
+            },
+            "full_pool_false_conf_items": {
+              "v2_items": 1,
+              "v3a_items": 0,
+              "discordant_v2_only": 1,
+              "discordant_v3a_only": 0,
+              "mcnemar_exact_p": 1.0,
+              "paired_bootstrap": {
+                "n": 40,
+                "mean": -0.025,
+                "ci95": [
+                  -0.075,
+                  0.0
+                ],
+                "p_emp_two_sided": 0.7467
+              }
+            },
+            "active_bv_false_conf_items": {
+              "v2_items": 0,
+              "v3a_items": 0,
+              "discordant_v2_only": 0,
+              "discordant_v3a_only": 0,
+              "mcnemar_exact_p": 1.0,
+              "paired_bootstrap_ci_available": false,
+              "note": "Exact McNemar is uniquely determined because V3-A had 0 active BV false confirmations; raw item bootstrap vector is not archived in the aggregate JSON."
+            },
+            "tokens_per_item": {
+              "n": 40,
+              "mean": -524.5,
+              "ci95": [
+                -939.5,
+                -169.75
+              ],
+              "p_emp_two_sided": 0.0032
+            }
+          }
+        },
+        "unaffected_control_40": {
+          "n_items": 40,
+          "n_pool_candidates": 120,
+          "v2_item_level_false_conf_full_pool_unconditional": {
+            "k": 0,
+            "n": 40,
+            "rate": 0.0,
+            "clopper_pearson_95ci_two_sided": [
+              0.0,
+              0.088097
+            ],
+            "exact_95_upper_one_sided": 0.072158
+          },
+          "v3a_item_level_false_conf_full_pool_unconditional": {
+            "k": 0,
+            "n": 40,
+            "rate": 0.0,
+            "clopper_pearson_95ci_two_sided": [
+              0.0,
+              0.088097
+            ],
+            "exact_95_upper_one_sided": 0.072158
+          },
+          "v2_item_level_false_conf_full_pool_conditional_confirmed": {
+            "k": 0,
+            "n": 39,
+            "rate": 0.0,
+            "clopper_pearson_95ci_two_sided": [
+              0.0,
+              0.090251
+            ],
+            "exact_95_upper_one_sided": 0.073938
+          },
+          "v3a_item_level_false_conf_full_pool_conditional_confirmed": {
+            "k": 0,
+            "n": 39,
+            "rate": 0.0,
+            "clopper_pearson_95ci_two_sided": [
+              0.0,
+              0.090251
+            ],
+            "exact_95_upper_one_sided": 0.073938
+          },
+          "v2_item_level_false_conf_active_bv_unconditional": {
+            "k": 0,
+            "n": 40,
+            "rate": 0.0,
+            "clopper_pearson_95ci_two_sided": [
+              0.0,
+              0.088097
+            ],
+            "exact_95_upper_one_sided": 0.072158
+          },
+          "v3a_item_level_false_conf_active_bv_unconditional": {
+            "k": 0,
+            "n": 40,
+            "rate": 0.0,
+            "clopper_pearson_95ci_two_sided": [
+              0.0,
+              0.088097
+            ],
+            "exact_95_upper_one_sided": 0.072158
+          },
+          "v2_item_level_false_conf_active_bv_conditional_confirmed": {
+            "k": 0,
+            "n": 39,
+            "rate": 0.0,
+            "clopper_pearson_95ci_two_sided": [
+              0.0,
+              0.090251
+            ],
+            "exact_95_upper_one_sided": 0.073938
+          },
+          "v3a_item_level_false_conf_active_bv_conditional_confirmed": {
+            "k": 0,
+            "n": 39,
+            "rate": 0.0,
+            "clopper_pearson_95ci_two_sided": [
+              0.0,
+              0.090251
+            ],
+            "exact_95_upper_one_sided": 0.073938
+          },
+          "v2_candidate_level_false_conf_descriptive": {
+            "k": 0,
+            "n": 120,
+            "rate": 0.0,
+            "clopper_pearson_95ci_two_sided": [
+              0.0,
+              0.030273
+            ],
+            "exact_95_upper_one_sided": 0.024655,
+            "clustering_caveat": "Descriptive only: K=3 candidates per item are correlated within item; use item-level bounds for primary inference."
+          },
+          "v3a_candidate_level_false_conf_descriptive": {
+            "k": 0,
+            "n": 120,
+            "rate": 0.0,
+            "clopper_pearson_95ci_two_sided": [
+              0.0,
+              0.030273
+            ],
+            "exact_95_upper_one_sided": 0.024655,
+            "clustering_caveat": "Descriptive only: K=3 candidates per item are correlated within item; use item-level bounds for primary inference."
+          },
+          "paired_tests": {
+            "accuracy": {
+              "v2_correct": 39,
+              "v3a_correct": 39,
+              "rescues_v3a_over_v2": 0,
+              "regressions_v3a_vs_v2": 0,
+              "mcnemar_exact_p": 1.0,
+              "paired_bootstrap": {
+                "n": 40,
+                "mean": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "p_emp_two_sided": 1.0
+              }
+            },
+            "full_pool_false_conf_items": {
+              "v2_items": 0,
+              "v3a_items": 0,
+              "discordant_v2_only": 0,
+              "discordant_v3a_only": 0,
+              "mcnemar_exact_p": 1.0,
+              "paired_bootstrap": {
+                "n": 40,
+                "mean": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "p_emp_two_sided": 1.0
+              }
+            },
+            "active_bv_false_conf_items": {
+              "v2_items": 0,
+              "v3a_items": 0,
+              "discordant_v2_only": 0,
+              "discordant_v3a_only": 0,
+              "mcnemar_exact_p": 1.0,
+              "paired_bootstrap_ci_available": false,
+              "note": "Exact McNemar is uniquely determined because V3-A had 0 active BV false confirmations; raw item bootstrap vector is not archived in the aggregate JSON."
+            },
+            "tokens_per_item": {
+              "n": 40,
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "p_emp_two_sided": 1.0
+            }
+          }
+        }
+      }
+    },
+    "stock_bf16": {
+      "source_file": "v3a_validation_scored_stock_bf16.json",
+      "promotion_gates": {
+        "gate1_lower_false_confirmations_on_targeted": true,
+        "gate2_no_material_coverage_degradation": true,
+        "gate3_no_accuracy_regression_overall": true,
+        "gate4_zero_unaffected_control_regressions": true,
+        "gate5_zero_new_reliability_defects": true,
+        "all_prespecified_gates_passed": true
+      },
+      "denominator_audit": {
+        "n_checks": 96,
+        "n_passed": 96,
+        "n_failed": 0,
+        "all_passed": true,
+        "failed_checks": []
+      },
+      "slices": {
+        "overall_120": {
+          "n_items": 120,
+          "n_pool_candidates": 360,
+          "v2_item_level_false_conf_full_pool_unconditional": {
+            "k": 6,
+            "n": 120,
+            "rate": 0.05,
+            "clopper_pearson_95ci_two_sided": [
+              0.018568,
+              0.105654
+            ],
+            "exact_95_upper_one_sided": 0.096296
+          },
+          "v3a_item_level_false_conf_full_pool_unconditional": {
+            "k": 0,
+            "n": 120,
+            "rate": 0.0,
+            "clopper_pearson_95ci_two_sided": [
+              0.0,
+              0.030273
+            ],
+            "exact_95_upper_one_sided": 0.024655
+          },
+          "v2_item_level_false_conf_full_pool_conditional_confirmed": {
+            "k": 6,
+            "n": 86,
+            "rate": 0.069767,
+            "clopper_pearson_95ci_two_sided": [
+              0.026032,
+              0.145692
+            ],
+            "exact_95_upper_one_sided": 0.133057
+          },
+          "v3a_item_level_false_conf_full_pool_conditional_confirmed": {
+            "k": 0,
+            "n": 111,
+            "rate": 0.0,
+            "clopper_pearson_95ci_two_sided": [
+              0.0,
+              0.032687
+            ],
+            "exact_95_upper_one_sided": 0.026628
+          },
+          "v2_item_level_false_conf_active_bv_unconditional": {
+            "k": 4,
+            "n": 120,
+            "rate": 0.033333,
+            "clopper_pearson_95ci_two_sided": [
+              0.009156,
+              0.083149
+            ],
+            "exact_95_upper_one_sided": 0.074653
+          },
+          "v3a_item_level_false_conf_active_bv_unconditional": {
+            "k": 0,
+            "n": 120,
+            "rate": 0.0,
+            "clopper_pearson_95ci_two_sided": [
+              0.0,
+              0.030273
+            ],
+            "exact_95_upper_one_sided": 0.024655
+          },
+          "v2_item_level_false_conf_active_bv_conditional_confirmed": {
+            "k": 4,
+            "n": 86,
+            "rate": 0.046512,
+            "clopper_pearson_95ci_two_sided": [
+              0.012816,
+              0.114825
+            ],
+            "exact_95_upper_one_sided": 0.103278
+          },
+          "v3a_item_level_false_conf_active_bv_conditional_confirmed": {
+            "k": 0,
+            "n": 110,
+            "rate": 0.0,
+            "clopper_pearson_95ci_two_sided": [
+              0.0,
+              0.032979
+            ],
+            "exact_95_upper_one_sided": 0.026866
+          },
+          "v2_candidate_level_false_conf_descriptive": {
+            "k": 9,
+            "n": 360,
+            "rate": 0.025,
+            "clopper_pearson_95ci_two_sided": [
+              0.011494,
+              0.046926
+            ],
+            "exact_95_upper_one_sided": 0.04322,
+            "clustering_caveat": "Descriptive only: K=3 candidates per item are correlated within item; use item-level bounds for primary inference."
+          },
+          "v3a_candidate_level_false_conf_descriptive": {
+            "k": 0,
+            "n": 360,
+            "rate": 0.0,
+            "clopper_pearson_95ci_two_sided": [
+              0.0,
+              0.010195
+            ],
+            "exact_95_upper_one_sided": 0.008287,
+            "clustering_caveat": "Descriptive only: K=3 candidates per item are correlated within item; use item-level bounds for primary inference."
+          },
+          "paired_tests": {
+            "accuracy": {
+              "v2_correct": 113,
+              "v3a_correct": 116,
+              "rescues_v3a_over_v2": 3,
+              "regressions_v3a_vs_v2": 0,
+              "mcnemar_exact_p": 0.25,
+              "paired_bootstrap": {
+                "n": 120,
+                "mean": 0.025,
+                "ci95": [
+                  0.0,
+                  0.058333
+                ],
+                "p_emp_two_sided": 0.0988
+              }
+            },
+            "full_pool_false_conf_items": {
+              "v2_items": 6,
+              "v3a_items": 0,
+              "discordant_v2_only": 6,
+              "discordant_v3a_only": 0,
+              "mcnemar_exact_p": 0.03125,
+              "paired_bootstrap": {
+                "n": 120,
+                "mean": -0.05,
+                "ci95": [
+                  -0.091667,
+                  -0.016667
+                ],
+                "p_emp_two_sided": 0.0048
+              }
+            },
+            "active_bv_false_conf_items": {
+              "v2_items": 4,
+              "v3a_items": 0,
+              "discordant_v2_only": 4,
+              "discordant_v3a_only": 0,
+              "mcnemar_exact_p": 0.125,
+              "paired_bootstrap_ci_available": false,
+              "note": "Exact McNemar is uniquely determined because V3-A had 0 active BV false confirmations; raw item bootstrap vector is not archived in the aggregate JSON."
+            },
+            "tokens_per_item": {
+              "n": 120,
+              "mean": -231.933333,
+              "ci95": [
+                -434.416667,
+                -54.216667
+              ],
+              "p_emp_two_sided": 0.0068
+            }
+          }
+        },
+        "targeted_combined_80": {
+          "n_items": 80,
+          "n_pool_candidates": 240,
+          "v2_item_level_false_conf_full_pool_unconditional": {
+            "k": 6,
+            "n": 80,
+            "rate": 0.075,
+            "clopper_pearson_95ci_two_sided": [
+              0.028021,
+              0.156128
+            ],
+            "exact_95_upper_one_sided": 0.142665
+          },
+          "v3a_item_level_false_conf_full_pool_unconditional": {
+            "k": 0,
+            "n": 80,
+            "rate": 0.0,
+            "clopper_pearson_95ci_two_sided": [
+              0.0,
+              0.045064
+            ],
+            "exact_95_upper_one_sided": 0.036754
+          },
+          "v2_item_level_false_conf_full_pool_conditional_confirmed": {
+            "k": 6,
+            "n": 46,
+            "rate": 0.130435,
+            "clopper_pearson_95ci_two_sided": [
+              0.049407,
+              0.262565
+            ],
+            "exact_95_upper_one_sided": 0.241298
+          },
+          "v3a_item_level_false_conf_full_pool_conditional_confirmed": {
+            "k": 0,
+            "n": 71,
+            "rate": 0.0,
+            "clopper_pearson_95ci_two_sided": [
+              0.0,
+              0.050629
+            ],
+            "exact_95_upper_one_sided": 0.041316
+          },
+          "v2_item_level_false_conf_active_bv_unconditional": {
+            "k": 4,
+            "n": 80,
+            "rate": 0.05,
+            "clopper_pearson_95ci_two_sided": [
+              0.013789,
+              0.123099
+            ],
+            "exact_95_upper_one_sided": 0.110772
+          },
+          "v3a_item_level_false_conf_active_bv_unconditional": {
+            "k": 0,
+            "n": 80,
+            "rate": 0.0,
+            "clopper_pearson_95ci_two_sided": [
+              0.0,
+              0.045064
+            ],
+            "exact_95_upper_one_sided": 0.036754
+          },
+          "v2_item_level_false_conf_active_bv_conditional_confirmed": {
+            "k": 4,
+            "n": 46,
+            "rate": 0.086957,
+            "clopper_pearson_95ci_two_sided": [
+              0.024203,
+              0.207917
+            ],
+            "exact_95_upper_one_sided": 0.188042
+          },
+          "v3a_item_level_false_conf_active_bv_conditional_confirmed": {
+            "k": 0,
+            "n": 70,
+            "rate": 0.0,
+            "clopper_pearson_95ci_two_sided": [
+              0.0,
+              0.051334
+            ],
+            "exact_95_upper_one_sided": 0.041893
+          },
+          "v2_candidate_level_false_conf_descriptive": {
+            "k": 9,
+            "n": 240,
+            "rate": 0.0375,
+            "clopper_pearson_95ci_two_sided": [
+              0.017288,
+              0.069991
+            ],
+            "exact_95_upper_one_sided": 0.064525,
+            "clustering_caveat": "Descriptive only: K=3 candidates per item are correlated within item; use item-level bounds for primary inference."
+          },
+          "v3a_candidate_level_false_conf_descriptive": {
+            "k": 0,
+            "n": 240,
+            "rate": 0.0,
+            "clopper_pearson_95ci_two_sided": [
+              0.0,
+              0.015253
+            ],
+            "exact_95_upper_one_sided": 0.012405,
+            "clustering_caveat": "Descriptive only: K=3 candidates per item are correlated within item; use item-level bounds for primary inference."
+          },
+          "paired_tests": {
+            "accuracy": {
+              "v2_correct": 73,
+              "v3a_correct": 76,
+              "rescues_v3a_over_v2": 3,
+              "regressions_v3a_vs_v2": 0,
+              "mcnemar_exact_p": 0.25,
+              "paired_bootstrap": {
+                "n": 80,
+                "mean": 0.0375,
+                "ci95": [
+                  0.0,
+                  0.0875
+                ],
+                "p_emp_two_sided": 0.094
+              }
+            },
+            "full_pool_false_conf_items": {
+              "v2_items": 6,
+              "v3a_items": 0,
+              "discordant_v2_only": 6,
+              "discordant_v3a_only": 0,
+              "mcnemar_exact_p": 0.03125,
+              "paired_bootstrap": {
+                "n": 80,
+                "mean": -0.075,
+                "ci95": [
+                  -0.1375,
+                  -0.025
+                ],
+                "p_emp_two_sided": 0.004
+              }
+            },
+            "active_bv_false_conf_items": {
+              "v2_items": 4,
+              "v3a_items": 0,
+              "discordant_v2_only": 4,
+              "discordant_v3a_only": 0,
+              "mcnemar_exact_p": 0.125,
+              "paired_bootstrap_ci_available": false,
+              "note": "Exact McNemar is uniquely determined because V3-A had 0 active BV false confirmations; raw item bootstrap vector is not archived in the aggregate JSON."
+            },
+            "tokens_per_item": {
+              "n": 80,
+              "mean": -347.9,
+              "ci95": [
+                -652.7375,
+                -91.65
+              ],
+              "p_emp_two_sided": 0.006
+            }
+          }
+        },
+        "ph_strong_acid_base_mix_40": {
+          "n_items": 40,
+          "n_pool_candidates": 120,
+          "v2_item_level_false_conf_full_pool_unconditional": {
+            "k": 6,
+            "n": 40,
+            "rate": 0.15,
+            "clopper_pearson_95ci_two_sided": [
+              0.057102,
+              0.298353
+            ],
+            "exact_95_upper_one_sided": 0.274745
+          },
+          "v3a_item_level_false_conf_full_pool_unconditional": {
+            "k": 0,
+            "n": 40,
+            "rate": 0.0,
+            "clopper_pearson_95ci_two_sided": [
+              0.0,
+              0.088097
+            ],
+            "exact_95_upper_one_sided": 0.072158
+          },
+          "v2_item_level_false_conf_full_pool_conditional_confirmed": {
+            "k": 6,
+            "n": 30,
+            "rate": 0.2,
+            "clopper_pearson_95ci_two_sided": [
+              0.077136,
+              0.385667
+            ],
+            "exact_95_upper_one_sided": 0.357009
+          },
+          "v3a_item_level_false_conf_full_pool_conditional_confirmed": {
+            "k": 0,
+            "n": 33,
+            "rate": 0.0,
+            "clopper_pearson_95ci_two_sided": [
+              0.0,
+              0.105763
+            ],
+            "exact_95_upper_one_sided": 0.086781
+          },
+          "v2_item_level_false_conf_active_bv_unconditional": {
+            "k": 4,
+            "n": 40,
+            "rate": 0.1,
+            "clopper_pearson_95ci_two_sided": [
+              0.027925,
+              0.236637
+            ],
+            "exact_95_upper_one_sided": 0.214398
+          },
+          "v3a_item_level_false_conf_active_bv_unconditional": {
+            "k": 0,
+            "n": 40,
+            "rate": 0.0,
+            "clopper_pearson_95ci_two_sided": [
+              0.0,
+              0.088097
+            ],
+            "exact_95_upper_one_sided": 0.072158
+          },
+          "v2_item_level_false_conf_active_bv_conditional_confirmed": {
+            "k": 4,
+            "n": 30,
+            "rate": 0.133333,
+            "clopper_pearson_95ci_two_sided": [
+              0.037553,
+              0.307218
+            ],
+            "exact_95_upper_one_sided": 0.279615
+          },
+          "v3a_item_level_false_conf_active_bv_conditional_confirmed": {
+            "k": 0,
+            "n": 32,
+            "rate": 0.0,
+            "clopper_pearson_95ci_two_sided": [
+              0.0,
+              0.108881
+            ],
+            "exact_95_upper_one_sided": 0.089368
+          },
+          "v2_candidate_level_false_conf_descriptive": {
+            "k": 9,
+            "n": 120,
+            "rate": 0.075,
+            "clopper_pearson_95ci_two_sided": [
+              0.034867,
+              0.137601
+            ],
+            "exact_95_upper_one_sided": 0.127226,
+            "clustering_caveat": "Descriptive only: K=3 candidates per item are correlated within item; use item-level bounds for primary inference."
+          },
+          "v3a_candidate_level_false_conf_descriptive": {
+            "k": 0,
+            "n": 120,
+            "rate": 0.0,
+            "clopper_pearson_95ci_two_sided": [
+              0.0,
+              0.030273
+            ],
+            "exact_95_upper_one_sided": 0.024655,
+            "clustering_caveat": "Descriptive only: K=3 candidates per item are correlated within item; use item-level bounds for primary inference."
+          },
+          "paired_tests": {
+            "accuracy": {
+              "v2_correct": 35,
+              "v3a_correct": 36,
+              "rescues_v3a_over_v2": 1,
+              "regressions_v3a_vs_v2": 0,
+              "mcnemar_exact_p": 1.0,
+              "paired_bootstrap": {
+                "n": 40,
+                "mean": 0.025,
+                "ci95": [
+                  0.0,
+                  0.075
+                ],
+                "p_emp_two_sided": 0.751
+              }
+            },
+            "full_pool_false_conf_items": {
+              "v2_items": 6,
+              "v3a_items": 0,
+              "discordant_v2_only": 6,
+              "discordant_v3a_only": 0,
+              "mcnemar_exact_p": 0.03125,
+              "paired_bootstrap": {
+                "n": 40,
+                "mean": -0.15,
+                "ci95": [
+                  -0.275,
+                  -0.05
+                ],
+                "p_emp_two_sided": 0.0024
+              }
+            },
+            "active_bv_false_conf_items": {
+              "v2_items": 4,
+              "v3a_items": 0,
+              "discordant_v2_only": 4,
+              "discordant_v3a_only": 0,
+              "mcnemar_exact_p": 0.125,
+              "paired_bootstrap_ci_available": false,
+              "note": "Exact McNemar is uniquely determined because V3-A had 0 active BV false confirmations; raw item bootstrap vector is not archived in the aggregate JSON."
+            },
+            "tokens_per_item": {
+              "n": 40,
+              "mean": -13.45,
+              "ci95": [
+                -283.65,
+                249.3
+              ],
+              "p_emp_two_sided": 0.8926
+            }
+          }
+        },
+        "arith_geom_series_40": {
+          "n_items": 40,
+          "n_pool_candidates": 120,
+          "v2_item_level_false_conf_full_pool_unconditional": {
+            "k": 0,
+            "n": 40,
+            "rate": 0.0,
+            "clopper_pearson_95ci_two_sided": [
+              0.0,
+              0.088097
+            ],
+            "exact_95_upper_one_sided": 0.072158
+          },
+          "v3a_item_level_false_conf_full_pool_unconditional": {
+            "k": 0,
+            "n": 40,
+            "rate": 0.0,
+            "clopper_pearson_95ci_two_sided": [
+              0.0,
+              0.088097
+            ],
+            "exact_95_upper_one_sided": 0.072158
+          },
+          "v2_item_level_false_conf_full_pool_conditional_confirmed": {
+            "k": 0,
+            "n": 16,
+            "rate": 0.0,
+            "clopper_pearson_95ci_two_sided": [
+              0.0,
+              0.205907
+            ],
+            "exact_95_upper_one_sided": 0.17075
+          },
+          "v3a_item_level_false_conf_full_pool_conditional_confirmed": {
+            "k": 0,
+            "n": 38,
+            "rate": 0.0,
+            "clopper_pearson_95ci_two_sided": [
+              0.0,
+              0.092513
+            ],
+            "exact_95_upper_one_sided": 0.075808
+          },
+          "v2_item_level_false_conf_active_bv_unconditional": {
+            "k": 0,
+            "n": 40,
+            "rate": 0.0,
+            "clopper_pearson_95ci_two_sided": [
+              0.0,
+              0.088097
+            ],
+            "exact_95_upper_one_sided": 0.072158
+          },
+          "v3a_item_level_false_conf_active_bv_unconditional": {
+            "k": 0,
+            "n": 40,
+            "rate": 0.0,
+            "clopper_pearson_95ci_two_sided": [
+              0.0,
+              0.088097
+            ],
+            "exact_95_upper_one_sided": 0.072158
+          },
+          "v2_item_level_false_conf_active_bv_conditional_confirmed": {
+            "k": 0,
+            "n": 16,
+            "rate": 0.0,
+            "clopper_pearson_95ci_two_sided": [
+              0.0,
+              0.205907
+            ],
+            "exact_95_upper_one_sided": 0.17075
+          },
+          "v3a_item_level_false_conf_active_bv_conditional_confirmed": {
+            "k": 0,
+            "n": 38,
+            "rate": 0.0,
+            "clopper_pearson_95ci_two_sided": [
+              0.0,
+              0.092513
+            ],
+            "exact_95_upper_one_sided": 0.075808
+          },
+          "v2_candidate_level_false_conf_descriptive": {
+            "k": 0,
+            "n": 120,
+            "rate": 0.0,
+            "clopper_pearson_95ci_two_sided": [
+              0.0,
+              0.030273
+            ],
+            "exact_95_upper_one_sided": 0.024655,
+            "clustering_caveat": "Descriptive only: K=3 candidates per item are correlated within item; use item-level bounds for primary inference."
+          },
+          "v3a_candidate_level_false_conf_descriptive": {
+            "k": 0,
+            "n": 120,
+            "rate": 0.0,
+            "clopper_pearson_95ci_two_sided": [
+              0.0,
+              0.030273
+            ],
+            "exact_95_upper_one_sided": 0.024655,
+            "clustering_caveat": "Descriptive only: K=3 candidates per item are correlated within item; use item-level bounds for primary inference."
+          },
+          "paired_tests": {
+            "accuracy": {
+              "v2_correct": 38,
+              "v3a_correct": 40,
+              "rescues_v3a_over_v2": 2,
+              "regressions_v3a_vs_v2": 0,
+              "mcnemar_exact_p": 0.5,
+              "paired_bootstrap": {
+                "n": 40,
+                "mean": 0.05,
+                "ci95": [
+                  0.0,
+                  0.125
+                ],
+                "p_emp_two_sided": 0.2671
+              }
+            },
+            "full_pool_false_conf_items": {
+              "v2_items": 0,
+              "v3a_items": 0,
+              "discordant_v2_only": 0,
+              "discordant_v3a_only": 0,
+              "mcnemar_exact_p": 1.0,
+              "paired_bootstrap": {
+                "n": 40,
+                "mean": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "p_emp_two_sided": 1.0
+              }
+            },
+            "active_bv_false_conf_items": {
+              "v2_items": 0,
+              "v3a_items": 0,
+              "discordant_v2_only": 0,
+              "discordant_v3a_only": 0,
+              "mcnemar_exact_p": 1.0,
+              "paired_bootstrap_ci_available": false,
+              "note": "Exact McNemar is uniquely determined because V3-A had 0 active BV false confirmations; raw item bootstrap vector is not archived in the aggregate JSON."
+            },
+            "tokens_per_item": {
+              "n": 40,
+              "mean": -682.35,
+              "ci95": [
+                -1207.1,
+                -245.15
+              ],
+              "p_emp_two_sided": 0.0004
+            }
+          }
+        },
+        "unaffected_control_40": {
+          "n_items": 40,
+          "n_pool_candidates": 120,
+          "v2_item_level_false_conf_full_pool_unconditional": {
+            "k": 0,
+            "n": 40,
+            "rate": 0.0,
+            "clopper_pearson_95ci_two_sided": [
+              0.0,
+              0.088097
+            ],
+            "exact_95_upper_one_sided": 0.072158
+          },
+          "v3a_item_level_false_conf_full_pool_unconditional": {
+            "k": 0,
+            "n": 40,
+            "rate": 0.0,
+            "clopper_pearson_95ci_two_sided": [
+              0.0,
+              0.088097
+            ],
+            "exact_95_upper_one_sided": 0.072158
+          },
+          "v2_item_level_false_conf_full_pool_conditional_confirmed": {
+            "k": 0,
+            "n": 40,
+            "rate": 0.0,
+            "clopper_pearson_95ci_two_sided": [
+              0.0,
+              0.088097
+            ],
+            "exact_95_upper_one_sided": 0.072158
+          },
+          "v3a_item_level_false_conf_full_pool_conditional_confirmed": {
+            "k": 0,
+            "n": 40,
+            "rate": 0.0,
+            "clopper_pearson_95ci_two_sided": [
+              0.0,
+              0.088097
+            ],
+            "exact_95_upper_one_sided": 0.072158
+          },
+          "v2_item_level_false_conf_active_bv_unconditional": {
+            "k": 0,
+            "n": 40,
+            "rate": 0.0,
+            "clopper_pearson_95ci_two_sided": [
+              0.0,
+              0.088097
+            ],
+            "exact_95_upper_one_sided": 0.072158
+          },
+          "v3a_item_level_false_conf_active_bv_unconditional": {
+            "k": 0,
+            "n": 40,
+            "rate": 0.0,
+            "clopper_pearson_95ci_two_sided": [
+              0.0,
+              0.088097
+            ],
+            "exact_95_upper_one_sided": 0.072158
+          },
+          "v2_item_level_false_conf_active_bv_conditional_confirmed": {
+            "k": 0,
+            "n": 40,
+            "rate": 0.0,
+            "clopper_pearson_95ci_two_sided": [
+              0.0,
+              0.088097
+            ],
+            "exact_95_upper_one_sided": 0.072158
+          },
+          "v3a_item_level_false_conf_active_bv_conditional_confirmed": {
+            "k": 0,
+            "n": 40,
+            "rate": 0.0,
+            "clopper_pearson_95ci_two_sided": [
+              0.0,
+              0.088097
+            ],
+            "exact_95_upper_one_sided": 0.072158
+          },
+          "v2_candidate_level_false_conf_descriptive": {
+            "k": 0,
+            "n": 120,
+            "rate": 0.0,
+            "clopper_pearson_95ci_two_sided": [
+              0.0,
+              0.030273
+            ],
+            "exact_95_upper_one_sided": 0.024655,
+            "clustering_caveat": "Descriptive only: K=3 candidates per item are correlated within item; use item-level bounds for primary inference."
+          },
+          "v3a_candidate_level_false_conf_descriptive": {
+            "k": 0,
+            "n": 120,
+            "rate": 0.0,
+            "clopper_pearson_95ci_two_sided": [
+              0.0,
+              0.030273
+            ],
+            "exact_95_upper_one_sided": 0.024655,
+            "clustering_caveat": "Descriptive only: K=3 candidates per item are correlated within item; use item-level bounds for primary inference."
+          },
+          "paired_tests": {
+            "accuracy": {
+              "v2_correct": 40,
+              "v3a_correct": 40,
+              "rescues_v3a_over_v2": 0,
+              "regressions_v3a_vs_v2": 0,
+              "mcnemar_exact_p": 1.0,
+              "paired_bootstrap": {
+                "n": 40,
+                "mean": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "p_emp_two_sided": 1.0
+              }
+            },
+            "full_pool_false_conf_items": {
+              "v2_items": 0,
+              "v3a_items": 0,
+              "discordant_v2_only": 0,
+              "discordant_v3a_only": 0,
+              "mcnemar_exact_p": 1.0,
+              "paired_bootstrap": {
+                "n": 40,
+                "mean": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "p_emp_two_sided": 1.0
+              }
+            },
+            "active_bv_false_conf_items": {
+              "v2_items": 0,
+              "v3a_items": 0,
+              "discordant_v2_only": 0,
+              "discordant_v3a_only": 0,
+              "mcnemar_exact_p": 1.0,
+              "paired_bootstrap_ci_available": false,
+              "note": "Exact McNemar is uniquely determined because V3-A had 0 active BV false confirmations; raw item bootstrap vector is not archived in the aggregate JSON."
+            },
+            "tokens_per_item": {
+              "n": 40,
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "p_emp_two_sided": 1.0
+            }
+          }
+        }
+      }
+    }
+  }
+}

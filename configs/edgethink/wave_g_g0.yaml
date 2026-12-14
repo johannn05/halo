@@ -1,0 +1,89 @@
+# Wave G, arm G0 (exposure-matched continuation control): native hybrid QAT-SFT of the post-Wave-D H3-QAT
+# master (c109dac1...bc34) with
+# gate/up on the fixed affine W3 g=32 grid Wave C published (3049efa3...84bc, never updated) and attention/down on
+# live symmetric W4 g=64; every tensor outside the 258 decoder linears frozen at stock BF16 (PLE included: BF16 in
+# training, packed INT4 at deployment, so training is aligned with the decoder grid and not with the PLE).
+# G0 differs from G1 only in the wave_g arm, tag, dataset and output folder: its non-replay rows are
+# shortest_natural_sft continuation rows chosen by the protocol's salted-hash rule (wave_g_train.py match-g0),
+# length-matched per stratum, with the same replay rows and supervised tokens within 2% of G1.
+# Launched only by scripts/edgethink/wave_g_train.py, which strips the wave_g block before Halo parses the rest.
+#
+# The Halo keys are Wave D's (configs/edgethink/controls/sft_h3_qat_23_shortest_natural.yaml), one by one; changed:
+# learning_rate 2.5e-6 -> 2.0e-6, max_steps 250 -> 200, warmup_steps 18 -> 15, eval_steps 50 -> 40,
+# save_steps 125 -> 100 (the pause), and the job's own stock and run paths. wave_g_protocol.schedule gives the rest.
+
+wave_g:
+  arm: g0
+  tag: g0_v1
+  start_master_remote: h3_qat_23/train/decoder_master.safetensors
+  start_master_sha256: c109dac12f1c4f587287b9bad03594c80b38696b317ac5ca134e9e79e139bc34
+  # load_start: the grid file's calibration binding (the decoder Wave C searched the affine grid on).
+  grid_calibration_sha256: 1aa88e9575c47ebdd778115b381e4c9f38a57161d37adb0ee8a28359cd108adb
+  # start_hybrid: what the start master fake-quantizes to at step 0 (Wave D's final digest; H3-QAT-4's decoder).
+  step0_fake_quant_sha256: 441ddfb22139c50df4ba68a8edb5a35d91888688cd81ac4c1d8848a4cbe27dfe
+  affine_params_remote: conv_w4_23/wave_c/calibration/affine_params_conv_w4_h3_affine.safetensors
+  affine_params_sha256: 3049efa31c09ab22df4f730dbdecd90fe020cbcb9cd14d419d2aab4e4f7784bc
+  dataset_dir: artifacts/wave_g/g0_v1
+  dataset_sha256: null  # filled once match-g0 has written G0 against the locked G1 (manifest.json)
+  output_remote: wave_g_23/g0_v1
+  pause_step: 100
+  held_out_loss_steps: [0, 40, 80, 100, 120, 160, 200]
+  cap_dollars: 4.00
+  timeout_minutes: 48
+  deploy_target: h3_qat_ple_int4
+
+edgethink:
+  stage: sft
+  mask_assistant_header: true
+  quantizer:
+    bits: 3
+    group_size: 64
+    allowed_target_prefixes: [model.language_model]
+    expected_wrapped_linears: 258
+
+# --- Model ---
+model_name_or_path: /tmp/wave_g/stock
+attn_implementation: sdpa
+use_liger_kernel: false
+
+# --- Dataset ---
+dataset:
+  - /tmp/bundle_io/dataset
+conversation_field: messages
+tools_field: tools
+train_on_completions_only: true
+assistant_message_template: "<|turn>model\n"
+chat_template: configs/edgethink/gemma4_edgethink_train.jinja
+force_chat_template: true
+
+# --- Training (one 200-step cosine, one epoch of 1,600 rows, effective batch = 8) ---
+per_device_train_batch_size: 2
+gradient_accumulation_steps: 4
+max_steps: 200
+learning_rate: 2.0e-06
+lr_scheduler_type: cosine
+warmup_steps: 15
+adam_beta2: 0.999
+max_grad_norm: 1.0
+weight_decay: 0.0
+seed: 42
+max_length: 9216
+packing: false
+padding_free: false
+gradient_checkpointing: true
+remove_unused_columns: false
+bf16_optimizer: true
+
+# --- Evaluation & Checkpoints ---
+eval_strategy: steps
+eval_steps: 40
+eval_on_start: true
+per_device_eval_batch_size: 2
+output_dir: /tmp/wave_g/run
+save_strategy: steps
+save_steps: 100
+save_total_limit: 2
+save_only_model: false
+logging_steps: 1
+logging_first_step: true
+report_to: none

@@ -1,0 +1,43 @@
+{
+  "schema": "edgethink.reasoning_budget_spec.v1",
+  "status": "CPU_PREPARED_AND_TESTED_NOTHING_LAUNCHED",
+  "implementation": "scripts/edgethink/reasoning_budget_eval.py",
+  "tests": "tests/edgethink/test_reasoning_budget_eval.py",
+  "native_runtime_evidence": {
+    "image": "public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0",
+    "serve_flag": "--reasoning-parser gemma4",
+    "close_token": "<channel|> (id 101)",
+    "verified_in_repo": [
+      "examples/grpo/environmental/gemma4/vllm/gemma4-26b-a4b-code-contests-full-ep1.yaml uses --reasoning-parser gemma4 and rollout_reasoning_end_token '<channel|>'",
+      "halo/environments/rollouts/engine_wire.py::_thinking_cap_fields maps rollout_max_thinking_tokens -> thinking_token_budget on /v1/chat/completions",
+      "docker/vllm/patches/vllm_reasoning_forced_end_patch.py and vllm_thinking_budget_completion_patch.py enforce thinking_token_budget in Model Runner V2"
+    ],
+    "unverified_until_live_smoke": [
+      "Whether /v1/completions accepts thinking_token_budget on vLLM 0.32.0 (if HTTP 400, fall back to /v1/chat/completions with pinned Gemma-4 template and verify exact prompt token ID parity)",
+      "Whether Gemma-4 E4B cleanly emits boxed final answers inside the reserved answer tail after forced <channel|> closure without malformed channel transitions"
+    ]
+  },
+  "matched_experiment_design": {
+    "budgets_total_tokens": [1024, 2048, 4096],
+    "answer_reserve_tokens_condition_b": 256,
+    "conditions": {
+      "cutoff_a": "Hard total-token cutoff: max_tokens = B_total, no thinking_token_budget",
+      "closure_b": "Explicit reasoning-budget closure: max_tokens = B_total, thinking_token_budget = B_total - 256"
+    },
+    "models": ["H3-QAT-4 (or G1 flagship)", "Google W4 QAT", "W4-4", "Stock BF16"],
+    "prompts": "Frozen dev_math (150 items) at seed 0 (then seeds 1-2 if smoke & seed-0 show meaningful gain)",
+    "sampling": {"temperature": 1.0, "top_p": 0.95, "top_k": 64}
+  },
+  "prospective_costs_not_run": {
+    "mandatory_smoke_gate": {
+      "hardware": "HF RTX PRO 6000 ($2.75/h)",
+      "scope": "16 dev_math prompts, H3-QAT-4, B_total=1024 (cutoff_a vs closure_b), tests --reasoning-parser gemma4 + endpoint parity",
+      "estimated_usd": 0.40
+    },
+    "seed0_four_models_three_budgets": {
+      "hardware": "HF RTX PRO 6000 ($2.75/h)",
+      "scope": "4 models x 150 prompts x 3 budgets x 2 conditions (seed 0)",
+      "estimated_usd": 2.52
+    }
+  }
+}

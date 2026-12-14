@@ -1,0 +1,76 @@
+{
+  "schema": "edgethink.verified_solver_eval.v1",
+  "status": "CPU_PREPARED_AND_TESTED_NOTHING_LAUNCHED",
+  "implementation": "scripts/edgethink/verified_solver.py",
+  "tests": "tests/edgethink/test_verified_solver.py",
+  "tool_interface": {
+    "design": "Small trusted allowlisted computational tools with explicit JSON schemas and strict input validation — NOT arbitrary unguarded model-generated Python.",
+    "tools": ["arithmetic", "unit_conversion", "solve_equation", "matrix_ops", "statistics"],
+    "bounds": {
+      "max_tool_calls_per_task": 4,
+      "per_call_timeout_seconds": 5.0,
+      "baseten_timeout_seconds": 10.0,
+      "max_input_chars": 2000,
+      "max_output_chars": 2000,
+      "max_total_generated_tokens": 8192,
+      "max_matrix_dim": 16,
+      "max_vector_len": 10000
+    },
+    "security_posture": {
+      "hidden_gold_isolation": "Gold answers and hidden graders never enter prompts, tool schemas, tool inputs, or sandbox payloads.",
+      "no_external_teacher": true,
+      "baseten_sandbox_network_isolated": false,
+      "baseten_mitigation": "Per logs/wave_g/baseten_preflight.json, Baseten Sandboxes allow HTTP proxy egress. Therefore BasetenBoundedToolExecutor executes ONLY a fixed trusted JSON-dispatch script after strict host-side schema validation and never executes arbitrary model Python; zero secret env vars or host mounts are injected."
+    }
+  },
+  "comparators": [
+    "EdgeThink Flagship (H3-QAT-4 or conditional G1 v3)",
+    "Google Official W4 QAT (google/gemma-4-E4B-it-qat-int4-unquantized)",
+    "H3-QAT-4 (if G1 v3 is flagship)",
+    "Stock BF16 (google/gemma-4-E4B-it)",
+    "W4-4 (optional ablation)"
+  ],
+  "matched_protocol": {
+    "identical_across_comparators": [
+      "tool declarations and Gemma-4 native tool-call syntax",
+      "per-task bounds (4 calls, 5s/10s timeout, 2000 char I/O, 8192 generated tokens)",
+      "sampling (temperature 1.0, top_p 0.95, top_k 64) and seeds",
+      "matched no-tool baseline on the exact same prompts and seeds (defines unnecessary tool calls)"
+    ],
+    "metrics": [
+      "verified_correctness",
+      "task_completion_rate",
+      "valid_tool_call_rate",
+      "invalid_tool_call_rate",
+      "successful_execution_rate",
+      "use_of_returned_results_rate",
+      "unnecessary_call_rate_vs_no_tool",
+      "unused_successful_call_rate",
+      "mean_generated_tokens",
+      "gpu_seconds_per_correct",
+      "sandbox_cost_usd",
+      "median_latency_seconds",
+      "p90_latency_seconds",
+      "total_system_cost_per_correct_usd"
+    ]
+  },
+  "pricing_verified": {
+    "hf_rtx_pro_6000_usd_per_hour": 2.75,
+    "baseten_sandbox_usd_per_vcpu_hour": 0.0655,
+    "baseten_sandbox_usd_per_gib_hour": 0.0211,
+    "baseten_sandbox_balance_usd": 100.0,
+    "note": "Baseten Sandbox 12/12 numeric-pair smoke passed in 3.3s on Linux HF job pilot2 (docs/RUN_LOG.md:5711)."
+  },
+  "prospective_costs_not_run": {
+    "smoke_16_tasks_2_models": {
+      "hf_gpu_usd": 0.53,
+      "baseten_sandbox_usd": 0.02,
+      "purpose": "Verify native tool-call parsing, bounded tool execution on Linux BasetenSandbox, and metric pipeline end-to-end."
+    },
+    "full_eval_150_tasks_3_models_3_seeds": {
+      "hf_gpu_usd": 3.25,
+      "baseten_sandbox_usd": 0.25,
+      "note": "3 primary comparators (Flagship, Google W4 QAT, Stock BF16) x 150 tasks x 3 seeds + matched no-tool baselines; expands to ~$4.97 HF + ~$0.40 Baseten for 5 comparators."
+    }
+  }
+}

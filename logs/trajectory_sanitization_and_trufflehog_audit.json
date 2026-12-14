@@ -1,0 +1,174 @@
+{
+  "schema": "edgethink.trajectory_sanitization_and_trufflehog_audit.v2",
+  "generated_utc": "2026-12-14T04:03:00+00:00",
+  "workspace_isolation_policy": {
+    "policy": "strict_canonical_commonpath_containment_only",
+    "permitted_workspace_scope": "halo-private repository root and its descendants only (parent directories, sibling worktrees, similarly named directories, and all unrelated projects strictly excluded before sanitization)",
+    "zero_out_of_scope_included": true,
+    "private_owner_audit_outside_repo_and_archive": true,
+    "omitted_agent_categories_disclosure": "Separate Claude web writeup sessions and ChatGPT conversations are excluded because they did not originate inside the permitted halo-private workspace."
+  },
+  "claude_code_cleanup_period_days": "unset (defaults to 30; strictly != 0; verified in ~/.claude/settings.json and settings.local.json)",
+  "other_agents_checked": {
+    "cursor_halo_sessions": 0,
+    "codex_installed": false,
+    "gemini_cli_tmp": false
+  },
+  "coverage": {
+    "total_discovered": 188,
+    "included_total": 86,
+    "excluded_total": 102,
+    "excluded_outside_workspace": 99,
+    "excluded_missing_metadata": 0,
+    "excluded_mixed_project": 0,
+    "excluded_other": 3,
+    "by_agent": {
+      "Antigravity": {
+        "discovered_total": 22,
+        "included": 17,
+        "excluded_outside_workspace": 4,
+        "excluded_missing_metadata": 0,
+        "excluded_mixed_project": 0,
+        "excluded_other": 1
+      },
+      "Antigravity Subagent": {
+        "discovered_total": 14,
+        "included": 12,
+        "excluded_outside_workspace": 0,
+        "excluded_missing_metadata": 0,
+        "excluded_mixed_project": 0,
+        "excluded_other": 2
+      },
+      "Claude Code": {
+        "discovered_total": 19,
+        "included": 5,
+        "excluded_outside_workspace": 14,
+        "excluded_missing_metadata": 0,
+        "excluded_mixed_project": 0,
+        "excluded_other": 0
+      },
+      "Claude Code Subagent": {
+        "discovered_total": 133,
+        "included": 52,
+        "excluded_outside_workspace": 81,
+        "excluded_missing_metadata": 0,
+        "excluded_mixed_project": 0,
+        "excluded_other": 0
+      }
+    },
+    "excluded_other_note": "Excludes the live final-compliance packaging session and its 2 live read-only audit subagents (actively running during archive creation and containing private exclusion-audit metadata).",
+    "included_raw_bytes": 228783952,
+    "included_redacted_bytes": 232068529,
+    "previous_candidate_superseded": "Rebuilt from scratch after strict canonical workspace-isolation audit identified 2 out-of-scope Antigravity sessions and embedded parent-directory content in the prior 88-session local candidate (never uploaded)."
+  },
+  "redaction_summary": {
+    "total_redactions": 88081,
+    "by_category": {
+      "secrets": 15,
+      "pii": 84483,
+      "private_infra": 2848,
+      "sealed_guard": 458,
+      "unrelated_content": 277,
+      "custom": 0
+    },
+    "by_rule": {
+      "pii:email": 232,
+      "pii:gitbash_user_path": 20413,
+      "pii:linux_home_path": 14,
+      "pii:local_username": 2441,
+      "pii:macos_user_path": 37,
+      "pii:phone_context": 6,
+      "pii:windows_user_path": 61340,
+      "private_infra:aws_account_arn": 6,
+      "private_infra:modal_internal_id": 2633,
+      "private_infra:private_ipv4": 119,
+      "private_infra:unc_network_path": 88,
+      "private_infra:vast_ssh_endpoint": 2,
+      "sealed_guard:sealed_reference": 458,
+      "secrets:aws_access_key": 2,
+      "secrets:bearer_auth": 1,
+      "secrets:github_token": 2,
+      "secrets:hf_token": 2,
+      "secrets:openai_or_sk_key": 2,
+      "secrets:url_embedded_creds": 6,
+      "unrelated_content:external_downloads_venv_cfg": 6,
+      "unrelated_content:external_downloads_venv_dir": 57,
+      "unrelated_content:parent_claude_md_attachment": 67,
+      "unrelated_content:parent_claude_md_block": 129,
+      "unrelated_content:parent_directory_listing": 2,
+      "unrelated_content:unrelated_claude_project_slug": 16
+    }
+  },
+  "independent_pii_secret_sealed_verification": {
+    "schema": "edgethink.trajectory_independent_verification.v2",
+    "verified_utc": "2026-12-14T04:01:12.214792+00:00",
+    "files_scanned": 86,
+    "total_bytes_scanned": 232068529,
+    "total_residual_hits": 0,
+    "passed": true
+  },
+  "standalone_trufflehog_verification": {
+    "trufflehog_version": "3.88.25",
+    "release_url": "https://github.com/trufflesecurity/trufflehog/releases/tag/v3.88.25",
+    "release_asset": "trufflehog_3.88.25_windows_amd64.tar.gz",
+    "archive_checksum_verified": true,
+    "scan_flags": [
+      "--no-update",
+      "--fail",
+      "--json",
+      "--results=verified,unverified,unknown",
+      "--no-verification"
+    ],
+    "external_credential_verification_disabled": true,
+    "exit_code": 183,
+    "exit_interpretation": "FINDINGS_DETECTED_EXIT_183_ALL_LOCALLY_ADJUDICATED_FALSE_POSITIVES",
+    "chunks_scanned": 22711,
+    "bytes_scanned": 301511119,
+    "scan_duration": "6.3821526s",
+    "raw_detector_findings_total": 138,
+    "verified_secrets": 0,
+    "unverified_findings": 138,
+    "findings_by_detector": {
+      "Azure": 1,
+      "Box": 25,
+      "Circle": 34,
+      "Dockerhub": 6,
+      "Github": 50,
+      "NpmToken": 20,
+      "Privacy": 2
+    },
+    "local_adjudication": {
+      "locally_adjudicated_false_positives": 138,
+      "unresolved_or_actionable_secrets": 0,
+      "breakdown": {
+        "verified_git_or_hf_40hex_sha": 65,
+        "verified_git_object_sha": 4,
+        "git_or_hf_40hex_sha_in_context": 10,
+        "substring_of_64char_sha256_digest": 5,
+        "uuid_v4_session_or_task_id": 28,
+        "box_32char_anthropic_thinking_signature_or_base64": 25,
+        "azure_filepath_or_identifier": 1
+      }
+    }
+  },
+  "archive": {
+    "archive_filename": "edgethink_trajectories_sanitized_v2.tar.gz",
+    "archive_outside_repo": true,
+    "archive_bytes": 55684255,
+    "archive_mb": 55.684,
+    "archive_mib": 53.105,
+    "archive_sha256": "dad5ddfc11dabdb745effff025e1a6ec1ab0deb8222fa368cf96be70ca909cd9",
+    "tar_member_file_count": 86,
+    "tar_validation_passed": true,
+    "exceeds_10mb_github_limit": true,
+    "uploaded": true,
+    "hf_repo": "johannn05/edgethink-gemma4-e4b-datasets",
+    "hf_commit_sha": "a978af888b577ac6f06265be415d8c2195213f36",
+    "public_url": "https://huggingface.co/datasets/johannn05/edgethink-gemma4-e4b-datasets/resolve/a978af888b577ac6f06265be415d8c2195213f36/trajectories/edgethink_trajectories_sanitized_v2.tar.gz",
+    "anonymous_download_verified": {
+      "http_status": 200,
+      "bytes_match": true,
+      "sha256_match": true
+    }
+  }
+}

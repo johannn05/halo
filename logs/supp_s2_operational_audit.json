@@ -1,0 +1,184 @@
+{
+  "schema": "edgethink.supp_s2_operational_audit.v1",
+  "gold_accessed": false,
+  "cumulative_hf_usd_running": 3.0693,
+  "cumulative_hf_usd_total": 3.0838,
+  "hard_hf_cap_usd": 7.98,
+  "within_cap": true,
+  "models": {
+    "h3_qat_4": {
+      "hf_job": {
+        "job_id": "6b1b629a1d2c2e31c0b4151b",
+        "name": "edgethink_s2_h3_qat_4",
+        "stage": "COMPLETED",
+        "failureCount": null,
+        "message": null,
+        "created_at": "2026-12-11T02:40:26.323000+00:00",
+        "started_at": "2026-12-11T02:40:32.846000+00:00",
+        "finished_at": "2026-12-11T02:59:27.925000+00:00",
+        "scheduling_secs": 6,
+        "running_secs": 1135.0,
+        "total_secs": 1141.0,
+        "settled_hf_usd_running": 0.867,
+        "settled_hf_usd_total": 0.8716
+      },
+      "digest_verified": true,
+      "meta": {
+        "model": "h3_qat_4",
+        "n_items": 700,
+        "wall_seconds": 923.09,
+        "digest_verification": {
+          "arm_id": "h3_qat_4",
+          "checkpoint_dir": "/tmp/hf/hub/models--johannn05--edgethink-h3-qat-4-fallback/snapshots/efeda5974ca1189180f07943d4ba3b6d3d1e69eb",
+          "model_safetensors_bytes": 5914469108,
+          "model_safetensors_sha256": "83f8829ee1717ec91813cb78ab9bf2711674aaf1e0fb0cae8e340af487f1d0a3",
+          "verified": true
+        },
+        "vllm_memory_telemetry": {
+          "vllm_model_loading_gib": 5.97,
+          "vllm_available_kv_cache_gib": 71.09,
+          "vllm_kv_cache_tokens": 1329254,
+          "oom_detected": false,
+          "oom_patterns_matched": []
+        },
+        "blind_inference_only": true
+      },
+      "pool_stats": {
+        "present": true,
+        "items": 700,
+        "total_completions": 2100,
+        "file_bytes": 13444227,
+        "sha256": "48aa3b098f46f140aeca2e425f43f41fbefb0ebdf8beefaafd1e6d49648396f4",
+        "c0_confidence_valid": 673,
+        "c0_confidence_valid_pct": 96.14,
+        "all_cands_confidence_valid": 2023,
+        "all_cands_confidence_valid_pct": 96.33,
+        "missing_confidence_reasons": {
+          "mode_non_compliant": 34,
+          "option_letter_unparseable": 43
+        },
+        "text_offset_modes": {
+          "completion_zero_based": 2100
+        },
+        "total_generated_tokens_k3_pool": 3371391,
+        "truncated_completions": 67
+      }
+    },
+    "google_w4_qat": {
+      "hf_job": {
+        "job_id": "6b1b629f7e960a4a6336204a",
+        "name": "edgethink_s2_google_w4_qat",
+        "stage": "COMPLETED",
+        "failureCount": null,
+        "message": null,
+        "created_at": "2026-12-11T02:40:31.965000+00:00",
+        "started_at": "2026-12-11T02:40:38.388000+00:00",
+        "finished_at": "2026-12-11T03:03:25.246000+00:00",
+        "scheduling_secs": 6,
+        "running_secs": 1366.0,
+        "total_secs": 1373.0,
+        "settled_hf_usd_running": 1.0435,
+        "settled_hf_usd_total": 1.0488
+      },
+      "digest_verified": true,
+      "meta": {
+        "model": "google_w4_qat",
+        "n_items": 700,
+        "wall_seconds": 1162.19,
+        "digest_verification": {
+          "arm_id": "google_w4_qat",
+          "checkpoint_dir": "/tmp/hf/hub/models--google--gemma-4-E4B-it-qat-w4a16-ct/snapshots/6cd26aaa2357fb2bad8c51699a7558a4d1a965bb",
+          "model_safetensors_bytes": 11513861828,
+          "model_safetensors_sha256": "19d89d2a4b3e401a3eae75ec08ab112810421a036c91d8c8226b686be7fe0c5d",
+          "verified": true
+        },
+        "vllm_memory_telemetry": {
+          "vllm_model_loading_gib": 11.32,
+          "vllm_available_kv_cache_gib": 65.85,
+          "vllm_kv_cache_tokens": 1231233,
+          "oom_detected": false,
+          "oom_patterns_matched": []
+        },
+        "blind_inference_only": true
+      },
+      "pool_stats": {
+        "present": true,
+        "items": 700,
+        "total_completions": 2100,
+        "file_bytes": 14613336,
+        "sha256": "12a08852766f4d49952e2941837ffa23885cc9fd03ccae56978f6b0c06b87ca9",
+        "c0_confidence_valid": 662,
+        "c0_confidence_valid_pct": 94.57,
+        "all_cands_confidence_valid": 2003,
+        "all_cands_confidence_valid_pct": 95.38,
+        "missing_confidence_reasons": {
+          "option_letter_unparseable": 55,
+          "mode_non_compliant": 42
+        },
+        "text_offset_modes": {
+          "completion_zero_based": 2100
+        },
+        "total_generated_tokens_k3_pool": 3675541,
+        "truncated_completions": 70
+      }
+    },
+    "stock_bf16": {
+      "hf_job": {
+        "job_id": "6b1b62a51d2c2e31c0b4155a",
+        "name": "edgethink_s2_stock_bf16",
+        "stage": "COMPLETED",
+        "failureCount": null,
+        "message": null,
+        "created_at": "2026-12-11T02:40:37.705000+00:00",
+        "started_at": "2026-12-11T02:40:43.401000+00:00",
+        "finished_at": "2026-12-11T03:06:01.248000+00:00",
+        "scheduling_secs": 5,
+        "running_secs": 1517.0,
+        "total_secs": 1523.0,
+        "settled_hf_usd_running": 1.1588,
+        "settled_hf_usd_total": 1.1634
+      },
+      "digest_verified": true,
+      "meta": {
+        "model": "stock_bf16",
+        "n_items": 700,
+        "wall_seconds": 1315.51,
+        "digest_verification": {
+          "arm_id": "stock_bf16",
+          "checkpoint_dir": "/tmp/hf/hub/models--google--gemma-4-E4B-it/snapshots/4ecc2ba63bcac23ba4a767fc87025b1450f84c9c",
+          "model_safetensors_bytes": 15992595884,
+          "model_safetensors_sha256": "cfbd3d2f1cd71bd471c37fe2bf8546d5028d41e5736f64e1ca6c6b8893125503",
+          "verified": true
+        },
+        "vllm_memory_telemetry": {
+          "vllm_model_loading_gib": 15.36,
+          "vllm_available_kv_cache_gib": 61.86,
+          "vllm_kv_cache_tokens": 1156694,
+          "oom_detected": false,
+          "oom_patterns_matched": []
+        },
+        "blind_inference_only": true
+      },
+      "pool_stats": {
+        "present": true,
+        "items": 700,
+        "total_completions": 2100,
+        "file_bytes": 13250048,
+        "sha256": "0b5de7fe3fb4605c887f6bce1c308bde28a72fb2f3c1e81f46049fffed42057c",
+        "c0_confidence_valid": 678,
+        "c0_confidence_valid_pct": 96.86,
+        "all_cands_confidence_valid": 2041,
+        "all_cands_confidence_valid_pct": 97.19,
+        "missing_confidence_reasons": {
+          "option_letter_unparseable": 29,
+          "mode_non_compliant": 30
+        },
+        "text_offset_modes": {
+          "completion_zero_based": 2100
+        },
+        "total_generated_tokens_k3_pool": 3260628,
+        "truncated_completions": 41
+      }
+    }
+  }
+}

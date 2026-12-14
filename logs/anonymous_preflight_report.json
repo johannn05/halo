@@ -1,0 +1,393 @@
+{
+  "schema": "edgethink.anonymous_preflight_report.v1",
+  "checked_utc": "2026-12-12T21:17:47.221279+00:00",
+  "auth_mode": "strictly_anonymous_no_tokens_no_cookies",
+  "targets": {
+    "stock_bf16": {
+      "repo_id": "google/gemma-4-E4B-it",
+      "repo_type": "model",
+      "revision": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c",
+      "api_status": 200,
+      "resolved_sha": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c",
+      "private": false,
+      "gated": false,
+      "files": {
+        "config.json": {
+          "url": "https://huggingface.co/google/gemma-4-E4B-it/resolve/4ecc2ba63bcac23ba4a767fc87025b1450f84c9c/config.json",
+          "head_status": 200,
+          "content_length": 5145,
+          "x_linked_size": null,
+          "x_repo_commit": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c",
+          "range_get_status": 206,
+          "range_bytes_received": 128,
+          "accessible_anonymously": true
+        },
+        "tokenizer.json": {
+          "url": "https://huggingface.co/google/gemma-4-E4B-it/resolve/4ecc2ba63bcac23ba4a767fc87025b1450f84c9c/tokenizer.json",
+          "head_status": 200,
+          "content_length": 32156428,
+          "x_linked_size": null,
+          "x_repo_commit": null,
+          "range_get_status": 206,
+          "range_bytes_received": 128,
+          "accessible_anonymously": true
+        },
+        "tokenizer_config.json": {
+          "url": "https://huggingface.co/google/gemma-4-E4B-it/resolve/4ecc2ba63bcac23ba4a767fc87025b1450f84c9c/tokenizer_config.json",
+          "head_status": 200,
+          "content_length": 3082,
+          "x_linked_size": null,
+          "x_repo_commit": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c",
+          "range_get_status": 206,
+          "range_bytes_received": 128,
+          "accessible_anonymously": true
+        },
+        "chat_template.jinja": {
+          "url": "https://huggingface.co/google/gemma-4-E4B-it/resolve/4ecc2ba63bcac23ba4a767fc87025b1450f84c9c/chat_template.jinja",
+          "head_status": 200,
+          "content_length": 18569,
+          "x_linked_size": null,
+          "x_repo_commit": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c",
+          "range_get_status": 206,
+          "range_bytes_received": 128,
+          "accessible_anonymously": true
+        },
+        "model.safetensors": {
+          "url": "https://huggingface.co/google/gemma-4-E4B-it/resolve/4ecc2ba63bcac23ba4a767fc87025b1450f84c9c/model.safetensors",
+          "head_status": 200,
+          "content_length": 15992595884,
+          "x_linked_size": null,
+          "x_repo_commit": null,
+          "range_get_status": 206,
+          "range_bytes_received": 128,
+          "accessible_anonymously": true
+        }
+      },
+      "all_files_accessible_anonymously": true
+    },
+    "h3_qat_4_pinned": {
+      "repo_id": "johannn05/edgethink-gemma4-e4b-h3-qat-4",
+      "repo_type": "model",
+      "revision": "eaad65b60fe31dfd12a1c01374808e6a6cc85571",
+      "api_status": 200,
+      "resolved_sha": "eaad65b60fe31dfd12a1c01374808e6a6cc85571",
+      "private": false,
+      "gated": false,
+      "files": {
+        "config.json": {
+          "url": "https://huggingface.co/johannn05/edgethink-gemma4-e4b-h3-qat-4/resolve/eaad65b60fe31dfd12a1c01374808e6a6cc85571/config.json",
+          "head_status": 200,
+          "content_length": 127875,
+          "x_linked_size": 127875,
+          "x_repo_commit": "eaad65b60fe31dfd12a1c01374808e6a6cc85571",
+          "range_get_status": 206,
+          "range_bytes_received": 128,
+          "accessible_anonymously": true
+        },
+        "tokenizer.json": {
+          "url": "https://huggingface.co/johannn05/edgethink-gemma4-e4b-h3-qat-4/resolve/eaad65b60fe31dfd12a1c01374808e6a6cc85571/tokenizer.json",
+          "head_status": 200,
+          "content_length": 32156428,
+          "x_linked_size": null,
+          "x_repo_commit": null,
+          "range_get_status": 206,
+          "range_bytes_received": 128,
+          "accessible_anonymously": true
+        },
+        "tokenizer_config.json": {
+          "url": "https://huggingface.co/johannn05/edgethink-gemma4-e4b-h3-qat-4/resolve/eaad65b60fe31dfd12a1c01374808e6a6cc85571/tokenizer_config.json",
+          "head_status": 200,
+          "content_length": 3082,
+          "x_linked_size": 3082,
+          "x_repo_commit": "eaad65b60fe31dfd12a1c01374808e6a6cc85571",
+          "range_get_status": 206,
+          "range_bytes_received": 128,
+          "accessible_anonymously": true
+        },
+        "model.safetensors": {
+          "url": "https://huggingface.co/johannn05/edgethink-gemma4-e4b-h3-qat-4/resolve/eaad65b60fe31dfd12a1c01374808e6a6cc85571/model.safetensors",
+          "head_status": 200,
+          "content_length": 5914469108,
+          "x_linked_size": null,
+          "x_repo_commit": null,
+          "range_get_status": 206,
+          "range_bytes_received": 128,
+          "accessible_anonymously": true
+        },
+        "README.md": {
+          "url": "https://huggingface.co/johannn05/edgethink-gemma4-e4b-h3-qat-4/resolve/eaad65b60fe31dfd12a1c01374808e6a6cc85571/README.md",
+          "head_status": 200,
+          "content_length": 10779,
+          "x_linked_size": 10779,
+          "x_repo_commit": "eaad65b60fe31dfd12a1c01374808e6a6cc85571",
+          "range_get_status": 206,
+          "range_bytes_received": 128,
+          "accessible_anonymously": true
+        }
+      },
+      "all_files_accessible_anonymously": true
+    },
+    "h3_qat_4_main": {
+      "repo_id": "johannn05/edgethink-gemma4-e4b-h3-qat-4",
+      "repo_type": "model",
+      "revision": "main",
+      "api_status": 200,
+      "resolved_sha": "eaad65b60fe31dfd12a1c01374808e6a6cc85571",
+      "private": false,
+      "gated": false,
+      "files": {
+        "README.md": {
+          "url": "https://huggingface.co/johannn05/edgethink-gemma4-e4b-h3-qat-4/resolve/main/README.md",
+          "head_status": 200,
+          "content_length": 10779,
+          "x_linked_size": null,
+          "x_repo_commit": "eaad65b60fe31dfd12a1c01374808e6a6cc85571",
+          "range_get_status": 206,
+          "range_bytes_received": 128,
+          "accessible_anonymously": true
+        },
+        "model.safetensors": {
+          "url": "https://huggingface.co/johannn05/edgethink-gemma4-e4b-h3-qat-4/resolve/main/model.safetensors",
+          "head_status": 200,
+          "content_length": 5914469108,
+          "x_linked_size": null,
+          "x_repo_commit": null,
+          "range_get_status": 206,
+          "range_bytes_received": 128,
+          "accessible_anonymously": true
+        }
+      },
+      "all_files_accessible_anonymously": true
+    },
+    "google_w4_qat": {
+      "repo_id": "google/gemma-4-E4B-it-qat-w4a16-ct",
+      "repo_type": "model",
+      "revision": "6cd26aaa2357fb2bad8c51699a7558a4d1a965bb",
+      "api_status": 200,
+      "resolved_sha": "6cd26aaa2357fb2bad8c51699a7558a4d1a965bb",
+      "private": false,
+      "gated": false,
+      "files": {
+        "config.json": {
+          "url": "https://huggingface.co/google/gemma-4-E4B-it-qat-w4a16-ct/resolve/6cd26aaa2357fb2bad8c51699a7558a4d1a965bb/config.json",
+          "head_status": 200,
+          "content_length": 22393,
+          "x_linked_size": null,
+          "x_repo_commit": "6cd26aaa2357fb2bad8c51699a7558a4d1a965bb",
+          "range_get_status": 206,
+          "range_bytes_received": 128,
+          "accessible_anonymously": true
+        },
+        "tokenizer.json": {
+          "url": "https://huggingface.co/google/gemma-4-E4B-it-qat-w4a16-ct/resolve/6cd26aaa2357fb2bad8c51699a7558a4d1a965bb/tokenizer.json",
+          "head_status": 200,
+          "content_length": 32169626,
+          "x_linked_size": null,
+          "x_repo_commit": null,
+          "range_get_status": 206,
+          "range_bytes_received": 128,
+          "accessible_anonymously": true
+        },
+        "model.safetensors": {
+          "url": "https://huggingface.co/google/gemma-4-E4B-it-qat-w4a16-ct/resolve/6cd26aaa2357fb2bad8c51699a7558a4d1a965bb/model.safetensors",
+          "head_status": 200,
+          "content_length": 11513861828,
+          "x_linked_size": null,
+          "x_repo_commit": null,
+          "range_get_status": 206,
+          "range_bytes_received": 128,
+          "accessible_anonymously": true
+        }
+      },
+      "all_files_accessible_anonymously": true
+    },
+    "math500_public": {
+      "repo_id": "HuggingFaceH4/MATH-500",
+      "repo_type": "dataset",
+      "revision": "6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be",
+      "api_status": 200,
+      "resolved_sha": "6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be",
+      "private": false,
+      "gated": false,
+      "files": {
+        "test.jsonl": {
+          "url": "https://huggingface.co/datasets/HuggingFaceH4/MATH-500/resolve/6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be/test.jsonl",
+          "head_status": 200,
+          "content_length": 446564,
+          "x_linked_size": null,
+          "x_repo_commit": "6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be",
+          "range_get_status": 206,
+          "range_bytes_received": 128,
+          "accessible_anonymously": true
+        }
+      },
+      "all_files_accessible_anonymously": true
+    },
+    "aime_2024": {
+      "repo_id": "HuggingFaceH4/aime_2024",
+      "repo_type": "dataset",
+      "revision": "main",
+      "api_status": 200,
+      "resolved_sha": "2fe88a2f1091d5048c0f36abc874fb997b3dd99a",
+      "private": false,
+      "gated": false,
+      "files": {
+        "data/train-00000-of-00001.parquet": {
+          "url": "https://huggingface.co/datasets/HuggingFaceH4/aime_2024/resolve/main/data/train-00000-of-00001.parquet",
+          "head_status": 200,
+          "content_length": 81670,
+          "x_linked_size": null,
+          "x_repo_commit": null,
+          "range_get_status": 206,
+          "range_bytes_received": 128,
+          "accessible_anonymously": true
+        }
+      },
+      "all_files_accessible_anonymously": true
+    },
+    "aime_2025": {
+      "repo_id": "MathArena/aime_2025",
+      "repo_type": "dataset",
+      "revision": "main",
+      "api_status": 200,
+      "resolved_sha": "c94da77eb22bbd6439e62a323bec18493a421302",
+      "private": false,
+      "gated": false,
+      "files": {
+        "data/train-00000-of-00001.parquet": {
+          "url": "https://huggingface.co/datasets/MathArena/aime_2025/resolve/main/data/train-00000-of-00001.parquet",
+          "head_status": 200,
+          "content_length": 14313,
+          "x_linked_size": null,
+          "x_repo_commit": null,
+          "range_get_status": 206,
+          "range_bytes_received": 128,
+          "accessible_anonymously": true
+        }
+      },
+      "all_files_accessible_anonymously": true
+    },
+    "aime_2026": {
+      "repo_id": "MathArena/aime_2026",
+      "repo_type": "dataset",
+      "revision": "main",
+      "api_status": 200,
+      "resolved_sha": "d61f486805306e6e6b5913504c07763a99e1b112",
+      "private": false,
+      "gated": false,
+      "files": {
+        "data/train-00000-of-00001.parquet": {
+          "url": "https://huggingface.co/datasets/MathArena/aime_2026/resolve/main/data/train-00000-of-00001.parquet",
+          "head_status": 200,
+          "content_length": 10062,
+          "x_linked_size": null,
+          "x_repo_commit": null,
+          "range_get_status": 206,
+          "range_bytes_received": 128,
+          "accessible_anonymously": true
+        }
+      },
+      "all_files_accessible_anonymously": true
+    },
+    "edgethink_datasets_pinned": {
+      "repo_id": "johannn05/edgethink-gemma4-e4b-datasets",
+      "repo_type": "dataset",
+      "revision": "a7af9386c1a253d2993e2fe4a85c5b05fb1f0500",
+      "api_status": 200,
+      "resolved_sha": "a7af9386c1a253d2993e2fe4a85c5b05fb1f0500",
+      "private": false,
+      "gated": false,
+      "files": {
+        "README.md": {
+          "url": "https://huggingface.co/datasets/johannn05/edgethink-gemma4-e4b-datasets/resolve/a7af9386c1a253d2993e2fe4a85c5b05fb1f0500/README.md",
+          "head_status": 200,
+          "content_length": 8579,
+          "x_linked_size": 8579,
+          "x_repo_commit": "a7af9386c1a253d2993e2fe4a85c5b05fb1f0500",
+          "range_get_status": 206,
+          "range_bytes_received": 128,
+          "accessible_anonymously": true
+        },
+        "SHA256SUMS": {
+          "url": "https://huggingface.co/datasets/johannn05/edgethink-gemma4-e4b-datasets/resolve/a7af9386c1a253d2993e2fe4a85c5b05fb1f0500/SHA256SUMS",
+          "head_status": 200,
+          "content_length": 1037,
+          "x_linked_size": 1037,
+          "x_repo_commit": "a7af9386c1a253d2993e2fe4a85c5b05fb1f0500",
+          "range_get_status": 206,
+          "range_bytes_received": 128,
+          "accessible_anonymously": true
+        },
+        "shortest_natural_sft/train.jsonl": {
+          "url": "https://huggingface.co/datasets/johannn05/edgethink-gemma4-e4b-datasets/resolve/a7af9386c1a253d2993e2fe4a85c5b05fb1f0500/shortest_natural_sft/train.jsonl",
+          "head_status": 200,
+          "content_length": 21801315,
+          "x_linked_size": null,
+          "x_repo_commit": null,
+          "range_get_status": 206,
+          "range_bytes_received": 128,
+          "accessible_anonymously": true
+        },
+        "shortest_natural_sft/test.jsonl": {
+          "url": "https://huggingface.co/datasets/johannn05/edgethink-gemma4-e4b-datasets/resolve/a7af9386c1a253d2993e2fe4a85c5b05fb1f0500/shortest_natural_sft/test.jsonl",
+          "head_status": 200,
+          "content_length": 683391,
+          "x_linked_size": 683391,
+          "x_repo_commit": "a7af9386c1a253d2993e2fe4a85c5b05fb1f0500",
+          "range_get_status": 206,
+          "range_bytes_received": 128,
+          "accessible_anonymously": true
+        }
+      },
+      "all_files_accessible_anonymously": true
+    },
+    "deepscaler_upstream": {
+      "repo_id": "agentica-org/DeepScaleR-Preview-Dataset",
+      "repo_type": "dataset",
+      "revision": "b6ae8c60f5c1f2b594e2140b91c49c9ad0949e29",
+      "api_status": 200,
+      "resolved_sha": "b6ae8c60f5c1f2b594e2140b91c49c9ad0949e29",
+      "private": false,
+      "gated": false,
+      "files": {
+        "deepscaler.json": {
+          "url": "https://huggingface.co/datasets/agentica-org/DeepScaleR-Preview-Dataset/resolve/b6ae8c60f5c1f2b594e2140b91c49c9ad0949e29/deepscaler.json",
+          "head_status": 200,
+          "content_length": 21479374,
+          "x_linked_size": null,
+          "x_repo_commit": null,
+          "range_get_status": 206,
+          "range_bytes_received": 128,
+          "accessible_anonymously": true
+        }
+      },
+      "all_files_accessible_anonymously": true
+    }
+  },
+  "h3_readme_pinned_summary": {
+    "bytes": 10779,
+    "sha256": "f6bdede8522349ccc20856429e06dbe0aa946e8527f8d876deb473c62a82c563",
+    "has_5arm_70_45": true,
+    "has_rtx5070_131_64": false,
+    "has_w4_8_61_14": false,
+    "has_untrained_w4_4_52_15": false
+  },
+  "h3_readme_main_summary": {
+    "bytes": 10779,
+    "sha256": "f6bdede8522349ccc20856429e06dbe0aa946e8527f8d876deb473c62a82c563",
+    "has_5arm_70_45": true,
+    "has_rtx5070_131_64": false,
+    "has_w4_8_61_14": false,
+    "has_untrained_w4_4_52_15": false
+  },
+  "edgethink_dataset_viewer_live_status": {
+    "http_status": 200,
+    "json": {
+      "preview": false,
+      "viewer": false,
+      "search": false,
+      "filter": false,
+      "statistics": false
+    }
+  }
+}

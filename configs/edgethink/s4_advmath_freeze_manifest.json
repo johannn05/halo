@@ -1,0 +1,171 @@
+{
+  "schema": "edgethink.s4_advmath_freeze_manifest.v1",
+  "frozen_utc": "2026-12-11T04:55:22.385565+00:00",
+  "deadline_freeze_est": "2026-12-11T12:00:00-05:00",
+  "dataset": {
+    "schema": "edgethink.s4_advmath_200_manifest.v1",
+    "preregistered_seed": 20261212400,
+    "pinned_sources": {
+      "omni_math": {
+        "repo_id": "KbsdJames/Omni-MATH",
+        "revision": "40ba231d8f16e29ecd40e6407e2c8640145a8f62",
+        "split": "test",
+        "license": "apache-2.0",
+        "target_count": 120
+      },
+      "aime_pre2024": {
+        "repo_id": "di-zhang-fdu/AIME_1983_2024",
+        "revision": "3e2cc86390666c5c756622afc0eeb9e6194496bc",
+        "split": "train",
+        "license": "mit",
+        "target_count": 50
+      },
+      "theoremqa_math": {
+        "repo_id": "TIGER-Lab/TheoremQA",
+        "revision": "a340b1782960a712843aae3ed25f1e013cc008a5",
+        "split": "test",
+        "license": "mit",
+        "target_count": 30
+      }
+    },
+    "n_total": 200,
+    "counts_by_subset": {
+      "omni_math": 120,
+      "aime_pre2024": 50,
+      "theoremqa_math": 30
+    },
+    "counts_by_subdomain": {
+      "Algebra": 17,
+      "Applied Mathematics": 17,
+      "Calculus": 17,
+      "Discrete Mathematics": 17,
+      "Geometry": 17,
+      "Number Theory": 17,
+      "Precalculus": 17,
+      "[]": 1,
+      "AIME_1983_2005": 16,
+      "AIME_2006_2015": 17,
+      "AIME_2016_2023": 17,
+      "TheoremQA_integer": 15,
+      "TheoremQA_float": 15
+    },
+    "counts_by_difficulty_tier": {
+      "hard_7_9": 52,
+      "medium_hard_5_6": 68,
+      "aime_1983_2005": 16,
+      "aime_2006_2015": 17,
+      "aime_2016_2023": 17,
+      "tqa_integer": 15,
+      "tqa_float": 15
+    },
+    "screening": {
+      "scanned_non_sealed_project_texts": 7903,
+      "overlap_methods": [
+        "exact",
+        "normalized",
+        "fuzzy_13gram",
+        "structural_num_collapsed"
+      ],
+      "drops": {
+        "aime_cross_source_dup": 1,
+        "aime_non_integer_answer": 1,
+        "aime_overlap_exact": 7,
+        "aime_overlap_fuzzy_13gram": 146,
+        "aime_overlap_normalized": 27,
+        "aime_year_ge_2024_excluded": 14,
+        "omni_cross_source_dup": 1,
+        "omni_difficulty_lt_5": 1859,
+        "omni_overlap_exact": 31,
+        "omni_overlap_fuzzy_13gram": 5,
+        "omni_ungradeable_or_proof_answer": 508,
+        "tqa_cross_source_dup": 3,
+        "tqa_has_picture": 53,
+        "tqa_non_math_topic_filtered": 404,
+        "tqa_non_scalar_answer_type": 187,
+        "tqa_overlap_exact": 1,
+        "tqa_overlap_fuzzy_13gram": 4
+      },
+      "aime_max_year_included": 2023,
+      "sealed_aime_2024_2026_structurally_excluded": true,
+      "upstream_pretraining_caveat": "Zero detected overlap against local non-sealed project train/dev corpora does NOT guarantee absence of historical benchmark items from upstream google/gemma-4-E4B-it pretraining."
+    },
+    "isolation_disclosure": "Programmatically separated into distinct outside-git directories (blind vs. owner). On a single-user workstation this is procedural isolation (not OS-enforced ACL isolation); remote HF GPU jobs receive strictly ONLY the blind JSONL verified via in-container sha256sum -c.",
+    "strict_inference_blindness_verified": true,
+    "inference_blind_file": "s4_advmath_200_inference_blind.jsonl",
+    "inference_blind_sha256": "ffa7c41363e63f07bd452d56ead4f436f6c0a950275aadd662d94a06e6b76d63",
+    "owner_gold_sha256_only_no_answers": "5340a0b26efaa0e529e6ddf8cdcdca1b5a3878e944864089297cfd000caa1215"
+  },
+  "models": {
+    "h3_qat_4": {
+      "repo": "johannn05/edgethink-h3-qat-4-fallback",
+      "rev": "efeda5974ca1189180f07943d4ba3b6d3d1e69eb",
+      "safetensors_sha256": "83f8829ee1717ec91813cb78ab9bf2711674aaf1e0fb0cae8e340af487f1d0a3"
+    },
+    "google_w4_qat": {
+      "repo": "google/gemma-4-E4B-it-qat-w4a16-ct",
+      "rev": "6cd26aaa2357fb2bad8c51699a7558a4d1a965bb",
+      "safetensors_sha256": "19d89d2a4b3e401a3eae75ec08ab112810421a036c91d8c8226b686be7fe0c5d"
+    },
+    "stock_bf16": {
+      "repo": "google/gemma-4-E4B-it",
+      "rev": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c",
+      "safetensors_sha256": "cfbd3d2f1cd71bd471c37fe2bf8546d5028d41e5736f64e1ca6c6b8893125503"
+    }
+  },
+  "serving_and_sampling": {
+    "image": "public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0",
+    "flavor": "rtx-pro-6000",
+    "k_pool": 5,
+    "seeds": [
+      0,
+      1009,
+      2018,
+      3027,
+      4036
+    ],
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 64,
+    "max_tokens": 8192,
+    "logprobs": 20,
+    "concurrency": 32,
+    "attempts": 1,
+    "auto_retries": false,
+    "external_test_time_llm": false
+  },
+  "caps": {
+    "expected_hf_usd": 4.96,
+    "hard_hf_cap_usd": 7.11,
+    "timeouts_min": {
+      "h3_qat_4": 44,
+      "google_w4_qat": 49,
+      "stock_bf16": 62
+    },
+    "worst_case_hf_usd": 7.1042,
+    "sandbox_cap_usd": 0.0
+  },
+  "frozen_code_sha256": {
+    "scripts/edgethink/build_s4_advmath_holdout.py": "8ea576f27c36bb5cb6fb0f215c1a88a3411c09644f72ed412717f4327f733311",
+    "scripts/edgethink/s4_advmath_runner.py": "be903dc37089401ef23537ffed37eab9d26882dca84277f24c36b9a34e0e9890",
+    "evaluation/parsing.py": "a24d9d1d1d78de71ac4421cc2f4de3cbdf080953b8bff793e673eeb18e88dc25",
+    "scripts/edgethink/unboxed_answer_audit.py": "153876d6cc801f715a523d8ab34582758926c059112e58b50b8e8f5c09e0d771"
+  },
+  "frozen_selectors_and_contrasts": {
+    "selectors": [
+      "standalone_k1",
+      "frozen_balanced_core",
+      "adaptive_confidence",
+      "uniform_k3_majority",
+      "uniform_k5_majority",
+      "uniform_k5_shortest_valid",
+      "uniform_k5_confidence"
+    ],
+    "primary_contrasts_holm_m4": [
+      "frozen_balanced_core_strict_vs_k1",
+      "uniform_k5_majority_strict_vs_k1",
+      "uniform_k5_majority_relaxed_vs_k1_relaxed",
+      "uniform_k5_confidence_strict_vs_k1"
+    ],
+    "formatting_vs_reasoning_separation": "Both strict boxed (require_locked_math_grader + TheoremQA 1% float tol disclosed separately from exact) and relaxed unboxed (unboxed_answer_audit.relaxed_match) reported on every subset and selector."
+  }
+}

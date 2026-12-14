@@ -1,0 +1,39 @@
+{
+  "schema": "edgethink.plan_b_b1_b1r_sandbox_telemetry.v1",
+  "gold_or_prompts_exposed": false,
+  "purpose": "In-repo primary operational telemetry mirror of B1 and B1-R BasetenSandbox usage extracted strictly from external campaign summary JSONs (zero prompts, completions, or gold).",
+  "b1": {
+    "date": "2026-12-09",
+    "hf_job_id": "6b1a0cb327757469b97134f4",
+    "stage": "B1",
+    "source_file_relative_to_parent": "edgethink_plan_b_outputs/b1/campaign_b1_summary.json",
+    "source_file_sha256": "ed75271833683f21a56b1e01cdba54df5b4e14fb15300f1fc9bc4fbbb0cca59d",
+    "sandbox_telemetry": {
+      "backend": "baseten_sandbox_bounded",
+      "network_isolated": false,
+      "sessions_created": 3,
+      "calls_executed": 493,
+      "budget_exceeded_count": 0,
+      "sandbox_wall_seconds": 739.8001,
+      "estimated_cost_usd": 0.0178,
+      "max_cost_usd": 0.15
+    }
+  },
+  "b1r": {
+    "date": "2026-12-10",
+    "hf_job_id": "6b1a481127757469b971ebe4",
+    "stage": "B1R",
+    "source_file_relative_to_parent": "edgethink_plan_b_outputs/b1r/campaign_b1r_summary.json",
+    "source_file_sha256": "3cc4c57f79dd0e3cec15de725c72bd25d03c86a89c80f62ba872fc7179118936",
+    "sandbox_telemetry": {
+      "backend": "baseten_sandbox_bounded",
+      "network_isolated": false,
+      "sessions_created": 3,
+      "calls_executed": 706,
+      "budget_exceeded_count": 0,
+      "sandbox_wall_seconds": 374.3717,
+      "estimated_cost_usd": 0.00901,
+      "max_cost_usd": 0.1
+    }
+  }
+}

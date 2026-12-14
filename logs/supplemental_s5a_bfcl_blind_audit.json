@@ -1,0 +1,158 @@
+{
+  "schema": "edgethink.supplemental_s5a_bfcl_blind_audit.v1",
+  "sources": [
+    "<owner_supp_reports>/s5a_if_bfcl_scored_h3_qat_4.json",
+    "<owner_supp_reports>/s5a_if_bfcl_scored_google_w4_qat.json",
+    "<owner_supp_reports>/s5a_if_bfcl_scored_stock_bf16.json",
+    "<private_run_bucket>/supp_20261211/s5a/s5a_{h3_qat_4,google_w4_qat,stock_bf16}_standalone.jsonl"
+  ],
+  "category_split_reconciliation_note": "The coarse simple_n=140 / multiple_n=80 / irrelevance_n=80 grouping in owner_scored_aggregate_counts below comes from the preliminary blind aggregate summary. The canonical per-item owner-paired audit in logs/supplemental_s5a_bfcl_owner_paired_sanitized.json (matching scripts/edgethink/build_s5a_datasets.py) reports the authoritative 120 simple / 100 multiple / 80 irrelevance split with identical overall totals (252/300 Stock BF16, 257/300 Google W4 QAT, 270/300 H3-QAT-4).",
+  "owner_gold_accessed": false,
+  "untrained_w4_4_s5a_bfcl300_available": false,
+  "untrained_w4_4_note": "S5A_MODELS = ('h3_qat_4', 'google_w4_qat', 'stock_bf16'); Untrained Stock W4-4 was not run under S5a BFCL-300 (do not mix Frozen-710 BFCL-160 with BFCL-300).",
+  "owner_scored_aggregate_counts": {
+    "stock_bf16": {
+      "standalone_correct": 252,
+      "n": 300,
+      "standalone_pct": 84.0,
+      "fast_core_1retry_correct": 271,
+      "fast_core_1retry_pct": 90.33,
+      "simple_correct": 122,
+      "simple_n": 140,
+      "multiple_correct": 59,
+      "multiple_n": 80,
+      "irrelevance_correct": 71,
+      "irrelevance_n": 80
+    },
+    "google_w4_qat": {
+      "standalone_correct": 257,
+      "n": 300,
+      "standalone_pct": 85.67,
+      "fast_core_1retry_correct": 268,
+      "fast_core_1retry_pct": 89.33,
+      "simple_correct": 128,
+      "simple_n": 140,
+      "multiple_correct": 60,
+      "multiple_n": 80,
+      "irrelevance_correct": 69,
+      "irrelevance_n": 80
+    },
+    "h3_qat_4": {
+      "standalone_correct": 270,
+      "n": 300,
+      "standalone_pct": 90.0,
+      "fast_core_1retry_correct": 270,
+      "fast_core_1retry_pct": 90.0,
+      "simple_correct": 135,
+      "simple_n": 140,
+      "multiple_correct": 63,
+      "multiple_n": 80,
+      "irrelevance_correct": 72,
+      "irrelevance_n": 80
+    }
+  },
+  "blind_completion_structural_audit_n300": {
+    "stock_bf16": {
+      "mode_compliant": 279,
+      "mode_noncompliant_unclosed": 21,
+      "noncompliant_by_cat": {
+        "simple": 11,
+        "multiple": 10,
+        "irrelevance": 0
+      },
+      "malformed_calls": 0,
+      "json_fallback_calls": 0,
+      "undeclared_tool_or_arg": 0,
+      "multi_call_count": 0,
+      "conditional_acc_given_compliant_pct": 90.32
+    },
+    "google_w4_qat": {
+      "mode_compliant": 286,
+      "mode_noncompliant_unclosed": 14,
+      "noncompliant_by_cat": {
+        "simple": 6,
+        "multiple": 5,
+        "irrelevance": 3
+      },
+      "malformed_calls": 0,
+      "json_fallback_calls": 0,
+      "undeclared_tool_or_arg": 0,
+      "multi_call_count": 0,
+      "conditional_acc_given_compliant_pct": 89.86
+    },
+    "h3_qat_4": {
+      "mode_compliant": 300,
+      "mode_noncompliant_unclosed": 0,
+      "noncompliant_by_cat": {
+        "simple": 0,
+        "multiple": 0,
+        "irrelevance": 0
+      },
+      "malformed_calls": 0,
+      "json_fallback_calls": 0,
+      "undeclared_tool_or_arg": 0,
+      "multi_call_count": 1,
+      "conditional_acc_given_compliant_pct": 90.0
+    }
+  },
+  "blind_verified_paired_stats": {
+    "thinking_mode_compliance_n300": {
+      "h3_minus_stock_bf16": {
+        "n": 300,
+        "delta_pp": 7.0,
+        "ci95_pp": [
+          4.3333,
+          10.0
+        ],
+        "both1": 279,
+        "h3_only": 21,
+        "bf16_only": 0,
+        "both0": 0,
+        "mcnemar_exact_p": 1e-06
+      },
+      "h3_minus_google_w4_qat": {
+        "n": 300,
+        "delta_pp": 4.6667,
+        "ci95_pp": [
+          2.3333,
+          7.3333
+        ],
+        "both1": 286,
+        "h3_only": 14,
+        "google_only": 0,
+        "both0": 0,
+        "mcnemar_exact_p": 0.000122
+      }
+    },
+    "irrelevance_accuracy_n80_blind_exact": {
+      "h3_minus_stock_bf16": {
+        "n": 80,
+        "delta_pp": 1.25,
+        "ci95_pp": [
+          0.0,
+          3.75
+        ],
+        "both1": 71,
+        "h3_only": 1,
+        "bf16_only": 0,
+        "both0": 8,
+        "mcnemar_exact_p": 1.0
+      },
+      "h3_minus_google_w4_qat": {
+        "n": 80,
+        "delta_pp": 3.75,
+        "ci95_pp": [
+          -2.5,
+          10.0
+        ],
+        "both1": 67,
+        "h3_only": 5,
+        "google_only": 2,
+        "both0": 6,
+        "mcnemar_exact_p": 0.453125
+      }
+    }
+  },
+  "owner_side_full_n300_paired_script": "owner_s5a_bfcl_paired_audit.py (owner-local outside repo)",
+  "owner_side_note": "Full 300-item paired McNemar/bootstrap on overall correctness and function-selection vs argument-mismatch error counts require owner-isolated s5a_owner_gold.jsonl (never accessed by coding agent). Run owner_s5a_bfcl_paired_audit.py locally to emit logs/supplemental_s5a_bfcl_owner_paired_sanitized.json."
+}

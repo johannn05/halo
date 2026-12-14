@@ -1,0 +1,366 @@
+{
+  "description": "Wave G Pilot 2 data: a ~140-item candidate pool (hard math from OpenR1-Math-220k, quantitative STEM from Nemotron-Science-v1) drawn only from the registered pilot buckets, and a versioned validation_160_v2 from the same sources' validation buckets. Read by scripts/edgethink/wave_g2_pool.py, which reuses wave_g_pool's partition rule, decontamination, rendering and provenance code.",
+  "seed": 20261210,
+  "oversample": 3,
+  "math_answer_max_chars": 60,
+  "stem_answer_max_chars": 60,
+  "question_chars": {
+    "min": 30,
+    "max": 4000
+  },
+  "solution_min_chars": 150,
+  "numeric_tolerance": {
+    "relative": 0.01,
+    "max_relative": 0.05,
+    "rule": "identical to configs/edgethink/wave_g_pool.json: max(1%, half a unit in the gold's last significant digit / |gold|); a gold whose rule exceeds 5% is refused"
+  },
+  "max_tokens": {
+    "stem": 4096,
+    "math": 6144
+  },
+  "request_seed_base": {
+    "pilot2": 9200000,
+    "validation_160_v2": 9300000
+  },
+  "near_duplicate": {
+    "shingle_words": 5,
+    "min_jaccard": 0.5,
+    "min_containment": 0.7,
+    "min_shingles_for_containment": 4
+  },
+  "structural": {
+    "min_tokens": 8,
+    "min_numbers": 4
+  },
+  "partition": {
+    "rule": "bucket = int(sha256(salt + ':' + data.dedup.normalize_prompt_text(source text)) as hex, 16) % buckets (the whole digest); the source text is the question as the source holds it (multiple choice: stem and options as one string). Identical texts land in the same partition whatever source carries them.",
+    "salt": "edgethink/wave_g/partition/v1",
+    "buckets": 100,
+    "ranges": {
+      "pilot_180": [
+        0,
+        34
+      ],
+      "validation_160": [
+        34,
+        67
+      ],
+      "future_scaled": [
+        67,
+        100
+      ]
+    },
+    "note": "The registered Wave G rule, unchanged (a test asserts equality with configs/edgethink/wave_g_pool.json). Pilot 2 draws only from pilot buckets [0, 34) of the new sources and validation_160_v2 only from [34, 67); future scaled candidates [67, 100) are left untouched."
+  },
+  "partitions": {
+    "pilot2": {
+      "range": "pilot_180",
+      "stem": {
+        "chemistry/rqa": 22,
+        "chemistry/mcq": 18,
+        "physics/mcq": 34,
+        "engineering/mcq": 3
+      },
+      "math": {
+        "openr1/olympiads_r1_split": 30,
+        "openr1/olympiads_r1_all": 12,
+        "openr1/cn_contest": 12,
+        "openr1/inequalities_number_theory": 6
+      }
+    },
+    "validation_160_v2": {
+      "range": "validation_160",
+      "stem": {
+        "chemistry/rqa": 23,
+        "chemistry/mcq": 18,
+        "physics/mcq": 35,
+        "engineering/mcq": 4
+      },
+      "math": {
+        "openr1/olympiads_r1_split": 40,
+        "openr1/olympiads_r1_all": 16,
+        "openr1/cn_contest": 16,
+        "openr1/inequalities_number_theory": 8
+      }
+    }
+  },
+  "protocol": {
+    "pilot2": "the Wave G Phase 1 serving and sampling (temperature 1.0, top_p 0.95, top_k 64, thinking on), per-row seed 9,200,000 + i, max_tokens 4096 (stem) or 6144 (math)",
+    "validation_160_v2": "a fixed behavioral screen like validation_160: one sample per item, the same serving and sampling, per-row seed 9,300,000 + i; v1 (artifacts/wave_g/validation_160.jsonl) is preserved unchanged"
+  },
+  "mcq_open_conversion": {
+    "rule": "a quantitative multiple-choice item (every option one number with an optional unit) whose stem poses the quantity without reference to its options is also posed open-ended: answer_type numeric, gold = the keyed option's text, tolerance by numeric_tolerance; the original options and key stay in converted_from_mcq. Otherwise it stays mcq.",
+    "refuse_pattern": "\\b(?:which of the following|the following|closest|best (?:approximates|estimates|represents|describes)|most nearly|approximately which|options?|choices?|listed|above|below)\\b"
+  },
+  "domain_rule": {
+    "origin": "inferred: Nemotron-Science-v1 MCQ rows carry no subject field (uuid, messages, license, used_in, tools only); the RQA subset is chemistry by the dataset card (subset-level native label)",
+    "rule": "count case-insensitive whole-word lexicon hits in the stem (options excluded) per domain; the domain with the most hits wins; a tie or no hit refuses the item; biology and statistics refuse it (out of scope). Engineering lexicon holds applied-system terms only, so textbook circuits, optics and mechanics stay physics",
+    "lexicons": {
+      "engineering": "\\b(?:reactors?|gasifiers?|gasification|distillation|heat exchangers?|turbines?|compressors?|pumps?|pipelines?|nozzles?|boilers?|beams?|trusses?|shafts?|welds?|fatigue|creep|yield strength|tensile|factor of safety|transfer function|controllers?|PID|feedback loop|MOSFETs?|amplifiers?|op-?amps?|transistors?|power plant|thermal efficiency|Rankine|Brayton|combustors?|combustion chamber|packed bed|fluidi[sz]ed bed|membranes?|mass transfer coefficient|throughput|process stream|feed stream|flow ?rate|plant|batch reactor|CSTR|PFR|finite[- ]element|mesh|actuators?|sensors?|electrodes? area|current collector|battery pack|cell stack|fuel cells?|catalytic converter|scale-?up|conversion of the feed|residence time|bubble columns?|drilling|gas holdup|slurr(?:y|ies)|absorbers?|scrubbers?|cyclones?|settling tanks?|stirred[- ]tank|impellers?|bioreactors?)\\b",
+      "economics": "\\b(?:GDP|inflation|interest rate|price elasticity|demand curve|supply curve|marginal (?:cost|revenue|utility)|profit|revenue|net present value|NPV|bond yield|stock price|portfolio|tariffs?|taxes|monopoly|oligopoly|consumer surplus|equilibrium price|discount rate|annuity|depreciation|cost of capital)\\b",
+      "physics": "\\b(?:velocity|speed|acceleration|momentum|force|forces|kinetic energy|potential energy|work done|electric field|magnetic field|charges?|current|voltage|resistors?|resistance|capacitors?|capacitance|inductors?|photons?|wavelength|frequency|quantum|electrons?|protons?|neutrons?|nucle(?:us|i)|relativistic|relativity|lens|refraction|refractive|diffraction|interference|slits?|oscillat\\w*|pendulum|springs?|torque|angular|gravitational|gravity|orbits?|stars?|galax\\w*|black holes?|planets?|Hamiltonian|Lagrangian|spin|laser|plasma|superconduct\\w*|Mach|sound|waves?|optical|magnet\\w*|thermal conductivity|blackbody|radiation|semiconductors?|band ?gap|phonons?|lattice constant|decay|half-life|isotopes?|fission|fusion)\\b",
+      "chemistry": "\\b(?:mol|moles?|molar\\w*|molality|reactions?|equilibrium constant|pH|pKa|pKb|enthalpy|entropy|Gibbs|oxidation|reduction|redox|electrochemical|electrode potential|titration|solutions?|solvents?|solutes?|catalysts?|catalytic|compounds?|chemical bonds?|orbitals?|NMR|IR|spectr\\w*|crystals?|crystalline|unit cell|stoichiometr\\w*|yield|kinetics|rate constant|activation energy|isomers?|organic|ligands?|complex(?:es)?|polymers?|copolymers?|polymeri[sz]ation|monomers?|micelles?|adsorption|buffer|concentration|ppm|density|molecular weight|molar mass|g ?mol|dissociation|vapor pressure|osmotic|colligative|Fox equation|glass[- ]transition|quantum yield|electron affinity|ionization energy|valence electrons|electron counting|oxidation states?)\\b",
+      "biology": "\\b(?:genes?|genetic|DNA|RNA|proteins?|cells?|enzymes?|alleles?|chromosomes?|species|evolution\\w*|metabolic|bacteria\\w*|virus\\w*|immune|neurons?|tissues?|CRISPR|genomes?|codons?|organisms?|patients?|clinical|drug product|dose)\\b",
+      "statistics": "\\b(?:ANOVA|F-statistic|t-test|standard deviation|regression|p-value|confidence interval|chi-square)\\b"
+    },
+    "out_of_scope": [
+      "biology",
+      "statistics"
+    ],
+    "validation": {
+      "procedure": "40 eligible MCQ rows drawn with random.Random(7).sample were labelled by hand and compared (tuning round: 34/40 strict; errors were process-engineering items labelled physics, a statistics item labelled chemistry and an electron-counting item labelled physics; the engineering, chemistry and statistics lexicons were extended once). A fresh 40 drawn with random.Random(11).sample was then labelled by hand without further changes",
+      "reviewer": "the building agent (not a domain expert, no second reviewer)",
+      "fresh_sample_agreement": "35/40 strict (87.5%), 38/40 counting physical-chemistry borderlines as agreement",
+      "error_pattern": "quantum- or computational-chemistry items (basis-set extrapolation, CCSD amplitude, DFT frequency scaling) labelled physics; an electrochemical-device item labelled physics. No textbook physics item was labelled engineering",
+      "quality_notes": "the sample also showed generated items whose data are absent from the stem (an electrochemistry item naming a substrate's potentials that are not given) and one option-text artifact ('11}'): golds and posability of this source are not guaranteed by these rules"
+    }
+  },
+  "sources": {
+    "openr1_math": {
+      "stratum": "math",
+      "repo_id": "open-r1/OpenR1-Math-220k",
+      "revision": "e4e141ec9dea9f8326f4d347be56105859b2bd68",
+      "config": "default",
+      "split": "train",
+      "files": [
+        "data/train-00000-of-00010.parquet",
+        "data/train-00001-of-00010.parquet",
+        "data/train-00002-of-00010.parquet",
+        "data/train-00003-of-00010.parquet",
+        "data/train-00004-of-00010.parquet",
+        "data/train-00005-of-00010.parquet",
+        "data/train-00006-of-00010.parquet",
+        "data/train-00007-of-00010.parquet",
+        "data/train-00008-of-00010.parquet",
+        "data/train-00009-of-00010.parquet"
+      ],
+      "local_file": "default_nogen.parquet",
+      "columns": [
+        "problem",
+        "solution",
+        "answer",
+        "problem_type",
+        "question_type",
+        "source",
+        "uuid",
+        "is_reasoning_complete",
+        "correctness_math_verify",
+        "correctness_llama",
+        "finish_reasons",
+        "correctness_count"
+      ],
+      "fetch": "the listed columns only (generations and messages, about 95% of the bytes, are not downloaded), read by column chunk from the pinned revision; shard and row-in-shard are appended",
+      "configs_inspected": "default (93,733 rows: olympiads, cn_contest, aops_forum, amc_aime, inequalities, olympiads_ref, number_theory), extended (131,396 rows; adds cn_k12 and other easier sources, by the card less difficult), all (both). default is used",
+      "allowed_sources": [
+        "olympiads",
+        "cn_contest",
+        "inequalities",
+        "number_theory"
+      ],
+      "excluded_sources": {
+        "amc_aime": "AMC/AIME competition problems: benchmark-derived (AIME 2024-26 and AMC are evaluation sets)",
+        "aops_forum": "scraped AoPS forum posts: AoPS terms restrict reuse (as in Pilot 1)",
+        "olympiads_ref": "official olympiad problem sets with reference solutions: the pool Omni-MATH and OlympiadBench draw evaluation items from"
+      },
+      "question_types": [
+        "math-word-problem"
+      ],
+      "difficulty_proxy": "DeepSeek-R1's Math-Verify pass fraction over the row's 2-6 generations: 'r1_split' when some but not all generations are verified correct, 'r1_all' when all are. A property of R1, not of H3-QAT-4; Pilot 1 showed an 8B solve-rate band did not predict this student's difficulty, so this is a proxy to be checked by the Pilot 2 rollouts",
+      "cells": {
+        "openr1/olympiads_r1_split": {
+          "sources": [
+            "olympiads"
+          ],
+          "r1": "split"
+        },
+        "openr1/olympiads_r1_all": {
+          "sources": [
+            "olympiads"
+          ],
+          "r1": "all"
+        },
+        "openr1/cn_contest": {
+          "sources": [
+            "cn_contest"
+          ],
+          "r1": "any"
+        },
+        "openr1/inequalities_number_theory": {
+          "sources": [
+            "inequalities",
+            "number_theory"
+          ],
+          "r1": "any"
+        }
+      },
+      "licence": "apache-2.0 (dataset card)",
+      "upstream": "problems and reference solutions from AI-MO/NuminaMath-1.5 (olympiads: scraped olympiad sites; cn_contest: Chinese contest papers, translated; inequalities and number_theory: problem-book collections); answers extracted from those solutions",
+      "solutions": "reference_solution = the NuminaMath-1.5 solution text (upstream, scraped and partly machine-translated, not model-generated by OpenR1). Worked traces in 'generations' are DeepSeek-R1 outputs (16k-token limit), verified by Math-Verify against the answer; their indices are recorded, their text is not copied",
+      "redistribution": "dataset-level Apache-2.0; the NuminaMath-1.5 constituents (scraped olympiad and contest sites, Chinese exam papers) carry their own terms, not cleared. DeepSeek-R1 outputs are MIT-licensed by DeepSeek. Internal screening: usable. Publishing or training-data redistribution: unresolved",
+      "attribution": "Hugging Face open-r1 (OpenR1-Math-220k, Apache-2.0); AI-MO NuminaMath-1.5; DeepSeek-R1",
+      "training_use": "permitted by the card licence for the dataset as compiled; underlying third-party problem rights not cleared (flag)"
+    },
+    "nemotron_science_mcq": {
+      "stratum": "stem",
+      "repo_id": "nvidia/Nemotron-Science-v1",
+      "revision": "8c656d058a5646c5a9af8c1902e645d0fc087eef",
+      "split": "MCQ",
+      "file": "data/MCQ.jsonl",
+      "file_bytes": 1785449601,
+      "sample": {
+        "chunks": 192,
+        "chunk_bytes": 2097152,
+        "rule": "chunk k reads chunk_bytes from byte floor(file_bytes * k / chunks); the partial first line of each chunk (except at offset 0) and the partial last line are dropped; every kept line records its byte offset and the SHA-256 of its bytes"
+      },
+      "local_file": "MCQ_sample.jsonl",
+      "licence": "cc-by-4.0 (dataset card)",
+      "upstream": "synthetic: GPQA-style questions generated by NVIDIA (card: 'improves on the STEM portion of Nemotron-Post-Training-Dataset-v1'), some framed on research-paper contexts; no subject field",
+      "solutions": "model-generated: the assistant turn (reasoning_content and answer) is GPT-OSS-120B's (card); the key is that single answer's letter. No independent gold: the label is one model's answer",
+      "redistribution": "CC BY 4.0: redistribution and training allowed with attribution and a licence notice; the card states 'ready for commercial use'. Questions are synthetic (no third-party question rights asserted), but GPT-OSS-120B output terms (Apache-2.0 model) and possible similarity to GPQA-style public items are not independently cleared",
+      "attribution": "NVIDIA, Nemotron-Science-v1, CC BY 4.0",
+      "training_use": "permitted by the card (intended for supervised training)"
+    },
+    "nemotron_science_rqa": {
+      "stratum": "stem",
+      "repo_id": "nvidia/Nemotron-Science-v1",
+      "revision": "8c656d058a5646c5a9af8c1902e645d0fc087eef",
+      "split": "RQA",
+      "file": "data/RQA.jsonl",
+      "file_bytes": 816024116,
+      "sample": {
+        "chunks": 32,
+        "chunk_bytes": 2097152,
+        "rule": "as for MCQ"
+      },
+      "local_file": "RQA_sample.jsonl",
+      "prompt_prefix_pattern": "^\\s*Solve the following problem\\.[^\\n]*\\n\\s*\\n",
+      "prompt_prefix_note": "every sampled RQA prompt opens with 'Solve the following problem. Make sure to put the answer (and only answer) inside <BS>oxed{}.' (the source holds a backspace character for '\\b'); that instruction line is removed, the boxed instruction of the frozen math prompt is used instead",
+      "licence": "cc-by-4.0 (dataset card)",
+      "upstream": "synthetic chemistry questions (card), many as one sub-question of a longer generated context",
+      "solutions": "model-generated: GPT-OSS-120B (card); gold = the single boxed answer of that one response. No independent gold",
+      "domain": "chemistry (subset-level label from the dataset card)",
+      "redistribution": "CC BY 4.0 as for MCQ",
+      "attribution": "NVIDIA, Nemotron-Science-v1, CC BY 4.0",
+      "training_use": "permitted by the card"
+    }
+  },
+  "sources_inspected_not_used": {
+    "nvidia/Nemotron-Post-Training-Dataset-v1": {
+      "revision": "74e23eb6f830fef4a9e96a92f6f6262214cbb9a8",
+      "licence": "cc-by-4.0",
+      "findings": "stem split: 20.66 M rows in 660 parquet shards (about 180 MB each), every response DeepSeek-R1-0528 (reasoning on), several responses per prompt; fields uuid, license, generator, version, category, reasoning, messages, metadata. metadata.expected_answer exists only in about the first 85 shards and is a letter (multiple choice) on every sampled row; shards 90-659 carry no expected answer. No subject field. Quantitative questions (all options numbers) were about 1% of sampled prompts, except one engineering/chemistry block (shard 85: 627 of 4,493 prompts) that has no expected answer; shards 20-80 show options split one character per line ('Options:\\n- A\\n- :'). Sampled shard-85 quantitative items were textbook-easy (molecular weight of ethanol, buffer pH)",
+      "reason": "no checkable gold beyond R1's own answers on the quantitative block, broken option formatting elsewhere, and multi-GB reads to find enough quantitative items; Nemotron-Science-v1 MCQ supersedes its STEM portion with GPT-OSS-120B traces (card)"
+    },
+    "nvidia/OpenMathReasoning": {
+      "reason": "not inspected: the optional source was skipped because OpenR1-Math-220k fills the math quota with verified R1 traces; its provenance (AoPS forum problems, CC BY 4.0) would need the AoPS question to be resolved first"
+    }
+  },
+  "extra_references": {
+    "GPQA-extended": {
+      "repo_id": "Wanfq/gpqa",
+      "revision": "03ff68d77f7a4103ae2bf72fb099d358f6308b65",
+      "files": [
+        "gpqa_extended.csv"
+      ],
+      "text": "Question",
+      "note": "public ungated mirror of Idavidrein/gpqa (CC BY 4.0); extended (546) is a superset of main (448) and diamond (198)"
+    },
+    "SuperGPQA": {
+      "repo_id": "m-a-p/SuperGPQA",
+      "revision": "4430d4458112c7d4497fdcf94d7cc223313d6acf",
+      "files": [
+        "SuperGPQA-all.jsonl"
+      ],
+      "text": "question"
+    },
+    "TheoremQA": {
+      "repo_id": "TIGER-Lab/TheoremQA",
+      "revision": "a340b1782960a712843aae3ed25f1e013cc008a5",
+      "files": [
+        "data/test-00000-of-00001.parquet"
+      ],
+      "text": "Question"
+    },
+    "SciBench": {
+      "repo_id": "xw27/scibench",
+      "revision": "93931252bc1b71d495e67390235940643d926958",
+      "files": [
+        "atkins.json",
+        "calculus.json",
+        "chemmc.json",
+        "class.json",
+        "diff.json",
+        "fund.json",
+        "matter.json",
+        "quan.json",
+        "stat.json",
+        "thermo.json"
+      ],
+      "text": "problem_text"
+    }
+  },
+  "prior_wave_g_references": {
+    "dev": {
+      "wave_g/validation_160": "artifacts/wave_g/validation_160.jsonl"
+    },
+    "train": {
+      "wave_g/pilot_180": "artifacts/wave_g/pilot_180.jsonl",
+      "wave_g/selected_and_reserve": "artifacts/wave_g/sealed_candidates.jsonl"
+    }
+  },
+  "licence_table": [
+    {
+      "source": "open-r1/OpenR1-Math-220k (default)",
+      "revision": "e4e141ec9dea9f8326f4d347be56105859b2bd68",
+      "licence": "Apache-2.0 (card)",
+      "upstream": "AI-MO/NuminaMath-1.5 problems and solutions (scraped olympiad sites, Chinese contest papers)",
+      "worked_solutions": "reference_solution: upstream NuminaMath text (not model-generated); verified traces: DeepSeek-R1 (MIT outputs), indices only",
+      "gold": "NuminaMath answer, confirmed by Math-Verify on at least one complete R1 trace",
+      "attribution": "required by Apache-2.0 notice: OpenR1-Math-220k (Hugging Face), NuminaMath-1.5 (AI-MO), DeepSeek-R1",
+      "cleared": "dataset compilation licence only",
+      "not_cleared": "third-party rights in scraped problems and solutions",
+      "training_use": "licence permits; upstream rights unresolved (owner decision)",
+      "redistribution_cleared": false
+    },
+    {
+      "source": "nvidia/Nemotron-Science-v1 (MCQ)",
+      "revision": "8c656d058a5646c5a9af8c1902e645d0fc087eef",
+      "licence": "CC BY 4.0 (card)",
+      "upstream": "synthetic GPQA-style questions generated by NVIDIA; no subject field",
+      "worked_solutions": "GPT-OSS-120B response (model-generated, single sample)",
+      "gold": "that response's letter (no independent gold)",
+      "attribution": "required: 'Nemotron-Science-v1, NVIDIA, CC BY 4.0' with a licence link and an indication of changes (items were re-posed, some open-ended)",
+      "cleared": "CC BY 4.0 permits copying, adaptation, commercial use and training with attribution",
+      "not_cleared": "possible closeness of generated items to GPQA-style public items; gold correctness",
+      "training_use": "permitted by the card",
+      "redistribution_cleared": false
+    },
+    {
+      "source": "nvidia/Nemotron-Science-v1 (RQA)",
+      "revision": "8c656d058a5646c5a9af8c1902e645d0fc087eef",
+      "licence": "CC BY 4.0 (card)",
+      "upstream": "synthetic chemistry questions (card)",
+      "worked_solutions": "GPT-OSS-120B response (model-generated, single sample)",
+      "gold": "that response's single boxed value (no independent gold)",
+      "attribution": "as for MCQ",
+      "cleared": "as for MCQ",
+      "not_cleared": "gold correctness",
+      "training_use": "permitted by the card",
+      "redistribution_cleared": false
+    },
+    {
+      "source": "nvidia/Nemotron-Post-Training-Dataset-v1 (stem)",
+      "revision": "74e23eb6f830fef4a9e96a92f6f6262214cbb9a8",
+      "licence": "CC BY 4.0 (card)",
+      "upstream": "prompts 'from public and open corpus or synthetically generated'; responses DeepSeek-R1-0528 / Qwen3-235B",
+      "worked_solutions": "DeepSeek-R1-0528",
+      "gold": "metadata.expected_answer (letters, early shards only)",
+      "attribution": "n/a (not used)",
+      "cleared": "n/a",
+      "not_cleared": "n/a",
+      "training_use": "n/a: inspected, not used",
+      "redistribution_cleared": false
+    }
+  ],
+  "licence_table_note": "redistribution_cleared stays false on every item until the owner decides: a permissive card licence does not clear underlying third-party questions (OpenR1/NuminaMath), and model-generated golds (Nemotron) are labels, not verified answers"
+}

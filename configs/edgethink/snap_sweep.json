@@ -1,0 +1,205 @@
+{
+  "what": "Diagnostic sweeps without training. First: Run C's BF16 master weights served as they are and snapped per module kind, and the stock model snapped to W4. Second: the stock model snapped to W3 with a clipped scale per group (mse) and at group size 32, to W3 with W4 on some kinds, and its W4 snap on the two suites the first sweep left out. Third: the stock model snapped with W4 on attention and down_proj and a clipped W3 scale on gate_proj and up_proj. The active grid (W3, group size 64, absmax scales, every decoder linear) is not changed by any of it. Fourth: the stock model snapped to W3 at group size 32, and with W4 on attention and down_proj, with each clipped W3 scale chosen on the squared error weighted by the mean squared activation of every input channel (act); calibration_jobs names the variants one calibration job snaps and probes and those it also serves.",
+  "remote_dir": "gate4_mixed_sweep",
+  "default_bits": 3,
+  "group_size": 64,
+  "suites": [
+    "mmlu_pro_non_math",
+    "dev_math"
+  ],
+  "sources": {
+    "runC_master": {
+      "bucket_path": "checkpoints/runC_master_bf16"
+    },
+    "stock": {
+      "model": "google/gemma-4-E4B-it",
+      "revision": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c"
+    }
+  },
+  "variants": {
+    "runC_master_bf16": {
+      "source": "runC_master",
+      "bits": null
+    },
+    "runC_w4_attn": {
+      "source": "runC_master",
+      "bits": {
+        "attention": 4
+      }
+    },
+    "runC_w4_o_down": {
+      "source": "runC_master",
+      "bits": {
+        "o_proj": 4,
+        "down_proj": 4
+      }
+    },
+    "runC_w4_attn_down": {
+      "source": "runC_master",
+      "bits": {
+        "attention": 4,
+        "down_proj": 4
+      }
+    },
+    "runC_w4_mlp": {
+      "source": "runC_master",
+      "bits": {
+        "mlp": 4
+      }
+    },
+    "runC_w4_all": {
+      "source": "runC_master",
+      "bits": {
+        "attention": 4,
+        "mlp": 4
+      }
+    },
+    "stock_w4_ptq_g64": {
+      "source": "stock",
+      "bits": {
+        "attention": 4,
+        "mlp": 4
+      }
+    },
+    "stock_w3_mse_g64": {
+      "source": "stock",
+      "bits": {},
+      "group_size": 64,
+      "calibration": "mse"
+    },
+    "stock_w3_ptq_g32": {
+      "source": "stock",
+      "bits": {},
+      "group_size": 32,
+      "calibration": "rtn"
+    },
+    "stock_w3_mse_g32": {
+      "source": "stock",
+      "bits": {},
+      "group_size": 32,
+      "calibration": "mse"
+    },
+    "stock_w4_o_down": {
+      "source": "stock",
+      "bits": {
+        "o_proj": 4,
+        "down_proj": 4
+      },
+      "group_size": 64,
+      "calibration": "rtn"
+    },
+    "stock_w4_attn_down": {
+      "source": "stock",
+      "bits": {
+        "attention": 4,
+        "down_proj": 4
+      },
+      "group_size": 64,
+      "calibration": "rtn"
+    },
+    "stock_w4_mlp": {
+      "source": "stock",
+      "bits": {
+        "mlp": 4
+      },
+      "group_size": 64,
+      "calibration": "rtn"
+    },
+    "stock_w4_ptq_g64_ifeval_bfcl": {
+      "source": "stock",
+      "bits": {
+        "attention": 4,
+        "mlp": 4
+      },
+      "group_size": 64,
+      "calibration": "rtn",
+      "suites": [
+        "ifeval",
+        "bfcl_tool_use"
+      ]
+    },
+    "stock_w4_attn_down_mse": {
+      "source": "stock",
+      "bits": {
+        "attention": 4,
+        "down_proj": 4
+      },
+      "group_size": 64,
+      "calibration": "rtn",
+      "calibration_by_kind": {
+        "gate_proj": "mse",
+        "up_proj": "mse"
+      }
+    },
+    "stock_w3_act_g32": {
+      "source": "stock",
+      "bits": {},
+      "group_size": 32,
+      "calibration": "act"
+    },
+    "stock_w4_attn_down_act": {
+      "source": "stock",
+      "bits": {
+        "attention": 4,
+        "down_proj": 4
+      },
+      "group_size": 64,
+      "calibration": "rtn",
+      "calibration_by_kind": {
+        "gate_proj": "act",
+        "up_proj": "act"
+      }
+    }
+  },
+  "jobs": {
+    "sweep1": [
+      "runC_master_bf16",
+      "runC_w4_attn",
+      "runC_w4_o_down"
+    ],
+    "sweep2": [
+      "runC_w4_attn_down",
+      "runC_w4_mlp",
+      "runC_w4_all",
+      "stock_w4_ptq_g64"
+    ],
+    "stock_cliff_a": [
+      "stock_w3_mse_g64",
+      "stock_w3_ptq_g32",
+      "stock_w3_mse_g32"
+    ],
+    "stock_cliff_b": [
+      "stock_w4_o_down",
+      "stock_w4_attn_down",
+      "stock_w4_mlp"
+    ],
+    "stock_w4_ret": [
+      "stock_w4_ptq_g64_ifeval_bfcl"
+    ],
+    "stock_attn_down_mse": [
+      "stock_w4_attn_down_mse"
+    ]
+  },
+  "calibration_jobs": {
+    "act_sanity": {
+      "probe": [
+        "stock_w4_attn_down_act"
+      ],
+      "serve": []
+    },
+    "act_full": {
+      "probe": [
+        "stock_w3_ptq_g32",
+        "stock_w3_mse_g32",
+        "stock_w3_act_g32",
+        "stock_w4_attn_down",
+        "stock_w4_attn_down_mse",
+        "stock_w4_attn_down_act"
+      ],
+      "serve": [
+        "stock_w3_act_g32",
+        "stock_w4_attn_down_act"
+      ]
+    }
+  }
+}

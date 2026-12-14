@@ -1,0 +1,602 @@
+{
+  "schema": "edgethink.plan_b_final300_pre_reveal_freeze.v2",
+  "frozen_utc": "2026-12-10T22:45:00Z",
+  "status": "IMMUTABLE_PRE_REVEAL_FREEZE_COMMITTED_PRIOR_TO_OWNER_SEED_AND_FINAL300_GENERATION",
+  "accepted_baseline_private_commit": "3108a6f8ff94321797c84f4a3f7d2e7a83aa9030",
+  "parent_private_commit": "b894d38e796cc015f5801ab7d915dcaa5541e8aa",
+  "halo_pin": {
+    "halo_version": "1.3.0",
+    "serving_image": "public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0",
+    "base_commit": "e4048dd7cbbfbc71dacf58281fa0f9063675af9f",
+    "private_branch": "origin/work",
+    "competition_cutoff_utc": "2026-12-14T07:59:00Z",
+    "competition_cutoff_pt": "2026-12-13T23:59:00-08:00",
+    "internal_submission_target_est": "2026-12-13T12:00:00-05:00",
+    "final_review": false
+  },
+  "owner_isolation_and_pre_reveal_protocol": {
+    "final300_seed_known_at_freeze": false,
+    "final300_generated_at_freeze": false,
+    "owner_generates_final300_locally_post_freeze": true,
+    "owner_target_directory_outside_git": "../edgethink_final300_sealed",
+    "agent_receives_only_blind_jsonl_and_sha256": true,
+    "gold_labels_isolated_until_both_b2_and_b3_complete": true,
+    "strict_b2_to_b3_outcome_isolation": "After B2 finishes, inspect ONLY operational completion (1,200/1,200 rows, 0 request errors, model digests, c0 SHA-256 parity) and launch B3 immediately; keep all Final-300 accuracy outcomes unexamined until BOTH B2 and B3 complete.",
+    "zero_gold_or_prompts_printed_or_committed": true,
+    "contamination_failure_protocol": "If 5-level non-sealed contamination or template-family overlap check fails, follow frozen protocol strictly; never manually curate, filter, or regenerate questions based on anticipated or observed model performance.",
+    "known_frozen_generator_seed_edge_case": "In frozen edgethink_eval_suite.py:1061-1068, fin_if_letter_freq_no_commas can occasionally raise SuiteVerificationError if the chosen seed draws letter 'r' with n>=8 on a low-'r' topic; if triggered before any model inference, owner increments --final-seed by +1 without modifying the frozen generator."
+  },
+  "billing_and_storage_prerequisites": {
+    "owner_live_hf_dashboard_balance_confirmed": true,
+    "owner_live_hf_dashboard_balance_usd": 59.59,
+    "owner_live_hf_dashboard_reconciled_utc": "2026-12-10T22:40:00Z",
+    "previous_reconstructed_total_hf_usd": 32.41,
+    "discrepancy_vs_previous_ledger_usd": 27.18,
+    "double_counting_of_previously_released_12_43_prevented": true,
+    "reconciliation_summary": "Owner verified live HF dashboard balance is $59.59 (superseding the entire $32.41 reconstructed total = $12.41 dev + $20.00 protected; previously released $12.43 is NOT double-counted). Live HF REST API audit across all 158 historical jobs (2026-12-02..2026-12-10, 0 active) sums to $92.7176 runningSecs list price ($98.2207 totalSecs), vs original $150.00 prepaid grant (+ early $10 starter grant referenced Dec 3). Most of the +$27.18 surplus reflects ~$24.84 conservative under-counting already present in the Dec 8 intermediate ledger baseline ($53.06 vs $77.90 actual remaining on $150 after Dec 7); a conservative unsettled-charge floor accounts for possible dashboard lag on the latest Dec 10 B1-R job ($1.3047) or full Dec 10 jobs ($6.9544).",
+    "all_time_hf_jobs_count": 158,
+    "all_time_hf_jobs_running_list_usd": 92.7176,
+    "all_time_hf_jobs_total_list_usd": 98.2207,
+    "dec10_hf_jobs_running_usd": 6.9002,
+    "dec10_hf_jobs_total_usd": 6.9544,
+    "hf_account_billing_mode": "prepaid",
+    "hf_account_period_end_utc": "2027-01-01T00:00:00Z",
+    "hf_account_spend_limit_reached": false,
+    "hf_jobs_eligibility_verified": true,
+    "protected_hf_reserve_usd": 20.0,
+    "nominal_available_non_personal_hf_research_usd": 39.59,
+    "conservative_available_after_b1r_lag_usd": 38.29,
+    "conservative_available_after_all_dec10_lag_usd": 32.64,
+    "post_b2_b3_cap_nominal_remaining_hf_usd": 31.19,
+    "post_b2_b3_expected_nominal_remaining_hf_usd": 33.84,
+    "protected_modal_reserve_usd": 30.0,
+    "modal_final_val_reserve_usd": 9.0,
+    "modal_dev_estimate_usd": 8.78,
+    "baseten_model_api_estimate_usd": 98.48,
+    "baseten_sandbox_estimate_usd": 99.97,
+    "personal_funds_authorized_usd": 0.0,
+    "modal_spend_authorized_usd": 0.0,
+    "baseten_model_api_spend_authorized_usd": 0.0,
+    "ledger_post_b1r_non_personal_hf_dev_estimate_usd": 12.41,
+    "live_hf_storage_checked_utc": "2026-12-10T22:39:00Z",
+    "live_hf_bucket_bytes": 69383421523,
+    "live_hf_bucket_gb": 69.3834,
+    "live_hf_bucket_private": true,
+    "live_hf_bucket_cap_gb": 82.5,
+    "live_hf_repos_gb": 23.8107,
+    "live_hf_conservative_total_gb": 93.1941,
+    "live_hf_conservative_total_cap_gb": 95.0,
+    "live_hf_remaining_headroom_gb": 1.8059,
+    "additional_compute_credits_expand_storage": false,
+    "projected_b2_plus_b3_incremental_gb": 0.25,
+    "artifact_deletions_allowed": false,
+    "active_hf_jobs_verified_zero": true
+  },
+  "frozen_b1r_v2_policies": {
+    "calibration_screening_job_id": "6b1a481127757469b971ebe4",
+    "calibration_screening_role": "engineering_policy_screening_pilot_not_definitive_statistical_validation",
+    "calibration_screening_passed_checks": "10/10",
+    "calibration_screening_settled_hf_usd": 1.3047,
+    "calibration_screening_settled_hf_running_usd": 1.2994,
+    "calibration_screening_settled_baseten_sandbox_usd": 0.00901,
+    "calibration_pool_fresh_cal36": {
+      "seed": 2026121136,
+      "n_items": 36,
+      "n_reasoning": 22,
+      "dev_sha256": "1a69e286d1b01b24960e30e9ede78fd26226bbe343cea9fc60a993a8173334a9",
+      "blind_sha256": "103aad9a6fc1c7bfd8621afabaec223fe76397d976ab66afca372c33d981e432"
+    },
+    "policy_invariants": {
+      "enable_self_critique": false,
+      "default_deep_mode": "no_critique_selection",
+      "use_two_stage_p3072": false,
+      "primary_balanced_mode": "completed_first_answer_c0_shared_nested_pool",
+      "balanced_verify_mode": "verify_c0_and_active",
+      "sufficient_final_confirmation_only_early_stopping": true,
+      "zero_partial_only_early_stops": true,
+      "existing_structural_instruction_repair_preserved": true,
+      "existing_bounded_deterministic_verification_preserved": true,
+      "p3072_primary_retired": true
+    },
+    "models": {
+      "h3_qat_4": {
+        "policy_path": "configs/edgethink/frozen_policies_b1r/frozen_policy_b1r_h3_qat_4.json",
+        "policy_sha256": "ef7feea90be2ab2460b5009fa644dc03abed73e34bdea9d9043851f622fe6f5d",
+        "file_sha256": "a03f09ebda4b700680e0dbcbd7d579d68b4775a2fa42a3e2a97f3ed1944e7249",
+        "selector": "majority",
+        "abort_score_threshold": 0.35,
+        "checkpoint_p": 3072,
+        "enable_self_critique": false,
+        "use_two_stage_p3072": false,
+        "balanced_verify_mode": "verify_c0_and_active"
+      },
+      "google_w4_qat": {
+        "policy_path": "configs/edgethink/frozen_policies_b1r/frozen_policy_b1r_google_w4_qat.json",
+        "policy_sha256": "10460a82a481193d278b968ab5c4d0d0e09e71a1b5367069a06334612c46337f",
+        "file_sha256": "dcf117aa847735709bf2de7724f8a3e204d9ee081ebd85dff868d9d3e34f5a4e",
+        "selector": "majority",
+        "abort_score_threshold": 0.35,
+        "checkpoint_p": 3072,
+        "enable_self_critique": false,
+        "use_two_stage_p3072": false,
+        "balanced_verify_mode": "verify_c0_and_active"
+      },
+      "stock_bf16": {
+        "policy_path": "configs/edgethink/frozen_policies_b1r/frozen_policy_b1r_stock_bf16.json",
+        "policy_sha256": "042ae41158869ed782e14ec7510493452fc8fa6707b400f542d106f14d2b4e7c",
+        "file_sha256": "f53942aa465e7d9a7c9438b1d775048e9cd23373ea8b74214de640a61be440e7",
+        "selector": "majority",
+        "abort_score_threshold": 0.35,
+        "checkpoint_p": 3072,
+        "enable_self_critique": false,
+        "use_two_stage_p3072": false,
+        "balanced_verify_mode": "verify_c0_and_active"
+      }
+    }
+  },
+  "preserved_original_failed_b1_record": {
+    "hf_job_id": "6b1a0cb327757469b97134f4",
+    "completed_utc": "2026-12-10T02:57:58Z",
+    "settled_hf_usd": 1.6615,
+    "settled_baseten_sandbox_usd": 0.0178,
+    "n_items": 72,
+    "gate_passed": false,
+    "advance_to_b3_b4_eligible": false,
+    "failed_checks": {
+      "live_cancellation_overhead_ok": {
+        "passed": false,
+        "measured_pct": 13.34,
+        "threshold_pct": 12.0
+      },
+      "beats_or_matches_random_allocation": {
+        "passed": false,
+        "controller_minus_matched_random_items": -3
+      }
+    },
+    "flagship_negative_results_preserved_verbatim": {
+      "balanced_core_strict_acc": 0.81944,
+      "balanced_verified_strict_acc": 0.80556,
+      "matched_random_strict_acc": 0.86111,
+      "deep_core_strict_acc": 0.80556,
+      "deep_verified_strict_acc": 0.86111,
+      "balanced_verified_sandbox_calls": 0,
+      "verified_net_rescued_over_core": -1
+    },
+    "preserved_original_b1_policy_sha256": {
+      "h3_qat_4": "f293cd5f8aa0dee392370e3c582087f636812c7cb5252fe70498ab191e5eaaf0",
+      "google_w4_qat": "fcb7b2bf211caada6f30f77e26f3905572ea007eb228066ce6022825b242379d",
+      "stock_bf16": "7458701c3d965f227bd3fa18963284d4474b489428f24d5d68cfb33ddf700ea3"
+    }
+  },
+  "frozen_verifier_and_graders_verbatim": {
+    "modified_since_b1r_screening": false,
+    "baseten_fixed_runner_sha256": "8ba2ecdcf00450abf2b0f5c1f0af22761e8054ac56a9850a8575f0573402c83f",
+    "baseten_fixed_runner_note": "Identical byte-for-byte since commit 3d0c4803; commit 1822a70a added only host-side BasetenBoundedToolExecutor.max_cost_usd guard strictly after # _HOST_ONLY_BEGIN_.",
+    "files": {
+      "generator_and_suite": {
+        "path": "scripts/edgethink/edgethink_eval_suite.py",
+        "sha256": "162f16f4178f4dc27d2b6a2ebe7d58c492ea7c80898a77ef74e64846b480b982"
+      },
+      "math_parser_and_grader": {
+        "path": "evaluation/parsing.py",
+        "sha256": "a24d9d1d1d78de71ac4421cc2f4de3cbdf080953b8bff793e673eeb18e88dc25"
+      },
+      "ifeval_and_bfcl_grader": {
+        "path": "evaluation/general_retention.py",
+        "sha256": "e7a82cd0cea40501741e4cbb4ca9819d8c7b1d3d1e3d753ccbeb680dbc75e12b"
+      },
+      "stem_numeric_unit_grader": {
+        "path": "scripts/edgethink/wave_g_verify.py",
+        "sha256": "c0394e75b633dc67359312ead2ea2e9e14eb54d7aa1a1f48393a4598ad3655c4"
+      },
+      "relaxed_math_reader": {
+        "path": "scripts/edgethink/unboxed_answer_audit.py",
+        "sha256": "153876d6cc801f715a523d8ab34582758926c059112e58b50b8e8f5c09e0d771"
+      },
+      "trusted_sandbox_dispatcher": {
+        "path": "scripts/edgethink/verified_solver.py",
+        "sha256": "2a67c81c2e61a1257093bc8feee6098e357dcfa616efbcb8dfd4f4ef86944859",
+        "pre_1822a70a_eval_freeze_sha256": "9e1c8e92d2d0ad6bbf2fb3a2a8fd77bf811dbd2b7ba511675721cd0d245efdd2"
+      },
+      "live_controller_and_verifier_runner": {
+        "path": "scripts/edgethink/edgethink_live_runner.py",
+        "sha256": "04ddef2d80ce22cc3bf4c1531c13c2643ef361b6b6607290b7a7655c566388a5"
+      }
+    },
+    "orchestration_and_reporting_script_pins": {
+      "plan_b_campaign": {
+        "path": "scripts/edgethink/plan_b_campaign.py",
+        "sha256": "3297ec01c2fc85ce29b4fff7f62d39489aaaa572e4805da7bdc5f87b23cde632"
+      },
+      "plan_b_bundles": {
+        "path": "scripts/edgethink/plan_b_bundles.py",
+        "sha256": "d19140c6af69911b36039e80d89f5368f8ca3b7c92a44db29b4b74fbc34db383"
+      },
+      "plan_b_report": {
+        "path": "scripts/edgethink/plan_b_report.py",
+        "sha256": "955a11b8de8c1815358d65d56eeac95af4c2ba8c92bd0120cfc20dced482e835"
+      },
+      "verify_final300_owner_bundle": {
+        "path": "scripts/edgethink/verify_final300_owner_bundle.py",
+        "sha256": "146e0f6ec367f09b858870e0152685ed5e3faf174f66d3ac413e06df4757996c"
+      }
+    },
+    "known_numerical_tolerance_limitation_disclosed_honestly": {
+      "edge_case_item": "cal36f-stem-cal_ohms_series_parallel-001",
+      "exact_physics_value_A": 0.10681979,
+      "rounded_3dp_gold": "0.107 A",
+      "candidate_value_A": 0.108,
+      "grader_relative_error_vs_rounded_gold_pct": 0.9346,
+      "grader_verdict": "strict_correct=True (within 1.0% relative tolerance of rounded 0.107 A)",
+      "verifier_relation": "I * (113.0 + (24.0 * 73.0) / (24.0 + 73.0)) == 14.0",
+      "verifier_lhs": 14.154680412371134,
+      "verifier_rhs": 14.0,
+      "verifier_abs_residual": 0.1546804123711336,
+      "verifier_threshold_at_tol_0_01": 0.14154680412371134,
+      "verifier_verdict": "falsified (1.093% residual vs exact unrounded physics vs 1.0% verify_substitution bound)",
+      "b1r_occurrences_on_h3_qat_4_deep_verified": 3,
+      "b1r_accuracy_regressions": 0,
+      "disposition": "Preserved verifier verbatim per freeze discipline; NOT fixed after screening; rounding-boundary edge case documented transparently."
+    }
+  },
+  "frozen_model_arms": {
+    "b2_standalone_4models": [
+      "h3_qat_4",
+      "stock_bf16",
+      "google_w4_qat",
+      "trained_w4_4"
+    ],
+    "trained_w4_4_included_in_b2": true,
+    "b3_revised_3models": [
+      "h3_qat_4",
+      "stock_bf16",
+      "google_w4_qat"
+    ],
+    "checkpoints": {
+      "h3_qat_4": {
+        "display_name": "H3-QAT-4 (Frozen Standalone Flagship)",
+        "source_kind": "hf_hub",
+        "repo_id": "johannn05/edgethink-h3-qat-4-fallback",
+        "revision": "efeda5974ca1189180f07943d4ba3b6d3d1e69eb",
+        "public_mirror_repo_id": "johannn05/edgethink-gemma4-e4b-h3-qat-4",
+        "public_mirror_revision": "eaad65b60fe31dfd12a1c01374808e6a6cc85571",
+        "model_safetensors_sha256": "83f8829ee1717ec91813cb78ab9bf2711674aaf1e0fb0cae8e340af487f1d0a3",
+        "model_safetensors_bytes": 5914469108,
+        "served_decoder_sha256": "441ddfb22139c50df4ba68a8edb5a35d91888688cd81ac4c1d8848a4cbe27dfe"
+      },
+      "stock_bf16": {
+        "display_name": "Stock BF16 (google/gemma-4-E4B-it)",
+        "source_kind": "hf_hub",
+        "repo_id": "google/gemma-4-E4B-it",
+        "revision": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c",
+        "model_safetensors_sha256": "cfbd3d2f1cd71bd471c37fe2bf8546d5028d41e5736f64e1ca6c6b8893125503",
+        "model_safetensors_bytes": 15992595884
+      },
+      "google_w4_qat": {
+        "display_name": "Google Official W4 QAT (W4A16 Marlin)",
+        "source_kind": "hf_hub",
+        "repo_id": "google/gemma-4-E4B-it-qat-w4a16-ct",
+        "revision": "6cd26aaa2357fb2bad8c51699a7558a4d1a965bb",
+        "model_safetensors_sha256": "19d89d2a4b3e401a3eae75ec08ab112810421a036c91d8c8226b686be7fe0c5d",
+        "model_safetensors_bytes": 11513861828
+      },
+      "trained_w4_4": {
+        "display_name": "Trained W4-4 (conv_w4_marlin_ple_int4)",
+        "source_kind": "bucket_master_repack",
+        "base_repo_id": "google/gemma-4-E4B-it",
+        "base_revision": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c",
+        "bucket_master_subpath": "conv_w4_23/train/decoder_master.safetensors",
+        "expected_master_sha256": "acb4226fb2416cbc4b5748367d495876765b3a37fb28c3cda50af6d7b18c9b55",
+        "repack_config": "conv_w4_marlin_ple_int4",
+        "model_safetensors_sha256": "370075de98553c2ea266d3f24be615dfdbac8743d3db9c1331532e917b3c5559",
+        "model_safetensors_bytes": 6095091300,
+        "served_decoder_sha256": "ef0cd7f83ebb8d39079aeac6f13f9ac845f2c4df0b630a5735b5a9044a5256ad",
+        "ephemeral_local_disk_repack_zero_bucket_weight_copy": true
+      }
+    }
+  },
+  "frozen_decoding_and_seeds": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 64,
+    "max_tokens": 6144,
+    "max_model_len": 16384,
+    "max_num_batched_tokens": 16384,
+    "gpu_memory_utilization": 0.85,
+    "enable_prefix_caching": true,
+    "concurrency": 32,
+    "logprobs_requested": 1,
+    "skip_special_tokens": false,
+    "add_special_tokens": false,
+    "reasoning_parser": null,
+    "base_seed": 0,
+    "attempt_seed_formula": "base_seed + attempt_idx * 1009 (attempts 0..4 -> seeds 0, 1009, 2018, 3027, 4036)",
+    "structural_repair_seed": 777,
+    "structural_repair_max_tokens": 2048,
+    "verifier_retry_seed": 888,
+    "verifier_retry_max_tokens": 6144,
+    "self_critique_disabled_unused_seed": 5555,
+    "self_critique_disabled_unused_max_tokens": 2560,
+    "matched_random_replay_seeds": 500,
+    "b2_c0_reused_in_b3_without_double_counting": true,
+    "model_specific_generation_limits": {
+      "h3_qat_4": {
+        "max_tokens": 6144,
+        "max_model_len": 16384,
+        "max_num_batched_tokens": 16384,
+        "gpu_memory_utilization": 0.85,
+        "concurrency": 32,
+        "structural_repair_max_tokens": 2048,
+        "verifier_retry_max_tokens": 6144,
+        "b3_job_timeout_minutes": 34,
+        "b3_hf_cap_usd": 1.56,
+        "b3_sandbox_cap_usd": 0.08
+      },
+      "google_w4_qat": {
+        "max_tokens": 6144,
+        "max_model_len": 16384,
+        "max_num_batched_tokens": 16384,
+        "gpu_memory_utilization": 0.85,
+        "concurrency": 32,
+        "structural_repair_max_tokens": 2048,
+        "verifier_retry_max_tokens": 6144,
+        "b3_job_timeout_minutes": 38,
+        "b3_hf_cap_usd": 1.74,
+        "b3_sandbox_cap_usd": 0.08
+      },
+      "stock_bf16": {
+        "max_tokens": 6144,
+        "max_model_len": 16384,
+        "max_num_batched_tokens": 16384,
+        "gpu_memory_utilization": 0.85,
+        "concurrency": 32,
+        "structural_repair_max_tokens": 2048,
+        "verifier_retry_max_tokens": 6144,
+        "b3_job_timeout_minutes": 48,
+        "b3_hf_cap_usd": 2.20,
+        "b3_sandbox_cap_usd": 0.08
+      },
+      "trained_w4_4": {
+        "max_tokens": 6144,
+        "max_model_len": 16384,
+        "max_num_batched_tokens": 16384,
+        "gpu_memory_utilization": 0.85,
+        "concurrency": 32,
+        "scope": "b2_standalone_control_only_not_in_revised_b3"
+      }
+    }
+  },
+  "frozen_mode_definitions": {
+    "fast_standalone": {
+      "system_class": "standalone_single_shot",
+      "reasoning_behavior": "Single-shot K=1 (attempt_idx=0, seed=0), zero retries, zero verification, zero controller routing.",
+      "ifeval_tool_behavior": "Single-shot K=1 (attempt_idx=0, seed=0), zero structural repair."
+    },
+    "fast_core": {
+      "system_class": "edgethink_core",
+      "reasoning_behavior": "Reuses c0 (K=1), zero extra reasoning samples, zero sandbox calls.",
+      "ifeval_tool_behavior": "Runs blind prompt-visible structural validation (check_prompt_visible_structure) on c0; if violations detected, issues max 1 repair retry (seed=777, max_tokens=2048)."
+    },
+    "fast_verified": {
+      "system_class": "edgethink_verified",
+      "reasoning_behavior": "Reuses c0 + runs blind 9-tool deterministic BasetenSandbox check; if falsified, issues max 1 targeted retry (seed=888, max_tokens=6144).",
+      "ifeval_tool_behavior": "Identical to fast_core (zero sandbox calls)."
+    },
+    "balanced_core": {
+      "system_class": "edgethink_core",
+      "reasoning_behavior": "Completed-first-answer adaptive K=1->2->3 (use_two_stage_p3072=False): starts from c0; escalates to c1 if c0 is truncated, invalid_format, or long (>= int(3072 * 1.15) = 3532 completion tokens); escalates to c2 if c1 is invalid_format or c0/c1 valid keys disagree; selects via frozen majority selector.",
+      "ifeval_tool_behavior": "Inherits fast_core structural validation + max 1 repair retry."
+    },
+    "balanced_verified": {
+      "system_class": "edgethink_verified",
+      "reasoning_behavior": "Identical c0/c1/c2 pool + verify_c0_and_active gating: verifies c0 first; early-stops at K=1 ONLY on final_answer_sufficient confirmation (NEVER on partial_check_only); escalates to c1 if c0 is falsified, truncated, invalid, long (>=3532 tok), or partial-only with core trigger; verifies c1; early-stops ONLY on final_answer_sufficient; escalates to c2 on disagreement/falsified c0/invalid c1; verifies c2; selects via majority with final confirmation dominating and partial check adding +0.35 vote weight only.",
+      "ifeval_tool_behavior": "Inherits fast_core structural validation + max 1 repair retry (zero sandbox calls)."
+    },
+    "uniform_k3": {
+      "system_class": "ablation",
+      "reasoning_behavior": "Uniform K=3 (attempts 0, 1, 2) from identical shared pool with frozen majority selector, zero verification.",
+      "ifeval_tool_behavior": "Uniform K=3 unguided drafts (no prompt-visible structural repair) selected by frozen majority selector."
+    },
+    "deep_core": {
+      "system_class": "edgethink_core",
+      "reasoning_behavior": "Uniform K=5 (attempts 0..4) from identical shared pool with frozen majority selector and enable_self_critique=False (aliased identically from deep_core_no_critique).",
+      "ifeval_tool_behavior": "Inherits fast_core structural validation + max 1 repair retry."
+    },
+    "deep_verified": {
+      "system_class": "edgethink_verified",
+      "reasoning_behavior": "Uniform K=5 (attempts 0..4) from identical shared pool + blind 9-tool BasetenSandbox verification over all active candidates + frozen majority selector with enable_self_critique=False (aliased identically from deep_verified_no_critique to eliminate duplicate identical sandbox calls).",
+      "ifeval_tool_behavior": "Inherits fast_core structural validation + max 1 repair retry (zero sandbox calls)."
+    },
+    "matched_random": {
+      "system_class": "ablation",
+      "reasoning_behavior": "Non-peeking random K=1->2/3 escalation on identical shared pool: single-seed live mode uses balanced_core empirical escalation rate; primary statistical control uses 500-seed K-matched and token-matched random replay over the shared K=5 pool.",
+      "ifeval_tool_behavior": "Inherits fast_core structural validation + max 1 repair retry."
+    },
+    "oracle_pass_at_5": {
+      "system_class": "upper_bound_diagnostic",
+      "reasoning_behavior": "Hindsight upper bound on identical shared K=5 pool: correct iff at least 1 of attempts 0..4 is strict_correct; used strictly to decompose total headroom over standalone, remaining selector headroom, and fraction of oracle-correct items recovered."
+    }
+  },
+  "candidate_sharing_rules": {
+    "b2_immutable_c0": "Stage B2 generates attempt_idx=0 (seed=0) for all 300 Final-300 items across all 4 models into b2_records_<arm>.jsonl, preserving exact candidate text, tokens, logprobs, finish_reason, and file SHA-256.",
+    "b3_reuse_of_b2_c0": "Stage B3 ingests B2 c0 via --reused-records without regenerating c0 (reused_from='prior_compatible_pool'). Prior verifier_status, verifier_scope, and verifier_details are cleared on reuse so Core and Verified pools never bleed state.",
+    "b3_shared_nested_k5_pool": "For each of the 3 B3 models, plan_b_campaign.py generates attempts 1..4 (seeds 1009, 2018, 3027, 4036) ONCE per reasoning item (240 items x 4 = 960 new completions) into records_uniform_k5_reasoning.jsonl. All B3 reasoning modes (balanced_core, balanced_verified, matched_random, uniform_k3, deep_core, deep_verified, oracle_pass_at_5) draw strictly from this identical nested candidate pool [c0, c1, c2, c3, c4].",
+    "mode_specific_retries_isolated": "IFEval/tool structural repair retries (seed=777) and fast_verified falsification retries (seed=888) are isolated to their respective modes and never mutate the shared K=5 pool."
+  },
+  "cost_attribution_rules": {
+    "strict_four_way_distinction": {
+      "1_measured_shared_pool_generation_cost": "Actual HF Jobs billed wall seconds and USD for B2 (K=1) and Revised B3 (shared attempts 1..4 + retries + actual Baseten Sandbox wall/cost).",
+      "2_replayed_policy_candidate_and_token_allocation": "Exact per-policy candidate counts, generated_kept, discarded_aborted, prefill_initial, prefill_continuation, retry_tokens, self_critique_tokens, total_generated_billed, and sandbox calls attributed to each policy replayed on the shared pool.",
+      "3_estimated_per_policy_gpu_compute": "Per-policy GPU-seconds/USD estimates derived from shared-pool replay; ALWAYS labeled shared_k5_pool_replay_not_live_conditional_gpu_savings.",
+      "4_actual_live_conditional_end_to_end_gpu_measurement": "NOT established by Revised B3 shared-pool replay alone; requires a separately authorized live conditional confirmation run that never pre-generates unused candidates."
+    },
+    "prohibition": "Never describe shared-pool replay-estimated compute reductions as measured live conditional end-to-end GPU savings."
+  },
+  "missing_truncation_failure_abstention_handling": {
+    "operational_completion_bar": "B2 requires 1,200/1,200 complete rows (300 x 4 models) with 0 request errors; B3 requires 300/300 complete rows per mode per model with 0 unrecovered request errors.",
+    "missing_or_empty_outputs": "Never dropped from denominators; any missing, empty, or error output is scored strictly as strict_correct=False, relaxed_correct=False, valid_format=False.",
+    "truncation_handling": "Responses ending with finish_reason=='length' at max_tokens=6144 are preserved and billed in full, flagged truncated=True, graded strictly (requiring closed thought channel + boxed answer) and relaxed where applicable, trigger Balanced escalation (K=1->2), and are deprioritized in _valid_rep tie-breaking.",
+    "failure_and_abstention_handling": "Unboxed, malformed, or abstention outputs yield extracted_key=None and valid_format=False; counted strictly as incorrect in full denominators; trigger structural repair on IF/tool or escalation on reasoning; valid-answer clusters (has_ans=1.0) strictly outrank empty/abstention clusters (has_ans=0.0).",
+    "verifier_error_or_inconclusive_handling": "Verifier status 'error' or 'unverifiable' NEVER confirms or falsifies a candidate and NEVER early-stops; candidate remains neutral in own-model majority selection and every error/inconclusive outcome is reported in the 4-way verifier audit."
+  },
+  "exact_random_control_methodology": {
+    "live_single_seed_mode": "matched_random uses balanced_core's empirical reasoning escalation rate without peeking at c0 length, truncation, or format (rng seeded deterministically by item_id and base_seed).",
+    "retrospective_500seed_control": {
+      "function": "plan_b_report.replay_500seed_matched_random_on_k5_pool",
+      "n_seeds": 500,
+      "rng_seed": 42,
+      "pool": "Identical shared K=5 reasoning pool per model (evaluated separately on 180 distinct reasoning roots and 240 all-reasoning items).",
+      "k_matched_rule": "Shuffle item IDs and randomly escalate (c0 -> c0..c1, or c0..c2 on invalid/disagreement) until total candidate count >= target_sum_k.",
+      "token_matched_rule": "Shuffle item IDs and randomly escalate until total billed tokens >= target_total_tokens, subject to per-step overshoot tolerance <= +1,500 tokens (used_t + add_tok <= target_total_tokens + 1500).",
+      "required_reporting": "Report matching tolerance (+1,500 tokens), realized K and token budget distributions (mean, min, p05/p50/p95, max, mean delta vs target), accuracy mean and [p05, p50, p95], delta vs target, and exceeds_tok_matched_p95.",
+      "epistemic_caveat": "The 500 seeds characterize allocation variability conditional on the realized shared candidate pool; they are NOT 500 independent experimental datasets."
+    }
+  },
+  "interpretation_and_decision_rules": {
+    "superiority_condition": "Superiority is claimed ONLY when a prespecified primary contrast achieves Holm-Bonferroni adjusted family-clustered paired bootstrap p_holm_family_clustered < 0.05 AND the 95% family-clustered CI excludes 0 strictly in the positive direction (reported alongside root-paired CI and domain breakdown).",
+    "non_inferiority_and_equivalence_prohibition": "No formal non-inferiority margin is prespecified for Final-300 primary contrasts; NEVER declare formal non-inferiority post-hoc, and NEVER interpret failure to reject a difference (p >= 0.05 or CI crossing 0) as statistical equivalence.",
+    "inconclusive_condition": "Contrasts whose 95% family-clustered CI spans 0 or whose Holm-adjusted p >= 0.05 are reported transparently as inconclusive / no statistically significant difference detected, with full point estimate, CI, and sample counts.",
+    "deployment_decision_gates": [
+      "balanced_core",
+      "balanced_verified",
+      "deep_core",
+      "deep_verified",
+      "independent_evidence_supports_adaptive_recovery",
+      "verification_adds_useful_capability",
+      "matched_token_advantages_generalize",
+      "live_conditional_confirmation_justified"
+    ],
+    "anti_cherry_picking_rule": "Report all measured points, slowdowns, regressions, negative results, and inconclusive contrasts verbatim; never redefine success criteria or select favorable subsets after observing Final-300 outcomes."
+  },
+  "frozen_statistical_plan": {
+    "root_structure": {
+      "total_items": 300,
+      "distinct_root_problems": 240,
+      "distinct_roots_note": "Treat the 240 roots as distinct root problems, NOT necessarily statistically independent observations across items sharing a generator template family.",
+      "distinct_roots_by_domain": {
+        "math": 100,
+        "stem": 80,
+        "ifeval": 30,
+        "tool": 30
+      },
+      "distinct_template_families": 38,
+      "template_family_overlap_with_cal72_and_cal36": 0,
+      "linked_perturbations": 60,
+      "linked_perturbations_by_domain": {
+        "math": 30,
+        "stem": 30
+      },
+      "linked_perturbations_treatment": "Strictly separated from the 240 distinct roots; analyzed via paired root-vs-perturbation consistency."
+    },
+    "domain_level_reporting_rules": {
+      "required_domains": ["math", "stem", "ifeval", "tool"],
+      "required_views": [
+        "overall_300_all_items",
+        "distinct_roots_240_only",
+        "per_domain_distinct_roots (100 math, 80 stem, 30 ifeval, 30 tool)",
+        "linked_perturbations_60_paired_consistency (30 math, 30 stem)",
+        "strict_vs_relaxed_accuracy_where_applicable",
+        "formatting_validity_and_truncation_rates"
+      ],
+      "scope_caveat": "Never make universal intelligence claims from these 4 benchmark domains; never compare adaptive H3 solely against unoptimized baselines."
+    },
+    "primary_uncertainty_estimator": "generator_family_clustered_paired_bootstrap (38 distinct families, B=10,000 resamples, seed=0)",
+    "secondary_uncertainty_estimator": "distinct_root_paired_bootstrap (240 distinct roots, B=10,000 resamples, seed=0)",
+    "multiplicity_correction": "Holm-Bonferroni step-down with procedure-derived bootstrap resolution bounds (two_sided_factor=2, raw step=2/10000=0.0002, m=8 contrasts -> Holm zero-tail bound < 0.0016, Phipson-Smyth plus-one 2*(k+1)/(B+1))",
+    "primary_contrasts_m8": [
+      ["h3_balanced_core_vs_h3_standalone", "h3_qat_4::balanced_core", "h3_qat_4::fast_standalone"],
+      ["h3_balanced_verified_vs_h3_balanced_core", "h3_qat_4::balanced_verified", "h3_qat_4::balanced_core"],
+      ["h3_balanced_core_vs_h3_matched_random", "h3_qat_4::balanced_core", "h3_qat_4::matched_random"],
+      ["h3_balanced_core_vs_bf16_standalone", "h3_qat_4::balanced_core", "stock_bf16::fast_standalone"],
+      ["h3_balanced_verified_vs_bf16_standalone", "h3_qat_4::balanced_verified", "stock_bf16::fast_standalone"],
+      ["h3_balanced_verified_vs_google_w4_verified", "h3_qat_4::balanced_verified", "google_w4_qat::balanced_verified"],
+      ["h3_deep_verified_vs_h3_standalone", "h3_qat_4::deep_verified", "h3_qat_4::fast_standalone"],
+      ["h3_standalone_vs_bf16_standalone", "h3_qat_4::fast_standalone", "stock_bf16::fast_standalone"]
+    ],
+    "secondary_standalone_contrast": [
+      "h3_standalone_vs_trained_w4_4_standalone",
+      "h3_qat_4::fast_standalone",
+      "trained_w4_4::fast_standalone"
+    ],
+    "secondary_contrasts": [
+      ["h3_standalone_vs_trained_w4_4_standalone", "h3_qat_4::fast_standalone", "trained_w4_4::fast_standalone"],
+      ["h3_balanced_verified_vs_h3_matched_random", "h3_qat_4::balanced_verified", "h3_qat_4::matched_random"]
+    ],
+    "required_final_report_sections": [
+      "domain_split_standalone_and_adaptive_accuracy",
+      "rescues_and_regressions_vs_standalone",
+      "500_seed_k_and_token_matched_random_controls_with_budget_distributions",
+      "oracle_headroom_decomposition (pass@5, total headroom over standalone, remaining selector headroom, fraction of oracle-correct problems recovered)",
+      "full_4way_verifier_distribution_and_false_error_audit",
+      "family_clustered_and_root_paired_uncertainty_with_procedure_derived_holm_bounds",
+      "exact_billed_costs_distinguishing_shared_k5_pool_replay_from_live_conditional_gpu_savings",
+      "pre_registered_deployment_and_scientific_decision_gates"
+    ]
+  },
+  "authorized_cumulative_caps_and_sandbox_reconciliation": {
+    "attempts_per_job": 1,
+    "automatic_paid_retries_allowed": false,
+    "stage_b2": {
+      "models": ["h3_qat_4", "stock_bf16", "google_w4_qat", "trained_w4_4"],
+      "expected_hf_usd": 2.19,
+      "cumulative_cap_hf_usd": 2.90,
+      "timeout_minutes": 63,
+      "cumulative_cap_baseten_sandbox_usd": 0.0
+    },
+    "stage_b3_revised": {
+      "models": ["h3_qat_4", "google_w4_qat", "stock_bf16"],
+      "expected_hf_usd": 3.56,
+      "cumulative_cap_hf_usd": 5.50,
+      "per_model_hf_allocation": {
+        "h3_qat_4": {"timeout_minutes": 34, "cap_hf_usd": 1.56, "expected_hf_usd": 1.01},
+        "google_w4_qat": {"timeout_minutes": 38, "cap_hf_usd": 1.74, "expected_hf_usd": 1.11},
+        "stock_bf16": {"timeout_minutes": 48, "cap_hf_usd": 2.20, "expected_hf_usd": 1.44}
+      },
+      "cumulative_cap_baseten_sandbox_usd": 0.25,
+      "per_model_sandbox_cap_allocation_usd": {
+        "h3_qat_4": 0.08,
+        "google_w4_qat": 0.08,
+        "stock_bf16": 0.08
+      },
+      "per_model_sandbox_cap_sum_usd": 0.24,
+      "sandbox_spend_reconciliation_from_b1r": {
+        "b1r_actual_sandbox_usd": 0.00901,
+        "b1r_n_items": 36,
+        "b1r_n_reasoning_items": 22,
+        "b1r_covered_reasoning_items": 16,
+        "b1r_total_calls_3models_5verified_modes": 706,
+        "b1r_total_sandbox_wall_seconds": 374.3717,
+        "b1r_usd_per_item": 0.0002503,
+        "b1r_usd_per_call": 0.00001276,
+        "final300_disposable_seed_covered_reasoning_items": "214/240 (89.2%, 16/18 families)",
+        "b3_projected_calls_3models_after_identical_no_critique_alias": 4695,
+        "b3_projected_calls_3models_without_alias": 7824,
+        "b3_expected_sandbox_usd_by_item_rate_300_over_36": 0.0751,
+        "b3_expected_sandbox_usd_by_call_rate_aliased_1gib": 0.0599,
+        "b3_expected_sandbox_usd_by_wall_rate_aliased_1gib": 0.0360,
+        "b3_conservative_8gib_ceiling_aliased_usd": 0.0974,
+        "fits_025_cumulative_cap_with_headroom": true
+      }
+    }
+  },
+  "explicit_non_authorizations": {
+    "gi2_authorized_in_this_turn": false,
+    "live_conditional_deployment_confirmation_authorized_in_this_turn": false,
+    "b4_authorized_in_this_turn": false,
+    "scaled_baseten_model_api_audit_authorized_in_this_turn": false,
+    "modal_spending_authorized_in_this_turn": false,
+    "personal_spending_authorized_in_this_turn": false,
+    "protected_reserve_release_authorized_in_this_turn": false,
+    "additional_public_publication_authorized_in_this_turn": false,
+    "artifact_deletion_authorized_in_this_turn": false,
+    "final_submission_authorized_in_this_turn": false,
+    "baseten_behavioral_audit_auto_scale_on_aggregate_kappa_only": false,
+    "baseten_behavioral_audit_scaling_prerequisites": [
+      "aggregate_human_kappa_verified",
+      "class_specific_reliability_verified",
+      "annotation_quality_verified",
+      "privacy_compliance_verified",
+      "explicit_owner_authorization"
+    ]
+  }
+}

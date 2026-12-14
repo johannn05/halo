@@ -1,0 +1,320 @@
+{
+  "schema": "edgethink.dataset_trace_prompt_reproduction_audit.v1",
+  "purpose": "Verify whether locally generated assistant math traces improperly reproduce restricted upstream DeepScaleR problem text verbatim.",
+  "train_math_1419": {
+    "split": "shortest_natural_sft/train",
+    "math_rows_audited": 1419,
+    "exact_prompt_verbatim_in_trace": 9,
+    "long_prompt_ge15w_exact_in_trace": 6,
+    "normalized_prompt_verbatim_in_trace": 28,
+    "shingle5_containment_ge_0_8": 75,
+    "shingle5_containment_ge_0_5": 322,
+    "max_shingle5_containment": 1.0,
+    "sample_high_overlap_metadata": [
+      {
+        "id": "sft20a/train_math/7967/g6",
+        "prompt_words": 21,
+        "trace_words": 1916,
+        "exact_hit": false,
+        "norm_hit": false,
+        "shingle5_containment": 0.8824
+      },
+      {
+        "id": "sft20a/train_math_v4/9849/g5",
+        "prompt_words": 37,
+        "trace_words": 1605,
+        "exact_hit": false,
+        "norm_hit": false,
+        "shingle5_containment": 0.5152
+      },
+      {
+        "id": "sft20a/train_math_v4/34425/g0",
+        "prompt_words": 19,
+        "trace_words": 438,
+        "exact_hit": false,
+        "norm_hit": false,
+        "shingle5_containment": 0.6667
+      },
+      {
+        "id": "sft20a/train_math_v4/8388/g1",
+        "prompt_words": 37,
+        "trace_words": 2505,
+        "exact_hit": false,
+        "norm_hit": false,
+        "shingle5_containment": 0.7273
+      },
+      {
+        "id": "sft20a/train_math_v4/11388/g1",
+        "prompt_words": 69,
+        "trace_words": 1231,
+        "exact_hit": false,
+        "norm_hit": false,
+        "shingle5_containment": 0.5156
+      },
+      {
+        "id": "sft20a/train_math/15653/g5",
+        "prompt_words": 28,
+        "trace_words": 1426,
+        "exact_hit": false,
+        "norm_hit": false,
+        "shingle5_containment": 0.5417
+      },
+      {
+        "id": "sft20a/train_math_v4/14284/g4",
+        "prompt_words": 12,
+        "trace_words": 620,
+        "exact_hit": false,
+        "norm_hit": false,
+        "shingle5_containment": 0.5
+      },
+      {
+        "id": "sft20a/train_math/13391/g2",
+        "prompt_words": 38,
+        "trace_words": 1841,
+        "exact_hit": false,
+        "norm_hit": false,
+        "shingle5_containment": 0.6471
+      },
+      {
+        "id": "sft20a/train_math_v4/15292/g7",
+        "prompt_words": 20,
+        "trace_words": 313,
+        "exact_hit": false,
+        "norm_hit": false,
+        "shingle5_containment": 0.625
+      },
+      {
+        "id": "sft20a/train_math_v4/15590/g3",
+        "prompt_words": 32,
+        "trace_words": 821,
+        "exact_hit": false,
+        "norm_hit": false,
+        "shingle5_containment": 0.5714
+      },
+      {
+        "id": "sft20a/train_math_v4/37659/g1",
+        "prompt_words": 15,
+        "trace_words": 278,
+        "exact_hit": false,
+        "norm_hit": false,
+        "shingle5_containment": 0.8182
+      },
+      {
+        "id": "sft20a/train_math_v4/15470/g1",
+        "prompt_words": 18,
+        "trace_words": 1113,
+        "exact_hit": false,
+        "norm_hit": false,
+        "shingle5_containment": 0.5
+      },
+      {
+        "id": "sft20a/train_math/36349/g5",
+        "prompt_words": 17,
+        "trace_words": 481,
+        "exact_hit": false,
+        "norm_hit": false,
+        "shingle5_containment": 0.5385
+      },
+      {
+        "id": "sft20a/train_math_v4/11613/g0",
+        "prompt_words": 46,
+        "trace_words": 2069,
+        "exact_hit": false,
+        "norm_hit": false,
+        "shingle5_containment": 0.5714
+      },
+      {
+        "id": "sft20a/train_math_v4/17134/g6",
+        "prompt_words": 90,
+        "trace_words": 1376,
+        "exact_hit": false,
+        "norm_hit": false,
+        "shingle5_containment": 0.6047
+      }
+    ]
+  },
+  "test_math_53": {
+    "split": "shortest_natural_sft/test",
+    "math_rows_audited": 53,
+    "exact_prompt_verbatim_in_trace": 0,
+    "long_prompt_ge15w_exact_in_trace": 0,
+    "normalized_prompt_verbatim_in_trace": 2,
+    "shingle5_containment_ge_0_8": 4,
+    "shingle5_containment_ge_0_5": 12,
+    "max_shingle5_containment": 1.0,
+    "sample_high_overlap_metadata": [
+      {
+        "id": "train_math/35022/s0",
+        "prompt_words": 13,
+        "trace_words": 698,
+        "exact_hit": false,
+        "norm_hit": false,
+        "shingle5_containment": 0.8889
+      },
+      {
+        "id": "train_math/21073/s0",
+        "prompt_words": 23,
+        "trace_words": 630,
+        "exact_hit": false,
+        "norm_hit": false,
+        "shingle5_containment": 0.7368
+      },
+      {
+        "id": "train_math/20330/s0",
+        "prompt_words": 53,
+        "trace_words": 1044,
+        "exact_hit": false,
+        "norm_hit": false,
+        "shingle5_containment": 0.5102
+      },
+      {
+        "id": "train_math/38847/s0",
+        "prompt_words": 13,
+        "trace_words": 173,
+        "exact_hit": false,
+        "norm_hit": false,
+        "shingle5_containment": 0.5556
+      },
+      {
+        "id": "train_math/5687/s0",
+        "prompt_words": 43,
+        "trace_words": 3220,
+        "exact_hit": false,
+        "norm_hit": false,
+        "shingle5_containment": 0.6944
+      },
+      {
+        "id": "train_math/27380/s0",
+        "prompt_words": 29,
+        "trace_words": 1401,
+        "exact_hit": false,
+        "norm_hit": false,
+        "shingle5_containment": 0.76
+      },
+      {
+        "id": "train_math/18285/s0",
+        "prompt_words": 28,
+        "trace_words": 1664,
+        "exact_hit": false,
+        "norm_hit": false,
+        "shingle5_containment": 0.5833
+      },
+      {
+        "id": "train_math/20310/s0",
+        "prompt_words": 11,
+        "trace_words": 508,
+        "exact_hit": false,
+        "norm_hit": true,
+        "shingle5_containment": 1.0
+      },
+      {
+        "id": "train_math/28127/s0",
+        "prompt_words": 26,
+        "trace_words": 1524,
+        "exact_hit": false,
+        "norm_hit": false,
+        "shingle5_containment": 0.8182
+      },
+      {
+        "id": "train_math/17794/s0",
+        "prompt_words": 24,
+        "trace_words": 1446,
+        "exact_hit": false,
+        "norm_hit": true,
+        "shingle5_containment": 1.0
+      },
+      {
+        "id": "train_math/34390/s0",
+        "prompt_words": 10,
+        "trace_words": 333,
+        "exact_hit": false,
+        "norm_hit": false,
+        "shingle5_containment": 0.5
+      },
+      {
+        "id": "train_math/18844/s0",
+        "prompt_words": 32,
+        "trace_words": 1247,
+        "exact_hit": false,
+        "norm_hit": false,
+        "shingle5_containment": 0.6071
+      }
+    ]
+  },
+  "cal_math_40": {
+    "split": "activation_calibration_172",
+    "math_rows_audited": 40,
+    "exact_prompt_verbatim_in_trace": 0,
+    "long_prompt_ge15w_exact_in_trace": 0,
+    "normalized_prompt_verbatim_in_trace": 1,
+    "shingle5_containment_ge_0_8": 5,
+    "shingle5_containment_ge_0_5": 8,
+    "max_shingle5_containment": 1.0,
+    "sample_high_overlap_metadata": [
+      {
+        "id": "train_math/15653/s0",
+        "prompt_words": 28,
+        "trace_words": 1684,
+        "exact_hit": false,
+        "norm_hit": false,
+        "shingle5_containment": 0.5833
+      },
+      {
+        "id": "train_math/20353/s0",
+        "prompt_words": 38,
+        "trace_words": 2331,
+        "exact_hit": false,
+        "norm_hit": false,
+        "shingle5_containment": 0.8235
+      },
+      {
+        "id": "train_math/23070/s0",
+        "prompt_words": 31,
+        "trace_words": 2443,
+        "exact_hit": false,
+        "norm_hit": false,
+        "shingle5_containment": 0.7037
+      },
+      {
+        "id": "train_math/305/s0",
+        "prompt_words": 6,
+        "trace_words": 350,
+        "exact_hit": false,
+        "norm_hit": false,
+        "shingle5_containment": 1.0
+      },
+      {
+        "id": "train_math_v4/10095/s0",
+        "prompt_words": 31,
+        "trace_words": 511,
+        "exact_hit": false,
+        "norm_hit": false,
+        "shingle5_containment": 0.95
+      },
+      {
+        "id": "train_math_v4/34281/s0",
+        "prompt_words": 54,
+        "trace_words": 1149,
+        "exact_hit": false,
+        "norm_hit": false,
+        "shingle5_containment": 0.56
+      },
+      {
+        "id": "train_math_v4/38335/s0",
+        "prompt_words": 30,
+        "trace_words": 1769,
+        "exact_hit": false,
+        "norm_hit": false,
+        "shingle5_containment": 0.8462
+      },
+      {
+        "id": "train_math_v4/5358/s0",
+        "prompt_words": 12,
+        "trace_words": 168,
+        "exact_hit": false,
+        "norm_hit": true,
+        "shingle5_containment": 1.0
+      }
+    ]
+  }
+}

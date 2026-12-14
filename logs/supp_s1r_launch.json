@@ -1,0 +1,71 @@
+{
+  "experiment": "S1-R",
+  "wave": 2,
+  "design": "priority1_h3_paired_concurrent_bv_and_mrv_with_immediate_sandbox_teardown",
+  "code_ref": "50f83a83de36d545356ea5c6bb6921fb22576643",
+  "code_archive_sha256": "50fbdf76247a55733c445a10503440c946e448347978bd92a62db4d5367953cc",
+  "code_archive_bytes": 27672724,
+  "blind_sha256": "b1b931d9ae577370c6b8edc0c694710f85f4ef6ebc751395d8e7c59be0c4aa91",
+  "hard_hf_cap_usd": 2.0,
+  "hard_sbx_cap_usd": 0.06,
+  "wave1_worst_hf_usd": 0.9625,
+  "wave1_sbx_cap_usd": 0.03,
+  "jobs": {
+    "h3_qat_4_paired": {
+      "job_id": "6b1ba05b1d2c2e31c0b55a67",
+      "job_name": "edgethink_s1r_h3_qat_4_paired",
+      "url": "https://huggingface.co/jobs/johannn05/6b1ba05b1d2c2e31c0b55a67",
+      "model": "h3_qat_4",
+      "arms": [
+        "live_balanced_verified",
+        "live_matched_random_verified"
+      ],
+      "flavor": "rtx-pro-6000",
+      "timeout_minutes": 21,
+      "cap_hf_usd": 0.9625,
+      "sbx_cap_usd": 0.03,
+      "attempts": 1,
+      "publish_dir": "supp_20261211/s1r/h3_qat_4_paired"
+    },
+    "google_w4_qat_mrv": {
+      "job_id": "6b1ba4d37e960a4a63378692",
+      "job_name": "edgethink_s1r_google_w4_qat_mrv",
+      "url": "https://huggingface.co/jobs/johannn05/6b1ba4d37e960a4a63378692",
+      "model": "google_w4_qat",
+      "arms": [
+        "live_matched_random_verified"
+      ],
+      "override_emp_bv_k2_rate": 0.3278,
+      "override_emp_bv_k3_given_k2_rate": 0.3559,
+      "pairing_disclosure": "standalone_matched_rate_control_not_same_container_as_s1_bv",
+      "flavor": "rtx-pro-6000",
+      "timeout_minutes": 13,
+      "cap_hf_usd": 0.5958,
+      "sbx_cap_usd": 0.02,
+      "attempts": 1,
+      "publish_dir": "supp_20261211/s1r/google_w4_qat_mrv"
+    },
+    "stock_bf16_mrv": {
+      "job_id": "6b1ba4d57e960a4a633786a2",
+      "job_name": "edgethink_s1r_stock_bf16_mrv",
+      "url": "https://huggingface.co/jobs/johannn05/6b1ba4d57e960a4a633786a2",
+      "model": "stock_bf16",
+      "arms": [
+        "live_matched_random_verified"
+      ],
+      "override_emp_bv_k2_rate": 0.2,
+      "override_emp_bv_k3_given_k2_rate": 0.3333,
+      "pairing_disclosure": "standalone_matched_rate_control_not_same_container_as_s1_bv",
+      "flavor": "rtx-pro-6000",
+      "timeout_minutes": 15,
+      "cap_hf_usd": 0.6875,
+      "sbx_cap_usd": 0.022,
+      "attempts": 1,
+      "publish_dir": "supp_20261211/s1r/stock_bf16_mrv"
+    }
+  },
+  "wave1_settled_hf_usd_running": 0.6684,
+  "wave1_settled_sbx_usd": 0.01511,
+  "cumulative_worst_hf_usd": 1.9617,
+  "cumulative_worst_sbx_usd": 0.05711
+}

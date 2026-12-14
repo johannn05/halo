@@ -1,0 +1,86 @@
+{
+  "description": "Wave F bounded data pilot: the candidate pool mined for Type-I items (stock BF16 correct, H3-QAT-4 wrong). Read by scripts/edgethink/wave_f_pool.py.",
+  "seed": 20261208,
+  "oversample": 6,
+  "request_seed_base": 8000000,
+  "max_tokens": 8192,
+  "math_answer_max_chars": 60,
+  "near_duplicate": {"shingle_words": 5, "min_jaccard": 0.5, "min_containment": 0.7, "min_shingles_for_containment": 4},
+  "sources": {
+    "deepscaler_unused": {
+      "stratum": "math",
+      "quota": 35,
+      "repo_id": "agentica-org/DeepScaleR-Preview-Dataset",
+      "revision": "b6ae8c60f5c1f2b594e2140b91c49c9ad0949e29",
+      "split": "train",
+      "local": "artifacts/training_sources/fresh_math_v4.jsonl",
+      "licence": "mit",
+      "redistribution": "allowed (MIT, as declared by the aggregator); constituent AIME/AMC/Omni-MATH/STILL problems keep their original terms, not cleared here",
+      "provenance": "fresh_math_v4: DeepScaleR rows outside dev_math/train_math, deduplicated against MATH-500 and AIME 2024-2026 when built (onpolicy_pools.fresh_math_problems); rows any training mix, the frozen suite or the H3-QAT screen uses are removed again here"
+    },
+    "hendrycks_math_train": {
+      "stratum": "math",
+      "quota": 35,
+      "repo_id": "EleutherAI/hendrycks_math",
+      "revision": "21a5633873b6a120296cce3e2df9d5550074f4a3",
+      "split": "train",
+      "files": [
+        "algebra/train-00000-of-00001.parquet",
+        "counting_and_probability/train-00000-of-00001.parquet",
+        "geometry/train-00000-of-00001.parquet",
+        "intermediate_algebra/train-00000-of-00001.parquet",
+        "number_theory/train-00000-of-00001.parquet",
+        "prealgebra/train-00000-of-00001.parquet",
+        "precalculus/train-00000-of-00001.parquet"
+      ],
+      "local_dir": "artifacts/wave_f/sources/hendrycks_math",
+      "levels": ["Level 4", "Level 5"],
+      "licence": "mit",
+      "redistribution": "allowed (MIT); the original 7,500-problem train split, disjoint by construction from the MATH test split that MATH-500 is drawn from"
+    },
+    "arc_challenge_train": {
+      "stratum": "knowledge",
+      "quota": 25,
+      "repo_id": "allenai/ai2_arc",
+      "revision": "210d026faf9955653af8916fad021475a3f00453",
+      "split": "train",
+      "files": ["ARC-Challenge/train-00000-of-00001.parquet"],
+      "local_dir": "artifacts/wave_f/sources/arc_challenge",
+      "licence": "cc-by-sa-4.0",
+      "redistribution": "allowed with attribution; share-alike: a published derivative dataset must be CC BY-SA 4.0"
+    },
+    "qasc_train": {
+      "stratum": "knowledge",
+      "quota": 15,
+      "repo_id": "allenai/qasc",
+      "revision": "a34ba204eb9a33b919c10cc08f4f1c8dae5ec070",
+      "split": "train",
+      "files": ["data/train-00000-of-00001.parquet"],
+      "local_dir": "artifacts/wave_f/sources/qasc",
+      "licence": "cc-by-4.0",
+      "redistribution": "allowed with attribution"
+    },
+    "openbookqa_main_train": {
+      "stratum": "knowledge",
+      "quota": 15,
+      "repo_id": "allenai/openbookqa",
+      "revision": "388097ea7776314e93a529163e0fea805b8a6454",
+      "split": "train",
+      "files": ["main/train-00000-of-00001.parquet"],
+      "local_dir": "artifacts/wave_f/sources/openbookqa",
+      "licence": "unknown (Hub card); upstream allenai/OpenBookQA repository states Apache-2.0, not verified here",
+      "redistribution": "unresolved: confirm the upstream licence before publishing any derivative"
+    },
+    "sciq_train": {
+      "stratum": "knowledge",
+      "quota": 15,
+      "repo_id": "allenai/sciq",
+      "revision": "2c94ad3e1aafab77146f384e23536f97a4849815",
+      "split": "train",
+      "files": ["data/train-00000-of-00001.parquet"],
+      "local_dir": "artifacts/wave_f/sources/sciq",
+      "licence": "cc-by-nc-3.0",
+      "redistribution": "non-commercial only: a published derivative is CC BY-NC; mined in the pilot for yield, not eligible for the F1 corrective set without explicit approval"
+    }
+  }
+}

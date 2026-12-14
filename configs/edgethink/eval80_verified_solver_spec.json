@@ -1,0 +1,88 @@
+{
+  "schema": "edgethink.eval80_verified_solver_spec.v1",
+  "status": "FROZEN_BEFORE_EVALUATION",
+  "frozen_utc": "2026-12-08T23:25:00Z",
+  "suite": "eval80",
+  "runner": "scripts/edgethink/run_verified_solver_pilot.py",
+  "tasks": {
+    "public_tasks_file": "artifacts/verified_solver/eval_80_tasks.jsonl",
+    "public_tasks_sha256": "dac95ed951a6fcebb27dc5fa4bc624e486c0b08afe30b05d317d84b83771d123",
+    "hidden_items_file": "artifacts/verified_solver/eval_80_hidden_items.jsonl",
+    "hidden_items_sha256": "18858c845c007b5c88cc07ac9bfa94fa8bc86a4db04dd457f57b43b259f00f11",
+    "count": 80,
+    "by_domain": {"math": 40, "chemistry": 20, "physics": 17, "engineering": 3},
+    "by_answer_type": {
+      "math:math": 40,
+      "chemistry:mcq": 9,
+      "chemistry:numeric": 11,
+      "physics:numeric": 6,
+      "physics:mcq": 11,
+      "engineering:mcq": 3
+    },
+    "hidden_golds_never_uploaded": true
+  },
+  "model_arms": [
+    {
+      "id": "h3_qat_4",
+      "repo_id": "johannn05/edgethink-h3-qat-4-fallback",
+      "revision": null,
+      "expected_safetensors_sha256": "83f8829ee1717ec91813cb78ab9bf2711674aaf1e0fb0cae8e340af487f1d0a3"
+    },
+    {
+      "id": "google_w4_qat",
+      "repo_id": "google/gemma-4-E4B-it-qat-w4a16-ct",
+      "revision": "6cd26aaa2357fb2bad8c51699a7558a4d1a965bb"
+    },
+    {
+      "id": "stock_bf16",
+      "repo_id": "google/gemma-4-E4B-it",
+      "revision": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c"
+    }
+  ],
+  "conditions": [
+    "h3_qat_4__no_tools",
+    "h3_qat_4__with_tools",
+    "google_w4_qat__no_tools",
+    "google_w4_qat__with_tools",
+    "stock_bf16__no_tools",
+    "stock_bf16__with_tools"
+  ],
+  "matched_inference": {
+    "image": "public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0",
+    "hardware": "rtx-pro-6000",
+    "dtype": "bfloat16",
+    "max_model_len": 16384,
+    "gpu_memory_utilization": 0.85,
+    "enable_prefix_caching": true,
+    "concurrency": 16,
+    "sampling": {"temperature": 1.0, "top_p": 0.95, "top_k": 64},
+    "token_budgets": {"stem": 4096, "math": 6144},
+    "seeds": "9500000..9500079 (per-task frozen seed, +turn_idx per continuation)",
+    "chat_template": "configs/edgethink/gemma4_edgethink_train.jinja"
+  },
+  "scaffolding_v2": {
+    "explicit_radians_degrees_guidance": true,
+    "degree_trig_helpers": ["sind", "cosd", "tand", "radians", "degrees"],
+    "single_expression_arithmetic_docs": true,
+    "duplicate_call_deduplication": true,
+    "shared_mcq_letter_boxing": true,
+    "clean_final_turn_grading": true,
+    "max_tool_calls_per_task": 4,
+    "per_call_timeout_seconds": 10.0,
+    "baseten_sandbox": {"cpu": 1, "memory_gib": 1.0, "idle_ttl": "5m", "network_isolated": false, "fixed_trusted_runner_only": true}
+  },
+  "budget_caps": {
+    "hf_timeout_minutes": 45,
+    "hf_worst_case_usd": 2.0625,
+    "hf_hard_cap_usd": 2.10,
+    "baseten_hard_cap_usd": 0.25,
+    "modal_hard_cap_usd": 0.0,
+    "personal_hard_cap_usd": 0.0
+  },
+  "grader": "scripts/edgethink/wave_g_verify.py::verify_answer_v2 (strictly local, never uploaded)",
+  "statistical_methods": {
+    "accuracy_ci": "Wilson 95% CI",
+    "paired_diff_ci": "5,000-resample paired percentile bootstrap 95% CI (seed=20261208)",
+    "causal_attribution_guard": "Explicitly separates rescues_direct_tool_assisted (tool_calls > 0) from rescues_zero_tool_calls (tool_calls == 0)."
+  }
+}

@@ -1,0 +1,213 @@
+{
+  "schema": "edgethink.supp_s1r_operational_audit.v1",
+  "gold_accessed": false,
+  "cumulative_hf_usd_running": 1.5874,
+  "hard_hf_cap_usd": 2.0,
+  "within_hf_cap": true,
+  "cumulative_sandbox_calls": 737,
+  "cumulative_sandbox_budget_exceeded": 0,
+  "cumulative_verifier_error_candidates": 0,
+  "cumulative_sandbox_estimated_usd": 0.0329,
+  "hard_sbx_cap_usd": 0.06,
+  "within_sbx_cap": true,
+  "zero_censored_calls_verified": true,
+  "models": {
+    "h3_qat_4_paired": {
+      "model": "h3_qat_4",
+      "pairing_design": "concurrently_paired_same_container_bv_and_mrv",
+      "hf_job": {
+        "job_id": "6b1ba05b1d2c2e31c0b55a67",
+        "name": "edgethink_s1r_h3_qat_4_paired",
+        "stage": "COMPLETED",
+        "message": null,
+        "running_secs": 875.0,
+        "settled_hf_usd_running": 0.6684,
+        "created_at": null,
+        "started_at": null,
+        "finished_at": null
+      },
+      "digest_verified": true,
+      "policy_sha256": "ef7feea90be2ab2460b5009fa644dc03abed73e34bdea9d9043851f622fe6f5d",
+      "cold_startup_seconds": 188.07,
+      "warmup_wall_seconds": 12.063,
+      "sandbox_teardown_between_arms": true,
+      "sandbox_cumulative_sessions_created": 2,
+      "sandbox_cumulative_calls_executed": 383,
+      "sandbox_cumulative_budget_exceeded_count": 0,
+      "sandbox_cumulative_wall_seconds": 628.336,
+      "sandbox_cumulative_estimated_usd": 0.01511,
+      "verifier_error_candidates": 0,
+      "c0_identity_audit": {
+        "live_balanced_verified_vs_live_matched_random_verified": {
+          "n_items": 240,
+          "same_c0_seed": 240,
+          "exact_c0_text_match": 40,
+          "exact_c0_text_match_rate": 0.1667,
+          "exact_c0_key_match": 176,
+          "exact_c0_key_match_rate": 0.7333
+        }
+      },
+      "arms": {
+        "live_balanced_verified": {
+          "n_items": 240,
+          "actual_batch_wall_seconds": 348.032,
+          "summed_request_service_seconds_not_gpu_alloc": 4643.156,
+          "mean_candidates_per_item": 1.217,
+          "unique_generated_tokens": 647981,
+          "effective_gen_tok_per_s": 1861.8,
+          "latency_p50_s": 12.5411,
+          "latency_p95_s": 75.607,
+          "measured_gpu_usd_from_actual_batch_wall": 0.26586,
+          "sandbox_calls": 183,
+          "sandbox_sessions_opened": 1,
+          "sandbox_budget_exceeded_count": 0,
+          "verifier_error_candidates": 0,
+          "sandbox_wall_seconds": 338.813,
+          "sandbox_estimated_usd": 0.00815,
+          "total_measured_usd": 0.27401,
+          "records_sha256": "a89faa3917f066f4ac5979b4c98dc35b9b2f451f485bebef032afcfc8f52e250"
+        },
+        "live_matched_random_verified": {
+          "n_items": 240,
+          "actual_batch_wall_seconds": 295.689,
+          "summed_request_service_seconds_not_gpu_alloc": 4239.591,
+          "mean_candidates_per_item": 1.217,
+          "unique_generated_tokens": 596307,
+          "effective_gen_tok_per_s": 2016.7,
+          "latency_p50_s": 13.0762,
+          "latency_p95_s": 48.0919,
+          "measured_gpu_usd_from_actual_batch_wall": 0.22587,
+          "sandbox_calls": 200,
+          "sandbox_sessions_opened": 1,
+          "sandbox_budget_exceeded_count": 0,
+          "verifier_error_candidates": 0,
+          "sandbox_wall_seconds": 289.522,
+          "sandbox_estimated_usd": 0.00696,
+          "total_measured_usd": 0.23283,
+          "records_sha256": "36173f22d7a0ef067e8639568c5da8124d76a9f6be5c70e75eca13e55df38670"
+        }
+      }
+    },
+    "google_w4_qat_mrv": {
+      "model": "google_w4_qat",
+      "pairing_design": "standalone_uncensored_mrv_matched_to_s1_bv_rates",
+      "hf_job": {
+        "job_id": "6b1ba4d37e960a4a63378692",
+        "name": "edgethink_s1r_google_w4_qat_mrv",
+        "stage": "COMPLETED",
+        "message": null,
+        "running_secs": 562.0,
+        "settled_hf_usd_running": 0.4293,
+        "created_at": null,
+        "started_at": null,
+        "finished_at": null
+      },
+      "digest_verified": true,
+      "policy_sha256": "10460a82a481193d278b968ab5c4d0d0e09e71a1b5367069a06334612c46337f",
+      "cold_startup_seconds": 176.07,
+      "warmup_wall_seconds": 12.177,
+      "sandbox_teardown_between_arms": true,
+      "sandbox_cumulative_sessions_created": 1,
+      "sandbox_cumulative_calls_executed": 180,
+      "sandbox_cumulative_budget_exceeded_count": 0,
+      "sandbox_cumulative_wall_seconds": 329.515,
+      "sandbox_cumulative_estimated_usd": 0.00793,
+      "verifier_error_candidates": 0,
+      "c0_identity_audit": {
+        "s1_bv_vs_s1r_mrv": {
+          "n": 240,
+          "exact_c0_text": 40,
+          "exact_c0_text_rate": 0.1667,
+          "exact_c0_key": 145,
+          "exact_c0_key_rate": 0.6042
+        }
+      },
+      "arms": {
+        "live_matched_random_verified": {
+          "n_items": 240,
+          "actual_batch_wall_seconds": 341.026,
+          "summed_request_service_seconds_not_gpu_alloc": 5455.824,
+          "mean_candidates_per_item": 1.304,
+          "unique_generated_tokens": 647971,
+          "effective_gen_tok_per_s": 1900.1,
+          "latency_p50_s": 17.1908,
+          "latency_p95_s": 61.5293,
+          "measured_gpu_usd_from_actual_batch_wall": 0.26051,
+          "sandbox_calls": 180,
+          "sandbox_sessions_opened": 1,
+          "sandbox_budget_exceeded_count": 0,
+          "verifier_error_candidates": 0,
+          "sandbox_wall_seconds": 329.515,
+          "sandbox_estimated_usd": 0.00793,
+          "total_measured_usd": 0.26844,
+          "records_sha256": "a067c4f5f8f6b8b6ce90b20ff6fbff319218addcc8237d38d039350e7e06868e"
+        }
+      }
+    },
+    "stock_bf16_mrv": {
+      "model": "stock_bf16",
+      "pairing_design": "standalone_uncensored_mrv_matched_to_s1_bv_rates",
+      "hf_job": {
+        "job_id": "6b1ba4d57e960a4a633786a2",
+        "name": "edgethink_s1r_stock_bf16_mrv",
+        "stage": "COMPLETED",
+        "message": null,
+        "running_secs": 641.0,
+        "settled_hf_usd_running": 0.4897,
+        "created_at": null,
+        "started_at": null,
+        "finished_at": null
+      },
+      "digest_verified": true,
+      "policy_sha256": "042ae41158869ed782e14ec7510493452fc8fa6707b400f542d106f14d2b4e7c",
+      "cold_startup_seconds": 166.06,
+      "warmup_wall_seconds": 13.124,
+      "sandbox_teardown_between_arms": true,
+      "sandbox_cumulative_sessions_created": 1,
+      "sandbox_cumulative_calls_executed": 174,
+      "sandbox_cumulative_budget_exceeded_count": 0,
+      "sandbox_cumulative_wall_seconds": 410.011,
+      "sandbox_cumulative_estimated_usd": 0.00986,
+      "verifier_error_candidates": 0,
+      "c0_identity_audit": {
+        "s1_bv_vs_s1r_mrv": {
+          "n": 240,
+          "exact_c0_text": 50,
+          "exact_c0_text_rate": 0.2083,
+          "exact_c0_key": 179,
+          "exact_c0_key_rate": 0.7458
+        }
+      },
+      "arms": {
+        "live_matched_random_verified": {
+          "n_items": 240,
+          "actual_batch_wall_seconds": 424.293,
+          "summed_request_service_seconds_not_gpu_alloc": 6312.614,
+          "mean_candidates_per_item": 1.225,
+          "unique_generated_tokens": 547233,
+          "effective_gen_tok_per_s": 1289.8,
+          "latency_p50_s": 20.0535,
+          "latency_p95_s": 72.2344,
+          "measured_gpu_usd_from_actual_batch_wall": 0.32411,
+          "sandbox_calls": 174,
+          "sandbox_sessions_opened": 1,
+          "sandbox_budget_exceeded_count": 0,
+          "verifier_error_candidates": 0,
+          "sandbox_wall_seconds": 410.011,
+          "sandbox_estimated_usd": 0.00986,
+          "total_measured_usd": 0.33397,
+          "records_sha256": "cdc33bbd61f4d70d4b8eb082277a87da85008eafa686d71c345579509e18c11a"
+        }
+      }
+    }
+  },
+  "post_campaign_hf_storage": {
+    "private_bucket_gb": 69.195,
+    "private_bucket_limit_gb": 82.5,
+    "hf_repos_gb_conservative": 23.8107,
+    "total_conservative_gb": 93.0057,
+    "total_limit_gb": 95.0,
+    "headroom_gb": 1.9943,
+    "active_hf_jobs": 0
+  }
+}

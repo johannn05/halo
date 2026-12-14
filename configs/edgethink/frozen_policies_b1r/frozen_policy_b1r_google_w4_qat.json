@@ -1,0 +1,24 @@
+{
+  "model_id": "google_w4_qat",
+  "checkpoint_p": 3072,
+  "abort_score_threshold": 0.35,
+  "escalate_to_k2_on_long_or_unboxed": true,
+  "escalate_to_k3_on_disagreement": true,
+  "selector": "majority",
+  "feature_weights": {
+    "intercept": -1.2,
+    "rep_8gram_ratio": 2.8,
+    "rep_6gram_ratio": 1.5,
+    "deg_loop": 1.2,
+    "backtrack_per_ktok": 0.25,
+    "thought_closed": -2.5,
+    "has_boxed": -3.0,
+    "neg_mean_logprob": 1.4
+  },
+  "calibration_source": "cal36_b1r_fresh_per_model_fit",
+  "enable_self_critique": false,
+  "critique_max_tokens": 2560,
+  "balanced_verify_mode": "verify_c0_and_active",
+  "use_two_stage_p3072": false,
+  "policy_sha256": "10460a82a481193d278b968ab5c4d0d0e09e71a1b5367069a06334612c46337f"
+}

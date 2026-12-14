@@ -1,0 +1,76 @@
+# Prompt #21D: Bounded SMPO reasoning-efficiency polish starting from immutable Arm B-350
+# (shortest_natural_sft pinned checkpoint-350, W4 attn+down / W3 ACT gate+up g=64).
+#
+# Launch through scripts/edgethink/smpo_21d_data.py (via scripts/edgethink/modal_smpo_21d.py) which attaches:
+#   1. Exact leading 3-token <|turn>model\n ([105, 4368, 107]) prefix shift into prompt_input_ids (dual-pathway mask).
+#   2. Replay-aware zero-margin wrapper for chosen == rejected general-capability replay rows (33.4% of train rows).
+#
+# Fixed continuous horizon declared BEFORE step 0: 150 steps x 8 rows/step = 1,200 row draws (0.852 epochs).
+# Note: 938 math pairs are historical B1-policy off-policy samples, NOT fresh Arm B on-policy rollouts.
+# Margin hyperparameters (beta, initial_margin, target_margin) are verified/calibrated from the step-0 64-pair audit.
+
+edgethink:
+  stage: smpo
+  quantizer:
+    bits: 3
+    group_size: 64
+    allowed_target_prefixes: [model.language_model]
+    expected_wrapped_linears: 258
+  exploratory_quantizer: configs/edgethink/exploratory/pilot_b1_w4_attn_down_act.json
+  start_checkpoint: /mnt/halo/runs/sft_21a_b1_shortest_natural/pinned/checkpoint-350
+  start_snap_sha256: 8a09f230b99ad5e03cd7c49103b630278844b3c78916c64698c0bbe7f98dbbdd
+
+# --- Model (immutable Arm B-350 master weights) ---
+model_name_or_path: /mnt/halo/runs/sft_21a_b1_shortest_natural/pinned/checkpoint-350
+attn_implementation: sdpa
+
+# --- Dataset (938 historical B1 math pairs + 470 stratified general replay rows; 137 held-out test rows) ---
+dataset:
+  - /mnt/halo/datasets/smpo_21d_arm_b/dataset
+tools_field: tools
+chat_template: configs/edgethink/gemma4_edgethink_train.jinja
+force_chat_template: true
+generate_eval_examples: false
+
+# --- SMPO objective (calibrated from step-0 64-pair audit under Arm B-350: clipped diff mean=+0.0258, sd=0.0469, max=+0.1406) ---
+# At beta=2.0, m=0.05 -> 76.6% active (mean_margin_loss=0.0087); m=0.10 -> 92.2% (0.0305); m=0.20 -> 100% at step-0 logps (0.1301).
+chosen_sft_ratio: 1.0
+loss_type: smooth_lower_bound
+beta: 2.0
+use_margin_schedule: true
+initial_margin: 0.05
+target_margin: 0.20
+
+# --- Training (fixed continuous 150-step cosine schedule; eff. batch = 8 rows/step) ---
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 8
+per_device_eval_batch_size: 1
+max_steps: 150
+learning_rate: 1.5e-06
+lr_scheduler_type: cosine
+warmup_steps: 10
+adam_beta2: 0.999
+max_grad_norm: 0.5
+weight_decay: 0.0
+gradient_checkpointing: true
+bf16_optimizer: true
+padding_free: false
+seed: 42
+
+# --- Sequence lengths ---
+max_length: 9216
+max_prompt_length: 1024
+max_completion_length: 8192
+
+# --- Evaluation, checkpoints & logging ---
+eval_strategy: steps
+eval_steps: 50
+eval_on_start: true
+output_dir: /mnt/halo/runs/smpo_21d_arm_b_step350
+save_strategy: steps
+save_steps: 50
+save_total_limit: 3
+save_only_model: false
+logging_steps: 1
+logging_first_step: true
+report_to: none

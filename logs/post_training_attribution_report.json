@@ -1,0 +1,4268 @@
+{
+  "schema": "edgethink.post_training_attribution.v1",
+  "generated_utc": "2026-12-11T10:23:37.685085+00:00",
+  "owner_gold_accessed": false,
+  "methodological_disclosures": {
+    "fixed_checkpoint_variance": "All Frozen-710 confidence intervals resample prompts with checkpoints fixed. They quantify item-sampling and inference-seed uncertainty, NOT training-seed variance.",
+    "multiplicity_caveat": "Nine post-training Seed-0 Frozen-710 contrasts across 7 correlated metrics (63 tests) plus inference-time contrasts create substantial multiplicity. Holm-Bonferroni p-values are reported within each metric across the 9 primary Seed-0 contrasts; nominal p < 0.05 without Holm survival should be treated as exploratory.",
+    "strict_vs_relaxed_distinction": "Frozen-710 dev_math reports both strict (boxed answer required) and relaxed (accepts an unboxed closing answer on non-truncated completions via unboxed_answer_audit.relaxed_match). IFEval, MMLU-Pro non-math, BFCL, Final-300, S1, and V3-A use deterministic programmatic grading.",
+    "confounded_contrasts_summary": [
+      "C2 (Stock BF16 vs Stage-1 BF16 Master): Master trained under W4 STE + SFT/KL, not pure BF16 SFT.",
+      "C6 (Stage-1 Master vs H3-Affine-4): H3-Affine-4 already descends from trained Stage-1 master (acb4226f); NOT an untrained control.",
+      "C8c (Cal-36 B1-R screening): Exploratory policy-selection set; in-sample upward bias.",
+      "C8d & C9 (V3-A validation 120): Targeted 2-family + control replay population; NOT Final-300 and NOT live wall-clock serving."
+    ],
+    "single_seed_availability_gaps": [
+      "Stock W4-4 (stock_w4_marlin_ple_int4): Seed-0 only (3-seed UNAVAILABLE).",
+      "Stage-1 BF16 Master (conv_w4_bf16_master): Seed-0 only (3-seed UNAVAILABLE).",
+      "Trained W4-8 (conv_w4_marlin_ple_int8): Seed-0 only (3-seed UNAVAILABLE).",
+      "Final-300 direct H3 Balanced Verified vs Standalone paired CI/McNemar: UNAVAILABLE without owner gold (archived only as stepwise Core vs Standalone + Verified vs Core).",
+      "V3-A validation 120 H3 Standalone vs Balanced Verified V2 paired CI/McNemar: UNAVAILABLE in aggregate JSON without owner gold."
+    ]
+  },
+  "arm_summaries": {
+    "stock_bf16": {
+      "display_name": "Stock BF16",
+      "archived_seeds": [
+        0,
+        1,
+        2
+      ],
+      "training_stage": "untrained_stock",
+      "parent_checkpoint": "google/gemma-4-E4B-it@4ecc2ba63bcac23ba4a767fc87025b1450f84c9c",
+      "is_trained": false,
+      "quantization": "BF16 (unquantized)",
+      "ple_precision": "BF16",
+      "lineage_note": "Untrained official Gemma-4 E4B-it reference checkpoint.",
+      "seed0_rates": {
+        "dev_math_strict": 0.466667,
+        "dev_math_relaxed": 0.566667,
+        "ifeval": 0.8,
+        "mmlu_pro_non_math": 0.675,
+        "bfcl_tool_use": 0.8375,
+        "pooled_710_strict": 0.695775,
+        "pooled_710_relaxed": 0.716901
+      },
+      "seed0_diagnostics": {
+        "dev_math_boxed_valid_rate": 0.753333,
+        "dev_math_truncated_rate": 0.066667,
+        "dev_math_mean_tokens": 3443.49,
+        "dev_math_unboxed_rescues": 15
+      },
+      "mean_across_available_seeds": {
+        "dev_math_strict": 0.511111,
+        "dev_math_relaxed": 0.6,
+        "ifeval": 0.814583,
+        "mmlu_pro_non_math": 0.693056,
+        "bfcl_tool_use": 0.808333,
+        "pooled_710_strict": 0.707981,
+        "pooled_710_relaxed": 0.726761
+      }
+    },
+    "stock_w4_8": {
+      "display_name": "Stock W4-8 (untrained)",
+      "archived_seeds": [
+        0,
+        1,
+        2
+      ],
+      "training_stage": "untrained_ptq",
+      "parent_checkpoint": "stock_bf16",
+      "is_trained": false,
+      "quantization": "Symmetric W4 Marlin (168 core linear layers)",
+      "ple_precision": "INT8",
+      "lineage_note": "Untrained symmetric W4 PTQ + INT8 PLE applied directly to Stock BF16.",
+      "seed0_rates": {
+        "dev_math_strict": 0.426667,
+        "dev_math_relaxed": 0.553333,
+        "ifeval": 0.78125,
+        "mmlu_pro_non_math": 0.645833,
+        "bfcl_tool_use": 0.875,
+        "pooled_710_strict": 0.68169,
+        "pooled_710_relaxed": 0.708451
+      },
+      "seed0_diagnostics": {
+        "dev_math_boxed_valid_rate": 0.746667,
+        "dev_math_truncated_rate": 0.04,
+        "dev_math_mean_tokens": 3560.44,
+        "dev_math_unboxed_rescues": 19
+      },
+      "mean_across_available_seeds": {
+        "dev_math_strict": 0.395556,
+        "dev_math_relaxed": 0.535556,
+        "ifeval": 0.808333,
+        "mmlu_pro_non_math": 0.651389,
+        "bfcl_tool_use": 0.875,
+        "pooled_710_strict": 0.683099,
+        "pooled_710_relaxed": 0.712676
+      }
+    },
+    "stock_w4_4": {
+      "display_name": "Stock W4-4 (untrained)",
+      "archived_seeds": [
+        0
+      ],
+      "training_stage": "untrained_ptq",
+      "parent_checkpoint": "stock_bf16",
+      "is_trained": false,
+      "quantization": "Symmetric W4 Marlin (168 core linear layers)",
+      "ple_precision": "INT4",
+      "lineage_note": "Untrained symmetric W4 PTQ + INT4 PLE applied directly to Stock BF16. Only Seed-0 archived.",
+      "seed0_rates": {
+        "dev_math_strict": 0.42,
+        "dev_math_relaxed": 0.58,
+        "ifeval": 0.825,
+        "mmlu_pro_non_math": 0.6625,
+        "bfcl_tool_use": 0.89375,
+        "pooled_710_strict": 0.7,
+        "pooled_710_relaxed": 0.733803
+      },
+      "seed0_diagnostics": {
+        "dev_math_boxed_valid_rate": 0.733333,
+        "dev_math_truncated_rate": 0.033333,
+        "dev_math_mean_tokens": 3585.58,
+        "dev_math_unboxed_rescues": 24
+      },
+      "mean_across_available_seeds": {
+        "dev_math_strict": 0.42,
+        "dev_math_relaxed": 0.58,
+        "ifeval": 0.825,
+        "mmlu_pro_non_math": 0.6625,
+        "bfcl_tool_use": 0.89375,
+        "pooled_710_strict": 0.7,
+        "pooled_710_relaxed": 0.733803
+      }
+    },
+    "stage1_bf16_master": {
+      "display_name": "Stage-1 Continuous BF16 Master (conv_w4_bf16_master)",
+      "archived_seeds": [
+        0
+      ],
+      "training_stage": "stage1_w4_ste_qat_master",
+      "parent_checkpoint": "stock_bf16",
+      "is_trained": true,
+      "quantization": "BF16 unquantized export of W4-STE-trained Stage-1 master (acb4226f)",
+      "ple_precision": "BF16",
+      "lineage_note": "CONFOUNDING NOTE: Continuous BF16 shadow weights from Stage-1 W4 STE QAT + SFT/KL (conv_w4_23), NOT pure unquantized BF16 SFT. Only Seed-0 archived.",
+      "seed0_rates": {
+        "dev_math_strict": 0.586667,
+        "dev_math_relaxed": 0.586667,
+        "ifeval": 0.85625,
+        "mmlu_pro_non_math": 0.666667,
+        "bfcl_tool_use": 0.875,
+        "pooled_710_strict": 0.739437,
+        "pooled_710_relaxed": 0.739437
+      },
+      "seed0_diagnostics": {
+        "dev_math_boxed_valid_rate": 0.886667,
+        "dev_math_truncated_rate": 0.12,
+        "dev_math_mean_tokens": 3648.95,
+        "dev_math_unboxed_rescues": 0
+      },
+      "mean_across_available_seeds": {
+        "dev_math_strict": 0.586667,
+        "dev_math_relaxed": 0.586667,
+        "ifeval": 0.85625,
+        "mmlu_pro_non_math": 0.666667,
+        "bfcl_tool_use": 0.875,
+        "pooled_710_strict": 0.739437,
+        "pooled_710_relaxed": 0.739437
+      }
+    },
+    "trained_w4_8": {
+      "display_name": "Trained W4-8 (conv_w4_marlin_ple_int8)",
+      "archived_seeds": [
+        0
+      ],
+      "training_stage": "stage1_w4_ste_qat_packed",
+      "parent_checkpoint": "stage1_bf16_master",
+      "is_trained": true,
+      "quantization": "Symmetric W4 Marlin (168 core linear layers)",
+      "ple_precision": "INT8",
+      "lineage_note": "Stage-1 W4-STE-trained master packed to W4 Marlin + INT8 PLE. Only Seed-0 archived.",
+      "seed0_rates": {
+        "dev_math_strict": 0.56,
+        "dev_math_relaxed": 0.566667,
+        "ifeval": 0.8125,
+        "mmlu_pro_non_math": 0.675,
+        "bfcl_tool_use": 0.8875,
+        "pooled_710_strict": 0.729577,
+        "pooled_710_relaxed": 0.730986
+      },
+      "seed0_diagnostics": {
+        "dev_math_boxed_valid_rate": 0.886667,
+        "dev_math_truncated_rate": 0.093333,
+        "dev_math_mean_tokens": 3590.53,
+        "dev_math_unboxed_rescues": 1
+      },
+      "mean_across_available_seeds": {
+        "dev_math_strict": 0.56,
+        "dev_math_relaxed": 0.566667,
+        "ifeval": 0.8125,
+        "mmlu_pro_non_math": 0.675,
+        "bfcl_tool_use": 0.8875,
+        "pooled_710_strict": 0.729577,
+        "pooled_710_relaxed": 0.730986
+      }
+    },
+    "trained_w4_4": {
+      "display_name": "Trained W4-4 (conv_w4_marlin_ple_int4)",
+      "archived_seeds": [
+        0,
+        1,
+        2
+      ],
+      "training_stage": "stage1_w4_ste_qat_packed",
+      "parent_checkpoint": "stage1_bf16_master",
+      "is_trained": true,
+      "quantization": "Symmetric W4 Marlin (168 core linear layers)",
+      "ple_precision": "INT4",
+      "lineage_note": "Stage-1 W4-STE-trained master packed to W4 Marlin + INT4 PLE (5.73 GiB).",
+      "seed0_rates": {
+        "dev_math_strict": 0.546667,
+        "dev_math_relaxed": 0.546667,
+        "ifeval": 0.8375,
+        "mmlu_pro_non_math": 0.641667,
+        "bfcl_tool_use": 0.9,
+        "pooled_710_strict": 0.723944,
+        "pooled_710_relaxed": 0.723944
+      },
+      "seed0_diagnostics": {
+        "dev_math_boxed_valid_rate": 0.86,
+        "dev_math_truncated_rate": 0.146667,
+        "dev_math_mean_tokens": 3777.88,
+        "dev_math_unboxed_rescues": 0
+      },
+      "mean_across_available_seeds": {
+        "dev_math_strict": 0.553333,
+        "dev_math_relaxed": 0.555556,
+        "ifeval": 0.8375,
+        "mmlu_pro_non_math": 0.643056,
+        "bfcl_tool_use": 0.889583,
+        "pooled_710_strict": 0.723474,
+        "pooled_710_relaxed": 0.723944
+      }
+    },
+    "h3_affine_4": {
+      "display_name": "H3-Affine-4 (conv_w4_h3_affine_ple_int4)",
+      "archived_seeds": [
+        0,
+        1,
+        2
+      ],
+      "training_stage": "stage1_trained_master_plus_h3_ptq",
+      "parent_checkpoint": "stage1_bf16_master",
+      "is_trained": true,
+      "quantization": "Mixed W3/W4 (42 W3 affine Humming down_proj + 126 W4 Marlin)",
+      "ple_precision": "INT4",
+      "lineage_note": "CRITICAL LINEAGE / CONFOUNDING FLAG: H3-Affine-4 already descends from the trained Stage-1 conv_w4_23 continuous master (acb4226f). It is a post-Stage-1 H3 quantization bridge, NOT an untrained control.",
+      "seed0_rates": {
+        "dev_math_strict": 0.5,
+        "dev_math_relaxed": 0.506667,
+        "ifeval": 0.7875,
+        "mmlu_pro_non_math": 0.5875,
+        "bfcl_tool_use": 0.88125,
+        "pooled_710_strict": 0.680282,
+        "pooled_710_relaxed": 0.68169
+      },
+      "seed0_diagnostics": {
+        "dev_math_boxed_valid_rate": 0.866667,
+        "dev_math_truncated_rate": 0.126667,
+        "dev_math_mean_tokens": 3858.59,
+        "dev_math_unboxed_rescues": 1
+      },
+      "mean_across_available_seeds": {
+        "dev_math_strict": 0.542222,
+        "dev_math_relaxed": 0.546667,
+        "ifeval": 0.810417,
+        "mmlu_pro_non_math": 0.605556,
+        "bfcl_tool_use": 0.88125,
+        "pooled_710_strict": 0.700469,
+        "pooled_710_relaxed": 0.701408
+      }
+    },
+    "h3_qat_4": {
+      "display_name": "H3-QAT-4 (Flagship)",
+      "archived_seeds": [
+        0,
+        1,
+        2
+      ],
+      "training_stage": "stage2_h3_affine_qat",
+      "parent_checkpoint": "h3_affine_4",
+      "is_trained": true,
+      "quantization": "Mixed W3/W4 (42 W3 affine Humming down_proj + 126 W4 Marlin)",
+      "ple_precision": "INT4",
+      "lineage_note": "Frozen flagship H3-QAT-4: Stage-2 H3-specific affine QAT (Wave D, 785 steps) initialized from Stage-1 master / H3-Affine-4 geometry (5.51 GiB, SHA-256 83f8829e...).",
+      "seed0_rates": {
+        "dev_math_strict": 0.566667,
+        "dev_math_relaxed": 0.573333,
+        "ifeval": 0.81875,
+        "mmlu_pro_non_math": 0.625,
+        "bfcl_tool_use": 0.8875,
+        "pooled_710_strict": 0.715493,
+        "pooled_710_relaxed": 0.716901
+      },
+      "seed0_diagnostics": {
+        "dev_math_boxed_valid_rate": 0.906667,
+        "dev_math_truncated_rate": 0.08,
+        "dev_math_mean_tokens": 3647.02,
+        "dev_math_unboxed_rescues": 1
+      },
+      "mean_across_available_seeds": {
+        "dev_math_strict": 0.564444,
+        "dev_math_relaxed": 0.566667,
+        "ifeval": 0.83125,
+        "mmlu_pro_non_math": 0.645833,
+        "bfcl_tool_use": 0.8875,
+        "pooled_710_strict": 0.724883,
+        "pooled_710_relaxed": 0.725352
+      }
+    },
+    "google_w4_qat": {
+      "display_name": "Google Official W4 QAT (Reference)",
+      "archived_seeds": [
+        0,
+        1,
+        2
+      ],
+      "training_stage": "external_official_qat",
+      "parent_checkpoint": "google/gemma-4-E4B-it-qat-w4a16-ct@6cd26aaa",
+      "is_trained": true,
+      "quantization": "Google official W4A16 CT Marlin (253 layers)",
+      "ple_precision": "BF16 (unquantized)",
+      "lineage_note": "External official Google W4 QAT checkpoint (10.72 GiB).",
+      "seed0_rates": {
+        "dev_math_strict": 0.38,
+        "dev_math_relaxed": 0.586667,
+        "ifeval": 0.8125,
+        "mmlu_pro_non_math": 0.654167,
+        "bfcl_tool_use": 0.825,
+        "pooled_710_strict": 0.670423,
+        "pooled_710_relaxed": 0.714085
+      },
+      "seed0_diagnostics": {
+        "dev_math_boxed_valid_rate": 0.62,
+        "dev_math_truncated_rate": 0.086667,
+        "dev_math_mean_tokens": 3897.8,
+        "dev_math_unboxed_rescues": 31
+      },
+      "mean_across_available_seeds": {
+        "dev_math_strict": 0.395556,
+        "dev_math_relaxed": 0.588889,
+        "ifeval": 0.822917,
+        "mmlu_pro_non_math": 0.654167,
+        "bfcl_tool_use": 0.810417,
+        "pooled_710_strict": 0.67277,
+        "pooled_710_relaxed": 0.713615
+      }
+    }
+  },
+  "frozen710_contrasts": [
+    {
+      "contrast_id": "C1a_stock_bf16_vs_stock_w4_8_seed0",
+      "group": "1_untrained_ptq_baseline",
+      "status": "AVAILABLE",
+      "direction": "Stock W4-8 (untrained) minus Stock BF16",
+      "arm_a": {
+        "arm_id": "stock_bf16",
+        "display_name": "Stock BF16",
+        "training_stage": "untrained_stock",
+        "parent_checkpoint": "google/gemma-4-E4B-it@4ecc2ba63bcac23ba4a767fc87025b1450f84c9c",
+        "is_trained": false,
+        "quantization": "BF16 (unquantized)",
+        "ple_precision": "BF16",
+        "lineage_note": "Untrained official Gemma-4 E4B-it reference checkpoint."
+      },
+      "arm_b": {
+        "arm_id": "stock_w4_8",
+        "display_name": "Stock W4-8 (untrained)",
+        "training_stage": "untrained_ptq",
+        "parent_checkpoint": "stock_bf16",
+        "is_trained": false,
+        "quantization": "Symmetric W4 Marlin (168 core linear layers)",
+        "ple_precision": "INT8",
+        "lineage_note": "Untrained symmetric W4 PTQ + INT8 PLE applied directly to Stock BF16."
+      },
+      "population": "Frozen-710 (Seed-0)",
+      "seeds_used": [
+        0
+      ],
+      "verification": {
+        "n_seeds_matched": 1,
+        "backend_matched": true,
+        "non_mock_backend": true,
+        "math_grader_matched": true,
+        "generation_hyperparams_matched": true,
+        "item_ids_and_order_matched_all_suites": true,
+        "seed_metadata_notes": [],
+        "multi_seed_texts_distinct": true,
+        "verified_pass": true,
+        "grader_details": {
+          "backend": "vllm-offline",
+          "math_grader_backend": "sympy",
+          "generation_settings": {
+            "max_new_tokens": 8192,
+            "temperature": 1.0,
+            "top_p": 0.95,
+            "top_k": 64
+          },
+          "strict_vs_relaxed_rule": "Strict requires valid boxed answer in dev_math; relaxed additionally accepts an unboxed closing answer via unboxed_answer_audit.relaxed_match on non-truncated dev_math items. IFEval, MMLU-Pro non-math, and BFCL have strict programmatic grading only."
+        }
+      },
+      "confounding_status": "CLEAN_UNCONFOUNDED_PTQ",
+      "confounding_note": "Both untrained; isolates pure symmetric W4 Marlin + INT8 PLE PTQ drop on Seed-0.",
+      "causal_interpretation": "Direct quantization degradation of Stock BF16 under W4 Marlin + INT8 PLE.",
+      "metrics": {
+        "pooled_710_strict": {
+          "n": 710,
+          "correct_a": 494,
+          "correct_b": 484,
+          "rate_a": 0.695775,
+          "rate_b": 0.68169,
+          "delta_pp": -1.408,
+          "ci95_pp": [
+            -4.366,
+            1.549
+          ],
+          "p_emp_two_sided": 0.377562,
+          "b_rescues_over_a": 51,
+          "b_regressions_vs_a": 61,
+          "net_b_minus_a": -10,
+          "mcnemar_exact_p": 0.395193,
+          "n_boot": 10000,
+          "bootstrap_seed": 20261211,
+          "mcnemar_holm_p_family9": 1.0,
+          "bootstrap_holm_p_family9": 1.0
+        },
+        "pooled_710_relaxed": {
+          "n": 710,
+          "correct_a": 509,
+          "correct_b": 503,
+          "rate_a": 0.716901,
+          "rate_b": 0.708451,
+          "delta_pp": -0.845,
+          "ci95_pp": [
+            -3.662,
+            1.972
+          ],
+          "p_emp_two_sided": 0.59774,
+          "b_rescues_over_a": 48,
+          "b_regressions_vs_a": 54,
+          "net_b_minus_a": -6,
+          "mcnemar_exact_p": 0.620768,
+          "n_boot": 10000,
+          "bootstrap_seed": 20261228,
+          "mcnemar_holm_p_family9": 1.0,
+          "bootstrap_holm_p_family9": 1.0
+        },
+        "dev_math_strict": {
+          "n": 150,
+          "correct_a": 70,
+          "correct_b": 64,
+          "rate_a": 0.466667,
+          "rate_b": 0.426667,
+          "delta_pp": -4.0,
+          "ci95_pp": [
+            -12.0,
+            4.0
+          ],
+          "p_emp_two_sided": 0.392761,
+          "b_rescues_over_a": 16,
+          "b_regressions_vs_a": 22,
+          "net_b_minus_a": -6,
+          "mcnemar_exact_p": 0.417692,
+          "n_boot": 10000,
+          "bootstrap_seed": 20261245,
+          "mcnemar_holm_p_family9": 1.0,
+          "bootstrap_holm_p_family9": 1.0
+        },
+        "dev_math_relaxed": {
+          "n": 150,
+          "correct_a": 85,
+          "correct_b": 83,
+          "rate_a": 0.566667,
+          "rate_b": 0.553333,
+          "delta_pp": -1.333,
+          "ci95_pp": [
+            -8.0,
+            5.333
+          ],
+          "p_emp_two_sided": 0.775522,
+          "b_rescues_over_a": 13,
+          "b_regressions_vs_a": 15,
+          "net_b_minus_a": -2,
+          "mcnemar_exact_p": 0.850554,
+          "n_boot": 10000,
+          "bootstrap_seed": 20261262,
+          "mcnemar_holm_p_family9": 1.0,
+          "bootstrap_holm_p_family9": 1.0
+        },
+        "ifeval": {
+          "n": 160,
+          "correct_a": 128,
+          "correct_b": 125,
+          "rate_a": 0.8,
+          "rate_b": 0.78125,
+          "delta_pp": -1.875,
+          "ci95_pp": [
+            -7.5,
+            3.75
+          ],
+          "p_emp_two_sided": 0.59634,
+          "b_rescues_over_a": 10,
+          "b_regressions_vs_a": 13,
+          "net_b_minus_a": -3,
+          "mcnemar_exact_p": 0.677639,
+          "n_boot": 10000,
+          "bootstrap_seed": 20261279,
+          "mcnemar_holm_p_family9": 1.0,
+          "bootstrap_holm_p_family9": 1.0
+        },
+        "mmlu_pro_non_math": {
+          "n": 240,
+          "correct_a": 162,
+          "correct_b": 155,
+          "rate_a": 0.675,
+          "rate_b": 0.645833,
+          "delta_pp": -2.917,
+          "ci95_pp": [
+            -7.917,
+            2.083
+          ],
+          "p_emp_two_sided": 0.289771,
+          "b_rescues_over_a": 16,
+          "b_regressions_vs_a": 23,
+          "net_b_minus_a": -7,
+          "mcnemar_exact_p": 0.336784,
+          "n_boot": 10000,
+          "bootstrap_seed": 20261296,
+          "mcnemar_holm_p_family9": 1.0,
+          "bootstrap_holm_p_family9": 1.0
+        },
+        "bfcl_tool_use": {
+          "n": 160,
+          "correct_a": 134,
+          "correct_b": 140,
+          "rate_a": 0.8375,
+          "rate_b": 0.875,
+          "delta_pp": 3.75,
+          "ci95_pp": [
+            0.0,
+            8.125
+          ],
+          "p_emp_two_sided": 0.093991,
+          "b_rescues_over_a": 9,
+          "b_regressions_vs_a": 3,
+          "net_b_minus_a": 6,
+          "mcnemar_exact_p": 0.145996,
+          "n_boot": 10000,
+          "bootstrap_seed": 20261313,
+          "mcnemar_holm_p_family9": 1.0,
+          "bootstrap_holm_p_family9": 0.751928
+        }
+      }
+    },
+    {
+      "contrast_id": "C1a_stock_bf16_vs_stock_w4_8_3seed",
+      "group": "1_untrained_ptq_baseline",
+      "status": "AVAILABLE",
+      "direction": "Stock W4-8 (untrained) minus Stock BF16",
+      "arm_a": {
+        "arm_id": "stock_bf16",
+        "display_name": "Stock BF16",
+        "training_stage": "untrained_stock",
+        "parent_checkpoint": "google/gemma-4-E4B-it@4ecc2ba63bcac23ba4a767fc87025b1450f84c9c",
+        "is_trained": false,
+        "quantization": "BF16 (unquantized)",
+        "ple_precision": "BF16",
+        "lineage_note": "Untrained official Gemma-4 E4B-it reference checkpoint."
+      },
+      "arm_b": {
+        "arm_id": "stock_w4_8",
+        "display_name": "Stock W4-8 (untrained)",
+        "training_stage": "untrained_ptq",
+        "parent_checkpoint": "stock_bf16",
+        "is_trained": false,
+        "quantization": "Symmetric W4 Marlin (168 core linear layers)",
+        "ple_precision": "INT8",
+        "lineage_note": "Untrained symmetric W4 PTQ + INT8 PLE applied directly to Stock BF16."
+      },
+      "population": "Frozen-710 (3-seed prompt-clustered)",
+      "seeds_used": [
+        0,
+        1,
+        2
+      ],
+      "verification": {
+        "n_seeds_matched": 3,
+        "backend_matched": true,
+        "non_mock_backend": true,
+        "math_grader_matched": true,
+        "generation_hyperparams_matched": true,
+        "item_ids_and_order_matched_all_suites": true,
+        "seed_metadata_notes": [],
+        "multi_seed_texts_distinct": true,
+        "verified_pass": true,
+        "grader_details": {
+          "backend": "vllm-offline",
+          "math_grader_backend": "sympy",
+          "generation_settings": {
+            "max_new_tokens": 8192,
+            "temperature": 1.0,
+            "top_p": 0.95,
+            "top_k": 64
+          },
+          "strict_vs_relaxed_rule": "Strict requires valid boxed answer in dev_math; relaxed additionally accepts an unboxed closing answer via unboxed_answer_audit.relaxed_match on non-truncated dev_math items. IFEval, MMLU-Pro non-math, and BFCL have strict programmatic grading only."
+        }
+      },
+      "confounding_status": "CLEAN_UNCONFOUNDED_PTQ",
+      "confounding_note": "3-seed prompt-clustered fixed-checkpoint comparison of Stock BF16 vs untrained Stock W4-8.",
+      "causal_interpretation": "Direct 3-seed quantization degradation of Stock BF16 under W4 Marlin + INT8 PLE.",
+      "metrics": {
+        "pooled_710_strict": {
+          "n_prompts": 710,
+          "n_seeds": 3,
+          "rate_a_mean": 0.707981,
+          "rate_a_sd_across_seeds": 0.013534,
+          "rate_b_mean": 0.683099,
+          "rate_b_sd_across_seeds": 0.007842,
+          "seed_rates_a": [
+            0.695775,
+            0.705634,
+            0.722535
+          ],
+          "seed_rates_b": [
+            0.68169,
+            0.676056,
+            0.691549
+          ],
+          "delta_pp": -2.488,
+          "ci95_pp": [
+            -4.46,
+            -0.516
+          ],
+          "p_emp_two_sided": 0.011199,
+          "seed0_b_rescues_over_a": 51,
+          "seed0_b_regressions_vs_a": 61,
+          "seed0_mcnemar_exact_p": 0.395193,
+          "mcnemar_note": "Exact McNemar is defined on binary single-seed pairs (reported for Seed-0); 3-seed inference uses prompt-clustered paired bootstrap.",
+          "n_boot": 10000,
+          "bootstrap_seed": 20262220
+        },
+        "pooled_710_relaxed": {
+          "n_prompts": 710,
+          "n_seeds": 3,
+          "rate_a_mean": 0.726761,
+          "rate_a_sd_across_seeds": 0.012519,
+          "rate_b_mean": 0.712676,
+          "rate_b_sd_across_seeds": 0.011179,
+          "seed_rates_a": [
+            0.716901,
+            0.722535,
+            0.740845
+          ],
+          "seed_rates_b": [
+            0.708451,
+            0.704225,
+            0.725352
+          ],
+          "delta_pp": -1.408,
+          "ci95_pp": [
+            -3.239,
+            0.469
+          ],
+          "p_emp_two_sided": 0.134987,
+          "seed0_b_rescues_over_a": 48,
+          "seed0_b_regressions_vs_a": 54,
+          "seed0_mcnemar_exact_p": 0.620768,
+          "mcnemar_note": "Exact McNemar is defined on binary single-seed pairs (reported for Seed-0); 3-seed inference uses prompt-clustered paired bootstrap.",
+          "n_boot": 10000,
+          "bootstrap_seed": 20262237
+        },
+        "dev_math_strict": {
+          "n_prompts": 150,
+          "n_seeds": 3,
+          "rate_a_mean": 0.511111,
+          "rate_a_sd_across_seeds": 0.050918,
+          "rate_b_mean": 0.395556,
+          "rate_b_sd_across_seeds": 0.037908,
+          "seed_rates_a": [
+            0.466667,
+            0.5,
+            0.566667
+          ],
+          "seed_rates_b": [
+            0.426667,
+            0.353333,
+            0.406667
+          ],
+          "delta_pp": -11.556,
+          "ci95_pp": [
+            -16.0,
+            -7.111
+          ],
+          "p_emp_two_sided": 0.0002,
+          "seed0_b_rescues_over_a": 16,
+          "seed0_b_regressions_vs_a": 22,
+          "seed0_mcnemar_exact_p": 0.417692,
+          "mcnemar_note": "Exact McNemar is defined on binary single-seed pairs (reported for Seed-0); 3-seed inference uses prompt-clustered paired bootstrap.",
+          "n_boot": 10000,
+          "bootstrap_seed": 20262254
+        },
+        "dev_math_relaxed": {
+          "n_prompts": 150,
+          "n_seeds": 3,
+          "rate_a_mean": 0.6,
+          "rate_a_sd_across_seeds": 0.046667,
+          "rate_b_mean": 0.535556,
+          "rate_b_sd_across_seeds": 0.042861,
+          "seed_rates_a": [
+            0.566667,
+            0.58,
+            0.653333
+          ],
+          "seed_rates_b": [
+            0.553333,
+            0.486667,
+            0.566667
+          ],
+          "delta_pp": -6.444,
+          "ci95_pp": [
+            -10.222,
+            -2.667
+          ],
+          "p_emp_two_sided": 0.0004,
+          "seed0_b_rescues_over_a": 13,
+          "seed0_b_regressions_vs_a": 15,
+          "seed0_mcnemar_exact_p": 0.850554,
+          "mcnemar_note": "Exact McNemar is defined on binary single-seed pairs (reported for Seed-0); 3-seed inference uses prompt-clustered paired bootstrap.",
+          "n_boot": 10000,
+          "bootstrap_seed": 20262271
+        },
+        "ifeval": {
+          "n_prompts": 160,
+          "n_seeds": 3,
+          "rate_a_mean": 0.814583,
+          "rate_a_sd_across_seeds": 0.015729,
+          "rate_b_mean": 0.808333,
+          "rate_b_sd_across_seeds": 0.023662,
+          "seed_rates_a": [
+            0.8,
+            0.8125,
+            0.83125
+          ],
+          "seed_rates_b": [
+            0.78125,
+            0.81875,
+            0.825
+          ],
+          "delta_pp": -0.625,
+          "ci95_pp": [
+            -4.167,
+            2.708
+          ],
+          "p_emp_two_sided": 0.731327,
+          "seed0_b_rescues_over_a": 10,
+          "seed0_b_regressions_vs_a": 13,
+          "seed0_mcnemar_exact_p": 0.677639,
+          "mcnemar_note": "Exact McNemar is defined on binary single-seed pairs (reported for Seed-0); 3-seed inference uses prompt-clustered paired bootstrap.",
+          "n_boot": 10000,
+          "bootstrap_seed": 20262288
+        },
+        "mmlu_pro_non_math": {
+          "n_prompts": 240,
+          "n_seeds": 3,
+          "rate_a_mean": 0.693056,
+          "rate_a_sd_across_seeds": 0.015775,
+          "rate_b_mean": 0.651389,
+          "rate_b_sd_across_seeds": 0.009623,
+          "seed_rates_a": [
+            0.675,
+            0.7,
+            0.704167
+          ],
+          "seed_rates_b": [
+            0.645833,
+            0.6625,
+            0.645833
+          ],
+          "delta_pp": -4.167,
+          "ci95_pp": [
+            -7.917,
+            -0.417
+          ],
+          "p_emp_two_sided": 0.027797,
+          "seed0_b_rescues_over_a": 16,
+          "seed0_b_regressions_vs_a": 23,
+          "seed0_mcnemar_exact_p": 0.336784,
+          "mcnemar_note": "Exact McNemar is defined on binary single-seed pairs (reported for Seed-0); 3-seed inference uses prompt-clustered paired bootstrap.",
+          "n_boot": 10000,
+          "bootstrap_seed": 20262305
+        },
+        "bfcl_tool_use": {
+          "n_prompts": 160,
+          "n_seeds": 3,
+          "rate_a_mean": 0.808333,
+          "rate_a_sd_across_seeds": 0.026021,
+          "rate_b_mean": 0.875,
+          "rate_b_sd_across_seeds": 0.01875,
+          "seed_rates_a": [
+            0.8375,
+            0.8,
+            0.7875
+          ],
+          "seed_rates_b": [
+            0.875,
+            0.85625,
+            0.89375
+          ],
+          "delta_pp": 6.667,
+          "ci95_pp": [
+            3.333,
+            10.0
+          ],
+          "p_emp_two_sided": 0.0002,
+          "seed0_b_rescues_over_a": 9,
+          "seed0_b_regressions_vs_a": 3,
+          "seed0_mcnemar_exact_p": 0.145996,
+          "mcnemar_note": "Exact McNemar is defined on binary single-seed pairs (reported for Seed-0); 3-seed inference uses prompt-clustered paired bootstrap.",
+          "n_boot": 10000,
+          "bootstrap_seed": 20262322
+        }
+      }
+    },
+    {
+      "contrast_id": "C1b_stock_bf16_vs_stock_w4_4_seed0",
+      "group": "1_untrained_ptq_baseline",
+      "status": "AVAILABLE",
+      "direction": "Stock W4-4 (untrained) minus Stock BF16",
+      "arm_a": {
+        "arm_id": "stock_bf16",
+        "display_name": "Stock BF16",
+        "training_stage": "untrained_stock",
+        "parent_checkpoint": "google/gemma-4-E4B-it@4ecc2ba63bcac23ba4a767fc87025b1450f84c9c",
+        "is_trained": false,
+        "quantization": "BF16 (unquantized)",
+        "ple_precision": "BF16",
+        "lineage_note": "Untrained official Gemma-4 E4B-it reference checkpoint."
+      },
+      "arm_b": {
+        "arm_id": "stock_w4_4",
+        "display_name": "Stock W4-4 (untrained)",
+        "training_stage": "untrained_ptq",
+        "parent_checkpoint": "stock_bf16",
+        "is_trained": false,
+        "quantization": "Symmetric W4 Marlin (168 core linear layers)",
+        "ple_precision": "INT4",
+        "lineage_note": "Untrained symmetric W4 PTQ + INT4 PLE applied directly to Stock BF16. Only Seed-0 archived."
+      },
+      "population": "Frozen-710 (Seed-0)",
+      "seeds_used": [
+        0
+      ],
+      "verification": {
+        "n_seeds_matched": 1,
+        "backend_matched": true,
+        "non_mock_backend": true,
+        "math_grader_matched": true,
+        "generation_hyperparams_matched": true,
+        "item_ids_and_order_matched_all_suites": true,
+        "seed_metadata_notes": [],
+        "multi_seed_texts_distinct": true,
+        "verified_pass": true,
+        "grader_details": {
+          "backend": "vllm-offline",
+          "math_grader_backend": "sympy",
+          "generation_settings": {
+            "max_new_tokens": 8192,
+            "temperature": 1.0,
+            "top_p": 0.95,
+            "top_k": 64
+          },
+          "strict_vs_relaxed_rule": "Strict requires valid boxed answer in dev_math; relaxed additionally accepts an unboxed closing answer via unboxed_answer_audit.relaxed_match on non-truncated dev_math items. IFEval, MMLU-Pro non-math, and BFCL have strict programmatic grading only."
+        }
+      },
+      "confounding_status": "CLEAN_UNCONFOUNDED_PTQ",
+      "confounding_note": "Both untrained; isolates pure symmetric W4 Marlin + INT4 PLE PTQ drop on Seed-0.",
+      "causal_interpretation": "Direct quantization degradation of Stock BF16 under W4 Marlin + INT4 PLE.",
+      "metrics": {
+        "pooled_710_strict": {
+          "n": 710,
+          "correct_a": 494,
+          "correct_b": 497,
+          "rate_a": 0.695775,
+          "rate_b": 0.7,
+          "delta_pp": 0.423,
+          "ci95_pp": [
+            -2.535,
+            3.38
+          ],
+          "p_emp_two_sided": 0.810919,
+          "b_rescues_over_a": 56,
+          "b_regressions_vs_a": 53,
+          "net_b_minus_a": 3,
+          "mcnemar_exact_p": 0.848195,
+          "n_boot": 10000,
+          "bootstrap_seed": 20263229,
+          "mcnemar_holm_p_family9": 1.0,
+          "bootstrap_holm_p_family9": 1.0
+        },
+        "pooled_710_relaxed": {
+          "n": 710,
+          "correct_a": 509,
+          "correct_b": 521,
+          "rate_a": 0.716901,
+          "rate_b": 0.733803,
+          "delta_pp": 1.69,
+          "ci95_pp": [
+            -0.986,
+            4.366
+          ],
+          "p_emp_two_sided": 0.235776,
+          "b_rescues_over_a": 53,
+          "b_regressions_vs_a": 41,
+          "net_b_minus_a": 12,
+          "mcnemar_exact_p": 0.256442,
+          "n_boot": 10000,
+          "bootstrap_seed": 20263246,
+          "mcnemar_holm_p_family9": 1.0,
+          "bootstrap_holm_p_family9": 1.0
+        },
+        "dev_math_strict": {
+          "n": 150,
+          "correct_a": 70,
+          "correct_b": 63,
+          "rate_a": 0.466667,
+          "rate_b": 0.42,
+          "delta_pp": -4.667,
+          "ci95_pp": [
+            -12.667,
+            3.333
+          ],
+          "p_emp_two_sided": 0.287371,
+          "b_rescues_over_a": 15,
+          "b_regressions_vs_a": 22,
+          "net_b_minus_a": -7,
+          "mcnemar_exact_p": 0.324009,
+          "n_boot": 10000,
+          "bootstrap_seed": 20263263,
+          "mcnemar_holm_p_family9": 1.0,
+          "bootstrap_holm_p_family9": 1.0
+        },
+        "dev_math_relaxed": {
+          "n": 150,
+          "correct_a": 85,
+          "correct_b": 87,
+          "rate_a": 0.566667,
+          "rate_b": 0.58,
+          "delta_pp": 1.333,
+          "ci95_pp": [
+            -4.667,
+            7.333
+          ],
+          "p_emp_two_sided": 0.747725,
+          "b_rescues_over_a": 12,
+          "b_regressions_vs_a": 10,
+          "net_b_minus_a": 2,
+          "mcnemar_exact_p": 0.831812,
+          "n_boot": 10000,
+          "bootstrap_seed": 20263280,
+          "mcnemar_holm_p_family9": 1.0,
+          "bootstrap_holm_p_family9": 1.0
+        },
+        "ifeval": {
+          "n": 160,
+          "correct_a": 128,
+          "correct_b": 132,
+          "rate_a": 0.8,
+          "rate_b": 0.825,
+          "delta_pp": 2.5,
+          "ci95_pp": [
+            -3.125,
+            8.125
+          ],
+          "p_emp_two_sided": 0.456554,
+          "b_rescues_over_a": 13,
+          "b_regressions_vs_a": 9,
+          "net_b_minus_a": 4,
+          "mcnemar_exact_p": 0.523467,
+          "n_boot": 10000,
+          "bootstrap_seed": 20263297,
+          "mcnemar_holm_p_family9": 1.0,
+          "bootstrap_holm_p_family9": 1.0
+        },
+        "mmlu_pro_non_math": {
+          "n": 240,
+          "correct_a": 162,
+          "correct_b": 159,
+          "rate_a": 0.675,
+          "rate_b": 0.6625,
+          "delta_pp": -1.25,
+          "ci95_pp": [
+            -6.25,
+            3.75
+          ],
+          "p_emp_two_sided": 0.671933,
+          "b_rescues_over_a": 17,
+          "b_regressions_vs_a": 20,
+          "net_b_minus_a": -3,
+          "mcnemar_exact_p": 0.742829,
+          "n_boot": 10000,
+          "bootstrap_seed": 20263314,
+          "mcnemar_holm_p_family9": 1.0,
+          "bootstrap_holm_p_family9": 1.0
+        },
+        "bfcl_tool_use": {
+          "n": 160,
+          "correct_a": 134,
+          "correct_b": 143,
+          "rate_a": 0.8375,
+          "rate_b": 0.89375,
+          "delta_pp": 5.625,
+          "ci95_pp": [
+            1.25,
+            10.0
+          ],
+          "p_emp_two_sided": 0.009399,
+          "b_rescues_over_a": 11,
+          "b_regressions_vs_a": 2,
+          "net_b_minus_a": 9,
+          "mcnemar_exact_p": 0.022461,
+          "n_boot": 10000,
+          "bootstrap_seed": 20263331,
+          "mcnemar_holm_p_family9": 0.202149,
+          "bootstrap_holm_p_family9": 0.084591
+        }
+      }
+    },
+    {
+      "contrast_id": "C1b_stock_bf16_vs_stock_w4_4_3seed",
+      "group": "1_untrained_ptq_baseline",
+      "status": "UNAVAILABLE",
+      "availability_reason": "3-seed pairing requires 3 archived seeds on both arms; archived seeds: stock_bf16=3, stock_w4_4=1.",
+      "arm_a": "stock_bf16",
+      "arm_b": "stock_w4_4",
+      "population": "Frozen-710 (3-seed prompt-clustered)",
+      "confounding_status": "UNAVAILABLE_SINGLE_SEED_ARCHIVE",
+      "confounding_note": "Stock W4-4 was only archived on Seed-0; 3-seed estimate intentionally marked UNAVAILABLE."
+    },
+    {
+      "contrast_id": "C2_stock_bf16_vs_stage1_bf16_master_seed0",
+      "group": "2_stage1_continuous_master",
+      "status": "AVAILABLE",
+      "direction": "Stage-1 Continuous BF16 Master (conv_w4_bf16_master) minus Stock BF16",
+      "arm_a": {
+        "arm_id": "stock_bf16",
+        "display_name": "Stock BF16",
+        "training_stage": "untrained_stock",
+        "parent_checkpoint": "google/gemma-4-E4B-it@4ecc2ba63bcac23ba4a767fc87025b1450f84c9c",
+        "is_trained": false,
+        "quantization": "BF16 (unquantized)",
+        "ple_precision": "BF16",
+        "lineage_note": "Untrained official Gemma-4 E4B-it reference checkpoint."
+      },
+      "arm_b": {
+        "arm_id": "stage1_bf16_master",
+        "display_name": "Stage-1 Continuous BF16 Master (conv_w4_bf16_master)",
+        "training_stage": "stage1_w4_ste_qat_master",
+        "parent_checkpoint": "stock_bf16",
+        "is_trained": true,
+        "quantization": "BF16 unquantized export of W4-STE-trained Stage-1 master (acb4226f)",
+        "ple_precision": "BF16",
+        "lineage_note": "CONFOUNDING NOTE: Continuous BF16 shadow weights from Stage-1 W4 STE QAT + SFT/KL (conv_w4_23), NOT pure unquantized BF16 SFT. Only Seed-0 archived."
+      },
+      "population": "Frozen-710 (Seed-0)",
+      "seeds_used": [
+        0
+      ],
+      "verification": {
+        "n_seeds_matched": 1,
+        "backend_matched": true,
+        "non_mock_backend": true,
+        "math_grader_matched": true,
+        "generation_hyperparams_matched": true,
+        "item_ids_and_order_matched_all_suites": true,
+        "seed_metadata_notes": [],
+        "multi_seed_texts_distinct": true,
+        "verified_pass": true,
+        "grader_details": {
+          "backend": "vllm-offline",
+          "math_grader_backend": "sympy",
+          "generation_settings": {
+            "max_new_tokens": 8192,
+            "temperature": 1.0,
+            "top_p": 0.95,
+            "top_k": 64
+          },
+          "strict_vs_relaxed_rule": "Strict requires valid boxed answer in dev_math; relaxed additionally accepts an unboxed closing answer via unboxed_answer_audit.relaxed_match on non-truncated dev_math items. IFEval, MMLU-Pro non-math, and BFCL have strict programmatic grading only."
+        }
+      },
+      "confounding_status": "CONFOUNDED_STE_NOT_PURE_BF16_SFT",
+      "confounding_note": "Stage-1 continuous BF16 master (conv_w4_bf16_master / acb4226f) was trained under W4 STE QAT + SFT/KL, NOT pure unquantized BF16 SFT. This contrast conflates post-training data/loss effects with W4-STE weight-space regularization. Only Seed-0 archived.",
+      "causal_interpretation": "Net effect of Stage-1 W4-STE training evaluated on its unquantized BF16 shadow weights.",
+      "metrics": {
+        "pooled_710_strict": {
+          "n": 710,
+          "correct_a": 494,
+          "correct_b": 525,
+          "rate_a": 0.695775,
+          "rate_b": 0.739437,
+          "delta_pp": 4.366,
+          "ci95_pp": [
+            1.549,
+            7.183
+          ],
+          "p_emp_two_sided": 0.0028,
+          "b_rescues_over_a": 68,
+          "b_regressions_vs_a": 37,
+          "net_b_minus_a": 31,
+          "mcnemar_exact_p": 0.003221,
+          "n_boot": 10000,
+          "bootstrap_seed": 20265247,
+          "mcnemar_holm_p_family9": 0.022547,
+          "bootstrap_holm_p_family9": 0.0196
+        },
+        "pooled_710_relaxed": {
+          "n": 710,
+          "correct_a": 509,
+          "correct_b": 525,
+          "rate_a": 0.716901,
+          "rate_b": 0.739437,
+          "delta_pp": 2.254,
+          "ci95_pp": [
+            -0.423,
+            4.93
+          ],
+          "p_emp_two_sided": 0.110589,
+          "b_rescues_over_a": 54,
+          "b_regressions_vs_a": 38,
+          "net_b_minus_a": 16,
+          "mcnemar_exact_p": 0.11737,
+          "n_boot": 10000,
+          "bootstrap_seed": 20265264,
+          "mcnemar_holm_p_family9": 0.82159,
+          "bootstrap_holm_p_family9": 0.774123
+        },
+        "dev_math_strict": {
+          "n": 150,
+          "correct_a": 70,
+          "correct_b": 88,
+          "rate_a": 0.466667,
+          "rate_b": 0.586667,
+          "delta_pp": 12.0,
+          "ci95_pp": [
+            4.667,
+            19.333
+          ],
+          "p_emp_two_sided": 0.0006,
+          "b_rescues_over_a": 26,
+          "b_regressions_vs_a": 8,
+          "net_b_minus_a": 18,
+          "mcnemar_exact_p": 0.002935,
+          "n_boot": 10000,
+          "bootstrap_seed": 20265281,
+          "mcnemar_holm_p_family9": 0.026415,
+          "bootstrap_holm_p_family9": 0.0054
+        },
+        "dev_math_relaxed": {
+          "n": 150,
+          "correct_a": 85,
+          "correct_b": 88,
+          "rate_a": 0.566667,
+          "rate_b": 0.586667,
+          "delta_pp": 2.0,
+          "ci95_pp": [
+            -4.0,
+            8.0
+          ],
+          "p_emp_two_sided": 0.594941,
+          "b_rescues_over_a": 12,
+          "b_regressions_vs_a": 9,
+          "net_b_minus_a": 3,
+          "mcnemar_exact_p": 0.663624,
+          "n_boot": 10000,
+          "bootstrap_seed": 20265298,
+          "mcnemar_holm_p_family9": 1.0,
+          "bootstrap_holm_p_family9": 1.0
+        },
+        "ifeval": {
+          "n": 160,
+          "correct_a": 128,
+          "correct_b": 137,
+          "rate_a": 0.8,
+          "rate_b": 0.85625,
+          "delta_pp": 5.625,
+          "ci95_pp": [
+            0.625,
+            10.625
+          ],
+          "p_emp_two_sided": 0.045995,
+          "b_rescues_over_a": 14,
+          "b_regressions_vs_a": 5,
+          "net_b_minus_a": 9,
+          "mcnemar_exact_p": 0.063568,
+          "n_boot": 10000,
+          "bootstrap_seed": 20265315,
+          "mcnemar_holm_p_family9": 0.508544,
+          "bootstrap_holm_p_family9": 0.36796
+        },
+        "mmlu_pro_non_math": {
+          "n": 240,
+          "correct_a": 162,
+          "correct_b": 160,
+          "rate_a": 0.675,
+          "rate_b": 0.666667,
+          "delta_pp": -0.833,
+          "ci95_pp": [
+            -5.833,
+            4.167
+          ],
+          "p_emp_two_sided": 0.819918,
+          "b_rescues_over_a": 18,
+          "b_regressions_vs_a": 20,
+          "net_b_minus_a": -2,
+          "mcnemar_exact_p": 0.871415,
+          "n_boot": 10000,
+          "bootstrap_seed": 20265332,
+          "mcnemar_holm_p_family9": 1.0,
+          "bootstrap_holm_p_family9": 1.0
+        },
+        "bfcl_tool_use": {
+          "n": 160,
+          "correct_a": 134,
+          "correct_b": 140,
+          "rate_a": 0.8375,
+          "rate_b": 0.875,
+          "delta_pp": 3.75,
+          "ci95_pp": [
+            -0.625,
+            8.125
+          ],
+          "p_emp_two_sided": 0.134787,
+          "b_rescues_over_a": 10,
+          "b_regressions_vs_a": 4,
+          "net_b_minus_a": 6,
+          "mcnemar_exact_p": 0.179565,
+          "n_boot": 10000,
+          "bootstrap_seed": 20265349,
+          "mcnemar_holm_p_family9": 1.0,
+          "bootstrap_holm_p_family9": 0.943509
+        }
+      }
+    },
+    {
+      "contrast_id": "C3_stock_w4_8_vs_trained_w4_8_seed0",
+      "group": "3_stage1_trained_vs_stock_w4_8",
+      "status": "AVAILABLE",
+      "direction": "Trained W4-8 (conv_w4_marlin_ple_int8) minus Stock W4-8 (untrained)",
+      "arm_a": {
+        "arm_id": "stock_w4_8",
+        "display_name": "Stock W4-8 (untrained)",
+        "training_stage": "untrained_ptq",
+        "parent_checkpoint": "stock_bf16",
+        "is_trained": false,
+        "quantization": "Symmetric W4 Marlin (168 core linear layers)",
+        "ple_precision": "INT8",
+        "lineage_note": "Untrained symmetric W4 PTQ + INT8 PLE applied directly to Stock BF16."
+      },
+      "arm_b": {
+        "arm_id": "trained_w4_8",
+        "display_name": "Trained W4-8 (conv_w4_marlin_ple_int8)",
+        "training_stage": "stage1_w4_ste_qat_packed",
+        "parent_checkpoint": "stage1_bf16_master",
+        "is_trained": true,
+        "quantization": "Symmetric W4 Marlin (168 core linear layers)",
+        "ple_precision": "INT8",
+        "lineage_note": "Stage-1 W4-STE-trained master packed to W4 Marlin + INT8 PLE. Only Seed-0 archived."
+      },
+      "population": "Frozen-710 (Seed-0)",
+      "seeds_used": [
+        0
+      ],
+      "verification": {
+        "n_seeds_matched": 1,
+        "backend_matched": true,
+        "non_mock_backend": true,
+        "math_grader_matched": true,
+        "generation_hyperparams_matched": true,
+        "item_ids_and_order_matched_all_suites": true,
+        "seed_metadata_notes": [],
+        "multi_seed_texts_distinct": true,
+        "verified_pass": true,
+        "grader_details": {
+          "backend": "vllm-offline",
+          "math_grader_backend": "sympy",
+          "generation_settings": {
+            "max_new_tokens": 8192,
+            "temperature": 1.0,
+            "top_p": 0.95,
+            "top_k": 64
+          },
+          "strict_vs_relaxed_rule": "Strict requires valid boxed answer in dev_math; relaxed additionally accepts an unboxed closing answer via unboxed_answer_audit.relaxed_match on non-truncated dev_math items. IFEval, MMLU-Pro non-math, and BFCL have strict programmatic grading only."
+        }
+      },
+      "confounding_status": "CLEAN_MATCHED_PRECISION_STAGE1_EFFECT",
+      "confounding_note": "Exact matched deployment precision (W4 Marlin + INT8 PLE); isolates total Stage-1 training effect (SFT+KL + W4 STE QAT) at W4-8 precision. Only Seed-0 archived for Trained W4-8.",
+      "causal_interpretation": "Total Stage-1 post-training gain at matched W4-8 deployment format.",
+      "metrics": {
+        "pooled_710_strict": {
+          "n": 710,
+          "correct_a": 484,
+          "correct_b": 518,
+          "rate_a": 0.68169,
+          "rate_b": 0.729577,
+          "delta_pp": 4.789,
+          "ci95_pp": [
+            1.831,
+            7.887
+          ],
+          "p_emp_two_sided": 0.0018,
+          "b_rescues_over_a": 76,
+          "b_regressions_vs_a": 42,
+          "net_b_minus_a": 34,
+          "mcnemar_exact_p": 0.002243,
+          "n_boot": 10000,
+          "bootstrap_seed": 20266256,
+          "mcnemar_holm_p_family9": 0.017944,
+          "bootstrap_holm_p_family9": 0.0144
+        },
+        "pooled_710_relaxed": {
+          "n": 710,
+          "correct_a": 503,
+          "correct_b": 519,
+          "rate_a": 0.708451,
+          "rate_b": 0.730986,
+          "delta_pp": 2.254,
+          "ci95_pp": [
+            -0.563,
+            5.07
+          ],
+          "p_emp_two_sided": 0.138786,
+          "b_rescues_over_a": 60,
+          "b_regressions_vs_a": 44,
+          "net_b_minus_a": 16,
+          "mcnemar_exact_p": 0.140956,
+          "n_boot": 10000,
+          "bootstrap_seed": 20266273,
+          "mcnemar_holm_p_family9": 0.845736,
+          "bootstrap_holm_p_family9": 0.832716
+        },
+        "dev_math_strict": {
+          "n": 150,
+          "correct_a": 64,
+          "correct_b": 84,
+          "rate_a": 0.426667,
+          "rate_b": 0.56,
+          "delta_pp": 13.333,
+          "ci95_pp": [
+            4.667,
+            22.0
+          ],
+          "p_emp_two_sided": 0.0036,
+          "b_rescues_over_a": 34,
+          "b_regressions_vs_a": 14,
+          "net_b_minus_a": 20,
+          "mcnemar_exact_p": 0.005515,
+          "n_boot": 10000,
+          "bootstrap_seed": 20266290,
+          "mcnemar_holm_p_family9": 0.038605,
+          "bootstrap_holm_p_family9": 0.0252
+        },
+        "dev_math_relaxed": {
+          "n": 150,
+          "correct_a": 83,
+          "correct_b": 85,
+          "rate_a": 0.553333,
+          "rate_b": 0.566667,
+          "delta_pp": 1.333,
+          "ci95_pp": [
+            -6.0,
+            8.667
+          ],
+          "p_emp_two_sided": 0.792321,
+          "b_rescues_over_a": 18,
+          "b_regressions_vs_a": 16,
+          "net_b_minus_a": 2,
+          "mcnemar_exact_p": 0.864166,
+          "n_boot": 10000,
+          "bootstrap_seed": 20266307,
+          "mcnemar_holm_p_family9": 1.0,
+          "bootstrap_holm_p_family9": 1.0
+        },
+        "ifeval": {
+          "n": 160,
+          "correct_a": 125,
+          "correct_b": 130,
+          "rate_a": 0.78125,
+          "rate_b": 0.8125,
+          "delta_pp": 3.125,
+          "ci95_pp": [
+            -2.5,
+            8.75
+          ],
+          "p_emp_two_sided": 0.319168,
+          "b_rescues_over_a": 13,
+          "b_regressions_vs_a": 8,
+          "net_b_minus_a": 5,
+          "mcnemar_exact_p": 0.38331,
+          "n_boot": 10000,
+          "bootstrap_seed": 20266324,
+          "mcnemar_holm_p_family9": 1.0,
+          "bootstrap_holm_p_family9": 1.0
+        },
+        "mmlu_pro_non_math": {
+          "n": 240,
+          "correct_a": 155,
+          "correct_b": 162,
+          "rate_a": 0.645833,
+          "rate_b": 0.675,
+          "delta_pp": 2.917,
+          "ci95_pp": [
+            -2.5,
+            7.917
+          ],
+          "p_emp_two_sided": 0.323368,
+          "b_rescues_over_a": 25,
+          "b_regressions_vs_a": 18,
+          "net_b_minus_a": 7,
+          "mcnemar_exact_p": 0.360378,
+          "n_boot": 10000,
+          "bootstrap_seed": 20266341,
+          "mcnemar_holm_p_family9": 1.0,
+          "bootstrap_holm_p_family9": 1.0
+        },
+        "bfcl_tool_use": {
+          "n": 160,
+          "correct_a": 140,
+          "correct_b": 142,
+          "rate_a": 0.875,
+          "rate_b": 0.8875,
+          "delta_pp": 1.25,
+          "ci95_pp": [
+            -1.875,
+            4.375
+          ],
+          "p_emp_two_sided": 0.543946,
+          "b_rescues_over_a": 4,
+          "b_regressions_vs_a": 2,
+          "net_b_minus_a": 2,
+          "mcnemar_exact_p": 0.6875,
+          "n_boot": 10000,
+          "bootstrap_seed": 20266358,
+          "mcnemar_holm_p_family9": 1.0,
+          "bootstrap_holm_p_family9": 1.0
+        }
+      }
+    },
+    {
+      "contrast_id": "C4_stock_w4_4_vs_trained_w4_4_seed0",
+      "group": "4_stage1_trained_vs_stock_w4_4",
+      "status": "AVAILABLE",
+      "direction": "Trained W4-4 (conv_w4_marlin_ple_int4) minus Stock W4-4 (untrained)",
+      "arm_a": {
+        "arm_id": "stock_w4_4",
+        "display_name": "Stock W4-4 (untrained)",
+        "training_stage": "untrained_ptq",
+        "parent_checkpoint": "stock_bf16",
+        "is_trained": false,
+        "quantization": "Symmetric W4 Marlin (168 core linear layers)",
+        "ple_precision": "INT4",
+        "lineage_note": "Untrained symmetric W4 PTQ + INT4 PLE applied directly to Stock BF16. Only Seed-0 archived."
+      },
+      "arm_b": {
+        "arm_id": "trained_w4_4",
+        "display_name": "Trained W4-4 (conv_w4_marlin_ple_int4)",
+        "training_stage": "stage1_w4_ste_qat_packed",
+        "parent_checkpoint": "stage1_bf16_master",
+        "is_trained": true,
+        "quantization": "Symmetric W4 Marlin (168 core linear layers)",
+        "ple_precision": "INT4",
+        "lineage_note": "Stage-1 W4-STE-trained master packed to W4 Marlin + INT4 PLE (5.73 GiB)."
+      },
+      "population": "Frozen-710 (Seed-0)",
+      "seeds_used": [
+        0
+      ],
+      "verification": {
+        "n_seeds_matched": 1,
+        "backend_matched": true,
+        "non_mock_backend": true,
+        "math_grader_matched": true,
+        "generation_hyperparams_matched": true,
+        "item_ids_and_order_matched_all_suites": true,
+        "seed_metadata_notes": [],
+        "multi_seed_texts_distinct": true,
+        "verified_pass": true,
+        "grader_details": {
+          "backend": "vllm-offline",
+          "math_grader_backend": "sympy",
+          "generation_settings": {
+            "max_new_tokens": 8192,
+            "temperature": 1.0,
+            "top_p": 0.95,
+            "top_k": 64
+          },
+          "strict_vs_relaxed_rule": "Strict requires valid boxed answer in dev_math; relaxed additionally accepts an unboxed closing answer via unboxed_answer_audit.relaxed_match on non-truncated dev_math items. IFEval, MMLU-Pro non-math, and BFCL have strict programmatic grading only."
+        }
+      },
+      "confounding_status": "CLEAN_MATCHED_PRECISION_STAGE1_EFFECT",
+      "confounding_note": "Exact matched deployment precision (W4 Marlin + INT4 PLE); isolates total Stage-1 training effect (SFT+KL + W4 STE QAT) at W4-4 precision. Only Seed-0 archived for Stock W4-4.",
+      "causal_interpretation": "Total Stage-1 post-training gain at matched W4-4 deployment format.",
+      "metrics": {
+        "pooled_710_strict": {
+          "n": 710,
+          "correct_a": 497,
+          "correct_b": 514,
+          "rate_a": 0.7,
+          "rate_b": 0.723944,
+          "delta_pp": 2.394,
+          "ci95_pp": [
+            -0.423,
+            5.352
+          ],
+          "p_emp_two_sided": 0.116388,
+          "b_rescues_over_a": 63,
+          "b_regressions_vs_a": 46,
+          "net_b_minus_a": 17,
+          "mcnemar_exact_p": 0.125005,
+          "n_boot": 10000,
+          "bootstrap_seed": 20267265,
+          "mcnemar_holm_p_family9": 0.625025,
+          "bootstrap_holm_p_family9": 0.58194
+        },
+        "pooled_710_relaxed": {
+          "n": 710,
+          "correct_a": 521,
+          "correct_b": 514,
+          "rate_a": 0.733803,
+          "rate_b": 0.723944,
+          "delta_pp": -0.986,
+          "ci95_pp": [
+            -3.662,
+            1.69
+          ],
+          "p_emp_two_sided": 0.516548,
+          "b_rescues_over_a": 44,
+          "b_regressions_vs_a": 51,
+          "net_b_minus_a": -7,
+          "mcnemar_exact_p": 0.538394,
+          "n_boot": 10000,
+          "bootstrap_seed": 20267282,
+          "mcnemar_holm_p_family9": 1.0,
+          "bootstrap_holm_p_family9": 1.0
+        },
+        "dev_math_strict": {
+          "n": 150,
+          "correct_a": 63,
+          "correct_b": 82,
+          "rate_a": 0.42,
+          "rate_b": 0.546667,
+          "delta_pp": 12.667,
+          "ci95_pp": [
+            4.667,
+            20.667
+          ],
+          "p_emp_two_sided": 0.0018,
+          "b_rescues_over_a": 30,
+          "b_regressions_vs_a": 11,
+          "net_b_minus_a": 19,
+          "mcnemar_exact_p": 0.004324,
+          "n_boot": 10000,
+          "bootstrap_seed": 20267299,
+          "mcnemar_holm_p_family9": 0.034592,
+          "bootstrap_holm_p_family9": 0.0144
+        },
+        "dev_math_relaxed": {
+          "n": 150,
+          "correct_a": 87,
+          "correct_b": 82,
+          "rate_a": 0.58,
+          "rate_b": 0.546667,
+          "delta_pp": -3.333,
+          "ci95_pp": [
+            -10.0,
+            3.333
+          ],
+          "p_emp_two_sided": 0.382762,
+          "b_rescues_over_a": 11,
+          "b_regressions_vs_a": 16,
+          "net_b_minus_a": -5,
+          "mcnemar_exact_p": 0.442068,
+          "n_boot": 10000,
+          "bootstrap_seed": 20267316,
+          "mcnemar_holm_p_family9": 1.0,
+          "bootstrap_holm_p_family9": 1.0
+        },
+        "ifeval": {
+          "n": 160,
+          "correct_a": 132,
+          "correct_b": 134,
+          "rate_a": 0.825,
+          "rate_b": 0.8375,
+          "delta_pp": 1.25,
+          "ci95_pp": [
+            -4.375,
+            6.875
+          ],
+          "p_emp_two_sided": 0.749325,
+          "b_rescues_over_a": 11,
+          "b_regressions_vs_a": 9,
+          "net_b_minus_a": 2,
+          "mcnemar_exact_p": 0.823803,
+          "n_boot": 10000,
+          "bootstrap_seed": 20267333,
+          "mcnemar_holm_p_family9": 1.0,
+          "bootstrap_holm_p_family9": 1.0
+        },
+        "mmlu_pro_non_math": {
+          "n": 240,
+          "correct_a": 159,
+          "correct_b": 154,
+          "rate_a": 0.6625,
+          "rate_b": 0.641667,
+          "delta_pp": -2.083,
+          "ci95_pp": [
+            -7.5,
+            2.917
+          ],
+          "p_emp_two_sided": 0.475952,
+          "b_rescues_over_a": 18,
+          "b_regressions_vs_a": 23,
+          "net_b_minus_a": -5,
+          "mcnemar_exact_p": 0.532709,
+          "n_boot": 10000,
+          "bootstrap_seed": 20267350,
+          "mcnemar_holm_p_family9": 1.0,
+          "bootstrap_holm_p_family9": 1.0
+        },
+        "bfcl_tool_use": {
+          "n": 160,
+          "correct_a": 143,
+          "correct_b": 144,
+          "rate_a": 0.89375,
+          "rate_b": 0.9,
+          "delta_pp": 0.625,
+          "ci95_pp": [
+            -2.5,
+            3.75
+          ],
+          "p_emp_two_sided": 0.859114,
+          "b_rescues_over_a": 4,
+          "b_regressions_vs_a": 3,
+          "net_b_minus_a": 1,
+          "mcnemar_exact_p": 1.0,
+          "n_boot": 10000,
+          "bootstrap_seed": 20267367,
+          "mcnemar_holm_p_family9": 1.0,
+          "bootstrap_holm_p_family9": 1.0
+        }
+      }
+    },
+    {
+      "contrast_id": "C5a_stage1_master_vs_trained_w4_8_seed0",
+      "group": "5_trained_master_quantization_cost",
+      "status": "AVAILABLE",
+      "direction": "Trained W4-8 (conv_w4_marlin_ple_int8) minus Stage-1 Continuous BF16 Master (conv_w4_bf16_master)",
+      "arm_a": {
+        "arm_id": "stage1_bf16_master",
+        "display_name": "Stage-1 Continuous BF16 Master (conv_w4_bf16_master)",
+        "training_stage": "stage1_w4_ste_qat_master",
+        "parent_checkpoint": "stock_bf16",
+        "is_trained": true,
+        "quantization": "BF16 unquantized export of W4-STE-trained Stage-1 master (acb4226f)",
+        "ple_precision": "BF16",
+        "lineage_note": "CONFOUNDING NOTE: Continuous BF16 shadow weights from Stage-1 W4 STE QAT + SFT/KL (conv_w4_23), NOT pure unquantized BF16 SFT. Only Seed-0 archived."
+      },
+      "arm_b": {
+        "arm_id": "trained_w4_8",
+        "display_name": "Trained W4-8 (conv_w4_marlin_ple_int8)",
+        "training_stage": "stage1_w4_ste_qat_packed",
+        "parent_checkpoint": "stage1_bf16_master",
+        "is_trained": true,
+        "quantization": "Symmetric W4 Marlin (168 core linear layers)",
+        "ple_precision": "INT8",
+        "lineage_note": "Stage-1 W4-STE-trained master packed to W4 Marlin + INT8 PLE. Only Seed-0 archived."
+      },
+      "population": "Frozen-710 (Seed-0)",
+      "seeds_used": [
+        0
+      ],
+      "verification": {
+        "n_seeds_matched": 1,
+        "backend_matched": true,
+        "non_mock_backend": true,
+        "math_grader_matched": true,
+        "generation_hyperparams_matched": true,
+        "item_ids_and_order_matched_all_suites": true,
+        "seed_metadata_notes": [],
+        "multi_seed_texts_distinct": true,
+        "verified_pass": true,
+        "grader_details": {
+          "backend": "vllm-offline",
+          "math_grader_backend": "sympy",
+          "generation_settings": {
+            "max_new_tokens": 8192,
+            "temperature": 1.0,
+            "top_p": 0.95,
+            "top_k": 64
+          },
+          "strict_vs_relaxed_rule": "Strict requires valid boxed answer in dev_math; relaxed additionally accepts an unboxed closing answer via unboxed_answer_audit.relaxed_match on non-truncated dev_math items. IFEval, MMLU-Pro non-math, and BFCL have strict programmatic grading only."
+        }
+      },
+      "confounding_status": "CLEAN_PURE_QUANTIZATION_DROP_ON_TRAINED_MASTER",
+      "confounding_note": "Identical trained Stage-1 parent weights (acb4226f); isolates pure W4 Marlin + INT8 PLE quantization cost after W4-STE training. Only Seed-0 archived.",
+      "causal_interpretation": "Residual quantization loss of W4-8 packing on the W4-STE-trained master.",
+      "metrics": {
+        "pooled_710_strict": {
+          "n": 710,
+          "correct_a": 525,
+          "correct_b": 518,
+          "rate_a": 0.739437,
+          "rate_b": 0.729577,
+          "delta_pp": -0.986,
+          "ci95_pp": [
+            -3.662,
+            1.69
+          ],
+          "p_emp_two_sided": 0.508349,
+          "b_rescues_over_a": 46,
+          "b_regressions_vs_a": 53,
+          "net_b_minus_a": -7,
+          "mcnemar_exact_p": 0.546713,
+          "n_boot": 10000,
+          "bootstrap_seed": 20268274,
+          "mcnemar_holm_p_family9": 1.0,
+          "bootstrap_holm_p_family9": 1.0
+        },
+        "pooled_710_relaxed": {
+          "n": 710,
+          "correct_a": 525,
+          "correct_b": 519,
+          "rate_a": 0.739437,
+          "rate_b": 0.730986,
+          "delta_pp": -0.845,
+          "ci95_pp": [
+            -3.521,
+            1.831
+          ],
+          "p_emp_two_sided": 0.583742,
+          "b_rescues_over_a": 46,
+          "b_regressions_vs_a": 52,
+          "net_b_minus_a": -6,
+          "mcnemar_exact_p": 0.613734,
+          "n_boot": 10000,
+          "bootstrap_seed": 20268291,
+          "mcnemar_holm_p_family9": 1.0,
+          "bootstrap_holm_p_family9": 1.0
+        },
+        "dev_math_strict": {
+          "n": 150,
+          "correct_a": 88,
+          "correct_b": 84,
+          "rate_a": 0.586667,
+          "rate_b": 0.56,
+          "delta_pp": -2.667,
+          "ci95_pp": [
+            -9.333,
+            4.0
+          ],
+          "p_emp_two_sided": 0.486751,
+          "b_rescues_over_a": 11,
+          "b_regressions_vs_a": 15,
+          "net_b_minus_a": -4,
+          "mcnemar_exact_p": 0.557197,
+          "n_boot": 10000,
+          "bootstrap_seed": 20268308,
+          "mcnemar_holm_p_family9": 1.0,
+          "bootstrap_holm_p_family9": 1.0
+        },
+        "dev_math_relaxed": {
+          "n": 150,
+          "correct_a": 88,
+          "correct_b": 85,
+          "rate_a": 0.586667,
+          "rate_b": 0.566667,
+          "delta_pp": -2.0,
+          "ci95_pp": [
+            -8.667,
+            4.667
+          ],
+          "p_emp_two_sided": 0.624338,
+          "b_rescues_over_a": 11,
+          "b_regressions_vs_a": 14,
+          "net_b_minus_a": -3,
+          "mcnemar_exact_p": 0.690038,
+          "n_boot": 10000,
+          "bootstrap_seed": 20268325,
+          "mcnemar_holm_p_family9": 1.0,
+          "bootstrap_holm_p_family9": 1.0
+        },
+        "ifeval": {
+          "n": 160,
+          "correct_a": 137,
+          "correct_b": 130,
+          "rate_a": 0.85625,
+          "rate_b": 0.8125,
+          "delta_pp": -4.375,
+          "ci95_pp": [
+            -10.0,
+            0.625
+          ],
+          "p_emp_two_sided": 0.112789,
+          "b_rescues_over_a": 6,
+          "b_regressions_vs_a": 13,
+          "net_b_minus_a": -7,
+          "mcnemar_exact_p": 0.167068,
+          "n_boot": 10000,
+          "bootstrap_seed": 20268342,
+          "mcnemar_holm_p_family9": 1.0,
+          "bootstrap_holm_p_family9": 0.789523
+        },
+        "mmlu_pro_non_math": {
+          "n": 240,
+          "correct_a": 160,
+          "correct_b": 162,
+          "rate_a": 0.666667,
+          "rate_b": 0.675,
+          "delta_pp": 0.833,
+          "ci95_pp": [
+            -4.583,
+            6.25
+          ],
+          "p_emp_two_sided": 0.807519,
+          "b_rescues_over_a": 23,
+          "b_regressions_vs_a": 21,
+          "net_b_minus_a": 2,
+          "mcnemar_exact_p": 0.880396,
+          "n_boot": 10000,
+          "bootstrap_seed": 20268359,
+          "mcnemar_holm_p_family9": 1.0,
+          "bootstrap_holm_p_family9": 1.0
+        },
+        "bfcl_tool_use": {
+          "n": 160,
+          "correct_a": 140,
+          "correct_b": 142,
+          "rate_a": 0.875,
+          "rate_b": 0.8875,
+          "delta_pp": 1.25,
+          "ci95_pp": [
+            -2.5,
+            5.0
+          ],
+          "p_emp_two_sided": 0.642136,
+          "b_rescues_over_a": 6,
+          "b_regressions_vs_a": 4,
+          "net_b_minus_a": 2,
+          "mcnemar_exact_p": 0.753906,
+          "n_boot": 10000,
+          "bootstrap_seed": 20268376,
+          "mcnemar_holm_p_family9": 1.0,
+          "bootstrap_holm_p_family9": 1.0
+        }
+      }
+    },
+    {
+      "contrast_id": "C5b_stage1_master_vs_trained_w4_4_seed0",
+      "group": "5_trained_master_quantization_cost",
+      "status": "AVAILABLE",
+      "direction": "Trained W4-4 (conv_w4_marlin_ple_int4) minus Stage-1 Continuous BF16 Master (conv_w4_bf16_master)",
+      "arm_a": {
+        "arm_id": "stage1_bf16_master",
+        "display_name": "Stage-1 Continuous BF16 Master (conv_w4_bf16_master)",
+        "training_stage": "stage1_w4_ste_qat_master",
+        "parent_checkpoint": "stock_bf16",
+        "is_trained": true,
+        "quantization": "BF16 unquantized export of W4-STE-trained Stage-1 master (acb4226f)",
+        "ple_precision": "BF16",
+        "lineage_note": "CONFOUNDING NOTE: Continuous BF16 shadow weights from Stage-1 W4 STE QAT + SFT/KL (conv_w4_23), NOT pure unquantized BF16 SFT. Only Seed-0 archived."
+      },
+      "arm_b": {
+        "arm_id": "trained_w4_4",
+        "display_name": "Trained W4-4 (conv_w4_marlin_ple_int4)",
+        "training_stage": "stage1_w4_ste_qat_packed",
+        "parent_checkpoint": "stage1_bf16_master",
+        "is_trained": true,
+        "quantization": "Symmetric W4 Marlin (168 core linear layers)",
+        "ple_precision": "INT4",
+        "lineage_note": "Stage-1 W4-STE-trained master packed to W4 Marlin + INT4 PLE (5.73 GiB)."
+      },
+      "population": "Frozen-710 (Seed-0)",
+      "seeds_used": [
+        0
+      ],
+      "verification": {
+        "n_seeds_matched": 1,
+        "backend_matched": true,
+        "non_mock_backend": true,
+        "math_grader_matched": true,
+        "generation_hyperparams_matched": true,
+        "item_ids_and_order_matched_all_suites": true,
+        "seed_metadata_notes": [],
+        "multi_seed_texts_distinct": true,
+        "verified_pass": true,
+        "grader_details": {
+          "backend": "vllm-offline",
+          "math_grader_backend": "sympy",
+          "generation_settings": {
+            "max_new_tokens": 8192,
+            "temperature": 1.0,
+            "top_p": 0.95,
+            "top_k": 64
+          },
+          "strict_vs_relaxed_rule": "Strict requires valid boxed answer in dev_math; relaxed additionally accepts an unboxed closing answer via unboxed_answer_audit.relaxed_match on non-truncated dev_math items. IFEval, MMLU-Pro non-math, and BFCL have strict programmatic grading only."
+        }
+      },
+      "confounding_status": "CLEAN_PURE_QUANTIZATION_DROP_ON_TRAINED_MASTER",
+      "confounding_note": "Identical trained Stage-1 parent weights (acb4226f); isolates pure W4 Marlin + INT4 PLE quantization cost after W4-STE training. Only Seed-0 archived for master.",
+      "causal_interpretation": "Residual quantization loss of W4-4 packing on the W4-STE-trained master.",
+      "metrics": {
+        "pooled_710_strict": {
+          "n": 710,
+          "correct_a": 525,
+          "correct_b": 514,
+          "rate_a": 0.739437,
+          "rate_b": 0.723944,
+          "delta_pp": -1.549,
+          "ci95_pp": [
+            -4.366,
+            1.268
+          ],
+          "p_emp_two_sided": 0.29557,
+          "b_rescues_over_a": 45,
+          "b_regressions_vs_a": 56,
+          "net_b_minus_a": -11,
+          "mcnemar_exact_p": 0.319727,
+          "n_boot": 10000,
+          "bootstrap_seed": 20269283,
+          "mcnemar_holm_p_family9": 1.0,
+          "bootstrap_holm_p_family9": 1.0
+        },
+        "pooled_710_relaxed": {
+          "n": 710,
+          "correct_a": 525,
+          "correct_b": 514,
+          "rate_a": 0.739437,
+          "rate_b": 0.723944,
+          "delta_pp": -1.549,
+          "ci95_pp": [
+            -4.366,
+            1.268
+          ],
+          "p_emp_two_sided": 0.290571,
+          "b_rescues_over_a": 45,
+          "b_regressions_vs_a": 56,
+          "net_b_minus_a": -11,
+          "mcnemar_exact_p": 0.319727,
+          "n_boot": 10000,
+          "bootstrap_seed": 20269300,
+          "mcnemar_holm_p_family9": 1.0,
+          "bootstrap_holm_p_family9": 1.0
+        },
+        "dev_math_strict": {
+          "n": 150,
+          "correct_a": 88,
+          "correct_b": 82,
+          "rate_a": 0.586667,
+          "rate_b": 0.546667,
+          "delta_pp": -4.0,
+          "ci95_pp": [
+            -10.0,
+            2.0
+          ],
+          "p_emp_two_sided": 0.257374,
+          "b_rescues_over_a": 9,
+          "b_regressions_vs_a": 15,
+          "net_b_minus_a": -6,
+          "mcnemar_exact_p": 0.307456,
+          "n_boot": 10000,
+          "bootstrap_seed": 20269317,
+          "mcnemar_holm_p_family9": 1.0,
+          "bootstrap_holm_p_family9": 1.0
+        },
+        "dev_math_relaxed": {
+          "n": 150,
+          "correct_a": 88,
+          "correct_b": 82,
+          "rate_a": 0.586667,
+          "rate_b": 0.546667,
+          "delta_pp": -4.0,
+          "ci95_pp": [
+            -10.667,
+            2.0
+          ],
+          "p_emp_two_sided": 0.260374,
+          "b_rescues_over_a": 9,
+          "b_regressions_vs_a": 15,
+          "net_b_minus_a": -6,
+          "mcnemar_exact_p": 0.307456,
+          "n_boot": 10000,
+          "bootstrap_seed": 20269334,
+          "mcnemar_holm_p_family9": 1.0,
+          "bootstrap_holm_p_family9": 1.0
+        },
+        "ifeval": {
+          "n": 160,
+          "correct_a": 137,
+          "correct_b": 134,
+          "rate_a": 0.85625,
+          "rate_b": 0.8375,
+          "delta_pp": -1.875,
+          "ci95_pp": [
+            -6.875,
+            2.5
+          ],
+          "p_emp_two_sided": 0.522948,
+          "b_rescues_over_a": 6,
+          "b_regressions_vs_a": 9,
+          "net_b_minus_a": -3,
+          "mcnemar_exact_p": 0.607239,
+          "n_boot": 10000,
+          "bootstrap_seed": 20269351,
+          "mcnemar_holm_p_family9": 1.0,
+          "bootstrap_holm_p_family9": 1.0
+        },
+        "mmlu_pro_non_math": {
+          "n": 240,
+          "correct_a": 160,
+          "correct_b": 154,
+          "rate_a": 0.666667,
+          "rate_b": 0.641667,
+          "delta_pp": -2.5,
+          "ci95_pp": [
+            -8.333,
+            3.333
+          ],
+          "p_emp_two_sided": 0.436156,
+          "b_rescues_over_a": 23,
+          "b_regressions_vs_a": 29,
+          "net_b_minus_a": -6,
+          "mcnemar_exact_p": 0.488456,
+          "n_boot": 10000,
+          "bootstrap_seed": 20269368,
+          "mcnemar_holm_p_family9": 1.0,
+          "bootstrap_holm_p_family9": 1.0
+        },
+        "bfcl_tool_use": {
+          "n": 160,
+          "correct_a": 140,
+          "correct_b": 144,
+          "rate_a": 0.875,
+          "rate_b": 0.9,
+          "delta_pp": 2.5,
+          "ci95_pp": [
+            -1.25,
+            6.25
+          ],
+          "p_emp_two_sided": 0.269173,
+          "b_rescues_over_a": 7,
+          "b_regressions_vs_a": 3,
+          "net_b_minus_a": 4,
+          "mcnemar_exact_p": 0.34375,
+          "n_boot": 10000,
+          "bootstrap_seed": 20269385,
+          "mcnemar_holm_p_family9": 1.0,
+          "bootstrap_holm_p_family9": 1.0
+        }
+      }
+    },
+    {
+      "contrast_id": "C6_stage1_master_vs_h3_affine_4_seed0",
+      "group": "6_trained_master_to_h3_affine",
+      "status": "AVAILABLE",
+      "direction": "H3-Affine-4 (conv_w4_h3_affine_ple_int4) minus Stage-1 Continuous BF16 Master (conv_w4_bf16_master)",
+      "arm_a": {
+        "arm_id": "stage1_bf16_master",
+        "display_name": "Stage-1 Continuous BF16 Master (conv_w4_bf16_master)",
+        "training_stage": "stage1_w4_ste_qat_master",
+        "parent_checkpoint": "stock_bf16",
+        "is_trained": true,
+        "quantization": "BF16 unquantized export of W4-STE-trained Stage-1 master (acb4226f)",
+        "ple_precision": "BF16",
+        "lineage_note": "CONFOUNDING NOTE: Continuous BF16 shadow weights from Stage-1 W4 STE QAT + SFT/KL (conv_w4_23), NOT pure unquantized BF16 SFT. Only Seed-0 archived."
+      },
+      "arm_b": {
+        "arm_id": "h3_affine_4",
+        "display_name": "H3-Affine-4 (conv_w4_h3_affine_ple_int4)",
+        "training_stage": "stage1_trained_master_plus_h3_ptq",
+        "parent_checkpoint": "stage1_bf16_master",
+        "is_trained": true,
+        "quantization": "Mixed W3/W4 (42 W3 affine Humming down_proj + 126 W4 Marlin)",
+        "ple_precision": "INT4",
+        "lineage_note": "CRITICAL LINEAGE / CONFOUNDING FLAG: H3-Affine-4 already descends from the trained Stage-1 conv_w4_23 continuous master (acb4226f). It is a post-Stage-1 H3 quantization bridge, NOT an untrained control."
+      },
+      "population": "Frozen-710 (Seed-0)",
+      "seeds_used": [
+        0
+      ],
+      "verification": {
+        "n_seeds_matched": 1,
+        "backend_matched": true,
+        "non_mock_backend": true,
+        "math_grader_matched": true,
+        "generation_hyperparams_matched": true,
+        "item_ids_and_order_matched_all_suites": true,
+        "seed_metadata_notes": [],
+        "multi_seed_texts_distinct": true,
+        "verified_pass": true,
+        "grader_details": {
+          "backend": "vllm-offline",
+          "math_grader_backend": "sympy",
+          "generation_settings": {
+            "max_new_tokens": 8192,
+            "temperature": 1.0,
+            "top_p": 0.95,
+            "top_k": 64
+          },
+          "strict_vs_relaxed_rule": "Strict requires valid boxed answer in dev_math; relaxed additionally accepts an unboxed closing answer via unboxed_answer_audit.relaxed_match on non-truncated dev_math items. IFEval, MMLU-Pro non-math, and BFCL have strict programmatic grading only."
+        }
+      },
+      "confounding_status": "CONFOUNDED_IF_MISLABELED_UNTRAINED_CLEAN_AS_POST_STAGE1_BRIDGE",
+      "confounding_note": "CRITICAL: H3-Affine-4 already descends from the trained Stage-1 continuous master (acb4226f) and MUST NOT be labeled an untrained control. Relative to stage1_bf16_master, this contrast cleanly isolates the pure Wave-C H3 mixed W3/W4 affine + INT4 PLE quantization shock on the already-trained Stage-1 master. Only Seed-0 archived for master.",
+      "causal_interpretation": "Pure post-Stage-1 quantization shock from replacing 42 down_proj layers with W3 affine + INT4 PLE.",
+      "metrics": {
+        "pooled_710_strict": {
+          "n": 710,
+          "correct_a": 525,
+          "correct_b": 483,
+          "rate_a": 0.739437,
+          "rate_b": 0.680282,
+          "delta_pp": -5.915,
+          "ci95_pp": [
+            -9.014,
+            -2.817
+          ],
+          "p_emp_two_sided": 0.0004,
+          "b_rescues_over_a": 41,
+          "b_regressions_vs_a": 83,
+          "net_b_minus_a": -42,
+          "mcnemar_exact_p": 0.000204,
+          "n_boot": 10000,
+          "bootstrap_seed": 20270292,
+          "mcnemar_holm_p_family9": 0.001836,
+          "bootstrap_holm_p_family9": 0.0036
+        },
+        "pooled_710_relaxed": {
+          "n": 710,
+          "correct_a": 525,
+          "correct_b": 484,
+          "rate_a": 0.739437,
+          "rate_b": 0.68169,
+          "delta_pp": -5.775,
+          "ci95_pp": [
+            -8.873,
+            -2.817
+          ],
+          "p_emp_two_sided": 0.0002,
+          "b_rescues_over_a": 41,
+          "b_regressions_vs_a": 82,
+          "net_b_minus_a": -41,
+          "mcnemar_exact_p": 0.000276,
+          "n_boot": 10000,
+          "bootstrap_seed": 20270309,
+          "mcnemar_holm_p_family9": 0.002484,
+          "bootstrap_holm_p_family9": 0.0018
+        },
+        "dev_math_strict": {
+          "n": 150,
+          "correct_a": 88,
+          "correct_b": 75,
+          "rate_a": 0.586667,
+          "rate_b": 0.5,
+          "delta_pp": -8.667,
+          "ci95_pp": [
+            -16.0,
+            -2.0
+          ],
+          "p_emp_two_sided": 0.017798,
+          "b_rescues_over_a": 8,
+          "b_regressions_vs_a": 21,
+          "net_b_minus_a": -13,
+          "mcnemar_exact_p": 0.02412,
+          "n_boot": 10000,
+          "bootstrap_seed": 20270326,
+          "mcnemar_holm_p_family9": 0.14472,
+          "bootstrap_holm_p_family9": 0.106788
+        },
+        "dev_math_relaxed": {
+          "n": 150,
+          "correct_a": 88,
+          "correct_b": 76,
+          "rate_a": 0.586667,
+          "rate_b": 0.506667,
+          "delta_pp": -8.0,
+          "ci95_pp": [
+            -14.667,
+            -1.333
+          ],
+          "p_emp_two_sided": 0.025997,
+          "b_rescues_over_a": 8,
+          "b_regressions_vs_a": 20,
+          "net_b_minus_a": -12,
+          "mcnemar_exact_p": 0.035698,
+          "n_boot": 10000,
+          "bootstrap_seed": 20270343,
+          "mcnemar_holm_p_family9": 0.321282,
+          "bootstrap_holm_p_family9": 0.233973
+        },
+        "ifeval": {
+          "n": 160,
+          "correct_a": 137,
+          "correct_b": 126,
+          "rate_a": 0.85625,
+          "rate_b": 0.7875,
+          "delta_pp": -6.875,
+          "ci95_pp": [
+            -12.5,
+            -1.25
+          ],
+          "p_emp_two_sided": 0.020198,
+          "b_rescues_over_a": 6,
+          "b_regressions_vs_a": 17,
+          "net_b_minus_a": -11,
+          "mcnemar_exact_p": 0.03469,
+          "n_boot": 10000,
+          "bootstrap_seed": 20270360,
+          "mcnemar_holm_p_family9": 0.31221,
+          "bootstrap_holm_p_family9": 0.181782
+        },
+        "mmlu_pro_non_math": {
+          "n": 240,
+          "correct_a": 160,
+          "correct_b": 141,
+          "rate_a": 0.666667,
+          "rate_b": 0.5875,
+          "delta_pp": -7.917,
+          "ci95_pp": [
+            -14.167,
+            -1.667
+          ],
+          "p_emp_two_sided": 0.016798,
+          "b_rescues_over_a": 22,
+          "b_regressions_vs_a": 41,
+          "net_b_minus_a": -19,
+          "mcnemar_exact_p": 0.022575,
+          "n_boot": 10000,
+          "bootstrap_seed": 20270377,
+          "mcnemar_holm_p_family9": 0.203175,
+          "bootstrap_holm_p_family9": 0.151182
+        },
+        "bfcl_tool_use": {
+          "n": 160,
+          "correct_a": 140,
+          "correct_b": 141,
+          "rate_a": 0.875,
+          "rate_b": 0.88125,
+          "delta_pp": 0.625,
+          "ci95_pp": [
+            -3.125,
+            4.375
+          ],
+          "p_emp_two_sided": 0.884112,
+          "b_rescues_over_a": 5,
+          "b_regressions_vs_a": 4,
+          "net_b_minus_a": 1,
+          "mcnemar_exact_p": 1.0,
+          "n_boot": 10000,
+          "bootstrap_seed": 20270394,
+          "mcnemar_holm_p_family9": 1.0,
+          "bootstrap_holm_p_family9": 1.0
+        }
+      }
+    },
+    {
+      "contrast_id": "C7_h3_affine_4_vs_h3_qat_4_seed0",
+      "group": "7_stage2_h3_qat_recovery",
+      "status": "AVAILABLE",
+      "direction": "H3-QAT-4 (Flagship) minus H3-Affine-4 (conv_w4_h3_affine_ple_int4)",
+      "arm_a": {
+        "arm_id": "h3_affine_4",
+        "display_name": "H3-Affine-4 (conv_w4_h3_affine_ple_int4)",
+        "training_stage": "stage1_trained_master_plus_h3_ptq",
+        "parent_checkpoint": "stage1_bf16_master",
+        "is_trained": true,
+        "quantization": "Mixed W3/W4 (42 W3 affine Humming down_proj + 126 W4 Marlin)",
+        "ple_precision": "INT4",
+        "lineage_note": "CRITICAL LINEAGE / CONFOUNDING FLAG: H3-Affine-4 already descends from the trained Stage-1 conv_w4_23 continuous master (acb4226f). It is a post-Stage-1 H3 quantization bridge, NOT an untrained control."
+      },
+      "arm_b": {
+        "arm_id": "h3_qat_4",
+        "display_name": "H3-QAT-4 (Flagship)",
+        "training_stage": "stage2_h3_affine_qat",
+        "parent_checkpoint": "h3_affine_4",
+        "is_trained": true,
+        "quantization": "Mixed W3/W4 (42 W3 affine Humming down_proj + 126 W4 Marlin)",
+        "ple_precision": "INT4",
+        "lineage_note": "Frozen flagship H3-QAT-4: Stage-2 H3-specific affine QAT (Wave D, 785 steps) initialized from Stage-1 master / H3-Affine-4 geometry (5.51 GiB, SHA-256 83f8829e...)."
+      },
+      "population": "Frozen-710 (Seed-0)",
+      "seeds_used": [
+        0
+      ],
+      "verification": {
+        "n_seeds_matched": 1,
+        "backend_matched": true,
+        "non_mock_backend": true,
+        "math_grader_matched": true,
+        "generation_hyperparams_matched": true,
+        "item_ids_and_order_matched_all_suites": true,
+        "seed_metadata_notes": [],
+        "multi_seed_texts_distinct": true,
+        "verified_pass": true,
+        "grader_details": {
+          "backend": "vllm-offline",
+          "math_grader_backend": "sympy",
+          "generation_settings": {
+            "max_new_tokens": 8192,
+            "temperature": 1.0,
+            "top_p": 0.95,
+            "top_k": 64
+          },
+          "strict_vs_relaxed_rule": "Strict requires valid boxed answer in dev_math; relaxed additionally accepts an unboxed closing answer via unboxed_answer_audit.relaxed_match on non-truncated dev_math items. IFEval, MMLU-Pro non-math, and BFCL have strict programmatic grading only."
+        }
+      },
+      "confounding_status": "CLEAN_STAGE2_H3_QAT_RECOVERY_FROM_TRAINED_BRIDGE",
+      "confounding_note": "Exact matched deployment geometry (42 W3 Humming + 126 W4 Marlin + INT4 PLE). Note that baseline H3-Affine-4 is ALREADY Stage-1-trained (not untrained), so this isolates Stage-2 H3-specific affine QAT (Wave D, 785 steps) incremental recovery on Seed-0.",
+      "causal_interpretation": "Incremental Stage-2 H3-QAT recovery over the post-Stage-1 H3-Affine-4 bridge.",
+      "metrics": {
+        "pooled_710_strict": {
+          "n": 710,
+          "correct_a": 483,
+          "correct_b": 508,
+          "rate_a": 0.680282,
+          "rate_b": 0.715493,
+          "delta_pp": 3.521,
+          "ci95_pp": [
+            0.704,
+            6.338
+          ],
+          "p_emp_two_sided": 0.017998,
+          "b_rescues_over_a": 65,
+          "b_regressions_vs_a": 40,
+          "net_b_minus_a": 25,
+          "mcnemar_exact_p": 0.018741,
+          "n_boot": 10000,
+          "bootstrap_seed": 20271301,
+          "mcnemar_holm_p_family9": 0.112446,
+          "bootstrap_holm_p_family9": 0.107988
+        },
+        "pooled_710_relaxed": {
+          "n": 710,
+          "correct_a": 484,
+          "correct_b": 509,
+          "rate_a": 0.68169,
+          "rate_b": 0.716901,
+          "delta_pp": 3.521,
+          "ci95_pp": [
+            0.845,
+            6.338
+          ],
+          "p_emp_two_sided": 0.012599,
+          "b_rescues_over_a": 64,
+          "b_regressions_vs_a": 39,
+          "net_b_minus_a": 25,
+          "mcnemar_exact_p": 0.017609,
+          "n_boot": 10000,
+          "bootstrap_seed": 20271318,
+          "mcnemar_holm_p_family9": 0.140872,
+          "bootstrap_holm_p_family9": 0.100792
+        },
+        "dev_math_strict": {
+          "n": 150,
+          "correct_a": 75,
+          "correct_b": 85,
+          "rate_a": 0.5,
+          "rate_b": 0.566667,
+          "delta_pp": 6.667,
+          "ci95_pp": [
+            0.0,
+            13.333
+          ],
+          "p_emp_two_sided": 0.067793,
+          "b_rescues_over_a": 19,
+          "b_regressions_vs_a": 9,
+          "net_b_minus_a": 10,
+          "mcnemar_exact_p": 0.087159,
+          "n_boot": 10000,
+          "bootstrap_seed": 20271335,
+          "mcnemar_holm_p_family9": 0.435795,
+          "bootstrap_holm_p_family9": 0.338965
+        },
+        "dev_math_relaxed": {
+          "n": 150,
+          "correct_a": 76,
+          "correct_b": 86,
+          "rate_a": 0.506667,
+          "rate_b": 0.573333,
+          "delta_pp": 6.667,
+          "ci95_pp": [
+            0.0,
+            13.333
+          ],
+          "p_emp_two_sided": 0.060994,
+          "b_rescues_over_a": 18,
+          "b_regressions_vs_a": 8,
+          "net_b_minus_a": 10,
+          "mcnemar_exact_p": 0.075519,
+          "n_boot": 10000,
+          "bootstrap_seed": 20271352,
+          "mcnemar_holm_p_family9": 0.604152,
+          "bootstrap_holm_p_family9": 0.487952
+        },
+        "ifeval": {
+          "n": 160,
+          "correct_a": 126,
+          "correct_b": 131,
+          "rate_a": 0.7875,
+          "rate_b": 0.81875,
+          "delta_pp": 3.125,
+          "ci95_pp": [
+            -2.5,
+            9.375
+          ],
+          "p_emp_two_sided": 0.340366,
+          "b_rescues_over_a": 14,
+          "b_regressions_vs_a": 9,
+          "net_b_minus_a": 5,
+          "mcnemar_exact_p": 0.404873,
+          "n_boot": 10000,
+          "bootstrap_seed": 20271369,
+          "mcnemar_holm_p_family9": 1.0,
+          "bootstrap_holm_p_family9": 1.0
+        },
+        "mmlu_pro_non_math": {
+          "n": 240,
+          "correct_a": 141,
+          "correct_b": 150,
+          "rate_a": 0.5875,
+          "rate_b": 0.625,
+          "delta_pp": 3.75,
+          "ci95_pp": [
+            -2.083,
+            9.583
+          ],
+          "p_emp_two_sided": 0.223578,
+          "b_rescues_over_a": 29,
+          "b_regressions_vs_a": 20,
+          "net_b_minus_a": 9,
+          "mcnemar_exact_p": 0.25287,
+          "n_boot": 10000,
+          "bootstrap_seed": 20271386,
+          "mcnemar_holm_p_family9": 1.0,
+          "bootstrap_holm_p_family9": 1.0
+        },
+        "bfcl_tool_use": {
+          "n": 160,
+          "correct_a": 141,
+          "correct_b": 142,
+          "rate_a": 0.88125,
+          "rate_b": 0.8875,
+          "delta_pp": 0.625,
+          "ci95_pp": [
+            -1.875,
+            3.125
+          ],
+          "p_emp_two_sided": 0.824118,
+          "b_rescues_over_a": 3,
+          "b_regressions_vs_a": 2,
+          "net_b_minus_a": 1,
+          "mcnemar_exact_p": 1.0,
+          "n_boot": 10000,
+          "bootstrap_seed": 20271403,
+          "mcnemar_holm_p_family9": 1.0,
+          "bootstrap_holm_p_family9": 1.0
+        }
+      }
+    },
+    {
+      "contrast_id": "C7_h3_affine_4_vs_h3_qat_4_3seed",
+      "group": "7_stage2_h3_qat_recovery",
+      "status": "AVAILABLE",
+      "direction": "H3-QAT-4 (Flagship) minus H3-Affine-4 (conv_w4_h3_affine_ple_int4)",
+      "arm_a": {
+        "arm_id": "h3_affine_4",
+        "display_name": "H3-Affine-4 (conv_w4_h3_affine_ple_int4)",
+        "training_stage": "stage1_trained_master_plus_h3_ptq",
+        "parent_checkpoint": "stage1_bf16_master",
+        "is_trained": true,
+        "quantization": "Mixed W3/W4 (42 W3 affine Humming down_proj + 126 W4 Marlin)",
+        "ple_precision": "INT4",
+        "lineage_note": "CRITICAL LINEAGE / CONFOUNDING FLAG: H3-Affine-4 already descends from the trained Stage-1 conv_w4_23 continuous master (acb4226f). It is a post-Stage-1 H3 quantization bridge, NOT an untrained control."
+      },
+      "arm_b": {
+        "arm_id": "h3_qat_4",
+        "display_name": "H3-QAT-4 (Flagship)",
+        "training_stage": "stage2_h3_affine_qat",
+        "parent_checkpoint": "h3_affine_4",
+        "is_trained": true,
+        "quantization": "Mixed W3/W4 (42 W3 affine Humming down_proj + 126 W4 Marlin)",
+        "ple_precision": "INT4",
+        "lineage_note": "Frozen flagship H3-QAT-4: Stage-2 H3-specific affine QAT (Wave D, 785 steps) initialized from Stage-1 master / H3-Affine-4 geometry (5.51 GiB, SHA-256 83f8829e...)."
+      },
+      "population": "Frozen-710 (3-seed prompt-clustered)",
+      "seeds_used": [
+        0,
+        1,
+        2
+      ],
+      "verification": {
+        "n_seeds_matched": 3,
+        "backend_matched": true,
+        "non_mock_backend": true,
+        "math_grader_matched": true,
+        "generation_hyperparams_matched": true,
+        "item_ids_and_order_matched_all_suites": true,
+        "seed_metadata_notes": [],
+        "multi_seed_texts_distinct": true,
+        "verified_pass": true,
+        "grader_details": {
+          "backend": "vllm-offline",
+          "math_grader_backend": "sympy",
+          "generation_settings": {
+            "max_new_tokens": 8192,
+            "temperature": 1.0,
+            "top_p": 0.95,
+            "top_k": 64
+          },
+          "strict_vs_relaxed_rule": "Strict requires valid boxed answer in dev_math; relaxed additionally accepts an unboxed closing answer via unboxed_answer_audit.relaxed_match on non-truncated dev_math items. IFEval, MMLU-Pro non-math, and BFCL have strict programmatic grading only."
+        }
+      },
+      "confounding_status": "CLEAN_STAGE2_H3_QAT_RECOVERY_FROM_TRAINED_BRIDGE",
+      "confounding_note": "3-seed prompt-clustered matched deployment geometry; isolates Stage-2 H3-QAT (Wave D) incremental recovery over the Stage-1-trained H3-Affine-4 bridge.",
+      "causal_interpretation": "3-seed incremental Stage-2 H3-QAT recovery over H3-Affine-4.",
+      "metrics": {
+        "pooled_710_strict": {
+          "n_prompts": 710,
+          "n_seeds": 3,
+          "rate_a_mean": 0.700469,
+          "rate_a_sd_across_seeds": 0.019122,
+          "rate_b_mean": 0.724883,
+          "rate_b_sd_across_seeds": 0.011728,
+          "seed_rates_a": [
+            0.680282,
+            0.702817,
+            0.71831
+          ],
+          "seed_rates_b": [
+            0.715493,
+            0.738028,
+            0.721127
+          ],
+          "delta_pp": 2.441,
+          "ci95_pp": [
+            0.845,
+            4.038
+          ],
+          "p_emp_two_sided": 0.004,
+          "seed0_b_rescues_over_a": 65,
+          "seed0_b_regressions_vs_a": 40,
+          "seed0_mcnemar_exact_p": 0.018741,
+          "mcnemar_note": "Exact McNemar is defined on binary single-seed pairs (reported for Seed-0); 3-seed inference uses prompt-clustered paired bootstrap.",
+          "n_boot": 10000,
+          "bootstrap_seed": 20272310
+        },
+        "pooled_710_relaxed": {
+          "n_prompts": 710,
+          "n_seeds": 3,
+          "rate_a_mean": 0.701408,
+          "rate_a_sd_across_seeds": 0.018472,
+          "rate_b_mean": 0.725352,
+          "rate_b_sd_across_seeds": 0.011179,
+          "seed_rates_a": [
+            0.68169,
+            0.704225,
+            0.71831
+          ],
+          "seed_rates_b": [
+            0.716901,
+            0.738028,
+            0.721127
+          ],
+          "delta_pp": 2.394,
+          "ci95_pp": [
+            0.798,
+            4.038
+          ],
+          "p_emp_two_sided": 0.0044,
+          "seed0_b_rescues_over_a": 64,
+          "seed0_b_regressions_vs_a": 39,
+          "seed0_mcnemar_exact_p": 0.017609,
+          "mcnemar_note": "Exact McNemar is defined on binary single-seed pairs (reported for Seed-0); 3-seed inference uses prompt-clustered paired bootstrap.",
+          "n_boot": 10000,
+          "bootstrap_seed": 20272327
+        },
+        "dev_math_strict": {
+          "n_prompts": 150,
+          "n_seeds": 3,
+          "rate_a_mean": 0.542222,
+          "rate_a_sd_across_seeds": 0.047297,
+          "rate_b_mean": 0.564444,
+          "rate_b_sd_across_seeds": 0.003849,
+          "seed_rates_a": [
+            0.5,
+            0.533333,
+            0.593333
+          ],
+          "seed_rates_b": [
+            0.566667,
+            0.566667,
+            0.56
+          ],
+          "delta_pp": 2.222,
+          "ci95_pp": [
+            -1.556,
+            6.222
+          ],
+          "p_emp_two_sided": 0.267973,
+          "seed0_b_rescues_over_a": 19,
+          "seed0_b_regressions_vs_a": 9,
+          "seed0_mcnemar_exact_p": 0.087159,
+          "mcnemar_note": "Exact McNemar is defined on binary single-seed pairs (reported for Seed-0); 3-seed inference uses prompt-clustered paired bootstrap.",
+          "n_boot": 10000,
+          "bootstrap_seed": 20272344
+        },
+        "dev_math_relaxed": {
+          "n_prompts": 150,
+          "n_seeds": 3,
+          "rate_a_mean": 0.546667,
+          "rate_a_sd_across_seeds": 0.043716,
+          "rate_b_mean": 0.566667,
+          "rate_b_sd_across_seeds": 0.006667,
+          "seed_rates_a": [
+            0.506667,
+            0.54,
+            0.593333
+          ],
+          "seed_rates_b": [
+            0.573333,
+            0.566667,
+            0.56
+          ],
+          "delta_pp": 2.0,
+          "ci95_pp": [
+            -2.0,
+            6.0
+          ],
+          "p_emp_two_sided": 0.318368,
+          "seed0_b_rescues_over_a": 18,
+          "seed0_b_regressions_vs_a": 8,
+          "seed0_mcnemar_exact_p": 0.075519,
+          "mcnemar_note": "Exact McNemar is defined on binary single-seed pairs (reported for Seed-0); 3-seed inference uses prompt-clustered paired bootstrap.",
+          "n_boot": 10000,
+          "bootstrap_seed": 20272361
+        },
+        "ifeval": {
+          "n_prompts": 160,
+          "n_seeds": 3,
+          "rate_a_mean": 0.810417,
+          "rate_a_sd_across_seeds": 0.021949,
+          "rate_b_mean": 0.83125,
+          "rate_b_sd_across_seeds": 0.010825,
+          "seed_rates_a": [
+            0.7875,
+            0.83125,
+            0.8125
+          ],
+          "seed_rates_b": [
+            0.81875,
+            0.8375,
+            0.8375
+          ],
+          "delta_pp": 2.083,
+          "ci95_pp": [
+            -1.667,
+            6.042
+          ],
+          "p_emp_two_sided": 0.30357,
+          "seed0_b_rescues_over_a": 14,
+          "seed0_b_regressions_vs_a": 9,
+          "seed0_mcnemar_exact_p": 0.404873,
+          "mcnemar_note": "Exact McNemar is defined on binary single-seed pairs (reported for Seed-0); 3-seed inference uses prompt-clustered paired bootstrap.",
+          "n_boot": 10000,
+          "bootstrap_seed": 20272378
+        },
+        "mmlu_pro_non_math": {
+          "n_prompts": 240,
+          "n_seeds": 3,
+          "rate_a_mean": 0.605556,
+          "rate_a_sd_across_seeds": 0.021382,
+          "rate_b_mean": 0.645833,
+          "rate_b_sd_across_seeds": 0.029167,
+          "seed_rates_a": [
+            0.5875,
+            0.6,
+            0.629167
+          ],
+          "seed_rates_b": [
+            0.625,
+            0.679167,
+            0.633333
+          ],
+          "delta_pp": 4.028,
+          "ci95_pp": [
+            0.833,
+            7.222
+          ],
+          "p_emp_two_sided": 0.012799,
+          "seed0_b_rescues_over_a": 29,
+          "seed0_b_regressions_vs_a": 20,
+          "seed0_mcnemar_exact_p": 0.25287,
+          "mcnemar_note": "Exact McNemar is defined on binary single-seed pairs (reported for Seed-0); 3-seed inference uses prompt-clustered paired bootstrap.",
+          "n_boot": 10000,
+          "bootstrap_seed": 20272395
+        },
+        "bfcl_tool_use": {
+          "n_prompts": 160,
+          "n_seeds": 3,
+          "rate_a_mean": 0.88125,
+          "rate_a_sd_across_seeds": 0.00625,
+          "rate_b_mean": 0.8875,
+          "rate_b_sd_across_seeds": 0.0,
+          "seed_rates_a": [
+            0.88125,
+            0.8875,
+            0.875
+          ],
+          "seed_rates_b": [
+            0.8875,
+            0.8875,
+            0.8875
+          ],
+          "delta_pp": 0.625,
+          "ci95_pp": [
+            -0.417,
+            1.667
+          ],
+          "p_emp_two_sided": 0.324768,
+          "seed0_b_rescues_over_a": 3,
+          "seed0_b_regressions_vs_a": 2,
+          "seed0_mcnemar_exact_p": 1.0,
+          "mcnemar_note": "Exact McNemar is defined on binary single-seed pairs (reported for Seed-0); 3-seed inference uses prompt-clustered paired bootstrap.",
+          "n_boot": 10000,
+          "bootstrap_seed": 20272412
+        }
+      }
+    },
+    {
+      "contrast_id": "S_e2e_stock_bf16_vs_h3_qat_4_3seed",
+      "group": "supplementary_end_to_end_context",
+      "status": "AVAILABLE",
+      "direction": "H3-QAT-4 (Flagship) minus Stock BF16",
+      "arm_a": {
+        "arm_id": "stock_bf16",
+        "display_name": "Stock BF16",
+        "training_stage": "untrained_stock",
+        "parent_checkpoint": "google/gemma-4-E4B-it@4ecc2ba63bcac23ba4a767fc87025b1450f84c9c",
+        "is_trained": false,
+        "quantization": "BF16 (unquantized)",
+        "ple_precision": "BF16",
+        "lineage_note": "Untrained official Gemma-4 E4B-it reference checkpoint."
+      },
+      "arm_b": {
+        "arm_id": "h3_qat_4",
+        "display_name": "H3-QAT-4 (Flagship)",
+        "training_stage": "stage2_h3_affine_qat",
+        "parent_checkpoint": "h3_affine_4",
+        "is_trained": true,
+        "quantization": "Mixed W3/W4 (42 W3 affine Humming down_proj + 126 W4 Marlin)",
+        "ple_precision": "INT4",
+        "lineage_note": "Frozen flagship H3-QAT-4: Stage-2 H3-specific affine QAT (Wave D, 785 steps) initialized from Stage-1 master / H3-Affine-4 geometry (5.51 GiB, SHA-256 83f8829e...)."
+      },
+      "population": "Frozen-710 (3-seed prompt-clustered)",
+      "seeds_used": [
+        0,
+        1,
+        2
+      ],
+      "verification": {
+        "n_seeds_matched": 3,
+        "backend_matched": true,
+        "non_mock_backend": true,
+        "math_grader_matched": true,
+        "generation_hyperparams_matched": true,
+        "item_ids_and_order_matched_all_suites": true,
+        "seed_metadata_notes": [
+          "seed_slot_1: summary.json recorded seed=100000 (stock_bf16_seed1) vs seed=0 (h3_qat_ple_int4_seed1); score_bench_22f rescoring defaulted seed=0 on later arms while underlying completion texts across seed0/1/2 are verified distinct.",
+          "seed_slot_2: summary.json recorded seed=200000 (stock_bf16_seed2) vs seed=0 (h3_qat_ple_int4_seed2); score_bench_22f rescoring defaulted seed=0 on later arms while underlying completion texts across seed0/1/2 are verified distinct."
+        ],
+        "multi_seed_texts_distinct": true,
+        "verified_pass": true,
+        "grader_details": {
+          "backend": "vllm-offline",
+          "math_grader_backend": "sympy",
+          "generation_settings": {
+            "max_new_tokens": 8192,
+            "temperature": 1.0,
+            "top_p": 0.95,
+            "top_k": 64
+          },
+          "strict_vs_relaxed_rule": "Strict requires valid boxed answer in dev_math; relaxed additionally accepts an unboxed closing answer via unboxed_answer_audit.relaxed_match on non-truncated dev_math items. IFEval, MMLU-Pro non-math, and BFCL have strict programmatic grading only."
+        }
+      },
+      "confounding_status": "COMPOSITE_END_TO_END_NET_EFFECT",
+      "confounding_note": "Composite end-to-end comparison combining 2.70x memory compression (14.89->5.51 GiB), Stage-1 W4-STE training, Wave-C H3 compression, and Stage-2 H3-QAT recovery.",
+      "causal_interpretation": "End-to-end retention of H3-QAT-4 relative to unquantized Stock BF16.",
+      "metrics": {
+        "pooled_710_strict": {
+          "n_prompts": 710,
+          "n_seeds": 3,
+          "rate_a_mean": 0.707981,
+          "rate_a_sd_across_seeds": 0.013534,
+          "rate_b_mean": 0.724883,
+          "rate_b_sd_across_seeds": 0.011728,
+          "seed_rates_a": [
+            0.695775,
+            0.705634,
+            0.722535
+          ],
+          "seed_rates_b": [
+            0.715493,
+            0.738028,
+            0.721127
+          ],
+          "delta_pp": 1.69,
+          "ci95_pp": [
+            -0.329,
+            3.662
+          ],
+          "p_emp_two_sided": 0.09959,
+          "seed0_b_rescues_over_a": 70,
+          "seed0_b_regressions_vs_a": 56,
+          "seed0_mcnemar_exact_p": 0.246706,
+          "mcnemar_note": "Exact McNemar is defined on binary single-seed pairs (reported for Seed-0); 3-seed inference uses prompt-clustered paired bootstrap.",
+          "n_boot": 10000,
+          "bootstrap_seed": 20273319
+        },
+        "pooled_710_relaxed": {
+          "n_prompts": 710,
+          "n_seeds": 3,
+          "rate_a_mean": 0.726761,
+          "rate_a_sd_across_seeds": 0.012519,
+          "rate_b_mean": 0.725352,
+          "rate_b_sd_across_seeds": 0.011179,
+          "seed_rates_a": [
+            0.716901,
+            0.722535,
+            0.740845
+          ],
+          "seed_rates_b": [
+            0.716901,
+            0.738028,
+            0.721127
+          ],
+          "delta_pp": -0.141,
+          "ci95_pp": [
+            -2.019,
+            1.737
+          ],
+          "p_emp_two_sided": 0.893511,
+          "seed0_b_rescues_over_a": 57,
+          "seed0_b_regressions_vs_a": 57,
+          "seed0_mcnemar_exact_p": 1.0,
+          "mcnemar_note": "Exact McNemar is defined on binary single-seed pairs (reported for Seed-0); 3-seed inference uses prompt-clustered paired bootstrap.",
+          "n_boot": 10000,
+          "bootstrap_seed": 20273336
+        },
+        "dev_math_strict": {
+          "n_prompts": 150,
+          "n_seeds": 3,
+          "rate_a_mean": 0.511111,
+          "rate_a_sd_across_seeds": 0.050918,
+          "rate_b_mean": 0.564444,
+          "rate_b_sd_across_seeds": 0.003849,
+          "seed_rates_a": [
+            0.466667,
+            0.5,
+            0.566667
+          ],
+          "seed_rates_b": [
+            0.566667,
+            0.566667,
+            0.56
+          ],
+          "delta_pp": 5.333,
+          "ci95_pp": [
+            0.0,
+            10.444
+          ],
+          "p_emp_two_sided": 0.046995,
+          "seed0_b_rescues_over_a": 28,
+          "seed0_b_regressions_vs_a": 13,
+          "seed0_mcnemar_exact_p": 0.027533,
+          "mcnemar_note": "Exact McNemar is defined on binary single-seed pairs (reported for Seed-0); 3-seed inference uses prompt-clustered paired bootstrap.",
+          "n_boot": 10000,
+          "bootstrap_seed": 20273353
+        },
+        "dev_math_relaxed": {
+          "n_prompts": 150,
+          "n_seeds": 3,
+          "rate_a_mean": 0.6,
+          "rate_a_sd_across_seeds": 0.046667,
+          "rate_b_mean": 0.566667,
+          "rate_b_sd_across_seeds": 0.006667,
+          "seed_rates_a": [
+            0.566667,
+            0.58,
+            0.653333
+          ],
+          "seed_rates_b": [
+            0.573333,
+            0.566667,
+            0.56
+          ],
+          "delta_pp": -3.333,
+          "ci95_pp": [
+            -8.0,
+            1.333
+          ],
+          "p_emp_two_sided": 0.167183,
+          "seed0_b_rescues_over_a": 15,
+          "seed0_b_regressions_vs_a": 14,
+          "seed0_mcnemar_exact_p": 1.0,
+          "mcnemar_note": "Exact McNemar is defined on binary single-seed pairs (reported for Seed-0); 3-seed inference uses prompt-clustered paired bootstrap.",
+          "n_boot": 10000,
+          "bootstrap_seed": 20273370
+        },
+        "ifeval": {
+          "n_prompts": 160,
+          "n_seeds": 3,
+          "rate_a_mean": 0.814583,
+          "rate_a_sd_across_seeds": 0.015729,
+          "rate_b_mean": 0.83125,
+          "rate_b_sd_across_seeds": 0.010825,
+          "seed_rates_a": [
+            0.8,
+            0.8125,
+            0.83125
+          ],
+          "seed_rates_b": [
+            0.81875,
+            0.8375,
+            0.8375
+          ],
+          "delta_pp": 1.667,
+          "ci95_pp": [
+            -2.083,
+            5.417
+          ],
+          "p_emp_two_sided": 0.411959,
+          "seed0_b_rescues_over_a": 13,
+          "seed0_b_regressions_vs_a": 10,
+          "seed0_mcnemar_exact_p": 0.677639,
+          "mcnemar_note": "Exact McNemar is defined on binary single-seed pairs (reported for Seed-0); 3-seed inference uses prompt-clustered paired bootstrap.",
+          "n_boot": 10000,
+          "bootstrap_seed": 20273387
+        },
+        "mmlu_pro_non_math": {
+          "n_prompts": 240,
+          "n_seeds": 3,
+          "rate_a_mean": 0.693056,
+          "rate_a_sd_across_seeds": 0.015775,
+          "rate_b_mean": 0.645833,
+          "rate_b_sd_across_seeds": 0.029167,
+          "seed_rates_a": [
+            0.675,
+            0.7,
+            0.704167
+          ],
+          "seed_rates_b": [
+            0.625,
+            0.679167,
+            0.633333
+          ],
+          "delta_pp": -4.722,
+          "ci95_pp": [
+            -8.056,
+            -1.389
+          ],
+          "p_emp_two_sided": 0.0048,
+          "seed0_b_rescues_over_a": 19,
+          "seed0_b_regressions_vs_a": 31,
+          "seed0_mcnemar_exact_p": 0.11892,
+          "mcnemar_note": "Exact McNemar is defined on binary single-seed pairs (reported for Seed-0); 3-seed inference uses prompt-clustered paired bootstrap.",
+          "n_boot": 10000,
+          "bootstrap_seed": 20273404
+        },
+        "bfcl_tool_use": {
+          "n_prompts": 160,
+          "n_seeds": 3,
+          "rate_a_mean": 0.808333,
+          "rate_a_sd_across_seeds": 0.026021,
+          "rate_b_mean": 0.8875,
+          "rate_b_sd_across_seeds": 0.0,
+          "seed_rates_a": [
+            0.8375,
+            0.8,
+            0.7875
+          ],
+          "seed_rates_b": [
+            0.8875,
+            0.8875,
+            0.8875
+          ],
+          "delta_pp": 7.917,
+          "ci95_pp": [
+            4.583,
+            11.25
+          ],
+          "p_emp_two_sided": 0.0002,
+          "seed0_b_rescues_over_a": 10,
+          "seed0_b_regressions_vs_a": 2,
+          "seed0_mcnemar_exact_p": 0.038574,
+          "mcnemar_note": "Exact McNemar is defined on binary single-seed pairs (reported for Seed-0); 3-seed inference uses prompt-clustered paired bootstrap.",
+          "n_boot": 10000,
+          "bootstrap_seed": 20273421
+        }
+      }
+    },
+    {
+      "contrast_id": "S_e2e_google_w4_qat_vs_h3_qat_4_3seed",
+      "group": "supplementary_end_to_end_context",
+      "status": "AVAILABLE",
+      "direction": "H3-QAT-4 (Flagship) minus Google Official W4 QAT (Reference)",
+      "arm_a": {
+        "arm_id": "google_w4_qat",
+        "display_name": "Google Official W4 QAT (Reference)",
+        "training_stage": "external_official_qat",
+        "parent_checkpoint": "google/gemma-4-E4B-it-qat-w4a16-ct@6cd26aaa",
+        "is_trained": true,
+        "quantization": "Google official W4A16 CT Marlin (253 layers)",
+        "ple_precision": "BF16 (unquantized)",
+        "lineage_note": "External official Google W4 QAT checkpoint (10.72 GiB)."
+      },
+      "arm_b": {
+        "arm_id": "h3_qat_4",
+        "display_name": "H3-QAT-4 (Flagship)",
+        "training_stage": "stage2_h3_affine_qat",
+        "parent_checkpoint": "h3_affine_4",
+        "is_trained": true,
+        "quantization": "Mixed W3/W4 (42 W3 affine Humming down_proj + 126 W4 Marlin)",
+        "ple_precision": "INT4",
+        "lineage_note": "Frozen flagship H3-QAT-4: Stage-2 H3-specific affine QAT (Wave D, 785 steps) initialized from Stage-1 master / H3-Affine-4 geometry (5.51 GiB, SHA-256 83f8829e...)."
+      },
+      "population": "Frozen-710 (3-seed prompt-clustered)",
+      "seeds_used": [
+        0,
+        1,
+        2
+      ],
+      "verification": {
+        "n_seeds_matched": 3,
+        "backend_matched": true,
+        "non_mock_backend": true,
+        "math_grader_matched": true,
+        "generation_hyperparams_matched": true,
+        "item_ids_and_order_matched_all_suites": true,
+        "seed_metadata_notes": [],
+        "multi_seed_texts_distinct": true,
+        "verified_pass": true,
+        "grader_details": {
+          "backend": "vllm-offline",
+          "math_grader_backend": "sympy",
+          "generation_settings": {
+            "max_new_tokens": 8192,
+            "temperature": 1.0,
+            "top_p": 0.95,
+            "top_k": 64
+          },
+          "strict_vs_relaxed_rule": "Strict requires valid boxed answer in dev_math; relaxed additionally accepts an unboxed closing answer via unboxed_answer_audit.relaxed_match on non-truncated dev_math items. IFEval, MMLU-Pro non-math, and BFCL have strict programmatic grading only."
+        }
+      },
+      "confounding_status": "EXTERNAL_BASELINE_DIFFERENT_TRAINING_AND_MEMORY",
+      "confounding_note": "External reference comparison: Google W4 QAT is 10.72 GiB (BF16 PLE) vs H3-QAT-4 5.51 GiB (1.95x smaller, INT4 PLE + 42 W3 Humming layers) with distinct training pipelines.",
+      "causal_interpretation": "Net quality difference between 5.51 GiB H3-QAT-4 and 10.72 GiB Google W4 QAT.",
+      "metrics": {
+        "pooled_710_strict": {
+          "n_prompts": 710,
+          "n_seeds": 3,
+          "rate_a_mean": 0.67277,
+          "rate_a_sd_across_seeds": 0.002151,
+          "rate_b_mean": 0.724883,
+          "rate_b_sd_across_seeds": 0.011728,
+          "seed_rates_a": [
+            0.670423,
+            0.674648,
+            0.673239
+          ],
+          "seed_rates_b": [
+            0.715493,
+            0.738028,
+            0.721127
+          ],
+          "delta_pp": 5.211,
+          "ci95_pp": [
+            3.052,
+            7.418
+          ],
+          "p_emp_two_sided": 0.0002,
+          "seed0_b_rescues_over_a": 80,
+          "seed0_b_regressions_vs_a": 48,
+          "seed0_mcnemar_exact_p": 0.005925,
+          "mcnemar_note": "Exact McNemar is defined on binary single-seed pairs (reported for Seed-0); 3-seed inference uses prompt-clustered paired bootstrap.",
+          "n_boot": 10000,
+          "bootstrap_seed": 20274328
+        },
+        "pooled_710_relaxed": {
+          "n_prompts": 710,
+          "n_seeds": 3,
+          "rate_a_mean": 0.713615,
+          "rate_a_sd_across_seeds": 0.000813,
+          "rate_b_mean": 0.725352,
+          "rate_b_sd_across_seeds": 0.011179,
+          "seed_rates_a": [
+            0.714085,
+            0.714085,
+            0.712676
+          ],
+          "seed_rates_b": [
+            0.716901,
+            0.738028,
+            0.721127
+          ],
+          "delta_pp": 1.174,
+          "ci95_pp": [
+            -0.798,
+            3.146
+          ],
+          "p_emp_two_sided": 0.248175,
+          "seed0_b_rescues_over_a": 58,
+          "seed0_b_regressions_vs_a": 56,
+          "seed0_mcnemar_exact_p": 0.925435,
+          "mcnemar_note": "Exact McNemar is defined on binary single-seed pairs (reported for Seed-0); 3-seed inference uses prompt-clustered paired bootstrap.",
+          "n_boot": 10000,
+          "bootstrap_seed": 20274345
+        },
+        "dev_math_strict": {
+          "n_prompts": 150,
+          "n_seeds": 3,
+          "rate_a_mean": 0.395556,
+          "rate_a_sd_across_seeds": 0.016777,
+          "rate_b_mean": 0.564444,
+          "rate_b_sd_across_seeds": 0.003849,
+          "seed_rates_a": [
+            0.38,
+            0.413333,
+            0.393333
+          ],
+          "seed_rates_b": [
+            0.566667,
+            0.566667,
+            0.56
+          ],
+          "delta_pp": 16.889,
+          "ci95_pp": [
+            11.333,
+            22.667
+          ],
+          "p_emp_two_sided": 0.0002,
+          "seed0_b_rescues_over_a": 34,
+          "seed0_b_regressions_vs_a": 6,
+          "seed0_mcnemar_exact_p": 8e-06,
+          "mcnemar_note": "Exact McNemar is defined on binary single-seed pairs (reported for Seed-0); 3-seed inference uses prompt-clustered paired bootstrap.",
+          "n_boot": 10000,
+          "bootstrap_seed": 20274362
+        },
+        "dev_math_relaxed": {
+          "n_prompts": 150,
+          "n_seeds": 3,
+          "rate_a_mean": 0.588889,
+          "rate_a_sd_across_seeds": 0.010184,
+          "rate_b_mean": 0.566667,
+          "rate_b_sd_across_seeds": 0.006667,
+          "seed_rates_a": [
+            0.586667,
+            0.6,
+            0.58
+          ],
+          "seed_rates_b": [
+            0.573333,
+            0.566667,
+            0.56
+          ],
+          "delta_pp": -2.222,
+          "ci95_pp": [
+            -6.667,
+            2.222
+          ],
+          "p_emp_two_sided": 0.331567,
+          "seed0_b_rescues_over_a": 12,
+          "seed0_b_regressions_vs_a": 14,
+          "seed0_mcnemar_exact_p": 0.845019,
+          "mcnemar_note": "Exact McNemar is defined on binary single-seed pairs (reported for Seed-0); 3-seed inference uses prompt-clustered paired bootstrap.",
+          "n_boot": 10000,
+          "bootstrap_seed": 20274379
+        },
+        "ifeval": {
+          "n_prompts": 160,
+          "n_seeds": 3,
+          "rate_a_mean": 0.822917,
+          "rate_a_sd_across_seeds": 0.018042,
+          "rate_b_mean": 0.83125,
+          "rate_b_sd_across_seeds": 0.010825,
+          "seed_rates_a": [
+            0.8125,
+            0.8125,
+            0.84375
+          ],
+          "seed_rates_b": [
+            0.81875,
+            0.8375,
+            0.8375
+          ],
+          "delta_pp": 0.833,
+          "ci95_pp": [
+            -3.333,
+            5.0
+          ],
+          "p_emp_two_sided": 0.715928,
+          "seed0_b_rescues_over_a": 12,
+          "seed0_b_regressions_vs_a": 11,
+          "seed0_mcnemar_exact_p": 1.0,
+          "mcnemar_note": "Exact McNemar is defined on binary single-seed pairs (reported for Seed-0); 3-seed inference uses prompt-clustered paired bootstrap.",
+          "n_boot": 10000,
+          "bootstrap_seed": 20274396
+        },
+        "mmlu_pro_non_math": {
+          "n_prompts": 240,
+          "n_seeds": 3,
+          "rate_a_mean": 0.654167,
+          "rate_a_sd_across_seeds": 0.008333,
+          "rate_b_mean": 0.645833,
+          "rate_b_sd_across_seeds": 0.029167,
+          "seed_rates_a": [
+            0.654167,
+            0.6625,
+            0.645833
+          ],
+          "seed_rates_b": [
+            0.625,
+            0.679167,
+            0.633333
+          ],
+          "delta_pp": -0.833,
+          "ci95_pp": [
+            -4.444,
+            2.778
+          ],
+          "p_emp_two_sided": 0.658534,
+          "seed0_b_rescues_over_a": 21,
+          "seed0_b_regressions_vs_a": 28,
+          "seed0_mcnemar_exact_p": 0.391603,
+          "mcnemar_note": "Exact McNemar is defined on binary single-seed pairs (reported for Seed-0); 3-seed inference uses prompt-clustered paired bootstrap.",
+          "n_boot": 10000,
+          "bootstrap_seed": 20274413
+        },
+        "bfcl_tool_use": {
+          "n_prompts": 160,
+          "n_seeds": 3,
+          "rate_a_mean": 0.810417,
+          "rate_a_sd_across_seeds": 0.01301,
+          "rate_b_mean": 0.8875,
+          "rate_b_sd_across_seeds": 0.0,
+          "seed_rates_a": [
+            0.825,
+            0.8,
+            0.80625
+          ],
+          "seed_rates_b": [
+            0.8875,
+            0.8875,
+            0.8875
+          ],
+          "delta_pp": 7.708,
+          "ci95_pp": [
+            4.375,
+            11.25
+          ],
+          "p_emp_two_sided": 0.0002,
+          "seed0_b_rescues_over_a": 13,
+          "seed0_b_regressions_vs_a": 3,
+          "seed0_mcnemar_exact_p": 0.021271,
+          "mcnemar_note": "Exact McNemar is defined on binary single-seed pairs (reported for Seed-0); 3-seed inference uses prompt-clustered paired bootstrap.",
+          "n_boot": 10000,
+          "bootstrap_seed": 20274430
+        }
+      }
+    }
+  ],
+  "holm_bonferroni_family9_seed0": {
+    "pooled_710_strict": {
+      "mcnemar_holm_p": {
+        "C6_stage1_master_vs_h3_affine_4_seed0": 0.001836,
+        "C3_stock_w4_8_vs_trained_w4_8_seed0": 0.017944,
+        "C2_stock_bf16_vs_stage1_bf16_master_seed0": 0.022547,
+        "C7_h3_affine_4_vs_h3_qat_4_seed0": 0.112446,
+        "C4_stock_w4_4_vs_trained_w4_4_seed0": 0.625025,
+        "C5b_stage1_master_vs_trained_w4_4_seed0": 1.0,
+        "C1a_stock_bf16_vs_stock_w4_8_seed0": 1.0,
+        "C5a_stage1_master_vs_trained_w4_8_seed0": 1.0,
+        "C1b_stock_bf16_vs_stock_w4_4_seed0": 1.0
+      },
+      "bootstrap_holm_p": {
+        "C6_stage1_master_vs_h3_affine_4_seed0": 0.0036,
+        "C3_stock_w4_8_vs_trained_w4_8_seed0": 0.0144,
+        "C2_stock_bf16_vs_stage1_bf16_master_seed0": 0.0196,
+        "C7_h3_affine_4_vs_h3_qat_4_seed0": 0.107988,
+        "C4_stock_w4_4_vs_trained_w4_4_seed0": 0.58194,
+        "C5b_stage1_master_vs_trained_w4_4_seed0": 1.0,
+        "C1a_stock_bf16_vs_stock_w4_8_seed0": 1.0,
+        "C5a_stage1_master_vs_trained_w4_8_seed0": 1.0,
+        "C1b_stock_bf16_vs_stock_w4_4_seed0": 1.0
+      }
+    },
+    "pooled_710_relaxed": {
+      "mcnemar_holm_p": {
+        "C6_stage1_master_vs_h3_affine_4_seed0": 0.002484,
+        "C7_h3_affine_4_vs_h3_qat_4_seed0": 0.140872,
+        "C2_stock_bf16_vs_stage1_bf16_master_seed0": 0.82159,
+        "C3_stock_w4_8_vs_trained_w4_8_seed0": 0.845736,
+        "C1b_stock_bf16_vs_stock_w4_4_seed0": 1.0,
+        "C5b_stage1_master_vs_trained_w4_4_seed0": 1.0,
+        "C4_stock_w4_4_vs_trained_w4_4_seed0": 1.0,
+        "C5a_stage1_master_vs_trained_w4_8_seed0": 1.0,
+        "C1a_stock_bf16_vs_stock_w4_8_seed0": 1.0
+      },
+      "bootstrap_holm_p": {
+        "C6_stage1_master_vs_h3_affine_4_seed0": 0.0018,
+        "C7_h3_affine_4_vs_h3_qat_4_seed0": 0.100792,
+        "C2_stock_bf16_vs_stage1_bf16_master_seed0": 0.774123,
+        "C3_stock_w4_8_vs_trained_w4_8_seed0": 0.832716,
+        "C1b_stock_bf16_vs_stock_w4_4_seed0": 1.0,
+        "C5b_stage1_master_vs_trained_w4_4_seed0": 1.0,
+        "C4_stock_w4_4_vs_trained_w4_4_seed0": 1.0,
+        "C5a_stage1_master_vs_trained_w4_8_seed0": 1.0,
+        "C1a_stock_bf16_vs_stock_w4_8_seed0": 1.0
+      }
+    },
+    "dev_math_strict": {
+      "mcnemar_holm_p": {
+        "C2_stock_bf16_vs_stage1_bf16_master_seed0": 0.026415,
+        "C4_stock_w4_4_vs_trained_w4_4_seed0": 0.034592,
+        "C3_stock_w4_8_vs_trained_w4_8_seed0": 0.038605,
+        "C6_stage1_master_vs_h3_affine_4_seed0": 0.14472,
+        "C7_h3_affine_4_vs_h3_qat_4_seed0": 0.435795,
+        "C5b_stage1_master_vs_trained_w4_4_seed0": 1.0,
+        "C1b_stock_bf16_vs_stock_w4_4_seed0": 1.0,
+        "C1a_stock_bf16_vs_stock_w4_8_seed0": 1.0,
+        "C5a_stage1_master_vs_trained_w4_8_seed0": 1.0
+      },
+      "bootstrap_holm_p": {
+        "C2_stock_bf16_vs_stage1_bf16_master_seed0": 0.0054,
+        "C4_stock_w4_4_vs_trained_w4_4_seed0": 0.0144,
+        "C3_stock_w4_8_vs_trained_w4_8_seed0": 0.0252,
+        "C6_stage1_master_vs_h3_affine_4_seed0": 0.106788,
+        "C7_h3_affine_4_vs_h3_qat_4_seed0": 0.338965,
+        "C5b_stage1_master_vs_trained_w4_4_seed0": 1.0,
+        "C1b_stock_bf16_vs_stock_w4_4_seed0": 1.0,
+        "C1a_stock_bf16_vs_stock_w4_8_seed0": 1.0,
+        "C5a_stage1_master_vs_trained_w4_8_seed0": 1.0
+      }
+    },
+    "dev_math_relaxed": {
+      "mcnemar_holm_p": {
+        "C6_stage1_master_vs_h3_affine_4_seed0": 0.321282,
+        "C7_h3_affine_4_vs_h3_qat_4_seed0": 0.604152,
+        "C5b_stage1_master_vs_trained_w4_4_seed0": 1.0,
+        "C4_stock_w4_4_vs_trained_w4_4_seed0": 1.0,
+        "C2_stock_bf16_vs_stage1_bf16_master_seed0": 1.0,
+        "C5a_stage1_master_vs_trained_w4_8_seed0": 1.0,
+        "C1b_stock_bf16_vs_stock_w4_4_seed0": 1.0,
+        "C1a_stock_bf16_vs_stock_w4_8_seed0": 1.0,
+        "C3_stock_w4_8_vs_trained_w4_8_seed0": 1.0
+      },
+      "bootstrap_holm_p": {
+        "C6_stage1_master_vs_h3_affine_4_seed0": 0.233973,
+        "C7_h3_affine_4_vs_h3_qat_4_seed0": 0.487952,
+        "C5b_stage1_master_vs_trained_w4_4_seed0": 1.0,
+        "C4_stock_w4_4_vs_trained_w4_4_seed0": 1.0,
+        "C2_stock_bf16_vs_stage1_bf16_master_seed0": 1.0,
+        "C5a_stage1_master_vs_trained_w4_8_seed0": 1.0,
+        "C1b_stock_bf16_vs_stock_w4_4_seed0": 1.0,
+        "C1a_stock_bf16_vs_stock_w4_8_seed0": 1.0,
+        "C3_stock_w4_8_vs_trained_w4_8_seed0": 1.0
+      }
+    },
+    "ifeval": {
+      "mcnemar_holm_p": {
+        "C6_stage1_master_vs_h3_affine_4_seed0": 0.31221,
+        "C2_stock_bf16_vs_stage1_bf16_master_seed0": 0.508544,
+        "C5a_stage1_master_vs_trained_w4_8_seed0": 1.0,
+        "C3_stock_w4_8_vs_trained_w4_8_seed0": 1.0,
+        "C7_h3_affine_4_vs_h3_qat_4_seed0": 1.0,
+        "C1b_stock_bf16_vs_stock_w4_4_seed0": 1.0,
+        "C5b_stage1_master_vs_trained_w4_4_seed0": 1.0,
+        "C1a_stock_bf16_vs_stock_w4_8_seed0": 1.0,
+        "C4_stock_w4_4_vs_trained_w4_4_seed0": 1.0
+      },
+      "bootstrap_holm_p": {
+        "C6_stage1_master_vs_h3_affine_4_seed0": 0.181782,
+        "C2_stock_bf16_vs_stage1_bf16_master_seed0": 0.36796,
+        "C5a_stage1_master_vs_trained_w4_8_seed0": 0.789523,
+        "C3_stock_w4_8_vs_trained_w4_8_seed0": 1.0,
+        "C7_h3_affine_4_vs_h3_qat_4_seed0": 1.0,
+        "C1b_stock_bf16_vs_stock_w4_4_seed0": 1.0,
+        "C5b_stage1_master_vs_trained_w4_4_seed0": 1.0,
+        "C1a_stock_bf16_vs_stock_w4_8_seed0": 1.0,
+        "C4_stock_w4_4_vs_trained_w4_4_seed0": 1.0
+      }
+    },
+    "mmlu_pro_non_math": {
+      "mcnemar_holm_p": {
+        "C6_stage1_master_vs_h3_affine_4_seed0": 0.203175,
+        "C7_h3_affine_4_vs_h3_qat_4_seed0": 1.0,
+        "C1a_stock_bf16_vs_stock_w4_8_seed0": 1.0,
+        "C3_stock_w4_8_vs_trained_w4_8_seed0": 1.0,
+        "C5b_stage1_master_vs_trained_w4_4_seed0": 1.0,
+        "C4_stock_w4_4_vs_trained_w4_4_seed0": 1.0,
+        "C1b_stock_bf16_vs_stock_w4_4_seed0": 1.0,
+        "C2_stock_bf16_vs_stage1_bf16_master_seed0": 1.0,
+        "C5a_stage1_master_vs_trained_w4_8_seed0": 1.0
+      },
+      "bootstrap_holm_p": {
+        "C6_stage1_master_vs_h3_affine_4_seed0": 0.151182,
+        "C7_h3_affine_4_vs_h3_qat_4_seed0": 1.0,
+        "C1a_stock_bf16_vs_stock_w4_8_seed0": 1.0,
+        "C3_stock_w4_8_vs_trained_w4_8_seed0": 1.0,
+        "C5b_stage1_master_vs_trained_w4_4_seed0": 1.0,
+        "C4_stock_w4_4_vs_trained_w4_4_seed0": 1.0,
+        "C1b_stock_bf16_vs_stock_w4_4_seed0": 1.0,
+        "C5a_stage1_master_vs_trained_w4_8_seed0": 1.0,
+        "C2_stock_bf16_vs_stage1_bf16_master_seed0": 1.0
+      }
+    },
+    "bfcl_tool_use": {
+      "mcnemar_holm_p": {
+        "C1b_stock_bf16_vs_stock_w4_4_seed0": 0.202149,
+        "C1a_stock_bf16_vs_stock_w4_8_seed0": 1.0,
+        "C2_stock_bf16_vs_stage1_bf16_master_seed0": 1.0,
+        "C5b_stage1_master_vs_trained_w4_4_seed0": 1.0,
+        "C3_stock_w4_8_vs_trained_w4_8_seed0": 1.0,
+        "C5a_stage1_master_vs_trained_w4_8_seed0": 1.0,
+        "C4_stock_w4_4_vs_trained_w4_4_seed0": 1.0,
+        "C6_stage1_master_vs_h3_affine_4_seed0": 1.0,
+        "C7_h3_affine_4_vs_h3_qat_4_seed0": 1.0
+      },
+      "bootstrap_holm_p": {
+        "C1b_stock_bf16_vs_stock_w4_4_seed0": 0.084591,
+        "C1a_stock_bf16_vs_stock_w4_8_seed0": 0.751928,
+        "C2_stock_bf16_vs_stage1_bf16_master_seed0": 0.943509,
+        "C5b_stage1_master_vs_trained_w4_4_seed0": 1.0,
+        "C3_stock_w4_8_vs_trained_w4_8_seed0": 1.0,
+        "C5a_stage1_master_vs_trained_w4_8_seed0": 1.0,
+        "C7_h3_affine_4_vs_h3_qat_4_seed0": 1.0,
+        "C4_stock_w4_4_vs_trained_w4_4_seed0": 1.0,
+        "C6_stage1_master_vs_h3_affine_4_seed0": 1.0
+      }
+    }
+  },
+  "descriptive_recovery_fractions": [
+    {
+      "label": "Stage-1 recovery of Stock W4-8 PTQ drop (Pooled-710 strict, Seed-0)",
+      "formula": "(Trained_W4_8 - Stock_W4_8) / (Stock_BF16 - Stock_W4_8)",
+      "baseline_pct": 69.58,
+      "degraded_pct": 68.17,
+      "recovered_pct": 72.96,
+      "initial_drop_pp": 1.41,
+      "recovery_gain_pp": 4.79,
+      "net_vs_baseline_pp": 3.38,
+      "descriptive_recovery_fraction": 3.3999,
+      "descriptive_recovery_pct": 340.0,
+      "method_note": "Descriptive ratio of point estimates (gain / initial_drop); unstable when denominator is small or crosses zero; interpret jointly with paired CIs.",
+      "caveat": "Combines SFT/KL data effect and W4-STE quantization adaptation; Seed-0 single draw."
+    },
+    {
+      "label": "Stage-1 recovery of Stock W4-4 PTQ drop (Pooled-710 strict, Seed-0)",
+      "formula": "(Trained_W4_4 - Stock_W4_4) / (Stock_BF16 - Stock_W4_4)",
+      "baseline_pct": 69.58,
+      "degraded_pct": 70.0,
+      "recovered_pct": 72.39,
+      "initial_drop_pp": -0.42,
+      "recovery_gain_pp": 2.39,
+      "net_vs_baseline_pp": 2.82,
+      "descriptive_recovery_fraction": -5.6672,
+      "descriptive_recovery_pct": -566.7,
+      "method_note": "Descriptive ratio of point estimates (gain / initial_drop); unstable when denominator is small or crosses zero; interpret jointly with paired CIs.",
+      "caveat": "Combines SFT/KL data effect and W4-STE quantization adaptation; Seed-0 single draw."
+    },
+    {
+      "label": "Stage-2 H3-QAT recovery of Wave-C H3-Affine-4 shock (Pooled-710 strict, Seed-0)",
+      "formula": "(H3_QAT_4 - H3_Affine_4) / (Stage1_Master - H3_Affine_4)",
+      "baseline_pct": 73.94,
+      "degraded_pct": 68.03,
+      "recovered_pct": 71.55,
+      "initial_drop_pp": 5.92,
+      "recovery_gain_pp": 3.52,
+      "net_vs_baseline_pp": -2.39,
+      "descriptive_recovery_fraction": 0.5952,
+      "descriptive_recovery_pct": 59.5,
+      "method_note": "Descriptive ratio of point estimates (gain / initial_drop); unstable when denominator is small or crosses zero; interpret jointly with paired CIs.",
+      "caveat": "H3-Affine-4 already descends from Stage-1 master; measures Stage-2 Wave-D H3-QAT recovery of the Wave-C H3 quantization drop (Seed-0)."
+    },
+    {
+      "label": "Stage-1 recovery of Stock W4-8 PTQ drop (Pooled-710 relaxed-math, Seed-0)",
+      "formula": "(Trained_W4_8 - Stock_W4_8) / (Stock_BF16 - Stock_W4_8)",
+      "baseline_pct": 71.69,
+      "degraded_pct": 70.85,
+      "recovered_pct": 73.1,
+      "initial_drop_pp": 0.84,
+      "recovery_gain_pp": 2.25,
+      "net_vs_baseline_pp": 1.41,
+      "descriptive_recovery_fraction": 2.6669,
+      "descriptive_recovery_pct": 266.7,
+      "method_note": "Descriptive ratio of point estimates (gain / initial_drop); unstable when denominator is small or crosses zero; interpret jointly with paired CIs.",
+      "caveat": "Combines SFT/KL data effect and W4-STE quantization adaptation; Seed-0 single draw."
+    },
+    {
+      "label": "Stage-1 recovery of Stock W4-4 PTQ drop (Pooled-710 relaxed-math, Seed-0)",
+      "formula": "(Trained_W4_4 - Stock_W4_4) / (Stock_BF16 - Stock_W4_4)",
+      "baseline_pct": 71.69,
+      "degraded_pct": 73.38,
+      "recovered_pct": 72.39,
+      "initial_drop_pp": -1.69,
+      "recovery_gain_pp": -0.99,
+      "net_vs_baseline_pp": 0.7,
+      "descriptive_recovery_fraction": 0.5833,
+      "descriptive_recovery_pct": 58.3,
+      "method_note": "Descriptive ratio of point estimates (gain / initial_drop); unstable when denominator is small or crosses zero; interpret jointly with paired CIs.",
+      "caveat": "Combines SFT/KL data effect and W4-STE quantization adaptation; Seed-0 single draw."
+    },
+    {
+      "label": "Stage-2 H3-QAT recovery of Wave-C H3-Affine-4 shock (Pooled-710 relaxed-math, Seed-0)",
+      "formula": "(H3_QAT_4 - H3_Affine_4) / (Stage1_Master - H3_Affine_4)",
+      "baseline_pct": 73.94,
+      "degraded_pct": 68.17,
+      "recovered_pct": 71.69,
+      "initial_drop_pp": 5.77,
+      "recovery_gain_pp": 3.52,
+      "net_vs_baseline_pp": -2.25,
+      "descriptive_recovery_fraction": 0.6097,
+      "descriptive_recovery_pct": 61.0,
+      "method_note": "Descriptive ratio of point estimates (gain / initial_drop); unstable when denominator is small or crosses zero; interpret jointly with paired CIs.",
+      "caveat": "H3-Affine-4 already descends from Stage-1 master; measures Stage-2 Wave-D H3-QAT recovery of the Wave-C H3 quantization drop (Seed-0)."
+    },
+    {
+      "label": "Stage-1 recovery of Stock W4-8 PTQ drop (dev_math strict, Seed-0)",
+      "formula": "(Trained_W4_8 - Stock_W4_8) / (Stock_BF16 - Stock_W4_8)",
+      "baseline_pct": 46.67,
+      "degraded_pct": 42.67,
+      "recovered_pct": 56.0,
+      "initial_drop_pp": 4.0,
+      "recovery_gain_pp": 13.33,
+      "net_vs_baseline_pp": 9.33,
+      "descriptive_recovery_fraction": 3.3333,
+      "descriptive_recovery_pct": 333.3,
+      "method_note": "Descriptive ratio of point estimates (gain / initial_drop); unstable when denominator is small or crosses zero; interpret jointly with paired CIs.",
+      "caveat": "Combines SFT/KL data effect and W4-STE quantization adaptation; Seed-0 single draw."
+    },
+    {
+      "label": "Stage-1 recovery of Stock W4-4 PTQ drop (dev_math strict, Seed-0)",
+      "formula": "(Trained_W4_4 - Stock_W4_4) / (Stock_BF16 - Stock_W4_4)",
+      "baseline_pct": 46.67,
+      "degraded_pct": 42.0,
+      "recovered_pct": 54.67,
+      "initial_drop_pp": 4.67,
+      "recovery_gain_pp": 12.67,
+      "net_vs_baseline_pp": 8.0,
+      "descriptive_recovery_fraction": 2.7143,
+      "descriptive_recovery_pct": 271.4,
+      "method_note": "Descriptive ratio of point estimates (gain / initial_drop); unstable when denominator is small or crosses zero; interpret jointly with paired CIs.",
+      "caveat": "Combines SFT/KL data effect and W4-STE quantization adaptation; Seed-0 single draw."
+    },
+    {
+      "label": "Stage-2 H3-QAT recovery of Wave-C H3-Affine-4 shock (dev_math strict, Seed-0)",
+      "formula": "(H3_QAT_4 - H3_Affine_4) / (Stage1_Master - H3_Affine_4)",
+      "baseline_pct": 58.67,
+      "degraded_pct": 50.0,
+      "recovered_pct": 56.67,
+      "initial_drop_pp": 8.67,
+      "recovery_gain_pp": 6.67,
+      "net_vs_baseline_pp": -2.0,
+      "descriptive_recovery_fraction": 0.7692,
+      "descriptive_recovery_pct": 76.9,
+      "method_note": "Descriptive ratio of point estimates (gain / initial_drop); unstable when denominator is small or crosses zero; interpret jointly with paired CIs.",
+      "caveat": "H3-Affine-4 already descends from Stage-1 master; measures Stage-2 Wave-D H3-QAT recovery of the Wave-C H3 quantization drop (Seed-0)."
+    },
+    {
+      "label": "Stage-1 recovery of Stock W4-8 PTQ drop (dev_math relaxed, Seed-0)",
+      "formula": "(Trained_W4_8 - Stock_W4_8) / (Stock_BF16 - Stock_W4_8)",
+      "baseline_pct": 56.67,
+      "degraded_pct": 55.33,
+      "recovered_pct": 56.67,
+      "initial_drop_pp": 1.33,
+      "recovery_gain_pp": 1.33,
+      "net_vs_baseline_pp": 0.0,
+      "descriptive_recovery_fraction": 1.0,
+      "descriptive_recovery_pct": 100.0,
+      "method_note": "Descriptive ratio of point estimates (gain / initial_drop); unstable when denominator is small or crosses zero; interpret jointly with paired CIs.",
+      "caveat": "Combines SFT/KL data effect and W4-STE quantization adaptation; Seed-0 single draw."
+    },
+    {
+      "label": "Stage-1 recovery of Stock W4-4 PTQ drop (dev_math relaxed, Seed-0)",
+      "formula": "(Trained_W4_4 - Stock_W4_4) / (Stock_BF16 - Stock_W4_4)",
+      "baseline_pct": 56.67,
+      "degraded_pct": 58.0,
+      "recovered_pct": 54.67,
+      "initial_drop_pp": -1.33,
+      "recovery_gain_pp": -3.33,
+      "net_vs_baseline_pp": -2.0,
+      "descriptive_recovery_fraction": 2.5,
+      "descriptive_recovery_pct": 250.0,
+      "method_note": "Descriptive ratio of point estimates (gain / initial_drop); unstable when denominator is small or crosses zero; interpret jointly with paired CIs.",
+      "caveat": "Combines SFT/KL data effect and W4-STE quantization adaptation; Seed-0 single draw."
+    },
+    {
+      "label": "Stage-2 H3-QAT recovery of Wave-C H3-Affine-4 shock (dev_math relaxed, Seed-0)",
+      "formula": "(H3_QAT_4 - H3_Affine_4) / (Stage1_Master - H3_Affine_4)",
+      "baseline_pct": 58.67,
+      "degraded_pct": 50.67,
+      "recovered_pct": 57.33,
+      "initial_drop_pp": 8.0,
+      "recovery_gain_pp": 6.67,
+      "net_vs_baseline_pp": -1.33,
+      "descriptive_recovery_fraction": 0.8333,
+      "descriptive_recovery_pct": 83.3,
+      "method_note": "Descriptive ratio of point estimates (gain / initial_drop); unstable when denominator is small or crosses zero; interpret jointly with paired CIs.",
+      "caveat": "H3-Affine-4 already descends from Stage-1 master; measures Stage-2 Wave-D H3-QAT recovery of the Wave-C H3 quantization drop (Seed-0)."
+    }
+  ],
+  "inference_time_contrasts": {
+    "h3_standalone_vs_balanced_verified_v2": [
+      {
+        "contrast_id": "C8a_h3_standalone_vs_bv_v2_s1_live_240",
+        "status": "AVAILABLE",
+        "source_file": "s1_paired_contrasts_h3_qat_4.json",
+        "population": "Final-300 primary roots (n=240; live S1 operational timing replication)",
+        "lineage_and_settings": "Identical frozen H3-QAT-4 checkpoint (83f8829e...) + frozen B1-R v2 policy (ef7feea9...), live vLLM server on RTX PRO 6000, programmatic grader (strict=relaxed).",
+        "pairing_verification": {
+          "n_items": 240,
+          "exact_c0_text_match_count": 41,
+          "exact_c0_text_match_rate": 0.1708,
+          "pairing_note": "Paired on the exact 240 root prompts, but executed as independent live server runs (not replay over identical c0 draws; exact c0 text match 17.08%)."
+        },
+        "confounding_status": "CLEAN_LIVE_PAIRED_PROMPT_REPLICATION",
+        "confounding_note": "Independent live runs capture end-to-end operational stochasticity plus wall-clock and sandbox latency; not family-clustered (root-level paired McNemar & bootstrap).",
+        "overall": {
+          "n": 240,
+          "acc_a": 0.8833,
+          "acc_b": 0.9542,
+          "delta_pp": 7.08,
+          "ci95_pp": [
+            3.75,
+            10.83
+          ],
+          "p_emp_two_sided": 0.0004,
+          "b_rescues_over_a": 19,
+          "b_regressions_vs_a": 2,
+          "net_b_minus_a": 17,
+          "mcnemar_exact_p": 0.000221
+        },
+        "by_domain": {
+          "math": {
+            "n": 100,
+            "acc_a": 0.87,
+            "acc_b": 0.95,
+            "delta_pp": 8.0,
+            "ci95_pp": [
+              2.0,
+              14.0
+            ],
+            "p_emp_two_sided": 0.0092,
+            "b_rescues_over_a": 9,
+            "b_regressions_vs_a": 1,
+            "net_b_minus_a": 8,
+            "mcnemar_exact_p": 0.021484
+          },
+          "stem": {
+            "n": 80,
+            "acc_a": 0.8375,
+            "acc_b": 0.925,
+            "delta_pp": 8.75,
+            "ci95_pp": [
+              2.5,
+              16.25
+            ],
+            "p_emp_two_sided": 0.016,
+            "b_rescues_over_a": 8,
+            "b_regressions_vs_a": 1,
+            "net_b_minus_a": 7,
+            "mcnemar_exact_p": 0.039062
+          },
+          "ifeval": {
+            "n": 30,
+            "acc_a": 0.9333,
+            "acc_b": 1.0,
+            "delta_pp": 6.67,
+            "ci95_pp": [
+              0.0,
+              16.67
+            ],
+            "p_emp_two_sided": 0.2655,
+            "b_rescues_over_a": 2,
+            "b_regressions_vs_a": 0,
+            "net_b_minus_a": 2,
+            "mcnemar_exact_p": 0.5
+          },
+          "tool": {
+            "n": 30,
+            "acc_a": 1.0,
+            "acc_b": 1.0,
+            "delta_pp": 0.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "p_emp_two_sided": 1.0,
+            "b_rescues_over_a": 0,
+            "b_regressions_vs_a": 0,
+            "net_b_minus_a": 0,
+            "mcnemar_exact_p": 1.0
+          }
+        }
+      },
+      {
+        "contrast_id": "C8b_h3_standalone_vs_bv_v2_final300_primary_240",
+        "status": "PARTIAL_DECOMPOSED_ONLY",
+        "source_file": "plan_b_final_report.json",
+        "population": "Final-300 primary roots (n=240, 38 families; sealed primary confirmation)",
+        "lineage_and_settings": "Frozen H3-QAT-4 + frozen B1-R v2 policy (ef7feea9...), single-draw trajectory reuse audit verified, deterministic programmatic grader (strict=relaxed).",
+        "direct_contrast_availability": "UNAVAILABLE_WITHOUT_OWNER_GOLD: plan_b_final_report.json archives the two prespecified stepwise family-clustered Holm contrasts (Balanced Core vs Standalone and Balanced Verified vs Balanced Core) plus Deep Verified vs Standalone, but does NOT archive a direct Balanced Verified vs Standalone paired CI/McNemar object.",
+        "confounding_status": "CLEAN_SEALED_PRIMARY_CONFIRMATORY",
+        "confounding_note": "Prespecified 8-contrast Holm family with 38-family cluster resampling. Note that root-paired p-values are narrower than family-clustered p-values.",
+        "archived_rates_primary_roots_240": {
+          "h3_standalone_strict": 0.8875,
+          "h3_balanced_core_strict": 0.90417,
+          "h3_balanced_verified_v2_strict": 0.93333,
+          "h3_deep_verified_v2_strict": 0.95417,
+          "implied_total_delta_bv_minus_standalone_pp": 4.583
+        },
+        "archived_family_clustered_holm_components": {
+          "h3_balanced_core_vs_h3_standalone": {
+            "cluster_key": "family",
+            "distinct_clusters": 38,
+            "n_items": 240,
+            "primary_roots_only": true,
+            "metric": "strict_correct",
+            "acc_a": 0.90417,
+            "acc_b": 0.8875,
+            "delta_pp": 1.667,
+            "ci_low_pp": 0.0,
+            "ci_high_pp": 3.75,
+            "n_resamples": 10000,
+            "p_two_sided_family_clustered": 0.0874,
+            "p_two_sided_family_clustered_plus_one": 0.08759,
+            "family_clustered_tail_count": 437,
+            "p_resolution_step": 0.0002,
+            "p_below_resolution_family_clustered": false,
+            "p_two_sided_family_clustered_display": "0.0874",
+            "p_procedure_family_clustered": "family_clustered_paired_bootstrap_two_sided_empirical_with_plus_one",
+            "p_two_sided_root_paired": 0.0344,
+            "p_two_sided_root_paired_plus_one": 0.0346,
+            "p_two_sided_root_paired_display": "0.0344",
+            "p_below_resolution_root_paired": false,
+            "p_holm": 0.172,
+            "p_holm_plus_one": 0.173,
+            "p_holm_resolution_bound": 0.172,
+            "p_holm_below_resolution": false,
+            "p_holm_display": "0.1720",
+            "holm_family_size": 8,
+            "p_holm_family_clustered": 0.5244,
+            "p_holm_family_clustered_plus_one": 0.52554,
+            "p_holm_family_clustered_display": "0.5244"
+          },
+          "h3_balanced_verified_vs_h3_balanced_core": {
+            "cluster_key": "family",
+            "distinct_clusters": 38,
+            "n_items": 240,
+            "primary_roots_only": true,
+            "metric": "strict_correct",
+            "acc_a": 0.93333,
+            "acc_b": 0.90417,
+            "delta_pp": 2.917,
+            "ci_low_pp": 0.0,
+            "ci_high_pp": 7.522,
+            "n_resamples": 10000,
+            "p_two_sided_family_clustered": 0.0914,
+            "p_two_sided_family_clustered_plus_one": 0.09159,
+            "family_clustered_tail_count": 457,
+            "p_resolution_step": 0.0002,
+            "p_below_resolution_family_clustered": false,
+            "p_two_sided_family_clustered_display": "0.0914",
+            "p_procedure_family_clustered": "family_clustered_paired_bootstrap_two_sided_empirical_with_plus_one",
+            "p_two_sided_root_paired": 0.0008,
+            "p_two_sided_root_paired_plus_one": 0.001,
+            "p_two_sided_root_paired_display": "0.0008",
+            "p_below_resolution_root_paired": false,
+            "p_holm": 0.0056,
+            "p_holm_plus_one": 0.007,
+            "p_holm_resolution_bound": 0.0056,
+            "p_holm_below_resolution": false,
+            "p_holm_display": "0.0056",
+            "holm_family_size": 8,
+            "p_holm_family_clustered": 0.5244,
+            "p_holm_family_clustered_plus_one": 0.52554,
+            "p_holm_family_clustered_display": "0.5244"
+          },
+          "h3_deep_verified_vs_h3_standalone": {
+            "cluster_key": "family",
+            "distinct_clusters": 38,
+            "n_items": 240,
+            "primary_roots_only": true,
+            "metric": "strict_correct",
+            "acc_a": 0.95417,
+            "acc_b": 0.8875,
+            "delta_pp": 6.667,
+            "ci_low_pp": 2.146,
+            "ci_high_pp": 11.877,
+            "n_resamples": 10000,
+            "p_two_sided_family_clustered": 0.0016,
+            "p_two_sided_family_clustered_plus_one": 0.0018,
+            "family_clustered_tail_count": 8,
+            "p_resolution_step": 0.0002,
+            "p_below_resolution_family_clustered": false,
+            "p_two_sided_family_clustered_display": "0.0016",
+            "p_procedure_family_clustered": "family_clustered_paired_bootstrap_two_sided_empirical_with_plus_one",
+            "p_two_sided_root_paired": 0.0,
+            "p_two_sided_root_paired_plus_one": 0.0002,
+            "p_two_sided_root_paired_display": "< 0.0002",
+            "p_below_resolution_root_paired": true,
+            "p_holm": 0.0,
+            "p_holm_plus_one": 0.0016,
+            "p_holm_resolution_bound": 0.0016,
+            "p_holm_below_resolution": true,
+            "p_holm_display": "< 0.0016",
+            "holm_family_size": 8,
+            "p_holm_family_clustered": 0.0128,
+            "p_holm_family_clustered_plus_one": 0.0144,
+            "p_holm_family_clustered_display": "0.0128"
+          }
+        }
+      },
+      {
+        "contrast_id": "C8c_h3_standalone_vs_bv_v2_cal36_screening",
+        "status": "AVAILABLE_AGGREGATE_AND_MCNEMAR_ONLY",
+        "source_file": "b1r_screening_report.json",
+        "population": "Cal-36 calibration screening set (n=36 roots, 25 families)",
+        "confounding_status": "CONFOUNDED_CALIBRATION_SELECTION",
+        "confounding_note": "Cal-36 was used to screen and freeze the B1-R v2 policy thresholds; accuracy gain on Cal-36 is exploratory/in-sample and must NOT be treated as confirmatory. Item-level paired bootstrap CI is UNAVAILABLE from aggregate JSON alone.",
+        "n": 36,
+        "rate_a": 0.80556,
+        "rate_b": 0.91667,
+        "delta_pp": 11.111,
+        "b_rescues_over_a": 4,
+        "b_regressions_vs_a": 0,
+        "net_b_minus_a": 4,
+        "mcnemar_exact_p": 0.125,
+        "paired_bootstrap_ci95_pp": null
+      },
+      {
+        "contrast_id": "C8d_h3_standalone_vs_bv_v2_v3a_val_120",
+        "status": "AVAILABLE_AGGREGATE_ONLY",
+        "source_file": "v3a_validation_scored_h3_qat_4.json",
+        "population": "Separate V3-A targeted validation population (n=120: 40 pH + 40 series + 40 control)",
+        "confounding_status": "SEPARATE_TARGETED_POPULATION_REPLAY",
+        "confounding_note": "Replay over K=3 pool on a targeted 2-family + control validation set (NOT Final-300). Per-item paired rescues/regressions for standalone vs BV V2 are UNAVAILABLE in the archived aggregate JSON without owner gold; only marginal totals are reported.",
+        "n": 120,
+        "standalone_k1_correct": 101,
+        "standalone_k1_accuracy": 0.8417,
+        "balanced_verified_v2_correct": 110,
+        "balanced_verified_v2_accuracy": 0.9167,
+        "marginal_delta_pp": 7.5,
+        "paired_bootstrap_ci95_pp": null,
+        "mcnemar_exact_p": null
+      }
+    ],
+    "v2_vs_v3a_validation": [
+      {
+        "contrast_id": "C9_v2_vs_v3a_h3_qat_4",
+        "status": "AVAILABLE",
+        "arm_id": "h3_qat_4",
+        "source_file": "v3a_validation_scored_h3_qat_4.json",
+        "population": "Separate V3-A targeted validation population (n=120: 40 pH strong-acid/base mix + 40 arithmetic/geometric series + 40 unaffected control)",
+        "measurement_mode": "REPLAY_OVER_IDENTICAL_K3_POOL (NOT live wall-clock GPU serving)",
+        "confounding_status": "CLEAN_PAIRED_REPLAY_TARGETED_SCOPE_CAVEAT",
+        "confounding_note": "Fresh instances from targeted existing families establish targeted-family generalization, NOT independent broad-domain generalization. Zero observed false confirmations in a finite validation sample is not proof of perfect verifier correctness.",
+        "promotion_gates": {
+          "gate1_lower_false_confirmations_on_targeted": true,
+          "gate2_no_material_coverage_degradation": true,
+          "gate3_no_accuracy_regression_overall": true,
+          "gate4_zero_unaffected_control_regressions": true,
+          "gate5_zero_new_reliability_defects": true,
+          "all_prespecified_gates_passed": true
+        },
+        "slices": {
+          "overall_120": {
+            "n_items": 120,
+            "v2_bv_correct": 110,
+            "v2_bv_accuracy": 0.9167,
+            "v3a_bv_correct": 110,
+            "v3a_bv_accuracy": 0.9167,
+            "accuracy_rescues_v3a_over_v2": 0,
+            "accuracy_regressions_v3a_vs_v2": 0,
+            "accuracy_net": 0,
+            "accuracy_delta_pp": 0.0,
+            "accuracy_ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "accuracy_p_emp_two_sided": 1.0,
+            "accuracy_mcnemar_exact_p": 1.0,
+            "full_pool_false_conf_items_v2": 7,
+            "full_pool_false_conf_items_v3a": 0,
+            "full_pool_false_conf_item_delta_pp": -5.833,
+            "full_pool_false_conf_item_ci95_pp": [
+              -10.0,
+              -1.667
+            ],
+            "full_pool_false_conf_item_p_emp": 0.002,
+            "full_pool_false_conf_mcnemar_exact_p": 0.015625,
+            "active_bv_false_conf_items_v2": 5,
+            "active_bv_false_conf_items_v3a": 0,
+            "active_bv_false_conf_mcnemar_exact_p": 0.0625,
+            "tokens_per_item_delta": -208.9,
+            "tokens_per_item_ci95": [
+              -391.408333,
+              -54.066667
+            ],
+            "tokens_per_item_p_emp": 0.01
+          },
+          "targeted_combined_80": {
+            "n_items": 80,
+            "v2_bv_correct": 71,
+            "v2_bv_accuracy": 0.8875,
+            "v3a_bv_correct": 71,
+            "v3a_bv_accuracy": 0.8875,
+            "accuracy_rescues_v3a_over_v2": 0,
+            "accuracy_regressions_v3a_vs_v2": 0,
+            "accuracy_net": 0,
+            "accuracy_delta_pp": 0.0,
+            "accuracy_ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "accuracy_p_emp_two_sided": 1.0,
+            "accuracy_mcnemar_exact_p": 1.0,
+            "full_pool_false_conf_items_v2": 7,
+            "full_pool_false_conf_items_v3a": 0,
+            "full_pool_false_conf_item_delta_pp": -8.75,
+            "full_pool_false_conf_item_ci95_pp": [
+              -15.0,
+              -2.5
+            ],
+            "full_pool_false_conf_item_p_emp": 0.0024,
+            "full_pool_false_conf_mcnemar_exact_p": 0.015625,
+            "active_bv_false_conf_items_v2": 5,
+            "active_bv_false_conf_items_v3a": 0,
+            "active_bv_false_conf_mcnemar_exact_p": 0.0625,
+            "tokens_per_item_delta": -313.35,
+            "tokens_per_item_ci95": [
+              -581.45,
+              -83.7875
+            ],
+            "tokens_per_item_p_emp": 0.01
+          },
+          "ph_strong_acid_base_mix_40": {
+            "n_items": 40,
+            "v2_bv_correct": 32,
+            "v2_bv_accuracy": 0.8,
+            "v3a_bv_correct": 32,
+            "v3a_bv_accuracy": 0.8,
+            "accuracy_rescues_v3a_over_v2": 0,
+            "accuracy_regressions_v3a_vs_v2": 0,
+            "accuracy_net": 0,
+            "accuracy_delta_pp": 0.0,
+            "accuracy_ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "accuracy_p_emp_two_sided": 1.0,
+            "accuracy_mcnemar_exact_p": 1.0,
+            "full_pool_false_conf_items_v2": 6,
+            "full_pool_false_conf_items_v3a": 0,
+            "full_pool_false_conf_item_delta_pp": -15.0,
+            "full_pool_false_conf_item_ci95_pp": [
+              -27.5,
+              -5.0
+            ],
+            "full_pool_false_conf_item_p_emp": 0.0036,
+            "full_pool_false_conf_mcnemar_exact_p": 0.03125,
+            "active_bv_false_conf_items_v2": 5,
+            "active_bv_false_conf_items_v3a": 0,
+            "active_bv_false_conf_mcnemar_exact_p": 0.0625,
+            "tokens_per_item_delta": -102.2,
+            "tokens_per_item_ci95": [
+              -409.4,
+              172.75
+            ],
+            "tokens_per_item_p_emp": 0.6115
+          },
+          "arith_geom_series_40": {
+            "n_items": 40,
+            "v2_bv_correct": 39,
+            "v2_bv_accuracy": 0.975,
+            "v3a_bv_correct": 39,
+            "v3a_bv_accuracy": 0.975,
+            "accuracy_rescues_v3a_over_v2": 0,
+            "accuracy_regressions_v3a_vs_v2": 0,
+            "accuracy_net": 0,
+            "accuracy_delta_pp": 0.0,
+            "accuracy_ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "accuracy_p_emp_two_sided": 1.0,
+            "accuracy_mcnemar_exact_p": 1.0,
+            "full_pool_false_conf_items_v2": 1,
+            "full_pool_false_conf_items_v3a": 0,
+            "full_pool_false_conf_item_delta_pp": -2.5,
+            "full_pool_false_conf_item_ci95_pp": [
+              -7.5,
+              0.0
+            ],
+            "full_pool_false_conf_item_p_emp": 0.7467,
+            "full_pool_false_conf_mcnemar_exact_p": 1.0,
+            "active_bv_false_conf_items_v2": 0,
+            "active_bv_false_conf_items_v3a": 0,
+            "active_bv_false_conf_mcnemar_exact_p": 1.0,
+            "tokens_per_item_delta": -524.5,
+            "tokens_per_item_ci95": [
+              -939.5,
+              -169.75
+            ],
+            "tokens_per_item_p_emp": 0.0032
+          },
+          "unaffected_control_40": {
+            "n_items": 40,
+            "v2_bv_correct": 39,
+            "v2_bv_accuracy": 0.975,
+            "v3a_bv_correct": 39,
+            "v3a_bv_accuracy": 0.975,
+            "accuracy_rescues_v3a_over_v2": 0,
+            "accuracy_regressions_v3a_vs_v2": 0,
+            "accuracy_net": 0,
+            "accuracy_delta_pp": 0.0,
+            "accuracy_ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "accuracy_p_emp_two_sided": 1.0,
+            "accuracy_mcnemar_exact_p": 1.0,
+            "full_pool_false_conf_items_v2": 0,
+            "full_pool_false_conf_items_v3a": 0,
+            "full_pool_false_conf_item_delta_pp": 0.0,
+            "full_pool_false_conf_item_ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "full_pool_false_conf_item_p_emp": 1.0,
+            "full_pool_false_conf_mcnemar_exact_p": 1.0,
+            "active_bv_false_conf_items_v2": 0,
+            "active_bv_false_conf_items_v3a": 0,
+            "active_bv_false_conf_mcnemar_exact_p": 1.0,
+            "tokens_per_item_delta": 0.0,
+            "tokens_per_item_ci95": [
+              0.0,
+              0.0
+            ],
+            "tokens_per_item_p_emp": 1.0
+          }
+        }
+      },
+      {
+        "contrast_id": "C9_v2_vs_v3a_stock_bf16",
+        "status": "AVAILABLE",
+        "arm_id": "stock_bf16",
+        "source_file": "v3a_validation_scored_stock_bf16.json",
+        "population": "Separate V3-A targeted validation population (n=120: 40 pH strong-acid/base mix + 40 arithmetic/geometric series + 40 unaffected control)",
+        "measurement_mode": "REPLAY_OVER_IDENTICAL_K3_POOL (NOT live wall-clock GPU serving)",
+        "confounding_status": "CLEAN_PAIRED_REPLAY_TARGETED_SCOPE_CAVEAT",
+        "confounding_note": "Fresh instances from targeted existing families establish targeted-family generalization, NOT independent broad-domain generalization. Zero observed false confirmations in a finite validation sample is not proof of perfect verifier correctness.",
+        "promotion_gates": {
+          "gate1_lower_false_confirmations_on_targeted": true,
+          "gate2_no_material_coverage_degradation": true,
+          "gate3_no_accuracy_regression_overall": true,
+          "gate4_zero_unaffected_control_regressions": true,
+          "gate5_zero_new_reliability_defects": true,
+          "all_prespecified_gates_passed": true
+        },
+        "slices": {
+          "overall_120": {
+            "n_items": 120,
+            "v2_bv_correct": 113,
+            "v2_bv_accuracy": 0.9417,
+            "v3a_bv_correct": 116,
+            "v3a_bv_accuracy": 0.9667,
+            "accuracy_rescues_v3a_over_v2": 3,
+            "accuracy_regressions_v3a_vs_v2": 0,
+            "accuracy_net": 3,
+            "accuracy_delta_pp": 2.5,
+            "accuracy_ci95_pp": [
+              0.0,
+              5.833
+            ],
+            "accuracy_p_emp_two_sided": 0.0988,
+            "accuracy_mcnemar_exact_p": 0.25,
+            "full_pool_false_conf_items_v2": 6,
+            "full_pool_false_conf_items_v3a": 0,
+            "full_pool_false_conf_item_delta_pp": -5.0,
+            "full_pool_false_conf_item_ci95_pp": [
+              -9.167,
+              -1.667
+            ],
+            "full_pool_false_conf_item_p_emp": 0.0048,
+            "full_pool_false_conf_mcnemar_exact_p": 0.03125,
+            "active_bv_false_conf_items_v2": 4,
+            "active_bv_false_conf_items_v3a": 0,
+            "active_bv_false_conf_mcnemar_exact_p": 0.125,
+            "tokens_per_item_delta": -231.933333,
+            "tokens_per_item_ci95": [
+              -434.416667,
+              -54.216667
+            ],
+            "tokens_per_item_p_emp": 0.0068
+          },
+          "targeted_combined_80": {
+            "n_items": 80,
+            "v2_bv_correct": 73,
+            "v2_bv_accuracy": 0.9125,
+            "v3a_bv_correct": 76,
+            "v3a_bv_accuracy": 0.95,
+            "accuracy_rescues_v3a_over_v2": 3,
+            "accuracy_regressions_v3a_vs_v2": 0,
+            "accuracy_net": 3,
+            "accuracy_delta_pp": 3.75,
+            "accuracy_ci95_pp": [
+              0.0,
+              8.75
+            ],
+            "accuracy_p_emp_two_sided": 0.094,
+            "accuracy_mcnemar_exact_p": 0.25,
+            "full_pool_false_conf_items_v2": 6,
+            "full_pool_false_conf_items_v3a": 0,
+            "full_pool_false_conf_item_delta_pp": -7.5,
+            "full_pool_false_conf_item_ci95_pp": [
+              -13.75,
+              -2.5
+            ],
+            "full_pool_false_conf_item_p_emp": 0.004,
+            "full_pool_false_conf_mcnemar_exact_p": 0.03125,
+            "active_bv_false_conf_items_v2": 4,
+            "active_bv_false_conf_items_v3a": 0,
+            "active_bv_false_conf_mcnemar_exact_p": 0.125,
+            "tokens_per_item_delta": -347.9,
+            "tokens_per_item_ci95": [
+              -652.7375,
+              -91.65
+            ],
+            "tokens_per_item_p_emp": 0.006
+          },
+          "ph_strong_acid_base_mix_40": {
+            "n_items": 40,
+            "v2_bv_correct": 35,
+            "v2_bv_accuracy": 0.875,
+            "v3a_bv_correct": 36,
+            "v3a_bv_accuracy": 0.9,
+            "accuracy_rescues_v3a_over_v2": 1,
+            "accuracy_regressions_v3a_vs_v2": 0,
+            "accuracy_net": 1,
+            "accuracy_delta_pp": 2.5,
+            "accuracy_ci95_pp": [
+              0.0,
+              7.5
+            ],
+            "accuracy_p_emp_two_sided": 0.751,
+            "accuracy_mcnemar_exact_p": 1.0,
+            "full_pool_false_conf_items_v2": 6,
+            "full_pool_false_conf_items_v3a": 0,
+            "full_pool_false_conf_item_delta_pp": -15.0,
+            "full_pool_false_conf_item_ci95_pp": [
+              -27.5,
+              -5.0
+            ],
+            "full_pool_false_conf_item_p_emp": 0.0024,
+            "full_pool_false_conf_mcnemar_exact_p": 0.03125,
+            "active_bv_false_conf_items_v2": 4,
+            "active_bv_false_conf_items_v3a": 0,
+            "active_bv_false_conf_mcnemar_exact_p": 0.125,
+            "tokens_per_item_delta": -13.45,
+            "tokens_per_item_ci95": [
+              -283.65,
+              249.3
+            ],
+            "tokens_per_item_p_emp": 0.8926
+          },
+          "arith_geom_series_40": {
+            "n_items": 40,
+            "v2_bv_correct": 38,
+            "v2_bv_accuracy": 0.95,
+            "v3a_bv_correct": 40,
+            "v3a_bv_accuracy": 1.0,
+            "accuracy_rescues_v3a_over_v2": 2,
+            "accuracy_regressions_v3a_vs_v2": 0,
+            "accuracy_net": 2,
+            "accuracy_delta_pp": 5.0,
+            "accuracy_ci95_pp": [
+              0.0,
+              12.5
+            ],
+            "accuracy_p_emp_two_sided": 0.2671,
+            "accuracy_mcnemar_exact_p": 0.5,
+            "full_pool_false_conf_items_v2": 0,
+            "full_pool_false_conf_items_v3a": 0,
+            "full_pool_false_conf_item_delta_pp": 0.0,
+            "full_pool_false_conf_item_ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "full_pool_false_conf_item_p_emp": 1.0,
+            "full_pool_false_conf_mcnemar_exact_p": 1.0,
+            "active_bv_false_conf_items_v2": 0,
+            "active_bv_false_conf_items_v3a": 0,
+            "active_bv_false_conf_mcnemar_exact_p": 1.0,
+            "tokens_per_item_delta": -682.35,
+            "tokens_per_item_ci95": [
+              -1207.1,
+              -245.15
+            ],
+            "tokens_per_item_p_emp": 0.0004
+          },
+          "unaffected_control_40": {
+            "n_items": 40,
+            "v2_bv_correct": 40,
+            "v2_bv_accuracy": 1.0,
+            "v3a_bv_correct": 40,
+            "v3a_bv_accuracy": 1.0,
+            "accuracy_rescues_v3a_over_v2": 0,
+            "accuracy_regressions_v3a_vs_v2": 0,
+            "accuracy_net": 0,
+            "accuracy_delta_pp": 0.0,
+            "accuracy_ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "accuracy_p_emp_two_sided": 1.0,
+            "accuracy_mcnemar_exact_p": 1.0,
+            "full_pool_false_conf_items_v2": 0,
+            "full_pool_false_conf_items_v3a": 0,
+            "full_pool_false_conf_item_delta_pp": 0.0,
+            "full_pool_false_conf_item_ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "full_pool_false_conf_item_p_emp": 1.0,
+            "full_pool_false_conf_mcnemar_exact_p": 1.0,
+            "active_bv_false_conf_items_v2": 0,
+            "active_bv_false_conf_items_v3a": 0,
+            "active_bv_false_conf_mcnemar_exact_p": 1.0,
+            "tokens_per_item_delta": 0.0,
+            "tokens_per_item_ci95": [
+              0.0,
+              0.0
+            ],
+            "tokens_per_item_p_emp": 1.0
+          }
+        }
+      }
+    ]
+  }
+}

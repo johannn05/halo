@@ -1,0 +1,2589 @@
+{
+  "format_version": 1,
+  "source": "arXiv:2606.00206v1, Appendix C, Table 8 (overthinking markers, 50 tokens)",
+  "marker_notation": "a leading '_' denotes the leading space that is part of the paper's token",
+  "tokenizer": {
+    "model_id": "google/gemma-4-E4B-it",
+    "revision": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c",
+    "tokenizer_json_sha256": "91d9cf86906f78e197021fda88214d448e5c120665d0243a8e776e046986c6bc",
+    "vocab_size": 262144,
+    "encoding": "tokenizer.json pipeline, add_special_tokens=False"
+  },
+  "num_markers": 50,
+  "markers": [
+    {
+      "marker": "_perhaps",
+      "word": "perhaps",
+      "variants": {
+        "leading_space": {
+          "text": " perhaps",
+          "token_ids": [
+            8229
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁perhaps"
+          ]
+        },
+        "plain": {
+          "text": "perhaps",
+          "token_ids": [
+            79125
+          ],
+          "single_token": true,
+          "tokens": [
+            "perhaps"
+          ]
+        },
+        "leading_space_case_flipped": {
+          "text": " Perhaps",
+          "token_ids": [
+            20778
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁Perhaps"
+          ]
+        },
+        "plain_case_flipped": {
+          "text": "Perhaps",
+          "token_ids": [
+            38532
+          ],
+          "single_token": true,
+          "tokens": [
+            "Perhaps"
+          ]
+        }
+      }
+    },
+    {
+      "marker": "_maybe",
+      "word": "maybe",
+      "variants": {
+        "leading_space": {
+          "text": " maybe",
+          "token_ids": [
+            7463
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁maybe"
+          ]
+        },
+        "plain": {
+          "text": "maybe",
+          "token_ids": [
+            60766
+          ],
+          "single_token": true,
+          "tokens": [
+            "maybe"
+          ]
+        },
+        "leading_space_case_flipped": {
+          "text": " Maybe",
+          "token_ids": [
+            15704
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁Maybe"
+          ]
+        },
+        "plain_case_flipped": {
+          "text": "Maybe",
+          "token_ids": [
+            31402
+          ],
+          "single_token": true,
+          "tokens": [
+            "Maybe"
+          ]
+        }
+      }
+    },
+    {
+      "marker": "_wait",
+      "word": "wait",
+      "variants": {
+        "leading_space": {
+          "text": " wait",
+          "token_ids": [
+            4491
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁wait"
+          ]
+        },
+        "plain": {
+          "text": "wait",
+          "token_ids": [
+            12429
+          ],
+          "single_token": true,
+          "tokens": [
+            "wait"
+          ]
+        },
+        "leading_space_case_flipped": {
+          "text": " Wait",
+          "token_ids": [
+            29202
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁Wait"
+          ]
+        },
+        "plain_case_flipped": {
+          "text": "Wait",
+          "token_ids": [
+            20470
+          ],
+          "single_token": true,
+          "tokens": [
+            "Wait"
+          ]
+        }
+      }
+    },
+    {
+      "marker": "_Wait",
+      "word": "Wait",
+      "variants": {
+        "leading_space": {
+          "text": " Wait",
+          "token_ids": [
+            29202
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁Wait"
+          ]
+        },
+        "plain": {
+          "text": "Wait",
+          "token_ids": [
+            20470
+          ],
+          "single_token": true,
+          "tokens": [
+            "Wait"
+          ]
+        },
+        "leading_space_case_flipped": {
+          "text": " wait",
+          "token_ids": [
+            4491
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁wait"
+          ]
+        },
+        "plain_case_flipped": {
+          "text": "wait",
+          "token_ids": [
+            12429
+          ],
+          "single_token": true,
+          "tokens": [
+            "wait"
+          ]
+        }
+      }
+    },
+    {
+      "marker": "_actually",
+      "word": "actually",
+      "variants": {
+        "leading_space": {
+          "text": " actually",
+          "token_ids": [
+            3643
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁actually"
+          ]
+        },
+        "plain": {
+          "text": "actually",
+          "token_ids": [
+            89429
+          ],
+          "single_token": true,
+          "tokens": [
+            "actually"
+          ]
+        },
+        "leading_space_case_flipped": {
+          "text": " Actually",
+          "token_ids": [
+            38403
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁Actually"
+          ]
+        },
+        "plain_case_flipped": {
+          "text": "Actually",
+          "token_ids": [
+            68755
+          ],
+          "single_token": true,
+          "tokens": [
+            "Actually"
+          ]
+        }
+      }
+    },
+    {
+      "marker": "_hold",
+      "word": "hold",
+      "variants": {
+        "leading_space": {
+          "text": " hold",
+          "token_ids": [
+            2768
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁hold"
+          ]
+        },
+        "plain": {
+          "text": "hold",
+          "token_ids": [
+            2840
+          ],
+          "single_token": true,
+          "tokens": [
+            "hold"
+          ]
+        },
+        "leading_space_case_flipped": {
+          "text": " Hold",
+          "token_ids": [
+            21007
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁Hold"
+          ]
+        },
+        "plain_case_flipped": {
+          "text": "Hold",
+          "token_ids": [
+            66639
+          ],
+          "single_token": true,
+          "tokens": [
+            "Hold"
+          ]
+        }
+      }
+    },
+    {
+      "marker": "_Hmm",
+      "word": "Hmm",
+      "variants": {
+        "leading_space": {
+          "text": " Hmm",
+          "token_ids": [
+            169059
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁Hmm"
+          ]
+        },
+        "plain": {
+          "text": "Hmm",
+          "token_ids": [
+            115898
+          ],
+          "single_token": true,
+          "tokens": [
+            "Hmm"
+          ]
+        },
+        "leading_space_case_flipped": {
+          "text": " hmm",
+          "token_ids": [
+            178718
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁hmm"
+          ]
+        },
+        "plain_case_flipped": {
+          "text": "hmm",
+          "token_ids": [
+            166755
+          ],
+          "single_token": true,
+          "tokens": [
+            "hmm"
+          ]
+        }
+      }
+    },
+    {
+      "marker": "_hmm",
+      "word": "hmm",
+      "variants": {
+        "leading_space": {
+          "text": " hmm",
+          "token_ids": [
+            178718
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁hmm"
+          ]
+        },
+        "plain": {
+          "text": "hmm",
+          "token_ids": [
+            166755
+          ],
+          "single_token": true,
+          "tokens": [
+            "hmm"
+          ]
+        },
+        "leading_space_case_flipped": {
+          "text": " Hmm",
+          "token_ids": [
+            169059
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁Hmm"
+          ]
+        },
+        "plain_case_flipped": {
+          "text": "Hmm",
+          "token_ids": [
+            115898
+          ],
+          "single_token": true,
+          "tokens": [
+            "Hmm"
+          ]
+        }
+      }
+    },
+    {
+      "marker": "_Alternatively",
+      "word": "Alternatively",
+      "variants": {
+        "leading_space": {
+          "text": " Alternatively",
+          "token_ids": [
+            41433
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁Alternatively"
+          ]
+        },
+        "plain": {
+          "text": "Alternatively",
+          "token_ids": [
+            93446
+          ],
+          "single_token": true,
+          "tokens": [
+            "Alternatively"
+          ]
+        },
+        "leading_space_case_flipped": {
+          "text": " alternatively",
+          "token_ids": [
+            78793
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁alternatively"
+          ]
+        },
+        "plain_case_flipped": {
+          "text": "alternatively",
+          "token_ids": [
+            36988,
+            5748
+          ],
+          "single_token": false,
+          "tokens": [
+            "altern",
+            "atively"
+          ]
+        }
+      }
+    },
+    {
+      "marker": "_alternatively",
+      "word": "alternatively",
+      "variants": {
+        "leading_space": {
+          "text": " alternatively",
+          "token_ids": [
+            78793
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁alternatively"
+          ]
+        },
+        "plain": {
+          "text": "alternatively",
+          "token_ids": [
+            36988,
+            5748
+          ],
+          "single_token": false,
+          "tokens": [
+            "altern",
+            "atively"
+          ]
+        },
+        "leading_space_case_flipped": {
+          "text": " Alternatively",
+          "token_ids": [
+            41433
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁Alternatively"
+          ]
+        },
+        "plain_case_flipped": {
+          "text": "Alternatively",
+          "token_ids": [
+            93446
+          ],
+          "single_token": true,
+          "tokens": [
+            "Alternatively"
+          ]
+        }
+      }
+    },
+    {
+      "marker": "_However",
+      "word": "However",
+      "variants": {
+        "leading_space": {
+          "text": " However",
+          "token_ids": [
+            3153
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁However"
+          ]
+        },
+        "plain": {
+          "text": "However",
+          "token_ids": [
+            9675
+          ],
+          "single_token": true,
+          "tokens": [
+            "However"
+          ]
+        },
+        "leading_space_case_flipped": {
+          "text": " however",
+          "token_ids": [
+            3685
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁however"
+          ]
+        },
+        "plain_case_flipped": {
+          "text": "however",
+          "token_ids": [
+            97485
+          ],
+          "single_token": true,
+          "tokens": [
+            "however"
+          ]
+        }
+      }
+    },
+    {
+      "marker": "_however",
+      "word": "however",
+      "variants": {
+        "leading_space": {
+          "text": " however",
+          "token_ids": [
+            3685
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁however"
+          ]
+        },
+        "plain": {
+          "text": "however",
+          "token_ids": [
+            97485
+          ],
+          "single_token": true,
+          "tokens": [
+            "however"
+          ]
+        },
+        "leading_space_case_flipped": {
+          "text": " However",
+          "token_ids": [
+            3153
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁However"
+          ]
+        },
+        "plain_case_flipped": {
+          "text": "However",
+          "token_ids": [
+            9675
+          ],
+          "single_token": true,
+          "tokens": [
+            "However"
+          ]
+        }
+      }
+    },
+    {
+      "marker": "_instead",
+      "word": "instead",
+      "variants": {
+        "leading_space": {
+          "text": " instead",
+          "token_ids": [
+            5205
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁instead"
+          ]
+        },
+        "plain": {
+          "text": "instead",
+          "token_ids": [
+            90486
+          ],
+          "single_token": true,
+          "tokens": [
+            "instead"
+          ]
+        },
+        "leading_space_case_flipped": {
+          "text": " Instead",
+          "token_ids": [
+            13884
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁Instead"
+          ]
+        },
+        "plain_case_flipped": {
+          "text": "Instead",
+          "token_ids": [
+            40725
+          ],
+          "single_token": true,
+          "tokens": [
+            "Instead"
+          ]
+        }
+      }
+    },
+    {
+      "marker": "_Instead",
+      "word": "Instead",
+      "variants": {
+        "leading_space": {
+          "text": " Instead",
+          "token_ids": [
+            13884
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁Instead"
+          ]
+        },
+        "plain": {
+          "text": "Instead",
+          "token_ids": [
+            40725
+          ],
+          "single_token": true,
+          "tokens": [
+            "Instead"
+          ]
+        },
+        "leading_space_case_flipped": {
+          "text": " instead",
+          "token_ids": [
+            5205
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁instead"
+          ]
+        },
+        "plain_case_flipped": {
+          "text": "instead",
+          "token_ids": [
+            90486
+          ],
+          "single_token": true,
+          "tokens": [
+            "instead"
+          ]
+        }
+      }
+    },
+    {
+      "marker": "_But",
+      "word": "But",
+      "variants": {
+        "leading_space": {
+          "text": " But",
+          "token_ids": [
+            2024
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁But"
+          ]
+        },
+        "plain": {
+          "text": "But",
+          "token_ids": [
+            4573
+          ],
+          "single_token": true,
+          "tokens": [
+            "But"
+          ]
+        },
+        "leading_space_case_flipped": {
+          "text": " but",
+          "token_ids": [
+            840
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁but"
+          ]
+        },
+        "plain_case_flipped": {
+          "text": "but",
+          "token_ids": [
+            5503
+          ],
+          "single_token": true,
+          "tokens": [
+            "but"
+          ]
+        }
+      }
+    },
+    {
+      "marker": "_but",
+      "word": "but",
+      "variants": {
+        "leading_space": {
+          "text": " but",
+          "token_ids": [
+            840
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁but"
+          ]
+        },
+        "plain": {
+          "text": "but",
+          "token_ids": [
+            5503
+          ],
+          "single_token": true,
+          "tokens": [
+            "but"
+          ]
+        },
+        "leading_space_case_flipped": {
+          "text": " But",
+          "token_ids": [
+            2024
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁But"
+          ]
+        },
+        "plain_case_flipped": {
+          "text": "But",
+          "token_ids": [
+            4573
+          ],
+          "single_token": true,
+          "tokens": [
+            "But"
+          ]
+        }
+      }
+    },
+    {
+      "marker": "_though",
+      "word": "though",
+      "variants": {
+        "leading_space": {
+          "text": " though",
+          "token_ids": [
+            3635
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁though"
+          ]
+        },
+        "plain": {
+          "text": "though",
+          "token_ids": [
+            3480
+          ],
+          "single_token": true,
+          "tokens": [
+            "though"
+          ]
+        },
+        "leading_space_case_flipped": {
+          "text": " Though",
+          "token_ids": [
+            20043
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁Though"
+          ]
+        },
+        "plain_case_flipped": {
+          "text": "Though",
+          "token_ids": [
+            31382
+          ],
+          "single_token": true,
+          "tokens": [
+            "Though"
+          ]
+        }
+      }
+    },
+    {
+      "marker": "_although",
+      "word": "although",
+      "variants": {
+        "leading_space": {
+          "text": " although",
+          "token_ids": [
+            6151
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁although"
+          ]
+        },
+        "plain": {
+          "text": "although",
+          "token_ids": [
+            42462
+          ],
+          "single_token": true,
+          "tokens": [
+            "although"
+          ]
+        },
+        "leading_space_case_flipped": {
+          "text": " Although",
+          "token_ids": [
+            8035
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁Although"
+          ]
+        },
+        "plain_case_flipped": {
+          "text": "Although",
+          "token_ids": [
+            13518
+          ],
+          "single_token": true,
+          "tokens": [
+            "Although"
+          ]
+        }
+      }
+    },
+    {
+      "marker": "_yet",
+      "word": "yet",
+      "variants": {
+        "leading_space": {
+          "text": " yet",
+          "token_ids": [
+            3819
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁yet"
+          ]
+        },
+        "plain": {
+          "text": "yet",
+          "token_ids": [
+            40253
+          ],
+          "single_token": true,
+          "tokens": [
+            "yet"
+          ]
+        },
+        "leading_space_case_flipped": {
+          "text": " Yet",
+          "token_ids": [
+            16961
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁Yet"
+          ]
+        },
+        "plain_case_flipped": {
+          "text": "Yet",
+          "token_ids": [
+            40524
+          ],
+          "single_token": true,
+          "tokens": [
+            "Yet"
+          ]
+        }
+      }
+    },
+    {
+      "marker": "_rather",
+      "word": "rather",
+      "variants": {
+        "leading_space": {
+          "text": " rather",
+          "token_ids": [
+            4319
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁rather"
+          ]
+        },
+        "plain": {
+          "text": "rather",
+          "token_ids": [
+            81444
+          ],
+          "single_token": true,
+          "tokens": [
+            "rather"
+          ]
+        },
+        "leading_space_case_flipped": {
+          "text": " Rather",
+          "token_ids": [
+            31373
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁Rather"
+          ]
+        },
+        "plain_case_flipped": {
+          "text": "Rather",
+          "token_ids": [
+            98063
+          ],
+          "single_token": true,
+          "tokens": [
+            "Rather"
+          ]
+        }
+      }
+    },
+    {
+      "marker": "_unless",
+      "word": "unless",
+      "variants": {
+        "leading_space": {
+          "text": " unless",
+          "token_ids": [
+            8423
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁unless"
+          ]
+        },
+        "plain": {
+          "text": "unless",
+          "token_ids": [
+            63221
+          ],
+          "single_token": true,
+          "tokens": [
+            "unless"
+          ]
+        },
+        "leading_space_case_flipped": {
+          "text": " Unless",
+          "token_ids": [
+            29506
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁Unless"
+          ]
+        },
+        "plain_case_flipped": {
+          "text": "Unless",
+          "token_ids": [
+            71520
+          ],
+          "single_token": true,
+          "tokens": [
+            "Unless"
+          ]
+        }
+      }
+    },
+    {
+      "marker": "_otherwise",
+      "word": "otherwise",
+      "variants": {
+        "leading_space": {
+          "text": " otherwise",
+          "token_ids": [
+            7394
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁otherwise"
+          ]
+        },
+        "plain": {
+          "text": "otherwise",
+          "token_ids": [
+            88375
+          ],
+          "single_token": true,
+          "tokens": [
+            "otherwise"
+          ]
+        },
+        "leading_space_case_flipped": {
+          "text": " Otherwise",
+          "token_ids": [
+            27587
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁Otherwise"
+          ]
+        },
+        "plain_case_flipped": {
+          "text": "Otherwise",
+          "token_ids": [
+            113255
+          ],
+          "single_token": true,
+          "tokens": [
+            "Otherwise"
+          ]
+        }
+      }
+    },
+    {
+      "marker": "_nonetheless",
+      "word": "nonetheless",
+      "variants": {
+        "leading_space": {
+          "text": " nonetheless",
+          "token_ids": [
+            44514
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁nonetheless"
+          ]
+        },
+        "plain": {
+          "text": "nonetheless",
+          "token_ids": [
+            9181,
+            28162
+          ],
+          "single_token": false,
+          "tokens": [
+            "non",
+            "etheless"
+          ]
+        },
+        "leading_space_case_flipped": {
+          "text": " Nonetheless",
+          "token_ids": [
+            57838
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁Nonetheless"
+          ]
+        },
+        "plain_case_flipped": {
+          "text": "Nonetheless",
+          "token_ids": [
+            149019
+          ],
+          "single_token": true,
+          "tokens": [
+            "Nonetheless"
+          ]
+        }
+      }
+    },
+    {
+      "marker": "_nevertheless",
+      "word": "nevertheless",
+      "variants": {
+        "leading_space": {
+          "text": " nevertheless",
+          "token_ids": [
+            33161
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁nevertheless"
+          ]
+        },
+        "plain": {
+          "text": "nevertheless",
+          "token_ids": [
+            49912,
+            15765
+          ],
+          "single_token": false,
+          "tokens": [
+            "never",
+            "theless"
+          ]
+        },
+        "leading_space_case_flipped": {
+          "text": " Nevertheless",
+          "token_ids": [
+            26325
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁Nevertheless"
+          ]
+        },
+        "plain_case_flipped": {
+          "text": "Nevertheless",
+          "token_ids": [
+            71115
+          ],
+          "single_token": true,
+          "tokens": [
+            "Nevertheless"
+          ]
+        }
+      }
+    },
+    {
+      "marker": "_regardless",
+      "word": "regardless",
+      "variants": {
+        "leading_space": {
+          "text": " regardless",
+          "token_ids": [
+            17194
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁regardless"
+          ]
+        },
+        "plain": {
+          "text": "regardless",
+          "token_ids": [
+            170492
+          ],
+          "single_token": true,
+          "tokens": [
+            "regardless"
+          ]
+        },
+        "leading_space_case_flipped": {
+          "text": " Regardless",
+          "token_ids": [
+            54646
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁Regardless"
+          ]
+        },
+        "plain_case_flipped": {
+          "text": "Regardless",
+          "token_ids": [
+            80405
+          ],
+          "single_token": true,
+          "tokens": [
+            "Regardless"
+          ]
+        }
+      }
+    },
+    {
+      "marker": "_still",
+      "word": "still",
+      "variants": {
+        "leading_space": {
+          "text": " still",
+          "token_ids": [
+            2036
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁still"
+          ]
+        },
+        "plain": {
+          "text": "still",
+          "token_ids": [
+            40016
+          ],
+          "single_token": true,
+          "tokens": [
+            "still"
+          ]
+        },
+        "leading_space_case_flipped": {
+          "text": " Still",
+          "token_ids": [
+            19238
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁Still"
+          ]
+        },
+        "plain_case_flipped": {
+          "text": "Still",
+          "token_ids": [
+            31717
+          ],
+          "single_token": true,
+          "tokens": [
+            "Still"
+          ]
+        }
+      }
+    },
+    {
+      "marker": "_anyway",
+      "word": "anyway",
+      "variants": {
+        "leading_space": {
+          "text": " anyway",
+          "token_ids": [
+            17498
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁anyway"
+          ]
+        },
+        "plain": {
+          "text": "anyway",
+          "token_ids": [
+            1309,
+            2677
+          ],
+          "single_token": false,
+          "tokens": [
+            "any",
+            "way"
+          ]
+        },
+        "leading_space_case_flipped": {
+          "text": " Anyway",
+          "token_ids": [
+            46240
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁Anyway"
+          ]
+        },
+        "plain_case_flipped": {
+          "text": "Anyway",
+          "token_ids": [
+            59394
+          ],
+          "single_token": true,
+          "tokens": [
+            "Anyway"
+          ]
+        }
+      }
+    },
+    {
+      "marker": "_Or",
+      "word": "Or",
+      "variants": {
+        "leading_space": {
+          "text": " Or",
+          "token_ids": [
+            2408
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁Or"
+          ]
+        },
+        "plain": {
+          "text": "Or",
+          "token_ids": [
+            3524
+          ],
+          "single_token": true,
+          "tokens": [
+            "Or"
+          ]
+        },
+        "leading_space_case_flipped": {
+          "text": " or",
+          "token_ids": [
+            653
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁or"
+          ]
+        },
+        "plain_case_flipped": {
+          "text": "or",
+          "token_ids": [
+            504
+          ],
+          "single_token": true,
+          "tokens": [
+            "or"
+          ]
+        }
+      }
+    },
+    {
+      "marker": "_or",
+      "word": "or",
+      "variants": {
+        "leading_space": {
+          "text": " or",
+          "token_ids": [
+            653
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁or"
+          ]
+        },
+        "plain": {
+          "text": "or",
+          "token_ids": [
+            504
+          ],
+          "single_token": true,
+          "tokens": [
+            "or"
+          ]
+        },
+        "leading_space_case_flipped": {
+          "text": " Or",
+          "token_ids": [
+            2408
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁Or"
+          ]
+        },
+        "plain_case_flipped": {
+          "text": "Or",
+          "token_ids": [
+            3524
+          ],
+          "single_token": true,
+          "tokens": [
+            "Or"
+          ]
+        }
+      }
+    },
+    {
+      "marker": "_either",
+      "word": "either",
+      "variants": {
+        "leading_space": {
+          "text": " either",
+          "token_ids": [
+            3477
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁either"
+          ]
+        },
+        "plain": {
+          "text": "either",
+          "token_ids": [
+            58930
+          ],
+          "single_token": true,
+          "tokens": [
+            "either"
+          ]
+        },
+        "leading_space_case_flipped": {
+          "text": " Either",
+          "token_ids": [
+            38004
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁Either"
+          ]
+        },
+        "plain_case_flipped": {
+          "text": "Either",
+          "token_ids": [
+            75064
+          ],
+          "single_token": true,
+          "tokens": [
+            "Either"
+          ]
+        }
+      }
+    },
+    {
+      "marker": "_whether",
+      "word": "whether",
+      "variants": {
+        "leading_space": {
+          "text": " whether",
+          "token_ids": [
+            3363
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁whether"
+          ]
+        },
+        "plain": {
+          "text": "whether",
+          "token_ids": [
+            54818
+          ],
+          "single_token": true,
+          "tokens": [
+            "whether"
+          ]
+        },
+        "leading_space_case_flipped": {
+          "text": " Whether",
+          "token_ids": [
+            16019
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁Whether"
+          ]
+        },
+        "plain_case_flipped": {
+          "text": "Whether",
+          "token_ids": [
+            28911
+          ],
+          "single_token": true,
+          "tokens": [
+            "Whether"
+          ]
+        }
+      }
+    },
+    {
+      "marker": "_uncertain",
+      "word": "uncertain",
+      "variants": {
+        "leading_space": {
+          "text": " uncertain",
+          "token_ids": [
+            12298
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁uncertain"
+          ]
+        },
+        "plain": {
+          "text": "uncertain",
+          "token_ids": [
+            204081
+          ],
+          "single_token": true,
+          "tokens": [
+            "uncertain"
+          ]
+        },
+        "leading_space_case_flipped": {
+          "text": " Uncertain",
+          "token_ids": [
+            101768
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁Uncertain"
+          ]
+        },
+        "plain_case_flipped": {
+          "text": "Uncertain",
+          "token_ids": [
+            2805,
+            9631
+          ],
+          "single_token": false,
+          "tokens": [
+            "Un",
+            "certain"
+          ]
+        }
+      }
+    },
+    {
+      "marker": "_unsure",
+      "word": "unsure",
+      "variants": {
+        "leading_space": {
+          "text": " unsure",
+          "token_ids": [
+            54538
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁unsure"
+          ]
+        },
+        "plain": {
+          "text": "unsure",
+          "token_ids": [
+            8069,
+            694
+          ],
+          "single_token": false,
+          "tokens": [
+            "uns",
+            "ure"
+          ]
+        },
+        "leading_space_case_flipped": {
+          "text": " Unsure",
+          "token_ids": [
+            1286,
+            28414
+          ],
+          "single_token": false,
+          "tokens": [
+            "▁Un",
+            "sure"
+          ]
+        },
+        "plain_case_flipped": {
+          "text": "Unsure",
+          "token_ids": [
+            2805,
+            28414
+          ],
+          "single_token": false,
+          "tokens": [
+            "Un",
+            "sure"
+          ]
+        }
+      }
+    },
+    {
+      "marker": "_possibly",
+      "word": "possibly",
+      "variants": {
+        "leading_space": {
+          "text": " possibly",
+          "token_ids": [
+            11963
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁possibly"
+          ]
+        },
+        "plain": {
+          "text": "possibly",
+          "token_ids": [
+            92259
+          ],
+          "single_token": true,
+          "tokens": [
+            "possibly"
+          ]
+        },
+        "leading_space_case_flipped": {
+          "text": " Possibly",
+          "token_ids": [
+            115178
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁Possibly"
+          ]
+        },
+        "plain_case_flipped": {
+          "text": "Possibly",
+          "token_ids": [
+            195626
+          ],
+          "single_token": true,
+          "tokens": [
+            "Possibly"
+          ]
+        }
+      }
+    },
+    {
+      "marker": "_might",
+      "word": "might",
+      "variants": {
+        "leading_space": {
+          "text": " might",
+          "token_ids": [
+            2473
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁might"
+          ]
+        },
+        "plain": {
+          "text": "might",
+          "token_ids": [
+            106088
+          ],
+          "single_token": true,
+          "tokens": [
+            "might"
+          ]
+        },
+        "leading_space_case_flipped": {
+          "text": " Might",
+          "token_ids": [
+            65028
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁Might"
+          ]
+        },
+        "plain_case_flipped": {
+          "text": "Might",
+          "token_ids": [
+            196616
+          ],
+          "single_token": true,
+          "tokens": [
+            "Might"
+          ]
+        }
+      }
+    },
+    {
+      "marker": "_could",
+      "word": "could",
+      "variants": {
+        "leading_space": {
+          "text": " could",
+          "token_ids": [
+            1451
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁could"
+          ]
+        },
+        "plain": {
+          "text": "could",
+          "token_ids": [
+            46052
+          ],
+          "single_token": true,
+          "tokens": [
+            "could"
+          ]
+        },
+        "leading_space_case_flipped": {
+          "text": " Could",
+          "token_ids": [
+            28344
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁Could"
+          ]
+        },
+        "plain_case_flipped": {
+          "text": "Could",
+          "token_ids": [
+            30092
+          ],
+          "single_token": true,
+          "tokens": [
+            "Could"
+          ]
+        }
+      }
+    },
+    {
+      "marker": "_another",
+      "word": "another",
+      "variants": {
+        "leading_space": {
+          "text": " another",
+          "token_ids": [
+            2264
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁another"
+          ]
+        },
+        "plain": {
+          "text": "another",
+          "token_ids": [
+            51208
+          ],
+          "single_token": true,
+          "tokens": [
+            "another"
+          ]
+        },
+        "leading_space_case_flipped": {
+          "text": " Another",
+          "token_ids": [
+            12023
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁Another"
+          ]
+        },
+        "plain_case_flipped": {
+          "text": "Another",
+          "token_ids": [
+            12656
+          ],
+          "single_token": true,
+          "tokens": [
+            "Another"
+          ]
+        }
+      }
+    },
+    {
+      "marker": "_different",
+      "word": "different",
+      "variants": {
+        "leading_space": {
+          "text": " different",
+          "token_ids": [
+            1607
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁different"
+          ]
+        },
+        "plain": {
+          "text": "different",
+          "token_ids": [
+            52628
+          ],
+          "single_token": true,
+          "tokens": [
+            "different"
+          ]
+        },
+        "leading_space_case_flipped": {
+          "text": " Different",
+          "token_ids": [
+            29239
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁Different"
+          ]
+        },
+        "plain_case_flipped": {
+          "text": "Different",
+          "token_ids": [
+            55806
+          ],
+          "single_token": true,
+          "tokens": [
+            "Different"
+          ]
+        }
+      }
+    },
+    {
+      "marker": "_reconsider",
+      "word": "reconsider",
+      "variants": {
+        "leading_space": {
+          "text": " reconsider",
+          "token_ids": [
+            57839
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁reconsider"
+          ]
+        },
+        "plain": {
+          "text": "reconsider",
+          "token_ids": [
+            500,
+            32438
+          ],
+          "single_token": false,
+          "tokens": [
+            "re",
+            "consider"
+          ]
+        },
+        "leading_space_case_flipped": {
+          "text": " Reconsider",
+          "token_ids": [
+            1276,
+            32438
+          ],
+          "single_token": false,
+          "tokens": [
+            "▁Re",
+            "consider"
+          ]
+        },
+        "plain_case_flipped": {
+          "text": "Reconsider",
+          "token_ids": [
+            1479,
+            32438
+          ],
+          "single_token": false,
+          "tokens": [
+            "Re",
+            "consider"
+          ]
+        }
+      }
+    },
+    {
+      "marker": "_rethink",
+      "word": "rethink",
+      "variants": {
+        "leading_space": {
+          "text": " rethink",
+          "token_ids": [
+            97753
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁rethink"
+          ]
+        },
+        "plain": {
+          "text": "rethink",
+          "token_ids": [
+            500,
+            36345
+          ],
+          "single_token": false,
+          "tokens": [
+            "re",
+            "think"
+          ]
+        },
+        "leading_space_case_flipped": {
+          "text": " Rethink",
+          "token_ids": [
+            176541,
+            961
+          ],
+          "single_token": false,
+          "tokens": [
+            "▁Reth",
+            "ink"
+          ]
+        },
+        "plain_case_flipped": {
+          "text": "Rethink",
+          "token_ids": [
+            236794,
+            1064,
+            961
+          ],
+          "single_token": false,
+          "tokens": [
+            "R",
+            "eth",
+            "ink"
+          ]
+        }
+      }
+    },
+    {
+      "marker": "_backtrack",
+      "word": "backtrack",
+      "variants": {
+        "leading_space": {
+          "text": " backtrack",
+          "token_ids": [
+            197333
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁backtrack"
+          ]
+        },
+        "plain": {
+          "text": "backtrack",
+          "token_ids": [
+            1942,
+            11861
+          ],
+          "single_token": false,
+          "tokens": [
+            "back",
+            "track"
+          ]
+        },
+        "leading_space_case_flipped": {
+          "text": " Backtrack",
+          "token_ids": [
+            7429,
+            11861
+          ],
+          "single_token": false,
+          "tokens": [
+            "▁Back",
+            "track"
+          ]
+        },
+        "plain_case_flipped": {
+          "text": "Backtrack",
+          "token_ids": [
+            5566,
+            11861
+          ],
+          "single_token": false,
+          "tokens": [
+            "Back",
+            "track"
+          ]
+        }
+      }
+    },
+    {
+      "marker": "_retry",
+      "word": "retry",
+      "variants": {
+        "leading_space": {
+          "text": " retry",
+          "token_ids": [
+            52312
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁retry"
+          ]
+        },
+        "plain": {
+          "text": "retry",
+          "token_ids": [
+            56653
+          ],
+          "single_token": true,
+          "tokens": [
+            "retry"
+          ]
+        },
+        "leading_space_case_flipped": {
+          "text": " Retry",
+          "token_ids": [
+            138125
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁Retry"
+          ]
+        },
+        "plain_case_flipped": {
+          "text": "Retry",
+          "token_ids": [
+            74790
+          ],
+          "single_token": true,
+          "tokens": [
+            "Retry"
+          ]
+        }
+      }
+    },
+    {
+      "marker": "_recheck",
+      "word": "recheck",
+      "variants": {
+        "leading_space": {
+          "text": " recheck",
+          "token_ids": [
+            544,
+            4256
+          ],
+          "single_token": false,
+          "tokens": [
+            "▁re",
+            "check"
+          ]
+        },
+        "plain": {
+          "text": "recheck",
+          "token_ids": [
+            500,
+            4256
+          ],
+          "single_token": false,
+          "tokens": [
+            "re",
+            "check"
+          ]
+        },
+        "leading_space_case_flipped": {
+          "text": " Recheck",
+          "token_ids": [
+            1276,
+            4256
+          ],
+          "single_token": false,
+          "tokens": [
+            "▁Re",
+            "check"
+          ]
+        },
+        "plain_case_flipped": {
+          "text": "Recheck",
+          "token_ids": [
+            1479,
+            4256
+          ],
+          "single_token": false,
+          "tokens": [
+            "Re",
+            "check"
+          ]
+        }
+      }
+    },
+    {
+      "marker": "_revisit",
+      "word": "revisit",
+      "variants": {
+        "leading_space": {
+          "text": " revisit",
+          "token_ids": [
+            76902
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁revisit"
+          ]
+        },
+        "plain": {
+          "text": "revisit",
+          "token_ids": [
+            500,
+            37620
+          ],
+          "single_token": false,
+          "tokens": [
+            "re",
+            "visit"
+          ]
+        },
+        "leading_space_case_flipped": {
+          "text": " Revisit",
+          "token_ids": [
+            1276,
+            37620
+          ],
+          "single_token": false,
+          "tokens": [
+            "▁Re",
+            "visit"
+          ]
+        },
+        "plain_case_flipped": {
+          "text": "Revisit",
+          "token_ids": [
+            1479,
+            37620
+          ],
+          "single_token": false,
+          "tokens": [
+            "Re",
+            "visit"
+          ]
+        }
+      }
+    },
+    {
+      "marker": "_doubt",
+      "word": "doubt",
+      "variants": {
+        "leading_space": {
+          "text": " doubt",
+          "token_ids": [
+            9370
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁doubt"
+          ]
+        },
+        "plain": {
+          "text": "doubt",
+          "token_ids": [
+            201030
+          ],
+          "single_token": true,
+          "tokens": [
+            "doubt"
+          ]
+        },
+        "leading_space_case_flipped": {
+          "text": " Doubt",
+          "token_ids": [
+            142874
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁Doubt"
+          ]
+        },
+        "plain_case_flipped": {
+          "text": "Doubt",
+          "token_ids": [
+            236796,
+            26359
+          ],
+          "single_token": false,
+          "tokens": [
+            "D",
+            "oubt"
+          ]
+        }
+      }
+    },
+    {
+      "marker": "_confused",
+      "word": "confused",
+      "variants": {
+        "leading_space": {
+          "text": " confused",
+          "token_ids": [
+            23894
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁confused"
+          ]
+        },
+        "plain": {
+          "text": "confused",
+          "token_ids": [
+            10331,
+            3456
+          ],
+          "single_token": false,
+          "tokens": [
+            "conf",
+            "used"
+          ]
+        },
+        "leading_space_case_flipped": {
+          "text": " Confused",
+          "token_ids": [
+            13810,
+            3456
+          ],
+          "single_token": false,
+          "tokens": [
+            "▁Conf",
+            "used"
+          ]
+        },
+        "plain_case_flipped": {
+          "text": "Confused",
+          "token_ids": [
+            15928,
+            3456
+          ],
+          "single_token": false,
+          "tokens": [
+            "Conf",
+            "used"
+          ]
+        }
+      }
+    },
+    {
+      "marker": "_wrong",
+      "word": "wrong",
+      "variants": {
+        "leading_space": {
+          "text": " wrong",
+          "token_ids": [
+            6133
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁wrong"
+          ]
+        },
+        "plain": {
+          "text": "wrong",
+          "token_ids": [
+            49201
+          ],
+          "single_token": true,
+          "tokens": [
+            "wrong"
+          ]
+        },
+        "leading_space_case_flipped": {
+          "text": " Wrong",
+          "token_ids": [
+            72476
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁Wrong"
+          ]
+        },
+        "plain_case_flipped": {
+          "text": "Wrong",
+          "token_ids": [
+            58459
+          ],
+          "single_token": true,
+          "tokens": [
+            "Wrong"
+          ]
+        }
+      }
+    },
+    {
+      "marker": "_mistake",
+      "word": "mistake",
+      "variants": {
+        "leading_space": {
+          "text": " mistake",
+          "token_ids": [
+            18932
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁mistake"
+          ]
+        },
+        "plain": {
+          "text": "mistake",
+          "token_ids": [
+            35768,
+            873
+          ],
+          "single_token": false,
+          "tokens": [
+            "mist",
+            "ake"
+          ]
+        },
+        "leading_space_case_flipped": {
+          "text": " Mistake",
+          "token_ids": [
+            45479,
+            873
+          ],
+          "single_token": false,
+          "tokens": [
+            "▁Mist",
+            "ake"
+          ]
+        },
+        "plain_case_flipped": {
+          "text": "Mistake",
+          "token_ids": [
+            113836,
+            873
+          ],
+          "single_token": false,
+          "tokens": [
+            "Mist",
+            "ake"
+          ]
+        }
+      }
+    },
+    {
+      "marker": "_error",
+      "word": "error",
+      "variants": {
+        "leading_space": {
+          "text": " error",
+          "token_ids": [
+            3165
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁error"
+          ]
+        },
+        "plain": {
+          "text": "error",
+          "token_ids": [
+            1899
+          ],
+          "single_token": true,
+          "tokens": [
+            "error"
+          ]
+        },
+        "leading_space_case_flipped": {
+          "text": " Error",
+          "token_ids": [
+            11489
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁Error"
+          ]
+        },
+        "plain_case_flipped": {
+          "text": "Error",
+          "token_ids": [
+            3494
+          ],
+          "single_token": true,
+          "tokens": [
+            "Error"
+          ]
+        }
+      }
+    },
+    {
+      "marker": "_incorrect",
+      "word": "incorrect",
+      "variants": {
+        "leading_space": {
+          "text": " incorrect",
+          "token_ids": [
+            21648
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁incorrect"
+          ]
+        },
+        "plain": {
+          "text": "incorrect",
+          "token_ids": [
+            111863
+          ],
+          "single_token": true,
+          "tokens": [
+            "incorrect"
+          ]
+        },
+        "leading_space_case_flipped": {
+          "text": " Incorrect",
+          "token_ids": [
+            154162
+          ],
+          "single_token": true,
+          "tokens": [
+            "▁Incorrect"
+          ]
+        },
+        "plain_case_flipped": {
+          "text": "Incorrect",
+          "token_ids": [
+            82727
+          ],
+          "single_token": true,
+          "tokens": [
+            "Incorrect"
+          ]
+        }
+      }
+    }
+  ],
+  "penalty_token_ids": {
+    "verbatim_leading_space": [
+      653,
+      840,
+      1451,
+      1607,
+      2024,
+      2036,
+      2264,
+      2408,
+      2473,
+      2768,
+      3153,
+      3165,
+      3363,
+      3477,
+      3635,
+      3643,
+      3685,
+      3819,
+      4319,
+      4491,
+      5205,
+      6133,
+      6151,
+      7394,
+      7463,
+      8229,
+      8423,
+      9370,
+      11963,
+      12298,
+      13884,
+      17194,
+      17498,
+      18932,
+      21648,
+      23894,
+      29202,
+      33161,
+      41433,
+      44514,
+      52312,
+      54538,
+      57839,
+      76902,
+      78793,
+      97753,
+      169059,
+      178718,
+      197333
+    ],
+    "all_variants": [
+      504,
+      653,
+      840,
+      1451,
+      1607,
+      1899,
+      2024,
+      2036,
+      2264,
+      2408,
+      2473,
+      2768,
+      2840,
+      3153,
+      3165,
+      3363,
+      3477,
+      3480,
+      3494,
+      3524,
+      3635,
+      3643,
+      3685,
+      3819,
+      4319,
+      4491,
+      4573,
+      5205,
+      5503,
+      6133,
+      6151,
+      7394,
+      7463,
+      8035,
+      8229,
+      8423,
+      9370,
+      9675,
+      11489,
+      11963,
+      12023,
+      12298,
+      12429,
+      12656,
+      13518,
+      13884,
+      15704,
+      16019,
+      16961,
+      17194,
+      17498,
+      18932,
+      19238,
+      20043,
+      20470,
+      20778,
+      21007,
+      21648,
+      23894,
+      26325,
+      27587,
+      28344,
+      28911,
+      29202,
+      29239,
+      29506,
+      30092,
+      31373,
+      31382,
+      31402,
+      31717,
+      33161,
+      38004,
+      38403,
+      38532,
+      40016,
+      40253,
+      40524,
+      40725,
+      41433,
+      42462,
+      44514,
+      46052,
+      46240,
+      49201,
+      51208,
+      52312,
+      52628,
+      54538,
+      54646,
+      54818,
+      55806,
+      56653,
+      57838,
+      57839,
+      58459,
+      58930,
+      59394,
+      60766,
+      63221,
+      65028,
+      66639,
+      68755,
+      71115,
+      71520,
+      72476,
+      74790,
+      75064,
+      76902,
+      78793,
+      79125,
+      80405,
+      81444,
+      82727,
+      88375,
+      89429,
+      90486,
+      92259,
+      93446,
+      97485,
+      97753,
+      98063,
+      101768,
+      106088,
+      111863,
+      113255,
+      115178,
+      115898,
+      138125,
+      142874,
+      149019,
+      154162,
+      166755,
+      169059,
+      170492,
+      178718,
+      195626,
+      196616,
+      197333,
+      201030,
+      204081
+    ]
+  },
+  "multi_token_markers": [
+    {
+      "marker": "_recheck",
+      "token_ids": [
+        544,
+        4256
+      ],
+      "first_token_id": 544
+    }
+  ],
+  "num_single_token_markers": 49,
+  "num_multi_token_markers": 1
+}

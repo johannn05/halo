@@ -1,0 +1,128 @@
+{
+  "schema": "edgethink.v3a_validation_freeze_manifest.v1",
+  "frozen_before_paid_inference": true,
+  "research_freeze_deadline_est": "2026-12-11T12:00:00-05:00",
+  "latest_v3_launch_cutoff_est": "2026-12-11T10:30:00-05:00",
+  "dataset": {
+    "generator_version": "v3a_fresh_val.v1",
+    "seed": 20261211300,
+    "n_total": 120,
+    "counts_by_family_group": {
+      "ph_strong_acid_base_mix": 40,
+      "arith_geom_series": 40,
+      "unaffected_control": 40
+    },
+    "counts_by_domain": {
+      "stem": 60,
+      "math": 60
+    },
+    "counts_by_sub_bucket": {
+      "standard_acidic": 18,
+      "standard_basic": 6,
+      "low_ph_stress": 6,
+      "alt_boundary_equiv": 2,
+      "alt_boundary_rev": 2,
+      "alt_boundary_alt": 2,
+      "oos_poh": 2,
+      "oos_diprotic": 2,
+      "ag_standard": 8,
+      "ag_reword": 8,
+      "ag_alt_sign": 8,
+      "pure_arith_sum": 3,
+      "pure_arith_prose": 3,
+      "pure_geom_sum": 3,
+      "pure_geom_prose": 3,
+      "boundary_r1": 2,
+      "oos_modular": 2,
+      "control_math_fin_modular_power_sum": 4,
+      "control_math_fin_polynomial_definite_integral": 4,
+      "control_math_fin_poly_derivative_tangent": 4,
+      "control_math_fin_linear_system_3x3": 4,
+      "control_math_fin_gcd_lcm_divisor_count": 4,
+      "control_stem_fin_rc_circuit_transient": 4,
+      "control_stem_fin_stoichiometry_limiting_reagent": 4,
+      "control_stem_fin_elastic_collision_1d": 4,
+      "control_stem_fin_carnot_heat_engine": 4,
+      "control_stem_fin_doppler_wave_acoustics": 4
+    },
+    "counts_by_expected_v3_applicable": {
+      "True": 114,
+      "False": 6
+    },
+    "screened_public_overlap_counts": {
+      "cal72_dev": 0,
+      "cal36_dev_seed": 0,
+      "s4_blind": 0,
+      "s5a_blind": 0,
+      "s2_blind": 0
+    },
+    "blind_sha256": "1452eb849214efa9ddc7430fe16d695208421d5a63df905fc71039c18ebf7371",
+    "blind_bytes": 89026,
+    "gold_sha256": "66e25d4db41bd044d5fc971b78f47cf1c0385dad0659870e0f28210b05ae27ec",
+    "gold_bytes": 122179,
+    "stored_outside_git": true,
+    "gold_exposed_or_printed": false,
+    "isolation_disclosure": "Automated deterministic construction generated v3a_owner_gold.jsonl programmatically strictly outside Git without inspecting or printing any gold answer; only v3a_inference_blind.jsonl enters HF Jobs (procedural isolation rather than separate-machine technical isolation)."
+  },
+  "pinned_code_and_policies_sha256": {
+    "scripts/edgethink/verifier_v3.py": "e51d8fbc197bd122081e58ae7c416ac1a8474c844ee4207ff95fe07536326645",
+    "scripts/edgethink/build_v3a_validation_dataset.py": "5645609ee06cbf4d917b73bbe212103e16599f295b57cdf7df7b7803a77ff21b",
+    "scripts/edgethink/v3a_validation_runner.py": "492a05c70f51eccb05a2d31ec4f2a2cb87038fe11230d1e27ddb8e9af4a92eab",
+    "tests/edgethink/test_verifier_v3.py": "de400339db2e9e43c7361c8a572e580a6de993e2bc6796e0a3f55db08e3fd616",
+    "frozen_v2_verified_solver.py": "2a67c81c2e61a1257093bc8feee6098e357dcfa616efbcb8dfd4f4ef86944859",
+    "frozen_v2_baseten_fixed_runner_sha256": "8ba2ecdcf00450abf2b0f5c1f0af22761e8054ac56a9850a8575f0573402c83f",
+    "frozen_v2_edgethink_live_runner.py": "04ddef2d80ce22cc3bf4c1531c13c2643ef361b6b6607290b7a7655c566388a5",
+    "frozen_v2_edgethink_eval_suite.py": "162f16f4178f4dc27d2b6a2ebe7d58c492ea7c80898a77ef74e64846b480b982",
+    "frozen_v2_wave_g_verify.py": "c0394e75b633dc67359312ead2ea2e9e14eb54d7aa1a1f48393a4598ad3655c4",
+    "frozen_policy_b1r_h3_qat_4.json": "a03f09ebda4b700680e0dbcbd7d579d68b4775a2fa42a3e2a97f3ed1944e7249",
+    "frozen_policy_b1r_stock_bf16.json": "f53942aa465e7d9a7c9438b1d775048e9cd23373ea8b74214de640a61be440e7"
+  },
+  "evaluation_design": {
+    "models": [
+      "h3_qat_4",
+      "stock_bf16"
+    ],
+    "k_pool": 3,
+    "seeds": [
+      0,
+      1009,
+      2018
+    ],
+    "sampling": {
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 64,
+      "max_tokens": 6144
+    },
+    "paired_identical_candidate_pool": true,
+    "live_baseten_sandbox_both_v2_and_v3": true,
+    "immediate_sandbox_teardown_between_v2_and_v3": true,
+    "hardware": "rtx-pro-6000",
+    "image": "public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0",
+    "authorized_caps": {
+      "hf_workstream_hard_cap_usd": 8.0,
+      "hf_target_spend_range_usd": [
+        1.5,
+        3.5
+      ],
+      "planned_hf_worst_case_cap_usd": 1.5583,
+      "planned_hf_expected_usd": 0.95,
+      "sandbox_workstream_hard_cap_usd": 0.15,
+      "planned_sandbox_cap_usd": 0.08,
+      "attempts_per_job": 1,
+      "automatic_retries": false
+    }
+  },
+  "prespecified_promotion_gates": {
+    "gate1_lower_false_confirmations_on_targeted": "Strictly fewer false final confirmations than V2 on targeted families (or 0 when V2=0), evaluated at both candidate and unique-item denominators with exact/Wilson 95% CIs.",
+    "gate2_no_material_coverage_degradation": "V3 accurate-candidate confirmation coverage on targeted families >= V2 - 0.05.",
+    "gate3_no_accuracy_regression_overall": "V3 balanced_verified overall accuracy >= V2 balanced_verified overall accuracy.",
+    "gate4_zero_unaffected_control_regressions": "0 correct-to-incorrect regressions on the 40 unaffected math/STEM control problems.",
+    "gate5_zero_new_reliability_defects": "0 verifier/sandbox execution errors, 0 budget-exceeded calls, and 0 false falsifications on targeted families."
+  },
+  "epistemic_disclosures": [
+    "Fresh instances from targeted existing families establish targeted-family generalization, NOT independent broad-domain generalization.",
+    "Zero observed false confirmations in a finite validation sample (n=80 targeted / 120 total) is not proof of perfect verifier correctness and is reported alongside denominators and 95% Clopper-Pearson/Wilson upper bounds.",
+    "Historical Final-300 results and deployment recommendations (recommended_for_deployment: false) are preserved verbatim and never retroactively modified."
+  ]
+}

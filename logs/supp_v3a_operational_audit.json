@@ -1,0 +1,81 @@
+{
+  "schema": "edgethink.supp_v3a_operational_audit.v1",
+  "gold_or_prompts_exposed": false,
+  "cumulative_hf_usd_running": 1.016,
+  "hard_hf_cap_usd": 8.0,
+  "within_hf_cap": true,
+  "cumulative_sandbox_calls": 1134,
+  "cumulative_sandbox_estimated_usd": 0.00688,
+  "hard_sbx_cap_usd": 0.15,
+  "within_sbx_cap": true,
+  "combined_s1r_plus_v3a_hf_usd_running": 2.6034,
+  "combined_authorized_hf_cap_usd": 10.0,
+  "estimated_remaining_non_protected_hf_usd": 17.57,
+  "models": {
+    "h3_qat_4": {
+      "hf_job": {
+        "job_id": "6b1ba3367e960a4a63377e9a",
+        "name": "edgethink_v3a_val_h3_qat_4",
+        "stage": "COMPLETED",
+        "message": null,
+        "running_secs": 621.0,
+        "settled_hf_usd_running": 0.4744,
+        "created_at": null,
+        "started_at": null,
+        "finished_at": null
+      },
+      "digest_verified": true,
+      "sandbox_cumulative_sessions_created": 2,
+      "sandbox_cumulative_calls_executed": 586,
+      "sandbox_cumulative_budget_exceeded_count": 0,
+      "sandbox_cumulative_estimated_usd": 0.00353,
+      "pool_generation_batch_wall_seconds": 258.041,
+      "measured_pool_gpu_usd": 0.19711,
+      "promotion_gates": {
+        "gate1_lower_false_confirmations_on_targeted": true,
+        "gate2_no_material_coverage_degradation": true,
+        "gate3_no_accuracy_regression_overall": true,
+        "gate4_zero_unaffected_control_regressions": true,
+        "gate5_zero_new_reliability_defects": true,
+        "all_prespecified_gates_passed": true
+      }
+    },
+    "stock_bf16": {
+      "hf_job": {
+        "job_id": "6b1ba3387e960a4a63377ea0",
+        "name": "edgethink_v3a_val_stock_bf16",
+        "stage": "COMPLETED",
+        "message": null,
+        "running_secs": 709.0,
+        "settled_hf_usd_running": 0.5416,
+        "created_at": null,
+        "started_at": null,
+        "finished_at": null
+      },
+      "digest_verified": true,
+      "sandbox_cumulative_sessions_created": 2,
+      "sandbox_cumulative_calls_executed": 548,
+      "sandbox_cumulative_budget_exceeded_count": 0,
+      "sandbox_cumulative_estimated_usd": 0.00335,
+      "pool_generation_batch_wall_seconds": 361.555,
+      "measured_pool_gpu_usd": 0.27619,
+      "promotion_gates": {
+        "gate1_lower_false_confirmations_on_targeted": true,
+        "gate2_no_material_coverage_degradation": true,
+        "gate3_no_accuracy_regression_overall": true,
+        "gate4_zero_unaffected_control_regressions": true,
+        "gate5_zero_new_reliability_defects": true,
+        "all_prespecified_gates_passed": true
+      }
+    }
+  },
+  "post_campaign_hf_storage": {
+    "private_bucket_gb": 69.195,
+    "private_bucket_limit_gb": 82.5,
+    "hf_repos_gb_conservative": 23.8107,
+    "total_conservative_gb": 93.0057,
+    "total_limit_gb": 95.0,
+    "headroom_gb": 1.9943,
+    "active_hf_jobs": 0
+  }
+}

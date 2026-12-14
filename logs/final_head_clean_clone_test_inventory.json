@@ -1,0 +1,33 @@
+{
+  "schema": "edgethink.clean_clone_pytest_inventory.v2",
+  "generated_utc": "2026-12-12T02:46:56.884724+00:00",
+  "tested_commit": "3163be44668ab0a8c375a34f28d027df58672af3",
+  "branch": "work",
+  "clone_autocrlf": false,
+  "returncode": 0,
+  "elapsed_seconds": 730.69,
+  "test_files_count": 130,
+  "passed": 2057,
+  "failed": 0,
+  "skipped": 36,
+  "errors": 0,
+  "summary_line": "2057 passed, 36 skipped, 2 warnings in 724.50s (0:12:04)",
+  "frozen_manifest_files_checked": 14,
+  "frozen_manifest_all_match": true,
+  "frozen_manifest_paths_verified": [
+    "configs/edgethink/frozen_policies_b1r/frozen_policy_b1r_google_w4_qat.json",
+    "configs/edgethink/frozen_policies_b1r/frozen_policy_b1r_h3_qat_4.json",
+    "configs/edgethink/frozen_policies_b1r/frozen_policy_b1r_stock_bf16.json",
+    "evaluation/general_retention.py",
+    "evaluation/parsing.py",
+    "scripts/edgethink/edgethink_eval_suite.py",
+    "scripts/edgethink/edgethink_live_runner.py",
+    "scripts/edgethink/plan_b_bundles.py",
+    "scripts/edgethink/plan_b_campaign.py",
+    "scripts/edgethink/plan_b_report.py",
+    "scripts/edgethink/unboxed_answer_audit.py",
+    "scripts/edgethink/verified_solver.py",
+    "scripts/edgethink/verify_final300_owner_bundle.py",
+    "scripts/edgethink/wave_g_verify.py"
+  ]
+}

@@ -1,0 +1,309 @@
+{
+  "schema": "edgethink.final_evaluation_manifest.v1",
+  "generated_utc": "2026-12-09T17:20:00Z",
+  "freeze_status": {
+    "status": "FORMALLY_FROZEN",
+    "frozen_utc": "2026-12-09T17:20:00Z",
+    "selected_flagship": "H3-QAT-4 (h3_qat_ple_int4)",
+    "selected_outcome": "outcome_a_h3_qat_4_flagship",
+    "private_hf_repo": "johannn05/edgethink-h3-qat-4-fallback",
+    "model_safetensors_bytes": 5914469108,
+    "model_safetensors_sha256": "83f8829ee1717ec91813cb78ab9bf2711674aaf1e0fb0cae8e340af487f1d0a3",
+    "served_decoder_linear_sha256": "441ddfb22139c50df4ba68a8edb5a35d91888688cd81ac4c1d8848a4cbe27dfe",
+    "loaded_gpu_memory_gib": 5.97,
+    "b200_verified": true,
+    "training_lineage": "Stock BF16 (google/gemma-4-E4B-it@4ecc2ba6) -> Stage 1 W4 SFT conv_w4_23 (350 steps on shortest_natural_sft, master acb4226f...) -> Wave C PTQ Fixed-Affine Calibration H3-Affine-4 (172 cal rows, grid 3049efa3...) -> Stage 2 Wave D H3-QAT-4 (250 steps on shortest_natural_sft, master c109dac1..., packed 83f8829e...; 600 cumulative gradient steps)",
+    "pre_freeze_weight_training": "FORMALLY_CLOSED",
+    "archived_controls": [
+      "G1-Curated-v4 (g1_cur1, stopped step 75, NOT_QUALIFIED; 3c62e958...)",
+      "G0-Matched-v5 (g0_cur1, stopped step 75, failed Gate C at 3-seed Frozen 710 + 2-seed val160_v2; 85c3304d...)"
+    ],
+    "untested_future_work": [
+      "Fresh on-policy H3-QAT-4 hybrid SMPO (note: Prompt 21D SMPO ran on earlier Arm B-350, not H3-QAT-4)",
+      "Native Halo 1.3.0 offline privileged-context self-distillation (DistributedSelfDistillationTrainer) on H3-QAT-4"
+    ],
+    "test_time_architecture_policy": "Strictly own-model weights + optional deterministic BasetenSandbox verification (ZERO test-time cloud LLM critic or solver escalation). Standalone single-shot metrics stay strictly separate from post-freeze EdgeThink Core/Verified systems."
+  },
+  "competition": {
+    "track": "ft-gemma",
+    "base_model": "google/gemma-4-E4B-it",
+    "base_model_revision": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c",
+    "base_commit": "e4048dd7cbbfbc71dacf58281fa0f9063675af9f",
+    "halo_version_pin": "1.3.0",
+    "internal_flagship_freeze": "2026-12-09",
+    "upstream_competition_cutoff": "2026-12-13T23:59:00-08:00",
+    "final_review_flag": false
+  },
+  "outcomes": {
+    "outcome_a_h3_qat_4_flagship": {
+      "label": "Outcome A (FORMALLY FROZEN STANDALONE FLAGSHIP — 2026-12-09): H3-QAT-4",
+      "activation_condition": "FORMALLY SELECTED AND FROZEN BY OWNER ON 2026-12-09. Both post-Wave-D challengers (G1 v4 NOT_QUALIFIED at Seed 0; G0 v5 failed Gate C at 3-seed Frozen 710 + 2-seed val160_v2) retained H3-QAT-4 as flagship.",
+      "checkpoint": {
+        "name": "H3-QAT-4 (h3_qat_ple_int4)",
+        "architecture": "Gemma-4-E4B-it; 84 gate/up layers fixed-affine INT3 g=32 (HummingLinearKernel), 174 attention/down layers symmetric INT4 g=64 (MarlinLinearKernel), 258 decoder linears total; PLE packed INT4 (1.354 GiB vs 5.250 GiB stock BF16); 1,818 non-decoder tensors identical to stock BF16",
+        "numerical_decoder_bpw": 3.8785377358490565,
+        "physical_decoder_bpw": 3.8785377358490565,
+        "serialized_model_safetensors_bytes": 5914469108,
+        "serialized_model_safetensors_sha256": "83f8829ee1717ec91813cb78ab9bf2711674aaf1e0fb0cae8e340af487f1d0a3",
+        "served_decoder_linear_sha256": "441ddfb22139c50df4ba68a8edb5a35d91888688cd81ac4c1d8848a4cbe27dfe",
+        "decoder_master_sha256": "c109dac12f1c4f587287b9bad03594c80b38696b317ac5ca134e9e79e139bc34",
+        "decoder_master_bytes": 7780467752,
+        "affine_params_sha256": "3049efa31c09ab22df4f730dbdecd90fe020cbcb9cd14d419d2aab4e4f7784bc",
+        "loaded_gpu_memory_gib": 5.97,
+        "durable_private_copies": [
+          "Modal Volume edgethink-runs:/checkpoints/packed_23e_h3_qat_ple_int4/ + /masters/h3_qat_23/",
+          "Private HF model repo johannn05/edgethink-h3-qat-4-fallback (verified SHA256SUMS)"
+        ],
+        "public_hf_repo": "PENDING_OWNER_PUBLICATION_AUTHORIZATION"
+      },
+      "completed_evaluations": [
+        "Frozen 710 (dev_math 150, IFEval 160, MMLU-Pro non-math 240, BFCL 160), 3 seeds (0, 1, 2) on HF RTX PRO 6000 (logs/23f/three_seed_baselines.json): dev_math strict 56.44% / relaxed 56.67%, MMLU-Pro 64.58%, IFEval 83.13%, BFCL 88.75%",
+        "Independent validation_160_v2 (math 80, STEM 80), 2 seeds (0, 1) on HF RTX PRO 6000: 148/320 (46.25%; Seed 0 73/160 = 45.625%, Seed 1 75/160 = 46.875%; logs/wave_g_curated/g0_v5_confirm_summary.json)",
+        "Serving benchmark c=1 (213.2 tok/s) and c=32 (2,798.1 tok/s), 3 repeats on HF RTX PRO 6000 (logs/23d/scores/h3_qat_ple_int4_plain.serving_scored.json)",
+        "B200 native pack + serve-probe cross-GPU parity smoke (8/8 greedy match, 99.01% top-1 agreement; logs/23e/b200_compare_h3qat4_smoke1.json)",
+        "Strict peak-memory verification on 96 GB RTX PRO 6000 allocator proxy: strict_12gib_cudagraph 11,887 MiB peak (<12,288 MiB, 187,848 KV tok, 32/32 complete); strict_8gib_cudagraph 8,165 MiB steady-state / 8,747 MiB init transient (logs/23f/w2_strict_peak_memory.json)",
+        "Six-condition Verified Solver eval_80 with real Linux BasetenSandbox: 38/80 (47.50%, 100% schema validity, 97.1% exec success, +17.50 pp over Google W4 QAT; logs/verified_solver/w1_eval80_summary.json)",
+        "Seven-model style-controlled predictive likelihood (Item C, 60 independent math items + direct packed final-answer precision probe; logs/predictive_compression/w2_style_controlled_7model_summary.json)"
+      ],
+      "frozen_standalone_sealed_config": {
+        "evaluation_mode": "standalone_single_shot_zero_tools_zero_cloud_llm",
+        "serving_image": "public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0",
+        "hardware": "HF RTX PRO 6000 (96 GB)",
+        "sampling": {"temperature": 1.0, "top_p": 0.95, "top_k": 64},
+        "max_model_len": 16384,
+        "max_num_batched_tokens": 16384,
+        "max_tokens_math": 6144,
+        "seeds": [0, 1, 2],
+        "prompt_template": "evaluation/prompting.py::math_messages (native Gemma-4 thinking-on)",
+        "grader": "evaluation/parsing.py + evaluation/general_retention.py (primary: locked SymPy strict boxed; diagnostic: scripts/edgethink/unboxed_answer_audit.py relaxed)"
+      },
+      "pending_mandatory_evaluations": [
+        {
+          "name": "Thursday Morning Owner-Only Sealed Final Math Evaluation (MATH-500: 500 items + AIME 2024-2026: 90 items)",
+          "runner": "scripts/edgethink/sealed_eval_runner.py",
+          "models": ["H3-QAT-4 (frozen flagship)", "Stock BF16", "Google Official W4 QAT", "Trained W4-4 (bucket master acb4226f... -> packed 370075de...)"],
+          "seeds": [0, 1, 2],
+          "hardware": "HF RTX PRO 6000",
+          "estimated_cost_usd": 8.33,
+          "conservative_cost_usd": 12.94,
+          "hard_cap_usd": 15.13,
+          "funding_source": "HF dedicated final-validation reserve ($16.00 untouched; $9.00 Modal final-val reserve fallback if retry tightens margin)",
+          "owner_only_sealed_data": true
+        }
+      ]
+    },
+    "outcome_c_g0_v5_archived_control": {
+      "label": "Archived Experimental Control (NOT PROMOTED — Failed Gate C): Wave G Matched Continuation G0 v5",
+      "checkpoint": {
+        "name": "G0-Matched-v5 (g0_cur1, h3_qat_ple_int4 target)",
+        "final_step": 75,
+        "dataset_sha256": "9736b24615c6326d8d8d7c9a9ed4708f847548a1cff35bbad193689039b5b57e",
+        "serialized_model_safetensors_bytes": 5914469108,
+        "serialized_model_safetensors_sha256": "85c3304d576f11b5abdd83bcb12e5a1e97e6bc7be703a50e9058eae15f8b94ff",
+        "served_decoder_linear_sha256": "f06963fd284f609003c3c97987cc0381948894c8a6d62e91f17226992e867c9d",
+        "private_packed_repo": "johannn05/edgethink-g0-cur1-packed",
+        "modal_master_archive": "edgethink-runs:/masters/wave_g_g0_cur1/decoder_master.safetensors",
+        "gate_verdict": "RETAIN_H3_QAT_4_FLAGSHIP",
+        "gate_summary": "3-seed Frozen 710 dev_math strict +0.44 pp [-3.11, +3.78] (p=0.897), relaxed +0.22 pp (p=1.000), MMLU-Pro -1.39 pp, IFEval -1.67 pp, BFCL -0.83 pp; 2-seed val160_v2 +2.81 pp [-0.94, +6.56] (p=0.2148, shrinking +4.38->+1.25 pp) failed pre-locked Gate C (val160_statistically_non_inconclusive). Preserved as negative/exploratory continuation control."
+      }
+    },
+    "outcome_b_g1_curated_flagship": {
+      "label": "Outcome B (Conditional Challenger Flagship): Wave G-Curated G1 v4",
+      "activation_condition": "Active ONLY if G1 v4 passes: (1) owner sealed clearance on g1_training_rows_v4.jsonl, (2) g1_first_gate on frozen 710 seed 0 + validation_160_v2, AND (3) 3-seed confirmation (seeds 0, 1, 2) beating/improving on H3-QAT-4 without retention regressions. (Owner already accepted conservative 18/20 fresh audit and source-eligibility assessment on 2026-12-08.)",
+      "checkpoint": {
+        "name": "G1-Curated-v4 (g1_cur1, h3_qat_ple_int4 target)",
+        "recipe": "configs/edgethink/wave_g_g1_curated.yaml",
+        "training_dataset": {
+          "path": "artifacts/wave_g_curated/g1_dataset_v4",
+          "dataset_sha256": "379954a4ad2b735338bbf782db94c15bb8b8b55f97c8deeb8fe52465619aa252",
+          "messages_sha256": "df66969cf1d9319f57e6665c176f58531ebd84c84abd0f2da6e333937b21a5f6",
+          "id_text_map_sha256": "00256548c82dd730e68322ffccc8a0365d4eae598de341cd9ae11910a09c8a9f",
+          "previous_v3_dataset_sha256": "1613dfab87e0e0d150a2c1815cd32243b89c3b42b22e259dae5c25cc0ca9dad5",
+          "contamination_gate_status": "PASSED",
+          "contamination_report_sha256": "4ccd1b98ea289a5e3e323b914d8c227c4172fcdaeba86c7ed50f8e6eaa62665f",
+          "previous_v3_contamination_report_sha256": "2f24ca48eb9ffdae8bde2bdc705e133451bda04adf3e6e9fba64c089bbfd4ce6",
+          "rows": 1200,
+          "new_rows": 543,
+          "replay_rows": 657,
+          "supervised_tokens": 1193371,
+          "steps": 150
+        },
+        "serialized_model_safetensors_bytes_expected": 5914469108,
+        "serialized_model_safetensors_bytes": 5914469108,
+        "serialized_model_safetensors_sha256": "3c62e9581117d535306634137d3a954044b2cd2c58b53cc48b35ddbb698f9372",
+        "served_decoder_linear_sha256": "9533635febadf4dec5824f66a7a5de1d701c5c80eb1eb5463d6734a4cf0fb590",
+        "decoder_master_sha256": "2b8021988f065a788e46db3c15b0c85b834da9c850aba138c431f9cd87d00d71",
+        "final_step": 75,
+        "stopped_by_gate": true,
+        "private_packed_repo": "johannn05/edgethink-g1-cur1-packed",
+        "gate_verdict": "NOT_QUALIFIED",
+        "gate_summary": "Stopped at step 75 by pre-registered held-out loss gate (0.3859->0.4250); Stage D frozen 710 seed-0 scored dev_math strict 64/150 (42.67%, -14.00 pp vs H3-QAT-4), relaxed 65/150 (43.33%), MMLU-Pro 140/240 (58.33%, -4.17 pp; STEM -8.93 pp), IFEval 127/160 (79.38%), BFCL 142/160 (88.75%); 0/3 positive paths, 3 retention floor failures. Stage E skipped per stop rule. Outcome A (H3-QAT-4) confirmed as flagship.",
+        "public_hf_repo": "NOT_PUBLISHED_FAILED_GATE"
+      },
+      "completed_campaign": {
+        "actual_hf_cost_usd": 2.7825,
+        "authorized_hf_cap_usd": 6.25,
+        "stages_run": {
+          "stage_a_incumbent_val160_v2": {"job_id": "6b18343b126924c4c850be07", "seconds": 433, "cost_usd": 0.3308, "score": "73/160 (45.625%)"},
+          "stage_b_g1_v4_train": {"job_id": "6b1836646c8590431151bcbc", "seconds": 1097, "cost_usd": 1.5236, "final_step": 75, "stopped_by_gate": true},
+          "stage_cd_g1_deploy_seed0": {"job_id": "6b183b656c8590431151d222", "seconds": 1215, "cost_usd": 0.9281, "verdict": "NOT_QUALIFIED"},
+          "stage_e_g1_val160_v2": {"status": "SKIPPED_PER_STAGE_D_FAIL_STOP_RULE", "cost_usd": 0.0}
+        }
+      },
+      "pending_mandatory_evaluations": [
+        {
+          "name": "Authorized G1 v4 Campaign (Stages A-E): Incumbent val160_v2 + G1 v4 train + G1 deploy/seed0/private-pack + G1 val160_v2",
+          "estimated_cost_usd": 4.01,
+          "worst_case_usd": 6.21,
+          "authorized_cap_usd": 6.25,
+          "funding_source": "HF development balance ($14.57; paused pending owner sealed check on v4)"
+        },
+        {
+          "name": "Proposal 2 (conditional, separate authorization): G1 frozen 710 seeds 1-2 (+ optional val160_v2 seeds 1-2)",
+          "estimated_cost_usd": 1.18,
+          "worst_case_usd": 2.24,
+          "funding_source": "HF development balance"
+        },
+        {
+          "name": "Proposal 3 (conditional after owner G0 v4 scoped check, separate authorization): Matched G0 v4 train + deploy + val160_v2",
+          "estimated_cost_usd": 3.52,
+          "worst_case_usd": 5.57,
+          "modal_copy_usd": 0.25,
+          "funding_source": "HF development balance + Modal dev"
+        },
+        {
+          "name": "Sealed final math evaluation (MATH-500 + AIME 2024-2026) comparing G1 flagship, H3-QAT-4, Google W4 QAT, Stock BF16",
+          "estimated_cost_usd": 5.5,
+          "funding_source": "HF final-validation allocation ($16 reserved)"
+        }
+      ]
+    }
+  },
+  "baselines": [
+    {
+      "name": "Stock BF16",
+      "repo_id": "google/gemma-4-E4B-it",
+      "revision": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c",
+      "serialized_bytes": 15882477500,
+      "frozen_710_3seed_status": "COMPLETE (logs/23f/three_seed_baselines.json)"
+    },
+    {
+      "name": "Google Official W4 QAT (W4A16 Marlin)",
+      "repo_id": "google/gemma-4-E4B-it-qat-w4a16-ct",
+      "revision": "6cd26aaa2357fb2bad8c51699a7558a4d1a965bb",
+      "serialized_bytes": 11513861828,
+      "vllm_model_loading_gib": 11.08,
+      "frozen_710_3seed_status": "COMPLETE (logs/23f/three_seed_baselines.json)"
+    },
+    {
+      "name": "W4-4 (Conventional W4 g=64 + INT4 PLE)",
+      "decoder_master_bucket_uri": "hf://buckets/johannn05/edgethink-runs/conv_w4_23/train/decoder_master.safetensors",
+      "decoder_master_modal_uri": "edgethink-runs:/masters/conv_w4_23/decoder_master.safetensors",
+      "decoder_master_sha256": "acb4226fb2416cbc4b5748367d495876765b3a37fb28c3cda50af6d7b18c9b55",
+      "packed_model_safetensors_sha256": "370075de98553c2ea266d3f24be615dfdbac8743d3db9c1331532e917b3c5559",
+      "served_decoder_sha256": "ef0cd7f83ebb8d39079aeac6f13f9ac845f2c4df0b630a5735b5a9044a5256ad",
+      "serialized_bytes": 6095091300,
+      "repack_command": "deploy_bench_22f.py pack --config conv_w4_marlin_ple_int4 (after conventional_w4_23.overlay_source onto stock BF16)",
+      "frozen_710_3seed_status": "COMPLETE (logs/23e/three_seed_contrasts.json)"
+    },
+    {
+      "name": "H3-Affine-4 (Pre-Wave-D PTQ Affine W3 + W4 + INT4 PLE)",
+      "serialized_bytes": 5914469108,
+      "frozen_710_3seed_status": "COMPLETE (logs/23f/three_seed_baselines.json)"
+    },
+    {
+      "name": "H3-QAT-8 (INT8 PLE ablation)",
+      "serialized_bytes": 7323755252,
+      "frozen_710_3seed_status": "COMPLETE (logs/23e/three_seed_contrasts.json)"
+    },
+    {
+      "name": "Stock W4 PTQ (no QAT)",
+      "frozen_710_3seed_status": "COMPLETE (logs/23e/three_seed_contrasts.json)"
+    }
+  ],
+  "native_runtime": {
+    "trainer_image": "public.ecr.aws/whitecircle/halo:hopper-1.3.0",
+    "serving_image": "public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0",
+    "vllm_version": "0.32.0",
+    "compressed_tensors_version": "0.17.0",
+    "kernels": {
+      "gate_up_84_layers": "HummingLinearKernel (fixed-affine INT3 g=32)",
+      "attn_down_174_layers": "MarlinLinearKernel (symmetric INT4 g=64)",
+      "ple_embeddings": "INT4 per-channel packed (1,453,326,352 bytes serialized)"
+    },
+    "serve_flags_frozen_eval": {
+      "dtype": "bfloat16",
+      "max_model_len": 16384,
+      "max_num_batched_tokens": 16384,
+      "env": {"VLLM_ALLOW_INSECURE_SERIALIZATION": "1"}
+    }
+  },
+  "evaluation_suites": {
+    "frozen_710": {
+      "status": "COMPLETE for all baselines + H3-QAT-4 (3 seeds); PENDING for G1/G0",
+      "suites": {
+        "dev_math": {"n": 150, "source": "DeepScaleR deduplicated split (manifests/dataset_splits_sha256.json)", "split_source_sha256": "342d8b310e9fd33ab137732aa4b515795e7f7f950eda2a5ec6dfeff843cf6238", "retention_jsonl_sha256": "a466f89afd1a62aca343770324a7390edb707789c384df2b1062f462d834c4de", "thinking": true, "max_tokens": 6144},
+        "ifeval": {"n": 160, "split": "80 thinking-on, 80 thinking-off", "max_tokens": 2048},
+        "mmlu_pro_non_math": {"n": 240, "split": "STEM + non-STEM non-math", "max_tokens": 2048},
+        "bfcl": {"n": 160, "split": "tool-call + irrelevance + structural", "max_tokens": 2048}
+      },
+      "sampling": {"temperature": 1.0, "top_p": 0.95, "top_k": 64, "seeds": [0, 1, 2]},
+      "grading": {
+        "dev_math_strict": "exact boxed extraction + locked SymPy equivalence via evaluation/parsing.py + evaluation/general_retention.py (primary metric)",
+        "dev_math_relaxed": "last-number / conclusion fallback when \\boxed{} absent (diagnostic alongside boxed_valid rate)",
+        "efficiency": "tokens_per_correct_relaxed (pooled = total_math_tokens / total_relaxed_correct) and A@1024/2048/4096"
+      }
+    },
+    "validation_160_v2": {
+      "status": "INCUMBENT_COMPLETE (73/160 = 45.625%; math 24/80, stem 49/80); G1_SKIPPED_AFTER_STAGE_D_FAIL",
+      "n": 160,
+      "composition": {"math": 80, "chemistry": 41, "physics": 35, "engineering": 4},
+      "sampling": {"temperature": 1.0, "top_p": 0.95, "top_k": 64, "seeds": "9300000..9300159"},
+      "grading": "scripts/edgethink/wave_g_verify.py::verify_answer_v2 (unit- and precision-aware)"
+    },
+    "sealed_final_math": {
+      "status": "PENDING_FINAL_VALIDATION_AFTER_FREEZE (owner-only execution; NEVER inspected by agents)",
+      "suites": {
+        "MATH-500": {"n": 500, "repo_id": "HuggingFaceH4/MATH-500", "revision": "6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be", "sha256": "35dc41080a3680858b27fa7e0533d2d547825316fc5dafe5d316f4ccc5a06132"},
+        "AIME-2024": {"n": 30, "repo_id": "HuggingFaceH4/aime_2024", "revision": "2fe88a2f1091d5048c0f36abc874fb997b3dd99a", "sha256": "26139847601a5037c237d5928b195e7260ca8074cf4f264b794af42847f79ccf"},
+        "AIME-2025": {"n": 30, "repo_id": "MathArena/aime_2025", "revision": "c94da77eb22bbd6439e62a323bec18493a421302", "sha256": "9f9066ff48ad2e31f9bf1b1ac6d5e80693195f987985f2859f89dd25ffa51c2d"},
+        "AIME-2026": {"n": 30, "repo_id": "MathArena/aime_2026", "revision": "d61f486805306e6e6b5913504c07763a99e1b112", "sha256": "ae72853349a46c5f08666feb42db2d09fb4ac4fd4768c726b29702df21c7768e"}
+      },
+      "seeds": [0, 1, 2],
+      "grading": "strict boxed + relaxed diagnostic; exact parity with dev_math grader"
+    }
+  },
+  "statistical_procedures": {
+    "paired_bootstrap": {
+      "resamples": 10000,
+      "cluster_unit": "prompt (paired across arms over identical 3 seeds)",
+      "ci_level": 0.95,
+      "multiple_testing_correction": "Holm-Bonferroni step-down across pre-registered primary 12-test family (3 contrasts x 4 primary suites: dev_math_strict, ifeval, mmlu_pro_non_math, bfcl_tool_use)",
+      "reporting_rule": "Explicitly distinguish Holm-surviving contrasts (p_holm < 0.05) from unadjusted CIs and descriptive point differences."
+    }
+  },
+  "serving_workloads": {
+    "plain_throughput": {
+      "requests_sha256": "f504398d51349d1670d96d7dfef84825a9c3b1596381ca23c72acc3ddacd6c2f",
+      "prompts": 64,
+      "concurrencies": [1, 32],
+      "repeats": 3,
+      "hardware": "HF RTX PRO 6000 (96 GB)"
+    },
+    "constrained_memory_comparison": {
+      "status": "COMPLETE_PROXY_PAIR (H3-QAT-4 vs Google Official W4 QAT on 96 GB RTX PRO 6000 at 12 GiB & 8 GiB allocation caps; logs/23f/p03_constrained_memory_comparison.json)",
+      "targets": ["H3-QAT-4 (COMPLETED both tiers: 5.08 GiB / 1.10 GiB KV cache)", "Google W4 QAT (OOM_STARTUP both tiers: 11.08 GiB weights, 13,641 MiB peak, 0 KV cache)"],
+      "caveat": "Allocation-constrained via vLLM gpu_memory_utilization on 96 GB card; never claimed as physical 8 GB or 12 GB consumer GPU proof (H3-QAT-4 transient load peak was 12,777 / 8,703 MiB)."
+    }
+  },
+  "competition_submission_commands": {
+    "compliance_notes": [
+      "Per AGENTS.md: reproduce_eval.py runs from a clean checkout of the submission branch on public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0 on one GPU, calls scripts via python3, requires no private tokens for public ungated models/datasets (--anonymous with empty HF_HOME), uploads nothing, passes --report_to=none, installs nothing, and writes outputs strictly outside the repository tree (/tmp/edgethink_eval_out).",
+      "Note on base_commit: scripts/edgethink/reproduce_eval.py lives on the submission branch (not base_commit e4048dd7...); for ft-gemma post-training tracks, finetune.eval_command scores both base and trained models from the submission checkout. Distinguish true anonymous reproduction (google/gemma-4-E4B-it@4ecc2ba6 observed non-gated apache-2.0) from upstream-gated models requiring legitimate license acceptance.",
+      "Before setting final_review=true, replace placeholder repo/revision pins with finalized public HF repos and verify from a fresh clone."
+    ],
+    "run_command_template": "python3 scripts/edgethink/reproduce_eval.py --base-model google/gemma-4-E4B-it --base-revision 4ecc2ba63bcac23ba4a767fc87025b1450f84c9c --trained-model <PUBLIC_FLAGSHIP_REPO> --trained-revision <PUBLIC_MODEL_REV> --eval-dataset <PUBLIC_DATASET_REPO> --eval-dataset-file eval/dev_math.jsonl --eval-dataset-revision <PUBLIC_DATASET_REV> --max-num-batched-tokens 16384 --anonymous --out-dir /tmp/edgethink_eval_out --seed 0 --report_to=none",
+    "finetune_eval_command_template": "python3 scripts/edgethink/reproduce_eval.py --model <PUBLIC_FLAGSHIP_REPO> --revision <PUBLIC_MODEL_REV> --eval-dataset <PUBLIC_DATASET_REPO> --eval-dataset-file eval/dev_math.jsonl --eval-dataset-revision <PUBLIC_DATASET_REV> --max-num-batched-tokens 16384 --anonymous --out-dir /tmp/edgethink_eval_out --seed 0 --report_to=none",
+    "note_on_reproduce_script": "Verify run.command from a fresh clone with empty HF_HOME and unset HF_TOKEN inside public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0 before flipping final_review=true."
+  }
+}

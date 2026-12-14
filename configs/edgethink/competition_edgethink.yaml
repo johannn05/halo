@@ -1,0 +1,142 @@
+# Gemma EdgeThink: competition sprint configuration (Dec 1-10, 2026).
+#
+# A dated amendment layered beside the confirmatory protocol. It does not
+# change configs/protocol.yaml or configs/pilot.yaml; everything not restated
+# here (model, quantizer, sampling contract, stop tokens, parser, grader,
+# decode-time penalty spec) is inherited from them unchanged.
+# Narrative: docs/COMPETITION_AMENDMENT_EDGETHINK.md.
+
+amendment_version: "1.0"
+amendment_date: "2026-11-30"
+project_name: "gemma-edgethink"
+parent_project: "where-the-bits-go"
+confirmatory_protocol_version: "3.2"
+confirmatory_protocol_commit: "7af5d7d"
+inherits: ["configs/protocol.yaml", "configs/pilot.yaml"]
+
+scope:
+  sprint_window: ["2026-12-01", "2026-12-10"]
+  confirmatory_window: ["2026-12-11", "2026-12-28"]
+  sprint_claims: "competition_engineering_result"
+  confirmatory_claims: "pre_registered_matched_budget_comparison"
+  dev_selected_or_extra_compute_stages_are_causal_evidence: false
+
+competition:
+  primary_track: "Google DeepMind: Best Gemma Post-Train"
+  secondary_track: "Hugging Face: Best Post-Train"
+  conditional_tracks:
+    - name: "Best Use of Modal"
+      condition: "only_if_granted_credits_run_natively_on_modal"
+    - name: "Best Use of Baseten"
+      condition: "only_if_granted_credits_run_natively_on_baseten"
+  required_training_path: "halo_minimal_patch"      # Terms section 4.2; re-confirm against the Track Rules on Day 1
+  halo_commit: "99d71e5"
+  standalone_loop_allowed_for_competition: false
+
+distortion_sampling:
+  label: "quantization_distortion_proxy"
+  score: "mean_over_active_tokens_of_per_token_divergence"   # S_i = (1 / T_i) * sum_t D_t
+  per_token_divergence: "top64_teacher_renormalized_forward_kl_bf16_vs_w3_ptq"
+  prefixes: "cached_bf16_teacher_traces_train_math"
+  forward_passes_per_trace: 1
+  is_confirmed_rollout_failure: false
+  high_fraction: 0.5
+  uniform_fraction: 0.5
+  high_quantile: 0.5
+
+distillation_policy:
+  warm_start: "shared_qad_warmstart"
+  level_1: "commit_directly_to_vanilla_opd"
+  level_2_plus: "dev_only_opd_vs_eopd_successive_halving_then_commit_to_dev_winner"
+  pilot:
+    arms: ["vanilla_opd", "published_eopd"]
+    equal_budget_same_seed_same_warm_start: true
+    budget_per_arm: "locked_at_gate_4"
+    selection_split: "dev_math"
+    selection_metric: "dev_math_accuracy"
+    tie_break: ["lower_dev_math_tokens_per_correct", "vanilla_opd"]
+    tie_margin_pp: 1.0
+    archive_both_pilot_checkpoints: true
+    archive_full_training_states: true
+  main_budget_is_matched_compute_comparison: false
+
+efficiency_reward:
+  kind: "stateless_correctness_gated_excess_length_hinge"
+  lam: 0.25
+  c_max: 2.0
+  budget_tokens: 2048
+  require_thinking_compliance: true
+  correct_reward_range: [0.50, 1.00]
+  incorrect_or_malformed_reward: 0.0
+  adaptive_primal_dual: false          # LACONIC-inspired shape, fixed coefficient
+
+grpo:
+  arms:
+    control: "correctness_only_grpo"
+    flagship: "efficiency_aware_grpo"
+  identical_across_arms: true
+  scale_rewards: "batch"
+  scale_rewards_std_floor: 0.05
+  std_eps: 1.0e-4
+  drop_degenerate_groups: true
+  degenerate_spread: 1.0e-6
+  use_maxrl: false
+  use_rlrr: false
+  min_num_generations: 4
+  remove_unused_columns: false
+  reward_callable: "objectives.make_trl_efficiency_reward_fn"
+  control_reward_callable: "objectives.make_trl_correctness_only_reward_fn"
+  token_length_source: "completion_ids"
+  grader: "evaluation.answers_match"
+  halo_builtin_accuracy_reward_allowed: false
+
+day5_readiness_gate:
+  date: "2026-12-05"
+  checkpoint: "recovered_distillation_checkpoint"
+  rollouts_per_prompt: "num_generations"
+  prompt_slice: "locked_at_gate_4"
+  max_all_wrong_group_frac: 0.60
+  min_nonzero_shaped_advantage_group_frac: 0.25
+  min_valid_format_rate: 0.75          # amended 2026-12-04 (amendment section 10); pre-registered 0.85
+  on_pass: "launch_grpo"
+  on_fail: "continue_distillation_or_adjust_prompts"
+
+evaluation:
+  benchmark: "MATH-500"
+  samples_per_problem:
+    efficiency_aware_grpo: 8
+    correctness_only_grpo: 8
+    bf16_teacher: 4
+    official_gemma_w4_qat: 4
+    w3_ptq: 4
+    recovered_distillation: 4
+    w3_lotfi_penalty: [2, 4]
+    shared_qad_warmstart: 2
+  pass_at_8_requires_n: 8
+  budget_frontier:
+    budgets: [512, 1024, 2048, 4096, 8192]
+    metric_label: "correct_completion_within_token_budget"
+    disclosure: "derived from archived natural completions; not budget-prompted generation"
+  efficiency_claim_scope: "token_efficiency_only"
+
+compute_tiers:
+  level_1:
+    gpu_hours: [50, 100]
+    distillation: "vanilla_opd"
+  level_2:
+    gpu_hours: [100, 200]
+    distillation: "opd_vs_eopd_pilot_then_winner"
+  level_3:
+    gpu_hours: [200, 400]
+    open_ended_above: true
+    distillation: "opd_vs_eopd_pilot_then_winner"
+  tier_locked_at: "gate_4"
+  lock_into: "configs/locked_run.yaml"
+
+schedule:
+  gates_1_to_4: ["2026-12-01", "2026-12-02"]
+  shared_qad_warm_start: "2026-12-03"
+  day5_readiness_gate: "2026-12-05"
+  checkpoint_freeze_date: "2026-12-06"
+  evaluation_and_reproduction: ["2026-12-07", "2026-12-09"]
+  submission_deadline_pst: "2026-12-10T09:00:00-08:00"   # confirm against the Track Rules on Day 1

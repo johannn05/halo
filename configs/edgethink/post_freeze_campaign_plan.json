@@ -1,0 +1,25 @@
+{
+  "schema": "edgethink.post_freeze_campaign_plan.v1",
+  "status": "PLAN_AND_RECONCILIATION_ONLY_NOTHING_LAUNCHED",
+  "balances_as_of_2026_12_08": {
+    "hf_dev_usd": 14.57,
+    "hf_protected_reserve_usd": 20.0,
+    "hf_final_validation_allocation_usd": 16.0,
+    "modal_dev_usd": 8.81,
+    "modal_protected_reserve_usd": 30.0,
+    "modal_final_validation_allocation_usd": 9.0,
+    "baseten_model_apis_usd": 99.44,
+    "baseten_sandboxes_usd": 100.0,
+    "personal_funds_authorized_usd": 0.0,
+    "personal_funds_reserve_usd": 30.0
+  },
+  "priority_order": [
+    {"priority": 1, "name": "Mandatory Final Flagship Validation (Sealed MATH-500 + AIME 2024-2026)", "pool": "final_validation_allocation", "hf_usd_range": [4.5, 5.5], "modal_usd_range": [0.0, 0.97], "deferrable": false},
+    {"priority": 2, "name": "Reproducibility, Release & Submission Package", "pool": "hf_dev", "hf_usd_range": [0.0, 0.45], "modal_usd_range": [0.0, 0.0], "deferrable": false},
+    {"priority": 3, "name": "Verified Solver Evaluation (Bounded Tools + Baseten Sandboxes)", "pool": "hf_dev_and_baseten_sandboxes", "hf_usd_range": [0.53, 3.78], "baseten_sandbox_usd_range": [0.02, 0.27], "deferrable": true},
+    {"priority": 4, "name": "Predictive Information Compression (Tracks A, B, C)", "pool": "hf_dev", "hf_usd_range": [1.4, 1.68], "deferrable": true},
+    {"priority": 5, "name": "Reasoning-Budget Closure (Smoke + Seed-0 Cutoff vs Closure)", "pool": "hf_dev", "hf_usd_range": [0.4, 2.92], "deferrable": true},
+    {"priority": 6, "name": "Constrained-Memory Serving Comparison (5 Models, 16/12/8 GiB)", "pool": "hf_dev", "hf_usd_range": [1.45, 1.45], "deferrable": true},
+    {"priority": 7, "name": "Conditional CPDI (Protocol A / Protocol B)", "pool": "DEFERRED", "protocol_a_usd": [13.05, 15.48], "protocol_b_usd": [13.41, 19.61], "combined_ab_usd": [22.44, 30.26], "verdict": "DEFER_UNLESS_EXPLICIT_PERSONAL_FUNDS_AFTER_P1_P2"}
+  ]
+}

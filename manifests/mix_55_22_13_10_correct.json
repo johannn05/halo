@@ -1,0 +1,243 @@
+{
+  "format_version": 1,
+  "name": "mix_55_22_13_10_correct",
+  "builder": [
+    "scripts/edgethink/correct_math_mix.py"
+  ],
+  "source_mix": "mix_75_25_v4",
+  "what": "rows of the source mix, each once: at most one row per prompt and per math problem, math rows the grader accepted only, no row over max_length; the source's held-out rows are the test split",
+  "seed": 20261208,
+  "shares": {
+    "math": 0.55,
+    "general_qa": 0.22,
+    "instruction_following": 0.13,
+    "tool_calling": 0.1
+  },
+  "share_tolerance": 0.01,
+  "thinking_split_categories": [
+    "general_qa",
+    "instruction_following"
+  ],
+  "rows": 7785,
+  "supervised_tokens": 7824869,
+  "rendered_tokens": 9030139,
+  "binding_stratum": [
+    "general_qa",
+    "on"
+  ],
+  "target_supervised_tokens": 7826027.2727272725,
+  "largest_share_error": 9.804381389644234e-05,
+  "largest_thinking_error": 0.0002969714721415828,
+  "categories": {
+    "math": {
+      "target_share": 0.55,
+      "thinking_split": false,
+      "eligible_rows": 3092,
+      "eligible_supervised_tokens": 8820497,
+      "rows": 1514,
+      "supervised_tokens": 4304211,
+      "share_of_supervised_tokens": 0.550068122546205,
+      "rendered_tokens": 4449461,
+      "thinking": {
+        "on": {
+          "rows": 1514,
+          "supervised_tokens": 4304211,
+          "share_of_the_category": 1.0
+        },
+        "off": {
+          "rows": 0,
+          "supervised_tokens": 0,
+          "share_of_the_category": 0.0
+        }
+      }
+    },
+    "instruction_following": {
+      "target_share": 0.13,
+      "thinking_split": true,
+      "eligible_rows": 3973,
+      "eligible_supervised_tokens": 2166466,
+      "rows": 1889,
+      "supervised_tokens": 1017355,
+      "share_of_supervised_tokens": 0.13001559514926064,
+      "rendered_tokens": 1150911,
+      "thinking": {
+        "on": {
+          "rows": 605,
+          "supervised_tokens": 508663,
+          "share_of_the_category": 0.4999857473546599
+        },
+        "off": {
+          "rows": 1284,
+          "supervised_tokens": 508692,
+          "share_of_the_category": 0.5000142526453402
+        }
+      }
+    },
+    "general_qa": {
+      "target_share": 0.22,
+      "thinking_split": true,
+      "eligible_rows": 1604,
+      "eligible_supervised_tokens": 1722765,
+      "rows": 1603,
+      "supervised_tokens": 1720704,
+      "share_of_supervised_tokens": 0.21990195618610356,
+      "rendered_tokens": 2017435,
+      "thinking": {
+        "on": {
+          "rows": 611,
+          "supervised_tokens": 860863,
+          "share_of_the_category": 0.5002969714721416
+        },
+        "off": {
+          "rows": 992,
+          "supervised_tokens": 859841,
+          "share_of_the_category": 0.49970302852785836
+        }
+      }
+    },
+    "tool_calling": {
+      "target_share": 0.1,
+      "thinking_split": false,
+      "eligible_rows": 3459,
+      "eligible_supervised_tokens": 974974,
+      "rows": 2779,
+      "supervised_tokens": 782599,
+      "share_of_supervised_tokens": 0.10001432611843086,
+      "rendered_tokens": 1412332,
+      "thinking": {
+        "on": {
+          "rows": 2779,
+          "supervised_tokens": 782599,
+          "share_of_the_category": 1.0
+        },
+        "off": {
+          "rows": 0,
+          "supervised_tokens": 0,
+          "share_of_the_category": 0.0
+        }
+      }
+    }
+  },
+  "math": {
+    "rows_in_the_source": 5395,
+    "eligible_rows": 5378,
+    "eligible_rows_teacher_correct": 3092,
+    "chosen_rows_teacher_correct": 1514,
+    "chosen_rows_not_teacher_correct": 0
+  },
+  "refused_candidates": {
+    "math": {
+      "over_max_length": 17,
+      "held_out": 0,
+      "repeated_copy": 0,
+      "repeated_prompt": 0
+    },
+    "instruction_following": {
+      "over_max_length": 0,
+      "held_out": 0,
+      "repeated_copy": 0,
+      "repeated_prompt": 0
+    },
+    "general_qa": {
+      "over_max_length": 0,
+      "held_out": 0,
+      "repeated_copy": 0,
+      "repeated_prompt": 0
+    },
+    "tool_calling": {
+      "over_max_length": 0,
+      "held_out": 0,
+      "repeated_copy": 1991,
+      "repeated_prompt": 2
+    }
+  },
+  "duplicates": {
+    "ids_met_twice": 0,
+    "prompts_met_twice": 0,
+    "math_problems_met_twice": 0
+  },
+  "held_out": {
+    "file": "heldout.jsonl",
+    "rows": 137,
+    "by_category": {
+      "instruction_following": 35,
+      "tool_calling": 39,
+      "math": 53,
+      "general_qa": 10
+    },
+    "sha256": "9b6e1299c94b90bc6501363553eb7a4a7454c17cd9b07903f0d2227cc936ef5c",
+    "identical_to_the_source_file": true,
+    "ids_prompts_or_math_problems_among_the_training_rows": 0
+  },
+  "evaluation_prompts_checked": {
+    "file": "requests.jsonl",
+    "prompts": 710,
+    "rows": 7785,
+    "found_in_an_evaluation_prompt": 0,
+    "too_short_to_check": 912,
+    "inherited_from_the_source": {
+      "MATH-500": 500,
+      "AIME-2024-2026": 90,
+      "dev_math": 150,
+      "ifeval_frozen_160": 160,
+      "mmlu_pro_non_math_frozen_240": 240,
+      "bfcl_frozen_160": 160
+    }
+  },
+  "training": {
+    "max_length": 8192,
+    "per_device_train_batch_size": 4,
+    "gradient_accumulation_steps": 2,
+    "rows_per_optimizer_step": 8,
+    "rows_over_max_length": 0,
+    "optimizer_steps_one_epoch": 974
+  },
+  "train_ids_sha256": "b2674099ac7fe1583abdac7ccf3713b0ec97a403c74141bb425714e03b2acda7",
+  "files": [
+    {
+      "file": "mix.jsonl",
+      "rows": 7785,
+      "bytes": 35125689,
+      "sha256": "2ab9cb959b12262e16dd814656540160f52e8787b0cd5a5d2e5cba537ec61b0a"
+    },
+    {
+      "file": "row_stats.jsonl",
+      "rows": 7785,
+      "bytes": 1464966,
+      "sha256": "727336a4aacdbb66c0e86ca9da7574321ed3694ab452ff5c4fd9add35b9de033"
+    },
+    {
+      "file": "heldout.jsonl",
+      "rows": 137,
+      "bytes": 705468,
+      "sha256": "9b6e1299c94b90bc6501363553eb7a4a7454c17cd9b07903f0d2227cc936ef5c"
+    }
+  ],
+  "dataset": {
+    "dir": "dataset",
+    "splits": {
+      "train": 7785,
+      "test": 137
+    },
+    "columns": [
+      "id",
+      "category",
+      "source",
+      "messages",
+      "tools"
+    ],
+    "bytes": 33950981,
+    "files": [
+      {
+        "file": "test/data-00000-of-00001.arrow",
+        "bytes": 664304,
+        "sha256": "45e77b201d451f79f4585741acd43ec9cb73fffbdd4b6cc906ab85fa71828cab"
+      },
+      {
+        "file": "train/data-00000-of-00001.arrow",
+        "bytes": 33285176,
+        "sha256": "78df3a17526a2cf2d3c7d35da5299174f20e0ca4272fddf61754f429480985a5"
+      }
+    ]
+  }
+}

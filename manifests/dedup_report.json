@@ -1,0 +1,628 @@
+{
+  "disclosure": "deduplicated under specified matching procedures",
+  "procedure": {
+    "order": [
+      "exact",
+      "normalized",
+      "fuzzy_13gram"
+    ],
+    "ngram_size": 13,
+    "min_ngram_overlap": 1,
+    "normalization": "lowercase; drop $ \\( \\) \\[ \\] \\left \\right; collapse whitespace; strip outer punctuation",
+    "max_keep": 2650
+  },
+  "num_candidates": 40309,
+  "num_kept": 2650,
+  "num_removed": 80,
+  "num_not_considered_after_max_keep": 37579,
+  "benchmarks": {
+    "MATH-500": {
+      "num_prompts": 500,
+      "exact": 0,
+      "normalized": 1,
+      "fuzzy_13gram": 6,
+      "total": 7
+    },
+    "AIME-2024-2026": {
+      "num_prompts": 90,
+      "exact": 0,
+      "normalized": 0,
+      "fuzzy_13gram": 8,
+      "total": 8
+    }
+  },
+  "internal_duplicates": {
+    "exact": 7,
+    "normalized": 3,
+    "fuzzy_13gram": 55,
+    "total": 65
+  },
+  "removed": [
+    {
+      "index": 141,
+      "matched": "AIME-2024-2026",
+      "match_type": "fuzzy_13gram",
+      "source_index": 6710
+    },
+    {
+      "index": 183,
+      "matched": "AIME-2024-2026",
+      "match_type": "fuzzy_13gram",
+      "source_index": 35104
+    },
+    {
+      "index": 204,
+      "matched": "internal",
+      "match_type": "fuzzy_13gram",
+      "source_index": 24163
+    },
+    {
+      "index": 246,
+      "matched": "internal",
+      "match_type": "fuzzy_13gram",
+      "source_index": 23216
+    },
+    {
+      "index": 289,
+      "matched": "internal",
+      "match_type": "fuzzy_13gram",
+      "source_index": 33083
+    },
+    {
+      "index": 358,
+      "matched": "MATH-500",
+      "match_type": "fuzzy_13gram",
+      "source_index": 39877
+    },
+    {
+      "index": 541,
+      "matched": "internal",
+      "match_type": "fuzzy_13gram",
+      "source_index": 15543
+    },
+    {
+      "index": 655,
+      "matched": "MATH-500",
+      "match_type": "fuzzy_13gram",
+      "source_index": 19545
+    },
+    {
+      "index": 682,
+      "matched": "internal",
+      "match_type": "exact",
+      "source_index": 28188
+    },
+    {
+      "index": 712,
+      "matched": "internal",
+      "match_type": "fuzzy_13gram",
+      "source_index": 16764
+    },
+    {
+      "index": 800,
+      "matched": "internal",
+      "match_type": "fuzzy_13gram",
+      "source_index": 27048
+    },
+    {
+      "index": 810,
+      "matched": "internal",
+      "match_type": "fuzzy_13gram",
+      "source_index": 30476
+    },
+    {
+      "index": 811,
+      "matched": "internal",
+      "match_type": "fuzzy_13gram",
+      "source_index": 29904
+    },
+    {
+      "index": 915,
+      "matched": "internal",
+      "match_type": "fuzzy_13gram",
+      "source_index": 21570
+    },
+    {
+      "index": 962,
+      "matched": "internal",
+      "match_type": "fuzzy_13gram",
+      "source_index": 32543
+    },
+    {
+      "index": 1012,
+      "matched": "AIME-2024-2026",
+      "match_type": "fuzzy_13gram",
+      "source_index": 31384
+    },
+    {
+      "index": 1031,
+      "matched": "internal",
+      "match_type": "fuzzy_13gram",
+      "source_index": 14602
+    },
+    {
+      "index": 1038,
+      "matched": "internal",
+      "match_type": "fuzzy_13gram",
+      "source_index": 21448
+    },
+    {
+      "index": 1075,
+      "matched": "internal",
+      "match_type": "fuzzy_13gram",
+      "source_index": 16829
+    },
+    {
+      "index": 1078,
+      "matched": "internal",
+      "match_type": "fuzzy_13gram",
+      "source_index": 28177
+    },
+    {
+      "index": 1113,
+      "matched": "AIME-2024-2026",
+      "match_type": "fuzzy_13gram",
+      "source_index": 6712
+    },
+    {
+      "index": 1155,
+      "matched": "internal",
+      "match_type": "normalized",
+      "source_index": 7020
+    },
+    {
+      "index": 1218,
+      "matched": "internal",
+      "match_type": "fuzzy_13gram",
+      "source_index": 32460
+    },
+    {
+      "index": 1221,
+      "matched": "internal",
+      "match_type": "fuzzy_13gram",
+      "source_index": 12864
+    },
+    {
+      "index": 1251,
+      "matched": "internal",
+      "match_type": "fuzzy_13gram",
+      "source_index": 24191
+    },
+    {
+      "index": 1257,
+      "matched": "internal",
+      "match_type": "fuzzy_13gram",
+      "source_index": 22256
+    },
+    {
+      "index": 1261,
+      "matched": "internal",
+      "match_type": "fuzzy_13gram",
+      "source_index": 24295
+    },
+    {
+      "index": 1294,
+      "matched": "internal",
+      "match_type": "fuzzy_13gram",
+      "source_index": 14068
+    },
+    {
+      "index": 1319,
+      "matched": "internal",
+      "match_type": "fuzzy_13gram",
+      "source_index": 23534
+    },
+    {
+      "index": 1329,
+      "matched": "internal",
+      "match_type": "fuzzy_13gram",
+      "source_index": 19748
+    },
+    {
+      "index": 1385,
+      "matched": "internal",
+      "match_type": "fuzzy_13gram",
+      "source_index": 38337
+    },
+    {
+      "index": 1407,
+      "matched": "internal",
+      "match_type": "exact",
+      "source_index": 6906
+    },
+    {
+      "index": 1418,
+      "matched": "internal",
+      "match_type": "fuzzy_13gram",
+      "source_index": 22533
+    },
+    {
+      "index": 1488,
+      "matched": "internal",
+      "match_type": "fuzzy_13gram",
+      "source_index": 22121
+    },
+    {
+      "index": 1526,
+      "matched": "MATH-500",
+      "match_type": "fuzzy_13gram",
+      "source_index": 33250
+    },
+    {
+      "index": 1602,
+      "matched": "MATH-500",
+      "match_type": "fuzzy_13gram",
+      "source_index": 40048
+    },
+    {
+      "index": 1613,
+      "matched": "internal",
+      "match_type": "fuzzy_13gram",
+      "source_index": 14831
+    },
+    {
+      "index": 1616,
+      "matched": "internal",
+      "match_type": "fuzzy_13gram",
+      "source_index": 16311
+    },
+    {
+      "index": 1622,
+      "matched": "internal",
+      "match_type": "exact",
+      "source_index": 838
+    },
+    {
+      "index": 1640,
+      "matched": "internal",
+      "match_type": "fuzzy_13gram",
+      "source_index": 3321
+    },
+    {
+      "index": 1718,
+      "matched": "internal",
+      "match_type": "fuzzy_13gram",
+      "source_index": 28540
+    },
+    {
+      "index": 1768,
+      "matched": "internal",
+      "match_type": "fuzzy_13gram",
+      "source_index": 11
+    },
+    {
+      "index": 1855,
+      "matched": "internal",
+      "match_type": "exact",
+      "source_index": 21358
+    },
+    {
+      "index": 1875,
+      "matched": "internal",
+      "match_type": "normalized",
+      "source_index": 27128
+    },
+    {
+      "index": 1881,
+      "matched": "internal",
+      "match_type": "exact",
+      "source_index": 30889
+    },
+    {
+      "index": 1983,
+      "matched": "internal",
+      "match_type": "fuzzy_13gram",
+      "source_index": 16912
+    },
+    {
+      "index": 1995,
+      "matched": "MATH-500",
+      "match_type": "normalized",
+      "source_index": 7141
+    },
+    {
+      "index": 2014,
+      "matched": "internal",
+      "match_type": "fuzzy_13gram",
+      "source_index": 28637
+    },
+    {
+      "index": 2042,
+      "matched": "AIME-2024-2026",
+      "match_type": "fuzzy_13gram",
+      "source_index": 67
+    },
+    {
+      "index": 2075,
+      "matched": "internal",
+      "match_type": "fuzzy_13gram",
+      "source_index": 31138
+    },
+    {
+      "index": 2076,
+      "matched": "internal",
+      "match_type": "fuzzy_13gram",
+      "source_index": 10580
+    },
+    {
+      "index": 2105,
+      "matched": "internal",
+      "match_type": "fuzzy_13gram",
+      "source_index": 23405
+    },
+    {
+      "index": 2158,
+      "matched": "internal",
+      "match_type": "fuzzy_13gram",
+      "source_index": 31606
+    },
+    {
+      "index": 2163,
+      "matched": "internal",
+      "match_type": "fuzzy_13gram",
+      "source_index": 20618
+    },
+    {
+      "index": 2222,
+      "matched": "internal",
+      "match_type": "fuzzy_13gram",
+      "source_index": 39183
+    },
+    {
+      "index": 2241,
+      "matched": "internal",
+      "match_type": "exact",
+      "source_index": 25861
+    },
+    {
+      "index": 2248,
+      "matched": "internal",
+      "match_type": "normalized",
+      "source_index": 38150
+    },
+    {
+      "index": 2251,
+      "matched": "internal",
+      "match_type": "fuzzy_13gram",
+      "source_index": 31999
+    },
+    {
+      "index": 2261,
+      "matched": "internal",
+      "match_type": "fuzzy_13gram",
+      "source_index": 18148
+    },
+    {
+      "index": 2302,
+      "matched": "internal",
+      "match_type": "fuzzy_13gram",
+      "source_index": 19590
+    },
+    {
+      "index": 2318,
+      "matched": "internal",
+      "match_type": "fuzzy_13gram",
+      "source_index": 8137
+    },
+    {
+      "index": 2320,
+      "matched": "internal",
+      "match_type": "fuzzy_13gram",
+      "source_index": 38487
+    },
+    {
+      "index": 2361,
+      "matched": "internal",
+      "match_type": "fuzzy_13gram",
+      "source_index": 19420
+    },
+    {
+      "index": 2366,
+      "matched": "internal",
+      "match_type": "fuzzy_13gram",
+      "source_index": 23700
+    },
+    {
+      "index": 2382,
+      "matched": "internal",
+      "match_type": "fuzzy_13gram",
+      "source_index": 16930
+    },
+    {
+      "index": 2525,
+      "matched": "MATH-500",
+      "match_type": "fuzzy_13gram",
+      "source_index": 34296
+    },
+    {
+      "index": 2540,
+      "matched": "AIME-2024-2026",
+      "match_type": "fuzzy_13gram",
+      "source_index": 35999
+    },
+    {
+      "index": 2541,
+      "matched": "internal",
+      "match_type": "fuzzy_13gram",
+      "source_index": 19661
+    },
+    {
+      "index": 2542,
+      "matched": "MATH-500",
+      "match_type": "fuzzy_13gram",
+      "source_index": 34346
+    },
+    {
+      "index": 2565,
+      "matched": "internal",
+      "match_type": "fuzzy_13gram",
+      "source_index": 38162
+    },
+    {
+      "index": 2571,
+      "matched": "internal",
+      "match_type": "fuzzy_13gram",
+      "source_index": 38935
+    },
+    {
+      "index": 2581,
+      "matched": "internal",
+      "match_type": "fuzzy_13gram",
+      "source_index": 36452
+    },
+    {
+      "index": 2642,
+      "matched": "AIME-2024-2026",
+      "match_type": "fuzzy_13gram",
+      "source_index": 2390
+    },
+    {
+      "index": 2657,
+      "matched": "internal",
+      "match_type": "fuzzy_13gram",
+      "source_index": 8993
+    },
+    {
+      "index": 2671,
+      "matched": "internal",
+      "match_type": "exact",
+      "source_index": 26503
+    },
+    {
+      "index": 2672,
+      "matched": "internal",
+      "match_type": "fuzzy_13gram",
+      "source_index": 32185
+    },
+    {
+      "index": 2688,
+      "matched": "AIME-2024-2026",
+      "match_type": "fuzzy_13gram",
+      "source_index": 6683
+    },
+    {
+      "index": 2690,
+      "matched": "internal",
+      "match_type": "fuzzy_13gram",
+      "source_index": 27959
+    },
+    {
+      "index": 2696,
+      "matched": "internal",
+      "match_type": "fuzzy_13gram",
+      "source_index": 16670
+    },
+    {
+      "index": 2722,
+      "matched": "internal",
+      "match_type": "fuzzy_13gram",
+      "source_index": 24462
+    }
+  ],
+  "candidate_pool": {
+    "source": "deepscaler",
+    "num_rows": 40315,
+    "num_dropped_empty": 6,
+    "shuffle_seed": 20261128,
+    "target_survivors": 2650
+  },
+  "sealed_sources": {
+    "MATH-500": [
+      "math500"
+    ],
+    "AIME-2024-2026": [
+      "aime_2024",
+      "aime_2025",
+      "aime_2026"
+    ]
+  },
+  "split_checks": {
+    "dev_math_vs_sealed": {
+      "disclosure": "deduplicated under specified matching procedures",
+      "procedure": {
+        "order": [
+          "exact",
+          "normalized",
+          "fuzzy_13gram"
+        ],
+        "ngram_size": 13,
+        "min_ngram_overlap": 1,
+        "normalization": "lowercase; drop $ \\( \\) \\[ \\] \\left \\right; collapse whitespace; strip outer punctuation",
+        "max_keep": null
+      },
+      "num_candidates": 150,
+      "num_kept": 150,
+      "num_removed": 0,
+      "num_not_considered_after_max_keep": 0,
+      "benchmarks": {
+        "MATH-500": {
+          "num_prompts": 500,
+          "exact": 0,
+          "normalized": 0,
+          "fuzzy_13gram": 0,
+          "total": 0
+        },
+        "AIME-2024-2026": {
+          "num_prompts": 90,
+          "exact": 0,
+          "normalized": 0,
+          "fuzzy_13gram": 0,
+          "total": 0
+        }
+      },
+      "internal_duplicates": {
+        "exact": 0,
+        "normalized": 0,
+        "fuzzy_13gram": 0,
+        "total": 0
+      }
+    },
+    "train_math_vs_sealed_and_dev_math": {
+      "disclosure": "deduplicated under specified matching procedures",
+      "procedure": {
+        "order": [
+          "exact",
+          "normalized",
+          "fuzzy_13gram"
+        ],
+        "ngram_size": 13,
+        "min_ngram_overlap": 1,
+        "normalization": "lowercase; drop $ \\( \\) \\[ \\] \\left \\right; collapse whitespace; strip outer punctuation",
+        "max_keep": null
+      },
+      "num_candidates": 2500,
+      "num_kept": 2500,
+      "num_removed": 0,
+      "num_not_considered_after_max_keep": 0,
+      "benchmarks": {
+        "MATH-500": {
+          "num_prompts": 500,
+          "exact": 0,
+          "normalized": 0,
+          "fuzzy_13gram": 0,
+          "total": 0
+        },
+        "AIME-2024-2026": {
+          "num_prompts": 90,
+          "exact": 0,
+          "normalized": 0,
+          "fuzzy_13gram": 0,
+          "total": 0
+        },
+        "dev_math": {
+          "num_prompts": 150,
+          "exact": 0,
+          "normalized": 0,
+          "fuzzy_13gram": 0,
+          "total": 0
+        }
+      },
+      "internal_duplicates": {
+        "exact": 0,
+        "normalized": 0,
+        "fuzzy_13gram": 0,
+        "total": 0
+      }
+    }
+  }
+}

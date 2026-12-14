@@ -1,0 +1,82 @@
+# Permitted Day-1 hardware & dev_math calibration ranges (protocol v3.2).
+# Freeze selected values into configs/locked_run.yaml BEFORE main recovery runs.
+
+pilot_version: "3.2"
+
+hardware_profiling_required:
+  measure_peak_vram_table: true
+  measure_sync_cycle_breakdown: true
+  execution_mode: "synchronous_first"   # generate -> score -> update -> quantize -> sync -> reset_prefix_cache
+  full_step_vram_profile:
+    scope: "one_full_synchronous_cycle_at_planned_batch_geometry"
+    record_peak_allocated_gb: true
+    record_peak_reserved_gb: true
+    per_device: true
+    phases: ["rollout", "teacher_scoring", "student_forward_backward", "optimizer_step", "snap_and_sync"]
+
+# Run once on Day 1, on the assigned GPUs, before any main recovery arm.
+day1_compute_rebalancing_gate:
+  required_before: "main_recovery_arms"
+  measurements:
+    - "optimizer_step_seconds"
+    - "rollout_tokens_per_second"
+    - "sync_and_cache_reset_seconds_per_cycle"
+    - "full_step_peak_vram_allocated_gb"
+    - "full_step_peak_vram_reserved_gb"
+  planning_assumptions:
+    prompts_per_arm: 2000
+    tokens_per_rollout: 1536
+    gpus: 2
+    rollout_tokens_per_second: 1200
+    training_overhead_multiplier: 2.5
+    core_recovery_gpu_hours: 10.7
+    sealed_eval_gpu_hours: 18.5
+    sealed_eval_completions: 26000
+  budget:
+    reference_total_gpu_hours: 100.0
+    essential_gpu_hours: 57.2
+    reserve_gpu_hours: 42.8
+    reserve_fraction: 0.428
+  training_exposure_prompts_per_arm:
+    target: 2000
+    minimum_useful: 1000
+  rebalancing_rule:
+    - "draw_from_reserve_until_each_arm_reaches_target"
+    - "below_minimum_useful_fall_back_to_40_gpu_hour_contingency_tier"
+    - "never_reduce_n8_for_opd_and_eopd"
+    - "remove_reserve_items_in_reverse_priority_order"
+  apply_before_sealed_access: true
+  lock_into: "configs/locked_run.yaml"
+
+optimization_ranges:
+  optimizer: "AdamWBF16"
+  stochastic_rounding_generator: "per_device"
+  fsdp2_rank_seed_rule: "seed_plus_rank"
+  learning_rate: [5.0e-6, 1.0e-5, 2.0e-5]
+  adam_betas: [0.9, 0.95]
+  adam_eps: 1.0e-8
+  weight_decay: [0.0, 0.01]
+  lr_schedule: "cosine_with_linear_warmup"
+  warmup_ratio: 0.05
+  grad_clip_norm: 1.0
+  ppo_clip_eps: 0.2
+  ppo_epochs_per_rollout: [1, 2]
+  rollouts_per_prompt_opd: 1
+  rollout_batch_size_prompts: [16, 32, 64]
+  microbatch_size_per_gpu: [1, 2, 4]
+  logit_chunk_tokens: [256, 512]
+  max_generation_tokens: [2048, 3072, 4096]   # chosen from Day-1 dev_math loop-onset histogram
+  checkpoint_milestones_prompts: [500, 1000, 1500, 2000]
+  primary_seed: 42
+  secondary_seed_pair: 137
+  tuning_budget_rule: "identical_dev_only_pilot_budget_across_arms"
+
+lotfi_penalty_calibration:
+  marker_count: 50
+  logit_bias_grid: [-1.0, -2.0, -3.0, -5.0]
+  select_on: "dev_math_tokens_per_correct"
+  token_sets: ["verbatim_leading_space", "all_variants"]   # primary, then optional sensitivity check
+
+parity_test_calibration:
+  toy_cpu_softcap_for_saturation_test: 0.5   # avoids random-weight logits hiding missing tanh(z/30)*30
+  probe_batch_prompts: 8

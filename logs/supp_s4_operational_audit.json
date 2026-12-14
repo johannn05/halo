@@ -1,0 +1,232 @@
+{
+  "schema": "edgethink.supp_s4_operational_audit.v1",
+  "gold_accessed": false,
+  "cumulative_hf_usd_running": 4.4535,
+  "cumulative_hf_usd_total": 4.4681,
+  "hard_hf_cap_usd": 7.11,
+  "within_cap": true,
+  "models": {
+    "h3_qat_4": {
+      "hf_job": {
+        "job_id": "6b1b828d1d2c2e31c0b4b0db",
+        "name": "edgethink_s4_h3_qat_4",
+        "stage": "COMPLETED",
+        "failureCount": null,
+        "message": null,
+        "created_at": "2026-12-11T04:56:45.994000+00:00",
+        "started_at": "2026-12-11T04:56:52.653000+00:00",
+        "finished_at": "2026-12-11T05:24:56.192000+00:00",
+        "scheduling_secs": 6,
+        "running_secs": 1683.0,
+        "total_secs": 1690.0,
+        "settled_hf_usd_running": 1.2856,
+        "settled_hf_usd_total": 1.291
+      },
+      "digest_verified": true,
+      "meta": {
+        "schema": "edgethink.s4_advmath_run_meta.v1",
+        "model": "h3_qat_4",
+        "n_items": 200,
+        "k_pool": 5,
+        "max_tokens": 8192,
+        "cold_startup_seconds": 178.06,
+        "timing": {
+          "actual_batch_wall_seconds": 1475.458,
+          "summed_request_service_seconds_not_gpu_alloc": 42974.706,
+          "effective_concurrency_ratio": 29.13,
+          "total_generated_tokens_k5_pool": 4657837,
+          "total_prefill_tokens_k5_pool": 113750,
+          "effective_gen_tok_per_s": 3156.9,
+          "measured_batch_gpu_usd": 1.12709,
+          "accounting_invariant": "measured_batch_gpu_usd uses actual_batch_wall_seconds; summed_request_service_seconds_not_gpu_alloc is reported separately and NEVER multiplied by GPU hourly rate."
+        },
+        "digest_verification": {
+          "arm_id": "h3_qat_4",
+          "checkpoint_dir": "/tmp/hf/hub/models--johannn05--edgethink-h3-qat-4-fallback/snapshots/efeda5974ca1189180f07943d4ba3b6d3d1e69eb",
+          "model_safetensors_bytes": 5914469108,
+          "model_safetensors_sha256": "83f8829ee1717ec91813cb78ab9bf2711674aaf1e0fb0cae8e340af487f1d0a3",
+          "verified": true
+        },
+        "vllm_memory_telemetry": {
+          "vllm_model_loading_gib": 5.97,
+          "vllm_available_kv_cache_gib": 71.09,
+          "vllm_kv_cache_tokens": 1329254,
+          "oom_detected": false,
+          "oom_patterns_matched": []
+        },
+        "blind_inference_only": true
+      },
+      "pool_stats": {
+        "present": true,
+        "items": 200,
+        "total_completions": 1000,
+        "file_bytes": 11944083,
+        "sha256": "8a2fb415a37af37d511c80db031fee085a56824ac5733836737264eed03a35af",
+        "c0_valid_format": 176,
+        "c0_valid_format_pct": 88.0,
+        "c0_truncated": 23,
+        "c0_truncated_pct": 11.5,
+        "c0_confidence_valid": 176,
+        "c0_confidence_valid_pct": 88.0,
+        "all_cands_confidence_valid": 861,
+        "all_cands_confidence_valid_pct": 86.1,
+        "missing_confidence_reasons": {
+          "no_valid_boxed_answer": 65,
+          "mode_non_compliant": 74
+        },
+        "text_offset_modes": {
+          "completion_zero_based": 1000
+        },
+        "total_generated_tokens_k5_pool": 4657837
+      }
+    },
+    "google_w4_qat": {
+      "hf_job": {
+        "job_id": "6b1b82941d2c2e31c0b4b0ef",
+        "name": "edgethink_s4_google_w4_qat",
+        "stage": "COMPLETED",
+        "failureCount": null,
+        "message": null,
+        "created_at": "2026-12-11T04:56:52.802000+00:00",
+        "started_at": "2026-12-11T04:56:58.733000+00:00",
+        "finished_at": "2026-12-11T05:28:31.154000+00:00",
+        "scheduling_secs": 5,
+        "running_secs": 1892.0,
+        "total_secs": 1898.0,
+        "settled_hf_usd_running": 1.4453,
+        "settled_hf_usd_total": 1.4499
+      },
+      "digest_verified": true,
+      "meta": {
+        "schema": "edgethink.s4_advmath_run_meta.v1",
+        "model": "google_w4_qat",
+        "n_items": 200,
+        "k_pool": 5,
+        "max_tokens": 8192,
+        "cold_startup_seconds": 178.07,
+        "timing": {
+          "actual_batch_wall_seconds": 1683.604,
+          "summed_request_service_seconds_not_gpu_alloc": 49211.134,
+          "effective_concurrency_ratio": 29.23,
+          "total_generated_tokens_k5_pool": 4678366,
+          "total_prefill_tokens_k5_pool": 113750,
+          "effective_gen_tok_per_s": 2778.8,
+          "measured_batch_gpu_usd": 1.28609,
+          "accounting_invariant": "measured_batch_gpu_usd uses actual_batch_wall_seconds; summed_request_service_seconds_not_gpu_alloc is reported separately and NEVER multiplied by GPU hourly rate."
+        },
+        "digest_verification": {
+          "arm_id": "google_w4_qat",
+          "checkpoint_dir": "/tmp/hf/hub/models--google--gemma-4-E4B-it-qat-w4a16-ct/snapshots/6cd26aaa2357fb2bad8c51699a7558a4d1a965bb",
+          "model_safetensors_bytes": 11513861828,
+          "model_safetensors_sha256": "19d89d2a4b3e401a3eae75ec08ab112810421a036c91d8c8226b686be7fe0c5d",
+          "verified": true
+        },
+        "vllm_memory_telemetry": {
+          "vllm_model_loading_gib": 11.32,
+          "vllm_available_kv_cache_gib": 65.85,
+          "vllm_kv_cache_tokens": 1231233,
+          "oom_detected": false,
+          "oom_patterns_matched": []
+        },
+        "blind_inference_only": true
+      },
+      "pool_stats": {
+        "present": true,
+        "items": 200,
+        "total_completions": 1000,
+        "file_bytes": 12185833,
+        "sha256": "d6c1074bc1075ed5e3973476c9d6a5e41dbfbdc373da64c360bf77d4b5fa678a",
+        "c0_valid_format": 107,
+        "c0_valid_format_pct": 53.5,
+        "c0_truncated": 21,
+        "c0_truncated_pct": 10.5,
+        "c0_confidence_valid": 107,
+        "c0_confidence_valid_pct": 53.5,
+        "all_cands_confidence_valid": 533,
+        "all_cands_confidence_valid_pct": 53.3,
+        "missing_confidence_reasons": {
+          "no_valid_boxed_answer": 399,
+          "mode_non_compliant": 68
+        },
+        "text_offset_modes": {
+          "completion_zero_based": 1000
+        },
+        "total_generated_tokens_k5_pool": 4678366
+      }
+    },
+    "stock_bf16": {
+      "hf_job": {
+        "job_id": "6b1b829b7e960a4a6336c040",
+        "name": "edgethink_s4_stock_bf16",
+        "stage": "COMPLETED",
+        "failureCount": null,
+        "message": null,
+        "created_at": "2026-12-11T04:56:59.651000+00:00",
+        "started_at": "2026-12-11T04:57:05.533000+00:00",
+        "finished_at": "2026-12-11T05:34:41.246000+00:00",
+        "scheduling_secs": 5,
+        "running_secs": 2255.0,
+        "total_secs": 2261.0,
+        "settled_hf_usd_running": 1.7226,
+        "settled_hf_usd_total": 1.7272
+      },
+      "digest_verified": true,
+      "meta": {
+        "schema": "edgethink.s4_advmath_run_meta.v1",
+        "model": "stock_bf16",
+        "n_items": 200,
+        "k_pool": 5,
+        "max_tokens": 8192,
+        "cold_startup_seconds": 172.07,
+        "timing": {
+          "actual_batch_wall_seconds": 2044.971,
+          "summed_request_service_seconds_not_gpu_alloc": 58653.204,
+          "effective_concurrency_ratio": 28.68,
+          "total_generated_tokens_k5_pool": 4466869,
+          "total_prefill_tokens_k5_pool": 113750,
+          "effective_gen_tok_per_s": 2184.3,
+          "measured_batch_gpu_usd": 1.56213,
+          "accounting_invariant": "measured_batch_gpu_usd uses actual_batch_wall_seconds; summed_request_service_seconds_not_gpu_alloc is reported separately and NEVER multiplied by GPU hourly rate."
+        },
+        "digest_verification": {
+          "arm_id": "stock_bf16",
+          "checkpoint_dir": "/tmp/hf/hub/models--google--gemma-4-E4B-it/snapshots/4ecc2ba63bcac23ba4a767fc87025b1450f84c9c",
+          "model_safetensors_bytes": 15992595884,
+          "model_safetensors_sha256": "cfbd3d2f1cd71bd471c37fe2bf8546d5028d41e5736f64e1ca6c6b8893125503",
+          "verified": true
+        },
+        "vllm_memory_telemetry": {
+          "vllm_model_loading_gib": 15.36,
+          "vllm_available_kv_cache_gib": 61.86,
+          "vllm_kv_cache_tokens": 1156694,
+          "oom_detected": false,
+          "oom_patterns_matched": []
+        },
+        "blind_inference_only": true
+      },
+      "pool_stats": {
+        "present": true,
+        "items": 200,
+        "total_completions": 1000,
+        "file_bytes": 11505221,
+        "sha256": "b318c49ba8968fa984b6495ac831ac4902278e4d00a375d1e7fa0afa4cb1a773",
+        "c0_valid_format": 137,
+        "c0_valid_format_pct": 68.5,
+        "c0_truncated": 19,
+        "c0_truncated_pct": 9.5,
+        "c0_confidence_valid": 137,
+        "c0_confidence_valid_pct": 68.5,
+        "all_cands_confidence_valid": 676,
+        "all_cands_confidence_valid_pct": 67.6,
+        "missing_confidence_reasons": {
+          "no_valid_boxed_answer": 257,
+          "mode_non_compliant": 67
+        },
+        "text_offset_modes": {
+          "completion_zero_based": 1000
+        },
+        "total_generated_tokens_k5_pool": 4466869
+      }
+    }
+  }
+}

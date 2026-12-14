@@ -1,0 +1,781 @@
+{
+  "schema": "edgethink.v3a_validation_scored.v1",
+  "arm_id": "stock_bf16",
+  "gold_or_prompts_exposed": false,
+  "scope_disclosure": "Fresh instances from targeted existing families establish targeted-family generalization, NOT independent broad-domain generalization. Zero observed false confirmations in a finite validation sample is not proof of perfect verifier correctness.",
+  "resource_summary": {
+    "pool_generation_batch_wall_seconds": 361.555,
+    "measured_pool_gpu_usd": 0.27619,
+    "sandbox_cumulative_calls_executed": 548,
+    "sandbox_cumulative_estimated_usd": 0.00335,
+    "v2_verifier_meta": {
+      "verifier_version": "v2",
+      "bv_wall_seconds": 25.43,
+      "bv_sandbox_calls": 99,
+      "total_wall_seconds": 60.675,
+      "sandbox_calls": 244,
+      "sandbox_budget_exceeded_count": 0,
+      "sandbox_wall_seconds": 60.535,
+      "sandbox_estimated_usd": 0.00146,
+      "bv_unique_generated_tokens": 341261,
+      "bv_mean_candidates_used": 1.3333,
+      "bv_verifier_calls": 99,
+      "bv_confirmed_final": 86,
+      "bv_falsified": 11,
+      "bv_inconclusive": 0,
+      "bv_errors": 2,
+      "fullpool_sha256": "68cfff2eb1e7a00d9d939af2bd30e7a7d4f47bbf458576e5722716d6d78fbab1",
+      "bv_sha256": "2fa15307453a8d202b87c80d851c1c4be3fb71867074a01d9c055d26a7909e82"
+    },
+    "v3a_verifier_meta": {
+      "verifier_version": "v3a",
+      "bv_wall_seconds": 34.929,
+      "bv_sandbox_calls": 117,
+      "total_wall_seconds": 78.625,
+      "sandbox_calls": 304,
+      "sandbox_budget_exceeded_count": 0,
+      "sandbox_wall_seconds": 78.58,
+      "sandbox_estimated_usd": 0.00189,
+      "bv_unique_generated_tokens": 313429,
+      "bv_mean_candidates_used": 1.25,
+      "bv_verifier_calls": 117,
+      "bv_confirmed_final": 110,
+      "bv_falsified": 5,
+      "bv_inconclusive": 28,
+      "bv_errors": 0,
+      "fullpool_sha256": "821887886be856e3bd5dfb04aced9a2d392d5f1bf276e93a5af5bfcc9b948561",
+      "bv_sha256": "b268659b18b4755e06f790058b051a4658761fd5b6ddf3a169a42d907f66065b"
+    }
+  },
+  "groups": {
+    "overall_120": {
+      "n_items": 120,
+      "standalone_k1_correct": 98,
+      "standalone_k1_accuracy": 0.8167,
+      "oracle_pass_at_3_correct": 117,
+      "oracle_pass_at_3_accuracy": 0.975,
+      "balanced_verified_v2_correct": 113,
+      "balanced_verified_v2_accuracy": 0.9417,
+      "balanced_verified_v3a_correct": 116,
+      "balanced_verified_v3a_accuracy": 0.9667,
+      "v3a_vs_v2_rescues": 3,
+      "v3a_vs_v2_regressions": 0,
+      "v3a_vs_v2_net_rescues": 3,
+      "v3a_minus_v2_accuracy_paired_bootstrap": {
+        "n": 120,
+        "mean": 0.025,
+        "ci95": [
+          0.0,
+          0.058333
+        ],
+        "p_emp_two_sided": 0.0988
+      },
+      "v3a_minus_v2_false_conf_item_rate_paired_bootstrap": {
+        "n": 120,
+        "mean": -0.05,
+        "ci95": [
+          -0.091667,
+          -0.016667
+        ],
+        "p_emp_two_sided": 0.0048
+      },
+      "v3a_minus_v2_tokens_per_item_paired_bootstrap": {
+        "n": 120,
+        "mean": -231.933333,
+        "ci95": [
+          -434.416667,
+          -54.216667
+        ],
+        "p_emp_two_sided": 0.0068
+      },
+      "v2": {
+        "full_k3_pool": {
+          "total_candidates": 360,
+          "confirmed_final_candidates": 225,
+          "confirmed_final_unique_items": 86,
+          "false_final_confirmations_candidates": 9,
+          "false_final_confirmations_rate_of_confirmed": 0.04,
+          "false_final_confirmations_unique_items": 6,
+          "false_final_confirmations_item_rate": 0.05,
+          "false_final_confirmations_item_wilson_95ci": [
+            0.0231,
+            0.1048
+          ],
+          "false_final_confirmations_item_zero_exact_upper95": null,
+          "falsified_candidates": 13,
+          "false_falsifications_candidates": 10,
+          "false_falsifications_unique_items": 4,
+          "inconclusive_candidates": 116,
+          "inconclusive_rate": 0.3222,
+          "error_candidates": 6,
+          "coverage_decided_rate": 0.6611,
+          "accurate_candidates_total": 305,
+          "accurate_candidates_confirmed_final": 216,
+          "accurate_confirmation_coverage": 0.7082,
+          "wrong_candidates_total": 55,
+          "wrong_candidates_falsified": 3,
+          "wrong_falsification_recall": 0.0545
+        },
+        "balanced_verified": {
+          "active_candidates_evaluated": 160,
+          "confirmed_final_candidates": 86,
+          "confirmed_final_unique_items": 86,
+          "false_final_confirmations_candidates": 4,
+          "false_final_confirmations_unique_items": 4,
+          "false_final_confirmations_stopping_at_k1": 3,
+          "false_final_confirmations_by_sub_bucket": {
+            "standard_acidic": 4
+          },
+          "false_final_confirmations_item_wilson_95ci": [
+            0.013,
+            0.0826
+          ],
+          "false_final_confirmations_item_zero_exact_upper95": null,
+          "falsified_candidates": 11,
+          "false_falsifications_candidates": 10,
+          "false_falsifications_unique_items": 4,
+          "inconclusive_candidates": 61,
+          "error_candidates": 2,
+          "unique_generated_tokens": 341261,
+          "mean_candidates_used": 1.3333,
+          "verifier_calls": 99
+        }
+      },
+      "v3a": {
+        "full_k3_pool": {
+          "total_candidates": 360,
+          "confirmed_final_candidates": 291,
+          "confirmed_final_unique_items": 111,
+          "false_final_confirmations_candidates": 0,
+          "false_final_confirmations_rate_of_confirmed": 0.0,
+          "false_final_confirmations_unique_items": 0,
+          "false_final_confirmations_item_rate": 0.0,
+          "false_final_confirmations_item_wilson_95ci": [
+            0.0,
+            0.031
+          ],
+          "false_final_confirmations_item_zero_exact_upper95": 0.0327,
+          "falsified_candidates": 8,
+          "false_falsifications_candidates": 0,
+          "false_falsifications_unique_items": 0,
+          "inconclusive_candidates": 61,
+          "inconclusive_rate": 0.1694,
+          "error_candidates": 0,
+          "coverage_decided_rate": 0.8306,
+          "accurate_candidates_total": 305,
+          "accurate_candidates_confirmed_final": 291,
+          "accurate_confirmation_coverage": 0.9541,
+          "wrong_candidates_total": 55,
+          "wrong_candidates_falsified": 8,
+          "wrong_falsification_recall": 0.1455
+        },
+        "balanced_verified": {
+          "active_candidates_evaluated": 150,
+          "confirmed_final_candidates": 110,
+          "confirmed_final_unique_items": 110,
+          "false_final_confirmations_candidates": 0,
+          "false_final_confirmations_unique_items": 0,
+          "false_final_confirmations_stopping_at_k1": 0,
+          "false_final_confirmations_by_sub_bucket": {},
+          "false_final_confirmations_item_wilson_95ci": [
+            0.0,
+            0.031
+          ],
+          "false_final_confirmations_item_zero_exact_upper95": 0.033,
+          "falsified_candidates": 5,
+          "false_falsifications_candidates": 0,
+          "false_falsifications_unique_items": 0,
+          "inconclusive_candidates": 35,
+          "error_candidates": 0,
+          "unique_generated_tokens": 313429,
+          "mean_candidates_used": 1.25,
+          "verifier_calls": 117
+        }
+      }
+    },
+    "targeted_combined_80": {
+      "n_items": 80,
+      "standalone_k1_correct": 62,
+      "standalone_k1_accuracy": 0.775,
+      "oracle_pass_at_3_correct": 77,
+      "oracle_pass_at_3_accuracy": 0.9625,
+      "balanced_verified_v2_correct": 73,
+      "balanced_verified_v2_accuracy": 0.9125,
+      "balanced_verified_v3a_correct": 76,
+      "balanced_verified_v3a_accuracy": 0.95,
+      "v3a_vs_v2_rescues": 3,
+      "v3a_vs_v2_regressions": 0,
+      "v3a_vs_v2_net_rescues": 3,
+      "v3a_minus_v2_accuracy_paired_bootstrap": {
+        "n": 80,
+        "mean": 0.0375,
+        "ci95": [
+          0.0,
+          0.0875
+        ],
+        "p_emp_two_sided": 0.094
+      },
+      "v3a_minus_v2_false_conf_item_rate_paired_bootstrap": {
+        "n": 80,
+        "mean": -0.075,
+        "ci95": [
+          -0.1375,
+          -0.025
+        ],
+        "p_emp_two_sided": 0.004
+      },
+      "v3a_minus_v2_tokens_per_item_paired_bootstrap": {
+        "n": 80,
+        "mean": -347.9,
+        "ci95": [
+          -652.7375,
+          -91.65
+        ],
+        "p_emp_two_sided": 0.006
+      },
+      "v2": {
+        "full_k3_pool": {
+          "total_candidates": 240,
+          "confirmed_final_candidates": 118,
+          "confirmed_final_unique_items": 46,
+          "false_final_confirmations_candidates": 9,
+          "false_final_confirmations_rate_of_confirmed": 0.0763,
+          "false_final_confirmations_unique_items": 6,
+          "false_final_confirmations_item_rate": 0.075,
+          "false_final_confirmations_item_wilson_95ci": [
+            0.0348,
+            0.1541
+          ],
+          "false_final_confirmations_item_zero_exact_upper95": null,
+          "falsified_candidates": 12,
+          "false_falsifications_candidates": 10,
+          "false_falsifications_unique_items": 4,
+          "inconclusive_candidates": 104,
+          "inconclusive_rate": 0.4333,
+          "error_candidates": 6,
+          "coverage_decided_rate": 0.5417,
+          "accurate_candidates_total": 198,
+          "accurate_candidates_confirmed_final": 109,
+          "accurate_confirmation_coverage": 0.5505,
+          "wrong_candidates_total": 42,
+          "wrong_candidates_falsified": 2,
+          "wrong_falsification_recall": 0.0476
+        },
+        "balanced_verified": {
+          "active_candidates_evaluated": 113,
+          "confirmed_final_candidates": 46,
+          "confirmed_final_unique_items": 46,
+          "false_final_confirmations_candidates": 4,
+          "false_final_confirmations_unique_items": 4,
+          "false_final_confirmations_stopping_at_k1": 3,
+          "false_final_confirmations_by_sub_bucket": {
+            "standard_acidic": 4
+          },
+          "false_final_confirmations_item_wilson_95ci": [
+            0.0196,
+            0.1216
+          ],
+          "false_final_confirmations_item_zero_exact_upper95": null,
+          "falsified_candidates": 11,
+          "false_falsifications_candidates": 10,
+          "false_falsifications_unique_items": 4,
+          "inconclusive_candidates": 54,
+          "error_candidates": 2,
+          "unique_generated_tokens": 263178,
+          "mean_candidates_used": 1.4125,
+          "verifier_calls": 59
+        }
+      },
+      "v3a": {
+        "full_k3_pool": {
+          "total_candidates": 240,
+          "confirmed_final_candidates": 184,
+          "confirmed_final_unique_items": 71,
+          "false_final_confirmations_candidates": 0,
+          "false_final_confirmations_rate_of_confirmed": 0.0,
+          "false_final_confirmations_unique_items": 0,
+          "false_final_confirmations_item_rate": 0.0,
+          "false_final_confirmations_item_wilson_95ci": [
+            0.0,
+            0.0458
+          ],
+          "false_final_confirmations_item_zero_exact_upper95": 0.0506,
+          "falsified_candidates": 7,
+          "false_falsifications_candidates": 0,
+          "false_falsifications_unique_items": 0,
+          "inconclusive_candidates": 49,
+          "inconclusive_rate": 0.2042,
+          "error_candidates": 0,
+          "coverage_decided_rate": 0.7958,
+          "accurate_candidates_total": 198,
+          "accurate_candidates_confirmed_final": 184,
+          "accurate_confirmation_coverage": 0.9293,
+          "wrong_candidates_total": 42,
+          "wrong_candidates_falsified": 7,
+          "wrong_falsification_recall": 0.1667
+        },
+        "balanced_verified": {
+          "active_candidates_evaluated": 103,
+          "confirmed_final_candidates": 70,
+          "confirmed_final_unique_items": 70,
+          "false_final_confirmations_candidates": 0,
+          "false_final_confirmations_unique_items": 0,
+          "false_final_confirmations_stopping_at_k1": 0,
+          "false_final_confirmations_by_sub_bucket": {},
+          "false_final_confirmations_item_wilson_95ci": [
+            0.0,
+            0.0458
+          ],
+          "false_final_confirmations_item_zero_exact_upper95": 0.0513,
+          "falsified_candidates": 5,
+          "false_falsifications_candidates": 0,
+          "false_falsifications_unique_items": 0,
+          "inconclusive_candidates": 28,
+          "error_candidates": 0,
+          "unique_generated_tokens": 235346,
+          "mean_candidates_used": 1.2875,
+          "verifier_calls": 77
+        }
+      }
+    },
+    "ph_strong_acid_base_mix_40": {
+      "n_items": 40,
+      "standalone_k1_correct": 32,
+      "standalone_k1_accuracy": 0.8,
+      "oracle_pass_at_3_correct": 37,
+      "oracle_pass_at_3_accuracy": 0.925,
+      "balanced_verified_v2_correct": 35,
+      "balanced_verified_v2_accuracy": 0.875,
+      "balanced_verified_v3a_correct": 36,
+      "balanced_verified_v3a_accuracy": 0.9,
+      "v3a_vs_v2_rescues": 1,
+      "v3a_vs_v2_regressions": 0,
+      "v3a_vs_v2_net_rescues": 1,
+      "v3a_minus_v2_accuracy_paired_bootstrap": {
+        "n": 40,
+        "mean": 0.025,
+        "ci95": [
+          0.0,
+          0.075
+        ],
+        "p_emp_two_sided": 0.751
+      },
+      "v3a_minus_v2_false_conf_item_rate_paired_bootstrap": {
+        "n": 40,
+        "mean": -0.15,
+        "ci95": [
+          -0.275,
+          -0.05
+        ],
+        "p_emp_two_sided": 0.0024
+      },
+      "v3a_minus_v2_tokens_per_item_paired_bootstrap": {
+        "n": 40,
+        "mean": -13.45,
+        "ci95": [
+          -283.65,
+          249.3
+        ],
+        "p_emp_two_sided": 0.8926
+      },
+      "v2": {
+        "full_k3_pool": {
+          "total_candidates": 120,
+          "confirmed_final_candidates": 76,
+          "confirmed_final_unique_items": 30,
+          "false_final_confirmations_candidates": 9,
+          "false_final_confirmations_rate_of_confirmed": 0.1184,
+          "false_final_confirmations_unique_items": 6,
+          "false_final_confirmations_item_rate": 0.15,
+          "false_final_confirmations_item_wilson_95ci": [
+            0.0706,
+            0.2907
+          ],
+          "false_final_confirmations_item_zero_exact_upper95": null,
+          "falsified_candidates": 5,
+          "false_falsifications_candidates": 5,
+          "false_falsifications_unique_items": 2,
+          "inconclusive_candidates": 33,
+          "inconclusive_rate": 0.275,
+          "error_candidates": 6,
+          "coverage_decided_rate": 0.675,
+          "accurate_candidates_total": 93,
+          "accurate_candidates_confirmed_final": 67,
+          "accurate_confirmation_coverage": 0.7204,
+          "wrong_candidates_total": 27,
+          "wrong_candidates_falsified": 0,
+          "wrong_falsification_recall": 0.0
+        },
+        "balanced_verified": {
+          "active_candidates_evaluated": 50,
+          "confirmed_final_candidates": 30,
+          "confirmed_final_unique_items": 30,
+          "false_final_confirmations_candidates": 4,
+          "false_final_confirmations_unique_items": 4,
+          "false_final_confirmations_stopping_at_k1": 3,
+          "false_final_confirmations_by_sub_bucket": {
+            "standard_acidic": 4
+          },
+          "false_final_confirmations_item_wilson_95ci": [
+            0.0396,
+            0.2305
+          ],
+          "false_final_confirmations_item_zero_exact_upper95": null,
+          "falsified_candidates": 5,
+          "false_falsifications_candidates": 5,
+          "false_falsifications_unique_items": 2,
+          "inconclusive_candidates": 13,
+          "error_candidates": 2,
+          "unique_generated_tokens": 88312,
+          "mean_candidates_used": 1.25,
+          "verifier_calls": 37
+        }
+      },
+      "v3a": {
+        "full_k3_pool": {
+          "total_candidates": 120,
+          "confirmed_final_candidates": 84,
+          "confirmed_final_unique_items": 33,
+          "false_final_confirmations_candidates": 0,
+          "false_final_confirmations_rate_of_confirmed": 0.0,
+          "false_final_confirmations_unique_items": 0,
+          "false_final_confirmations_item_rate": 0.0,
+          "false_final_confirmations_item_wilson_95ci": [
+            0.0,
+            0.0876
+          ],
+          "false_final_confirmations_item_zero_exact_upper95": 0.1058,
+          "falsified_candidates": 4,
+          "false_falsifications_candidates": 0,
+          "false_falsifications_unique_items": 0,
+          "inconclusive_candidates": 32,
+          "inconclusive_rate": 0.2667,
+          "error_candidates": 0,
+          "coverage_decided_rate": 0.7333,
+          "accurate_candidates_total": 93,
+          "accurate_candidates_confirmed_final": 84,
+          "accurate_confirmation_coverage": 0.9032,
+          "wrong_candidates_total": 27,
+          "wrong_candidates_falsified": 4,
+          "wrong_falsification_recall": 0.1481
+        },
+        "balanced_verified": {
+          "active_candidates_evaluated": 50,
+          "confirmed_final_candidates": 32,
+          "confirmed_final_unique_items": 32,
+          "false_final_confirmations_candidates": 0,
+          "false_final_confirmations_unique_items": 0,
+          "false_final_confirmations_stopping_at_k1": 0,
+          "false_final_confirmations_by_sub_bucket": {},
+          "false_final_confirmations_item_wilson_95ci": [
+            0.0,
+            0.0876
+          ],
+          "false_final_confirmations_item_zero_exact_upper95": 0.1089,
+          "falsified_candidates": 3,
+          "false_falsifications_candidates": 0,
+          "false_falsifications_unique_items": 0,
+          "inconclusive_candidates": 15,
+          "error_candidates": 0,
+          "unique_generated_tokens": 87774,
+          "mean_candidates_used": 1.25,
+          "verifier_calls": 37
+        }
+      }
+    },
+    "arith_geom_series_40": {
+      "n_items": 40,
+      "standalone_k1_correct": 30,
+      "standalone_k1_accuracy": 0.75,
+      "oracle_pass_at_3_correct": 40,
+      "oracle_pass_at_3_accuracy": 1.0,
+      "balanced_verified_v2_correct": 38,
+      "balanced_verified_v2_accuracy": 0.95,
+      "balanced_verified_v3a_correct": 40,
+      "balanced_verified_v3a_accuracy": 1.0,
+      "v3a_vs_v2_rescues": 2,
+      "v3a_vs_v2_regressions": 0,
+      "v3a_vs_v2_net_rescues": 2,
+      "v3a_minus_v2_accuracy_paired_bootstrap": {
+        "n": 40,
+        "mean": 0.05,
+        "ci95": [
+          0.0,
+          0.125
+        ],
+        "p_emp_two_sided": 0.2671
+      },
+      "v3a_minus_v2_false_conf_item_rate_paired_bootstrap": {
+        "n": 40,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_emp_two_sided": 1.0
+      },
+      "v3a_minus_v2_tokens_per_item_paired_bootstrap": {
+        "n": 40,
+        "mean": -682.35,
+        "ci95": [
+          -1207.1,
+          -245.15
+        ],
+        "p_emp_two_sided": 0.0004
+      },
+      "v2": {
+        "full_k3_pool": {
+          "total_candidates": 120,
+          "confirmed_final_candidates": 42,
+          "confirmed_final_unique_items": 16,
+          "false_final_confirmations_candidates": 0,
+          "false_final_confirmations_rate_of_confirmed": 0.0,
+          "false_final_confirmations_unique_items": 0,
+          "false_final_confirmations_item_rate": 0.0,
+          "false_final_confirmations_item_wilson_95ci": [
+            0.0,
+            0.0876
+          ],
+          "false_final_confirmations_item_zero_exact_upper95": 0.2059,
+          "falsified_candidates": 7,
+          "false_falsifications_candidates": 5,
+          "false_falsifications_unique_items": 2,
+          "inconclusive_candidates": 71,
+          "inconclusive_rate": 0.5917,
+          "error_candidates": 0,
+          "coverage_decided_rate": 0.4083,
+          "accurate_candidates_total": 105,
+          "accurate_candidates_confirmed_final": 42,
+          "accurate_confirmation_coverage": 0.4,
+          "wrong_candidates_total": 15,
+          "wrong_candidates_falsified": 2,
+          "wrong_falsification_recall": 0.1333
+        },
+        "balanced_verified": {
+          "active_candidates_evaluated": 63,
+          "confirmed_final_candidates": 16,
+          "confirmed_final_unique_items": 16,
+          "false_final_confirmations_candidates": 0,
+          "false_final_confirmations_unique_items": 0,
+          "false_final_confirmations_stopping_at_k1": 0,
+          "false_final_confirmations_by_sub_bucket": {},
+          "false_final_confirmations_item_wilson_95ci": [
+            0.0,
+            0.0876
+          ],
+          "false_final_confirmations_item_zero_exact_upper95": 0.2059,
+          "falsified_candidates": 6,
+          "false_falsifications_candidates": 5,
+          "false_falsifications_unique_items": 2,
+          "inconclusive_candidates": 41,
+          "error_candidates": 0,
+          "unique_generated_tokens": 174866,
+          "mean_candidates_used": 1.575,
+          "verifier_calls": 22
+        }
+      },
+      "v3a": {
+        "full_k3_pool": {
+          "total_candidates": 120,
+          "confirmed_final_candidates": 100,
+          "confirmed_final_unique_items": 38,
+          "false_final_confirmations_candidates": 0,
+          "false_final_confirmations_rate_of_confirmed": 0.0,
+          "false_final_confirmations_unique_items": 0,
+          "false_final_confirmations_item_rate": 0.0,
+          "false_final_confirmations_item_wilson_95ci": [
+            0.0,
+            0.0876
+          ],
+          "false_final_confirmations_item_zero_exact_upper95": 0.0925,
+          "falsified_candidates": 3,
+          "false_falsifications_candidates": 0,
+          "false_falsifications_unique_items": 0,
+          "inconclusive_candidates": 17,
+          "inconclusive_rate": 0.1417,
+          "error_candidates": 0,
+          "coverage_decided_rate": 0.8583,
+          "accurate_candidates_total": 105,
+          "accurate_candidates_confirmed_final": 100,
+          "accurate_confirmation_coverage": 0.9524,
+          "wrong_candidates_total": 15,
+          "wrong_candidates_falsified": 3,
+          "wrong_falsification_recall": 0.2
+        },
+        "balanced_verified": {
+          "active_candidates_evaluated": 53,
+          "confirmed_final_candidates": 38,
+          "confirmed_final_unique_items": 38,
+          "false_final_confirmations_candidates": 0,
+          "false_final_confirmations_unique_items": 0,
+          "false_final_confirmations_stopping_at_k1": 0,
+          "false_final_confirmations_by_sub_bucket": {},
+          "false_final_confirmations_item_wilson_95ci": [
+            0.0,
+            0.0876
+          ],
+          "false_final_confirmations_item_zero_exact_upper95": 0.0925,
+          "falsified_candidates": 2,
+          "false_falsifications_candidates": 0,
+          "false_falsifications_unique_items": 0,
+          "inconclusive_candidates": 13,
+          "error_candidates": 0,
+          "unique_generated_tokens": 147572,
+          "mean_candidates_used": 1.325,
+          "verifier_calls": 40
+        }
+      }
+    },
+    "unaffected_control_40": {
+      "n_items": 40,
+      "standalone_k1_correct": 36,
+      "standalone_k1_accuracy": 0.9,
+      "oracle_pass_at_3_correct": 40,
+      "oracle_pass_at_3_accuracy": 1.0,
+      "balanced_verified_v2_correct": 40,
+      "balanced_verified_v2_accuracy": 1.0,
+      "balanced_verified_v3a_correct": 40,
+      "balanced_verified_v3a_accuracy": 1.0,
+      "v3a_vs_v2_rescues": 0,
+      "v3a_vs_v2_regressions": 0,
+      "v3a_vs_v2_net_rescues": 0,
+      "v3a_minus_v2_accuracy_paired_bootstrap": {
+        "n": 40,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_emp_two_sided": 1.0
+      },
+      "v3a_minus_v2_false_conf_item_rate_paired_bootstrap": {
+        "n": 40,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_emp_two_sided": 1.0
+      },
+      "v3a_minus_v2_tokens_per_item_paired_bootstrap": {
+        "n": 40,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_emp_two_sided": 1.0
+      },
+      "v2": {
+        "full_k3_pool": {
+          "total_candidates": 120,
+          "confirmed_final_candidates": 107,
+          "confirmed_final_unique_items": 40,
+          "false_final_confirmations_candidates": 0,
+          "false_final_confirmations_rate_of_confirmed": 0.0,
+          "false_final_confirmations_unique_items": 0,
+          "false_final_confirmations_item_rate": 0.0,
+          "false_final_confirmations_item_wilson_95ci": [
+            0.0,
+            0.0876
+          ],
+          "false_final_confirmations_item_zero_exact_upper95": 0.0881,
+          "falsified_candidates": 1,
+          "false_falsifications_candidates": 0,
+          "false_falsifications_unique_items": 0,
+          "inconclusive_candidates": 12,
+          "inconclusive_rate": 0.1,
+          "error_candidates": 0,
+          "coverage_decided_rate": 0.9,
+          "accurate_candidates_total": 107,
+          "accurate_candidates_confirmed_final": 107,
+          "accurate_confirmation_coverage": 1.0,
+          "wrong_candidates_total": 13,
+          "wrong_candidates_falsified": 1,
+          "wrong_falsification_recall": 0.0769
+        },
+        "balanced_verified": {
+          "active_candidates_evaluated": 47,
+          "confirmed_final_candidates": 40,
+          "confirmed_final_unique_items": 40,
+          "false_final_confirmations_candidates": 0,
+          "false_final_confirmations_unique_items": 0,
+          "false_final_confirmations_stopping_at_k1": 0,
+          "false_final_confirmations_by_sub_bucket": {},
+          "false_final_confirmations_item_wilson_95ci": [
+            0.0,
+            0.0876
+          ],
+          "false_final_confirmations_item_zero_exact_upper95": 0.0881,
+          "falsified_candidates": 0,
+          "false_falsifications_candidates": 0,
+          "false_falsifications_unique_items": 0,
+          "inconclusive_candidates": 7,
+          "error_candidates": 0,
+          "unique_generated_tokens": 78083,
+          "mean_candidates_used": 1.175,
+          "verifier_calls": 40
+        }
+      },
+      "v3a": {
+        "full_k3_pool": {
+          "total_candidates": 120,
+          "confirmed_final_candidates": 107,
+          "confirmed_final_unique_items": 40,
+          "false_final_confirmations_candidates": 0,
+          "false_final_confirmations_rate_of_confirmed": 0.0,
+          "false_final_confirmations_unique_items": 0,
+          "false_final_confirmations_item_rate": 0.0,
+          "false_final_confirmations_item_wilson_95ci": [
+            0.0,
+            0.0876
+          ],
+          "false_final_confirmations_item_zero_exact_upper95": 0.0881,
+          "falsified_candidates": 1,
+          "false_falsifications_candidates": 0,
+          "false_falsifications_unique_items": 0,
+          "inconclusive_candidates": 12,
+          "inconclusive_rate": 0.1,
+          "error_candidates": 0,
+          "coverage_decided_rate": 0.9,
+          "accurate_candidates_total": 107,
+          "accurate_candidates_confirmed_final": 107,
+          "accurate_confirmation_coverage": 1.0,
+          "wrong_candidates_total": 13,
+          "wrong_candidates_falsified": 1,
+          "wrong_falsification_recall": 0.0769
+        },
+        "balanced_verified": {
+          "active_candidates_evaluated": 47,
+          "confirmed_final_candidates": 40,
+          "confirmed_final_unique_items": 40,
+          "false_final_confirmations_candidates": 0,
+          "false_final_confirmations_unique_items": 0,
+          "false_final_confirmations_stopping_at_k1": 0,
+          "false_final_confirmations_by_sub_bucket": {},
+          "false_final_confirmations_item_wilson_95ci": [
+            0.0,
+            0.0876
+          ],
+          "false_final_confirmations_item_zero_exact_upper95": 0.0881,
+          "falsified_candidates": 0,
+          "false_falsifications_candidates": 0,
+          "false_falsifications_unique_items": 0,
+          "inconclusive_candidates": 7,
+          "error_candidates": 0,
+          "unique_generated_tokens": 78083,
+          "mean_candidates_used": 1.175,
+          "verifier_calls": 40
+        }
+      }
+    }
+  },
+  "promotion_gates": {
+    "gate1_lower_false_confirmations_on_targeted": true,
+    "gate2_no_material_coverage_degradation": true,
+    "gate3_no_accuracy_regression_overall": true,
+    "gate4_zero_unaffected_control_regressions": true,
+    "gate5_zero_new_reliability_defects": true,
+    "all_prespecified_gates_passed": true
+  }
+}
